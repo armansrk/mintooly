@@ -21,6 +21,7 @@ jobs:
         run: |
           rm -rf dist && mkdir dist
           cp -r index.html 404.html _headers robots.txt ads.txt sitemap.xml manifest.webmanifest sw.js assets categories tools about privacy terms dist/
+          cp -f google*.html dist/ 2>/dev/null || true
           rm -f dist/assets/og.html
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3
