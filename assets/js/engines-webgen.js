@@ -1,0 +1,378 @@
+/* Web/SEO and generator engines */
+(function () {
+  const { h, ui, registerEngine } = Nivra;
+
+  /* ---------------- Slug ---------------- */
+  registerEngine('slug', (mount) => {
+    const input = ui.input({ placeholder: '10 Best Free Online PDF Tools in 2026!', value: '10 Best Free Online PDF Tools in 2026!' });
+    const sep = ui.select([['-', 'Hyphen ( - )'], ['_', 'Underscore ( _ )'], ['', 'No separator']]);
+    const out = ui.resultText('URL slug', 'slug.txt', { rows: 2 });
+    const make = () => {
+      const s = input.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, sep.value || '-')
+        .replace(new RegExp('^[' + (sep.value || '-') + ']+|[' + (sep.value || '-') + ']+$', 'g'), '');
+      out.set(s);
+    };
+    [input, sep].forEach((el) => el.addEventListener('input', make));
+    sep.addEventListener('change', make);
+    mount.append(ui.field('Title or text', input), ui.field('Separator', sep), out.node);
+    make();
+  });
+
+  /* ---------------- Meta tags ---------------- */
+  registerEngine('metaTags', (mount) => {
+    const title = ui.input({ value: 'AllTools — Free Online Tools', placeholder: 'Page title' });
+    const desc = ui.input({ value: '150+ free online tools for PDF, images, text and more. Private, fast and works offline.', placeholder: 'Meta description' });
+    const url = ui.input({ value: 'https://example.com/tools/', placeholder: 'https://…' });
+    const image = ui.input({ placeholder: 'Social preview image URL (optional)', });
+    const robots = ui.select([['index,follow', 'index, follow'], ['noindex,nofollow', 'noindex, nofollow'], ['index,nofollow', 'index, nofollow']]);
+    const lang = ui.input({ value: 'en', placeholder: 'Language' });
+    const out = ui.resultText('Meta tags (paste inside <head>)', 'meta-tags.html', { rows: 9, mime: 'text/html' });
+    const run = () => {
+      const lines = [
+        `<meta charset="utf-8">`,
+        `<meta name="viewport" content="width=device-width, initial-scale=1">`,
+        `<title>${title.value || 'Page title'}</title>`
+      ];
+      if (desc.value) lines.push(`<meta name="description" content="${desc.value}">`);
+      lines.push(`<meta name="robots" content="${robots.value}">`);
+      if (url.value) lines.push(`<link rel="canonical" href="${url.value}">`);
+      if (lang.value) lines.push(`<meta http-equiv="content-language" content="${lang.value}">`);
+      lines.push('', `<!-- Open Graph -->`);
+      if (url.value) lines.push(`<meta property="og:url" content="${url.value}">`);
+      if (title.value) lines.push(`<meta property="og:title" content="${title.value}">`);
+      if (desc.value) lines.push(`<meta property="og:description" content="${desc.value}">`);
+      if (image.value) lines.push(`<meta property="og:image" content="${image.value}">`);
+      lines.push(`<meta property="og:type" content="website">`, '', `<!-- Twitter -->`, `<meta name="twitter:card" content="${image.value ? 'summary_large_image' : 'summary'}">`);
+      if (title.value) lines.push(`<meta name="twitter:title" content="${title.value}">`);
+      if (desc.value) lines.push(`<meta name="twitter:description" content="${desc.value}">`);
+      if (image.value) lines.push(`<meta name="twitter:image" content="${image.value}">`);
+      out.set(lines.join('\n'));
+    };
+    [title, desc, url, image, lang].forEach((el) => el.addEventListener('input', run));
+    robots.addEventListener('change', run);
+    mount.append(ui.row(ui.field('Title', title), ui.field('Description', desc)), ui.row(ui.field('Canonical URL', url), ui.field('Preview image', image)), ui.row(ui.field('Robots', robots), ui.field('Language', lang)), out.node);
+    run();
+  });
+
+  registerEngine('openGraph', (mount) => {
+    const f = {
+      title: ui.input({ value: 'My Awesome Page' }), desc: ui.input({ value: 'A short description that makes people want to click.' }),
+      url: ui.input({ value: 'https://example.com/page' }), image: ui.input({ value: 'https://example.com/cover.jpg' }),
+      site: ui.input({ value: 'MyWebsite' }), type: ui.select([['website', 'Website'], ['article', 'Article'], ['product', 'Product'], ['video.other', 'Video']]),
+      twitter: ui.input({ placeholder: '@username (optional)' })
+    };
+    const out = ui.resultText('Open Graph & Twitter tags', 'open-graph.html', { rows: 10, mime: 'text/html' });
+    const run = () => {
+      const lines = [
+        '<meta property="og:type" content="' + f.type.value + '">',
+        '<meta property="og:title" content="' + f.title.value + '">',
+        '<meta property="og:description" content="' + f.desc.value + '">',
+        '<meta property="og:url" content="' + f.url.value + '">',
+        '<meta property="og:image" content="' + f.image.value + '">',
+        '<meta property="og:site_name" content="' + f.site.value + '">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="' + f.title.value + '">',
+        '<meta name="twitter:description" content="' + f.desc.value + '">',
+        '<meta name="twitter:image" content="' + f.image.value + '">'
+      ];
+      if (f.twitter.value) lines.push('<meta name="twitter:site" content="' + f.twitter.value + '">');
+      out.set(lines.join('\n'));
+    };
+    Object.values(f).forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+    mount.append(ui.row(ui.field('Title', f.title), ui.field('Site name', f.site)), ui.field('Description', f.desc), ui.row(ui.field('Page URL', f.url), ui.field('Image URL', f.image)), ui.row(ui.field('Type', f.type), ui.field('Twitter handle', f.twitter)), out.node);
+    run();
+  });
+
+  registerEngine('robotsTxt', (mount) => {
+    const disallow = ui.textarea({ rows: 4, placeholder: '/admin/\n/private/\n/cart/' });
+    const allow = ui.textarea({ rows: 3, placeholder: '/public/' });
+    const sitemap = ui.input({ placeholder: 'https://example.com/sitemap.xml' });
+    const delay = ui.input({ type: 'number', placeholder: 'e.g. 10 (optional)' });
+    const blockAll = h('input', { type: 'checkbox' });
+    const out = ui.resultText('robots.txt', 'robots.txt', { rows: 9 });
+    const run = () => {
+      const lines = ['User-agent: *'];
+      if (blockAll.checked) lines.push('Disallow: /');
+      else {
+        lines.push('Allow: /');
+        disallow.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((p) => lines.push('Disallow: ' + (p.startsWith('/') ? p : '/' + p)));
+        allow.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((p) => lines.push('Allow: ' + (p.startsWith('/') ? p : '/' + p)));
+      }
+      if (delay.value) lines.push('Crawl-delay: ' + delay.value);
+      if (sitemap.value) { lines.push('', 'Sitemap: ' + sitemap.value); }
+      out.set(lines.join('\n') + '\n');
+    };
+    [disallow, allow, sitemap, delay, blockAll].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+    mount.append(ui.row(ui.field('Disallowed paths (one per line)', disallow), ui.field('Allowed paths (one per line)', allow)), ui.row(ui.field('Sitemap URL', sitemap), ui.field('Crawl-delay seconds', delay)), h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, blockAll, h('span', { text: 'Block all crawlers (Disallow: /)' }))), out.node);
+    run();
+  });
+
+  registerEngine('sitemapXml', (mount) => {
+    const urls = ui.textarea({ rows: 6, placeholder: 'https://example.com/\nhttps://example.com/about/' });
+    const freq = ui.select([['weekly', 'weekly'], ['daily', 'daily'], ['monthly', 'monthly'], ['always', 'always'], ['yearly', 'yearly'], ['never', 'never']]);
+    const priority = ui.input({ type: 'number', value: '0.8', min: 0, max: 1, step: 0.1 });
+    const out = ui.resultText('sitemap.xml', 'sitemap.xml', { rows: 9, mime: 'application/xml' });
+    const run = () => {
+      const list = urls.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      const today = new Date().toISOString().slice(0, 10);
+      out.set('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        list.map((u) => `  <url>\n    <loc>${Nivra.escapeHtml(u)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${freq.value}</changefreq>\n    <priority>${priority.value || '0.5'}</priority>\n  </url>`).join('\n') +
+        '\n</urlset>\n');
+    };
+    [urls, priority].forEach((el) => el.addEventListener('input', run));
+    freq.addEventListener('change', run);
+    mount.append(ui.field('URLs (one per line)', urls), ui.row(ui.field('Change frequency', freq), ui.field('Priority (0–1)', priority)), out.node);
+    run();
+  });
+
+  registerEngine('utm', (mount) => {
+    const f = {
+      url: ui.input({ value: 'https://example.com/landing', placeholder: 'https://example.com/page' }),
+      source: ui.input({ value: 'google', placeholder: 'google, newsletter, facebook…' }),
+      medium: ui.input({ value: 'cpc', placeholder: 'cpc, email, social…' }),
+      campaign: ui.input({ value: 'spring_sale' }),
+      term: ui.input({ placeholder: 'paid keyword (optional)' }),
+      content: ui.input({ placeholder: 'ad variation (optional)' })
+    };
+    const out = ui.resultText('Campaign URL', 'utm-url.txt', { rows: 3 });
+    const run = () => {
+      try {
+        const u = new URL(f.url.value);
+        const pairs = [['utm_source', f.source.value], ['utm_medium', f.medium.value], ['utm_campaign', f.campaign.value], ['utm_term', f.term.value], ['utm_content', f.content.value]];
+        pairs.forEach(([k, v]) => { if (v) u.searchParams.set(k, v); });
+        out.set(u.toString());
+      } catch (err) { out.set(f.url.value); }
+    };
+    Object.values(f).forEach((el) => el.addEventListener('input', run));
+    mount.append(ui.field('Destination URL', f.url), ui.row(ui.field('Campaign source (utm_source)', f.source), ui.field('Campaign medium (utm_medium)', f.medium)), ui.row(ui.field('Campaign name (utm_campaign)', f.campaign), ui.field('Campaign term (utm_term)', f.term)), ui.field('Campaign content (utm_content)', f.content), out.node);
+    run();
+  });
+
+  registerEngine('htaccess', (mount) => {
+    const paths = ui.textarea({ rows: 4, placeholder: '/old-page\n/old-folder/' });
+    const target = ui.input({ value: 'https://example.com/new-page', placeholder: 'https://example.com/new-page' });
+    const code = ui.select([['301', '301 — Permanent redirect'], ['302', '302 — Temporary redirect']]);
+    const out = ui.resultText('.htaccess rules', '.htaccess.txt', { rows: 6 });
+    const run = () => {
+      const list = paths.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      out.set(list.map((p) => {
+        const clean = p.startsWith('/') ? p : '/' + p;
+        return `Redirect ${code.value} ${clean} ${target.value}`;
+      }).join('\n') + '\n\n# Alternatively use mod_rewrite:\n# RewriteEngine On\n' + list.map((p) => {
+        const clean = p.startsWith('/') ? p : '/' + p;
+        return `# RewriteRule ^${clean.replace(/^\//, '').replace(/\/$/, '')}/?$ ${target.value} [R=${code.value},L]`;
+      }).join('\n'));
+    };
+    [paths, target].forEach((el) => el.addEventListener('input', run));
+    code.addEventListener('change', run);
+    mount.append(ui.field('Old paths (one per line)', paths), ui.row(ui.field('Target URL', target), ui.field('Redirect type', code)), out.node);
+    run();
+  });
+
+  /* ---------------- Generators ---------------- */
+  registerEngine('password', (mount) => {
+    const length = ui.input({ type: 'number', value: 16, min: 4, max: 128 });
+    const opts = {
+      upper: h('input', { type: 'checkbox', checked: true }), lower: h('input', { type: 'checkbox', checked: true }),
+      digits: h('input', { type: 'checkbox', checked: true }), symbols: h('input', { type: 'checkbox', checked: true })
+    };
+    const out = ui.resultText('Generated password', 'password.txt', { rows: 2 });
+    const strength = h('span', { class: 'tn-badge', text: 'Strength: —' });
+    const generate = () => {
+      const sets = [];
+      if (opts.upper.checked) sets.push('ABCDEFGHJKLMNPQRSTUVWXYZ');
+      if (opts.lower.checked) sets.push('abcdefghijkmnopqrstuvwxyz');
+      if (opts.digits.checked) sets.push('23456789');
+      if (opts.symbols.checked) sets.push('!@#$%^&*()-_=+[]{};:,.?');
+      if (!sets.length) { out.set('Select at least one character set.'); return; }
+      const len = Math.min(128, Math.max(4, parseInt(length.value, 10) || 16));
+      const pool = sets.join('');
+      const rnd = (n) => { const arr = new Uint32Array(n); crypto.getRandomValues(arr); return arr; };
+      const rand = rnd(len);
+      const chars = Array.from({ length: len }, (_, i) => pool[rand[i] % pool.length]);
+      sets.forEach((set, i) => { chars[i] = set[rnd(1)[0] % set.length]; });
+      for (let i = len - 1; i > 0; i--) { const j = rnd(1)[0] % (i + 1); [chars[i], chars[j]] = [chars[j], chars[i]]; }
+      out.set(chars.join(''));
+      const score = len * sets.length;
+      strength.textContent = 'Strength: ' + (score >= 50 ? 'Very strong' : score >= 30 ? 'Strong' : score >= 16 ? 'Okay' : 'Weak');
+      strength.className = 'tn-badge ' + (score >= 30 ? 'ok' : score >= 16 ? 'warn' : 'err');
+    };
+    [length, ...Object.values(opts)].forEach((el) => el.addEventListener('input', generate));
+    Object.values(opts).forEach((el) => el.addEventListener('change', generate));
+    mount.append(ui.field('Password length', length),
+      h('div', { class: 'tn-inline-options' },
+        h('label', { class: 'tn-check' }, opts.upper, h('span', { text: 'Uppercase A–Z' })),
+        h('label', { class: 'tn-check' }, opts.lower, h('span', { text: 'Lowercase a–z' })),
+        h('label', { class: 'tn-check' }, opts.digits, h('span', { text: 'Numbers 0–9' })),
+        h('label', { class: 'tn-check' }, opts.symbols, h('span', { text: 'Symbols !@#$' }))),
+      ui.actions(ui.button('Generate new password', generate, 'primary'), strength), out.node);
+    generate();
+  });
+
+  registerEngine('uuid', (mount) => {
+    const count = ui.input({ type: 'number', value: 5, min: 1, max: 500 });
+    const upper = h('input', { type: 'checkbox' });
+    const out = ui.resultText('UUIDs (v4)', 'uuids.txt', { rows: 8 });
+    const generate = () => {
+      const n = Math.min(500, Math.max(1, parseInt(count.value, 10) || 1));
+      const list = Array.from({ length: n }, () => crypto.randomUUID());
+      out.set((upper.checked ? list.map((u) => u.toUpperCase()) : list).join('\n'));
+    };
+    [count, upper].forEach((el) => { el.addEventListener('input', generate); el.addEventListener('change', generate); });
+    mount.append(ui.row(ui.field('How many', count), h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, upper, h('span', { text: 'Uppercase' })))), ui.actions(ui.button('Generate', generate)), out.node);
+    generate();
+  });
+
+  registerEngine('qr', (mount) => {
+    const text = ui.textarea({ rows: 3, placeholder: 'https://example.com', value: 'https://example.com' });
+    const size = ui.select([['256', '256 × 256 px'], ['512', '512 × 512 px'], ['1024', '1024 × 1024 px']]);
+    const level = ui.select([['M', 'Medium (15%)'], ['L', 'Low (7%)'], ['Q', 'Quartile (25%)'], ['H', 'High (30%)']]);
+    const canvas = h('canvas', { class: 'tn-qr-canvas', width: 256, height: 256 });
+    const holder = h('div', { class: 'tn-qr-holder' }, canvas);
+    const status = h('span', { class: 'tn-badge', text: '' });
+    const render = () => {
+      if (!text.value.trim()) { holder.classList.add('empty'); status.textContent = 'Enter text to generate a QR code'; return; }
+      holder.classList.remove('empty');
+      try {
+        const qr = window.qrcode(0, level.value);
+        qr.addData(text.value);
+        qr.make();
+        const count = qr.getModuleCount();
+        const px = parseInt(size.value, 10);
+        const quiet = 4;
+        const cell = px / (count + quiet * 2);
+        canvas.width = px; canvas.height = px;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, px, px);
+        ctx.fillStyle = '#0a0e1c';
+        for (let r = 0; r < count; r++) for (let c = 0; c < count; c++) if (qr.isDark(r, c)) {
+          ctx.fillRect((c + quiet) * cell, (r + quiet) * cell, Math.ceil(cell), Math.ceil(cell));
+        }
+        status.textContent = `${px} × ${px} px · ${count} modules`;
+      } catch (err) {
+        status.textContent = 'Text is too long for a QR code — try shorter content.';
+        holder.classList.add('empty');
+      }
+    };
+    text.addEventListener('input', render);
+    size.addEventListener('change', render);
+    level.addEventListener('change', render);
+    mount.append(ui.field('Text or URL', text), ui.row(ui.field('Image size', size), ui.field('Error correction', level)),
+      ui.actions(ui.button('Download PNG', () => canvas.toBlob((blob) => Nivra.downloadBlob(blob, 'qr-code.png'), 'image/png')), status),
+      holder);
+
+    Nivra.loadScript(Nivra.asset('assets/vendor/qrcode.js')).then(render).catch(() => { status.textContent = 'QR library failed to load'; });
+  });
+
+  registerEngine('lorem', (mount) => {
+    const paras = ui.input({ type: 'number', value: 3, min: 1, max: 20 });
+    const sentences = ui.input({ type: 'number', value: 4, min: 1, max: 15 });
+    const startClassic = h('input', { type: 'checkbox', checked: true });
+    const out = ui.resultText('Lorem ipsum text', 'lorem.txt', { rows: 10 });
+    const vocab = 'lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum eu fugiat nulla pariatur excepteur sint occaecat cupidatat non proident sunt culpa qui officia deserunt mollit anim id est laborum'.split(' ');
+    const classic = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+    const make = () => {
+      const p = Math.max(1, Math.min(20, parseInt(paras.value, 10) || 1));
+      const s = Math.max(1, Math.min(15, parseInt(sentences.value, 10) || 4));
+      const items = [];
+      for (let i = 0; i < p; i++) {
+        let text = (i === 0 && startClassic.checked) ? classic : '';
+        const need = (i === 0 && startClassic.checked) ? s - 1 : s;
+        const parts = [];
+        for (let k = 0; k < need; k++) {
+          const len = 8 + Math.floor(Math.random() * 10);
+          const words = Array.from({ length: len }, () => vocab[Math.floor(Math.random() * vocab.length)]);
+          words[0] = words[0][0].toUpperCase() + words[0].slice(1);
+          parts.push(words.join(' ') + '.');
+        }
+        items.push(((i === 0 && startClassic.checked) ? text + ' ' : '') + parts.join(' '));
+      }
+      out.set(items.join('\n\n'));
+    };
+    [paras, sentences, startClassic].forEach((el) => { el.addEventListener('input', make); el.addEventListener('change', make); });
+    mount.append(ui.row(ui.field('Paragraphs', paras), ui.field('Sentences per paragraph', sentences)),
+      h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, startClassic, h('span', { text: 'Start with “Lorem ipsum dolor sit amet…”' }))),
+      ui.actions(ui.button('Generate new text', make)), out.node);
+    make();
+  });
+
+  registerEngine('randomNumber', (mount) => {
+    const min = ui.input({ type: 'number', value: 1 });
+    const max = ui.input({ type: 'number', value: 100 });
+    const count = ui.input({ type: 'number', value: 1, min: 1, max: 1000 });
+    const unique = h('input', { type: 'checkbox' });
+    const out = ui.resultText('Random numbers', 'numbers.txt', { rows: 4 });
+    const generate = () => {
+      const lo = Math.ceil(parseFloat(min.value) || 0), hi = Math.floor(parseFloat(max.value) || 0);
+      if (hi < lo) { out.set('Maximum must be greater than or equal to the minimum.'); return; }
+      const n = Math.min(1000, Math.max(1, parseInt(count.value, 10) || 1));
+      const span = hi - lo + 1;
+      if (unique.checked) {
+        if (n > span) { out.set('Cannot pick more unique numbers than the range contains.'); return; }
+        const set = new Set();
+        while (set.size < n) set.add(lo + Math.floor(Math.random() * span));
+        out.set([...set].join(', '));
+      } else {
+        out.set(Array.from({ length: n }, () => lo + Math.floor(Math.random() * span)).join(', '));
+      }
+    };
+    [min, max, count, unique].forEach((el) => { el.addEventListener('input', generate); el.addEventListener('change', generate); });
+    mount.append(ui.row(ui.field('Minimum', min), ui.field('Maximum', max), ui.field('How many', count)),
+      h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, unique, h('span', { text: 'Unique numbers only' }))),
+      ui.actions(ui.button('Generate', generate)), out.node);
+    generate();
+  });
+
+  registerEngine('randomPick', (mount, p) => {
+    const kind = p.kind;
+    const out = h('div', { class: 'tn-verdict', text: '—' });
+
+    if (kind === 'coin') {
+      const flip = () => {
+        const result = crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'Heads' : 'Tails';
+        out.textContent = result;
+        out.className = 'tn-verdict';
+      };
+      mount.append(ui.actions(ui.button('Flip coin', flip)), out);
+      return;
+    }
+
+    if (kind === 'dice') {
+      const sides = ui.input({ type: 'number', value: 6, min: 2, max: 100 });
+      const count = ui.input({ type: 'number', value: 2, min: 1, max: 20 });
+      const roll = () => {
+        const s = Math.max(2, parseInt(sides.value, 10) || 6);
+        const n = Math.min(20, Math.max(1, parseInt(count.value, 10) || 1));
+        const rolls = Array.from({ length: n }, () => 1 + (crypto.getRandomValues(new Uint8Array(1))[0] % s));
+        out.textContent = `${rolls.join('  ·  ')}   (total ${rolls.reduce((a, b) => a + b, 0)})`;
+        out.className = 'tn-verdict';
+      };
+      [sides, count].forEach((el) => el.addEventListener('input', roll));
+      mount.append(ui.row(ui.field('Sides per die', sides), ui.field('Number of dice', count)), ui.actions(ui.button('Roll dice', roll)), out);
+      return;
+    }
+
+    const list = ui.textarea({ rows: 6, placeholder: 'Alice\nBob\nCharlie\nDiana' });
+    const count = ui.input({ type: 'number', value: 1, min: 1, max: 100 });
+    const noDup = h('input', { type: 'checkbox', checked: true });
+    const pick = () => {
+      const items = list.value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+      if (!items.length) { out.textContent = 'Add some items to the list first.'; out.className = 'tn-verdict'; return; }
+      const n = Math.min(items.length, Math.max(1, parseInt(count.value, 10) || 1));
+      let picks;
+      if (noDup.checked) {
+        const pool = [...items];
+        picks = [];
+        for (let i = 0; i < n; i++) picks.push(pool.splice(crypto.getRandomValues(new Uint32Array(1))[0] % pool.length, 1)[0]);
+      } else {
+        picks = Array.from({ length: n }, () => items[crypto.getRandomValues(new Uint32Array(1))[0] % items.length]);
+      }
+      out.textContent = '🎉 ' + picks.join(' · ');
+      out.className = 'tn-verdict';
+    };
+    [list, count, noDup].forEach((el) => { el.addEventListener('input', pick); el.addEventListener('change', pick); });
+    mount.append(ui.field('Items (one per line)', list), ui.row(ui.field('How many to pick', count), h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, noDup, h('span', { text: 'No duplicates' })))), ui.actions(ui.button('Pick random', pick)), out);
+  });
+})();

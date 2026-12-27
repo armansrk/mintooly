@@ -1,0 +1,30 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build static site (tool pages, category hubs, sitemap)
+        run: node scripts/build.mjs
+      - name: Assemble deploy directory
+        run: |
+          rm -rf dist && mkdir dist
+          cp -r index.html 404.html _headers robots.txt ads.txt sitemap.xml manifest.webmanifest sw.js assets categories tools about privacy terms dist/
+          rm -f dist/assets/og.html
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=alltools --branch=main

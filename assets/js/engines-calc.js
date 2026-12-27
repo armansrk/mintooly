@@ -1,0 +1,415 @@
+/* Unit converters and calculators */
+(function () {
+  const { h, ui, registerEngine } = Nivra;
+
+  /* ============================ UNIT TABLES ============================ */
+  const UNITS = {
+    length: { units: { Millimeter: 0.001, Centimeter: 0.01, Meter: 1, Kilometer: 1000, Inch: 0.0254, Foot: 0.3048, Yard: 0.9144, Mile: 1609.344, 'Nautical mile': 1852 } },
+    weight: { units: { Milligram: 0.000001, Gram: 0.001, Kilogram: 1, 'Metric ton': 1000, Ounce: 0.0283495, Pound: 0.453592, Stone: 6.35029 } },
+    temperature: { special: 'temperature', units: { Celsius: 1, Fahrenheit: 1, Kelvin: 1 } },
+    area: { units: { 'Square millimeter': 0.000001, 'Square centimeter': 0.0001, 'Square meter': 1, Hectare: 10000, 'Square kilometer': 1000000, 'Square inch': 0.00064516, 'Square foot': 0.092903, 'Square yard': 0.836127, Acre: 4046.86, 'Square mile': 2589988 } },
+    volume: { units: { Milliliter: 0.001, Liter: 1, 'Cubic meter': 1000, Teaspoon: 0.00492892, Tablespoon: 0.0147868, 'Fluid ounce (US)': 0.0295735, 'Cup (US)': 0.236588, 'Pint (US)': 0.473176, 'Gallon (US)': 3.78541, 'Gallon (UK)': 4.54609 } },
+    speed: { units: { 'Meter per second': 1, 'Kilometer per hour': 0.277778, 'Mile per hour': 0.44704, 'Foot per second': 0.3048, Knot: 0.514444 } },
+    time: { units: { Millisecond: 0.001, Second: 1, Minute: 60, Hour: 3600, Day: 86400, Week: 604800, 'Month (30 days)': 2592000, 'Year (365 days)': 31536000 } },
+    data: { units: { Bit: 0.125, Byte: 1, 'Kilobyte (KB)': 1024, 'Megabyte (MB)': 1048576, 'Gigabyte (GB)': 1073741824, 'Terabyte (TB)': 1099511627776 } },
+    pressure: { units: { Pascal: 1, Kilopascal: 1000, Bar: 100000, PSI: 6894.76, Atmosphere: 101325, Torr: 133.322 } },
+    energy: { units: { Joule: 1, Kilojoule: 1000, Calorie: 4.184, Kilocalorie: 4184, 'Watt-hour': 3600, 'Kilowatt-hour': 3600000 } },
+    power: { units: { Watt: 1, Kilowatt: 1000, Megawatt: 1000000, Horsepower: 745.7, 'BTU per hour': 0.29307107 } },
+    angle: { units: { Degree: 1, Radian: 57.2957795, Gradian: 0.9 } },
+    frequency: { units: { Hertz: 1, Kilohertz: 1000, Megahertz: 1000000, Gigahertz: 1000000000 } },
+    fuel: { special: 'fuel', units: { 'Liters per 100 km': 1, 'Kilometers per liter': 1, 'Miles per gallon (US)': 1 } },
+    base: { special: 'base', units: { Binary: 2, Octal: 8, Decimal: 10, Hexadecimal: 16 } }
+  };
+
+  function convertUnit(kind, value, from, to) {
+    const table = UNITS[kind];
+    if (table.special === 'temperature') {
+      let c;
+      if (from === 'Celsius') c = value;
+      else if (from === 'Fahrenheit') c = (value - 32) * 5 / 9;
+      else c = value - 273.15;
+      if (to === 'Celsius') return c;
+      if (to === 'Fahrenheit') return c * 9 / 5 + 32;
+      return c + 273.15;
+    }
+    if (table.special === 'fuel') {
+      const toL100 = (v, u) => u === 'Liters per 100 km' ? v : u === 'Kilometers per liter' ? (v ? 100 / v : 0) : (v ? 235.215 / v : 0);
+      const fromL100 = (v, u) => u === 'Liters per 100 km' ? v : u === 'Kilometers per liter' ? (v ? 100 / v : 0) : (v ? 235.215 / v : 0);
+      return fromL100(toL100(value, from), to);
+    }
+    if (table.special === 'base') {
+      const decimal = parseInt(String(value).trim(), table.units[from]);
+      if (Number.isNaN(decimal)) return NaN;
+      return table.units[to] === 10 ? decimal : decimal.toString(table.units[to]).toUpperCase();
+    }
+    return value * table.units[from] / table.units[to];
+  }
+  const pretty = (n) => {
+    if (typeof n === 'string') return n;
+    if (!Number.isFinite(n)) return '∞';
+    if (n === 0) return '0';
+    const abs = Math.abs(n);
+    if (abs >= 1e12 || (abs < 1e-6 && abs > 0)) return n.toExponential(6);
+    return parseFloat(n.toPrecision(10)).toLocaleString('en-US', { maximumFractionDigits: 8 });
+  };
+
+  registerEngine('unit', (mount, p) => {
+    const table = UNITS[p.kind];
+    const names = Object.keys(table.units);
+    const value = ui.input({ type: 'text', value: '1', placeholder: 'Enter a value' });
+    const from = ui.select(names.map((n) => [n, n]));
+    const to = ui.select(names.map((n) => [n, n]));
+    to.selectedIndex = Math.min(1, names.length - 1);
+    if (p.kind === 'temperature') { from.value = 'Celsius'; to.value = 'Fahrenheit'; }
+    const result = h('div', { class: 'tn-result-box' });
+    const run = () => {
+      const raw = value.value.trim().replace(/,/g, '');
+      if (raw === '') { result.innerHTML = '<p class="tn-empty">Enter a value to convert.</p>'; return; }
+      const num = table.special === 'base' ? raw : parseFloat(raw);
+      if (table.special !== 'base' && Number.isNaN(num)) { result.innerHTML = '<p class="tn-empty">Please enter a valid number.</p>'; return; }
+      const res = convertUnit(p.kind, num, from.value, to.value);
+      result.innerHTML = '';
+      result.append(
+        h('strong', { class: 'tn-result-main', text: `${pretty(res)} ${to.value}` }),
+        h('span', { class: 'tn-result-sub', text: `${raw} ${from.value} = ${pretty(res)} ${to.value}` })
+      );
+    };
+    [value].forEach((el) => el.addEventListener('input', run));
+    [from, to].forEach((el) => el.addEventListener('change', run));
+    const swap = ui.button('⇄ Swap units', () => { const f = from.value; from.value = to.value; to.value = f; run(); }, 'secondary');
+    mount.append(ui.row(ui.field('Value', value), ui.field('From', from), ui.field('To', to)), ui.actions(swap), result);
+    run();
+  });
+
+  registerEngine('unitPair', (mount, p) => {
+    const table = UNITS[p.kind];
+    const value = ui.input({ type: 'number', value: '1', step: 'any', placeholder: 'Value' });
+    const result = h('div', { class: 'tn-result-box' });
+    const run = () => {
+      const num = parseFloat(value.value);
+      if (Number.isNaN(num)) { result.innerHTML = '<p class="tn-empty">Enter a value to convert.</p>'; return; }
+      const res = convertUnit(p.kind, num, p.from, p.to);
+      result.innerHTML = '';
+      result.append(h('strong', { class: 'tn-result-main', text: `${pretty(res)} ${p.to}` }), h('span', { class: 'tn-result-sub', text: `${num} ${p.from} = ${pretty(res)} ${p.to}` }));
+    };
+    value.addEventListener('input', run);
+    mount.append(ui.field(`${p.from} → ${p.to}`, value), result);
+    run();
+  });
+
+  /* ============================ CALCULATORS ============================ */
+  const money = (n) => (Number.isFinite(n) ? n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) : '—');
+  const num = (n) => pretty(n);
+
+  function calcForm(mount, fields, compute) {
+    const inputs = {};
+    const row = h('div', { class: 'tn-row tn-row-wrap' });
+    for (const f of fields) {
+      let el;
+      if (f.type === 'select') {
+        el = ui.select(f.options.map((o) => [o[0], o[1]]), { value: f.value });
+        if (f.value !== undefined) el.value = f.value;
+      } else {
+        el = ui.input({ type: f.type || 'number', step: f.step || 'any', value: f.value !== undefined ? f.value : '', placeholder: f.placeholder || '' });
+      }
+      inputs[f.id] = el;
+      const field = ui.field(f.label, el, f.hint);
+      if (f.type === 'select') field.querySelector('select').classList.add('tn-input');
+      row.append(field);
+    }
+    const out = h('div', { class: 'tn-result-box' });
+    const run = () => {
+      const values = {};
+      for (const f of fields) {
+        const el = inputs[f.id];
+        values[f.id] = f.type === 'select' || f.type === 'date' || f.type === 'time' || f.type === 'text' ? el.value : (el.value === '' ? NaN : parseFloat(el.value));
+      }
+      let res;
+      try { res = compute(values); } catch (err) { res = null; }
+      out.innerHTML = '';
+      if (!res) { out.append(h('p', { class: 'tn-empty', text: 'Fill in the fields to see the result.' })); return; }
+      out.append(h('strong', { class: 'tn-result-main', text: res.main }));
+      if (res.sub) out.append(h('span', { class: 'tn-result-sub', text: res.sub }));
+      if (res.rows) {
+        const table = h('table', { class: 'tn-table' });
+        const body = h('tbody');
+        for (const [label, val] of res.rows) body.append(h('tr', null, h('th', { text: label }), h('td', { text: val })));
+        table.append(body);
+        out.append(table);
+      }
+      if (res.note) out.append(h('p', { class: 'tn-result-note', text: res.note }));
+    };
+    Object.values(inputs).forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+    mount.append(row, out);
+    run();
+  }
+
+  const valid = (...nums) => nums.every((n) => Number.isFinite(n));
+
+  const CALCS = {
+    percentage: (m) => calcForm(m, [
+      { id: 'p', label: 'Percentage (%)', value: 15 },
+      { id: 'n', label: 'Of number', value: 200 },
+      { id: 'part', label: 'Or: value', value: 50 },
+      { id: 'whole', label: 'Is what % of', value: 400 }
+    ], (v) => {
+      if (!valid(v.p, v.n, v.part, v.whole)) return null;
+      return {
+        main: `${num(v.n * v.p / 100)}`,
+        sub: `${v.p}% of ${v.n} = ${num(v.n * v.p / 100)}`,
+        rows: [['Value is % of total', `${num(v.part / v.whole * 100)}%`]]
+      };
+    }),
+    percentChange: (m) => calcForm(m, [
+      { id: 'from', label: 'Original value', value: 100 },
+      { id: 'to', label: 'New value', value: 125 }
+    ], (v) => {
+      if (!valid(v.from, v.to)) return null;
+      if (v.from === 0) return { main: '—', sub: 'Original value cannot be zero' };
+      const change = (v.to - v.from) / Math.abs(v.from) * 100;
+      return { main: `${change >= 0 ? '+' : ''}${num(change)}%`, sub: change >= 0 ? 'Percentage increase' : 'Percentage decrease', rows: [['Absolute difference', num(v.to - v.from)]] };
+    }),
+    discount: (m) => calcForm(m, [
+      { id: 'price', label: 'Original price', value: 100 },
+      { id: 'discount', label: 'Discount (%)', value: 20 }
+    ], (v) => {
+      if (!valid(v.price, v.discount)) return null;
+      const save = v.price * v.discount / 100;
+      return { main: money(v.price - save), sub: `You save ${money(save)} (${v.discount}% off)`, rows: [['Original price', money(v.price)], ['Discount amount', money(save)], ['Final price', money(v.price - save)]] };
+    }),
+    tip: (m) => calcForm(m, [
+      { id: 'bill', label: 'Bill amount', value: 50 },
+      { id: 'tip', label: 'Tip (%)', value: 15 },
+      { id: 'people', label: 'Number of people', value: 2 }
+    ], (v) => {
+      if (!valid(v.bill, v.tip, v.people) || v.people < 1) return null;
+      const tipAmt = v.bill * v.tip / 100;
+      return { main: money((v.bill + tipAmt) / v.people), sub: 'Total per person', rows: [['Tip amount', money(tipAmt)], ['Total bill', money(v.bill + tipAmt)], ['Per person', money((v.bill + tipAmt) / v.people)]] };
+    }),
+    vat: (m) => calcForm(m, [
+      { id: 'amount', label: 'Amount', value: 100 },
+      { id: 'rate', label: 'VAT rate (%)', value: 10 },
+      { id: 'mode', label: 'Mode', type: 'select', options: [['add', 'Add VAT (exclusive → inclusive)'], ['remove', 'Remove VAT (inclusive → exclusive)']], value: 'add' }
+    ], (v) => {
+      if (!valid(v.amount, v.rate)) return null;
+      const add = v.mode === 'add';
+      const net = add ? v.amount : v.amount / (1 + v.rate / 100);
+      const gross = add ? v.amount * (1 + v.rate / 100) : v.amount;
+      return { main: money(gross), sub: add ? 'Price including VAT' : 'Price excluding VAT', rows: [['Net (excl. VAT)', money(net)], ['VAT amount', money(gross - net)], ['Gross (incl. VAT)', money(gross)]] };
+    }),
+    markup: (m) => calcForm(m, [
+      { id: 'cost', label: 'Cost price', value: 100 },
+      { id: 'markup', label: 'Markup (%)', value: 30 }
+    ], (v) => {
+      if (!valid(v.cost, v.markup)) return null;
+      const profit = v.cost * v.markup / 100;
+      return { main: money(v.cost + profit), sub: 'Selling price', rows: [['Profit', money(profit)], ['Selling price', money(v.cost + profit)]] };
+    }),
+    margin: (m) => calcForm(m, [
+      { id: 'cost', label: 'Cost', value: 60 },
+      { id: 'revenue', label: 'Revenue (price)', value: 100 }
+    ], (v) => {
+      if (!valid(v.cost, v.revenue) || v.revenue === 0) return null;
+      const profit = v.revenue - v.cost;
+      return { main: `${num(profit / v.revenue * 100)}%`, sub: 'Gross profit margin', rows: [['Profit', money(profit)], ['Markup', `${num(profit / v.cost * 100)}%`]] };
+    }),
+    simpleInterest: (m) => calcForm(m, [
+      { id: 'p', label: 'Principal', value: 10000 },
+      { id: 'r', label: 'Annual interest rate (%)', value: 5 },
+      { id: 't', label: 'Time (years)', value: 3 }
+    ], (v) => {
+      if (!valid(v.p, v.r, v.t)) return null;
+      const interest = v.p * v.r / 100 * v.t;
+      return { main: money(interest), sub: 'Simple interest', rows: [['Total amount', money(v.p + interest)]] };
+    }),
+    compoundInterest: (m) => calcForm(m, [
+      { id: 'p', label: 'Initial amount', value: 10000 },
+      { id: 'r', label: 'Annual interest rate (%)', value: 7 },
+      { id: 't', label: 'Years', value: 10 },
+      { id: 'add', label: 'Monthly contribution', value: 0 }
+    ], (v) => {
+      if (!valid(v.p, v.r, v.t, v.add)) return null;
+      const i = v.r / 100 / 12, n = v.t * 12;
+      const fv = v.p * Math.pow(1 + i, n) + (i ? v.add * ((Math.pow(1 + i, n) - 1) / i) : v.add * n);
+      const contributed = v.p + v.add * n;
+      return { main: money(fv), sub: 'Future value', rows: [['Total contributed', money(contributed)], ['Interest earned', money(fv - contributed)]] };
+    }),
+    loan: (m) => calcForm(m, [
+      { id: 'amount', label: 'Loan amount', value: 200000 },
+      { id: 'rate', label: 'Annual interest rate (%)', value: 5.5 },
+      { id: 'years', label: 'Term (years)', value: 20 }
+    ], (v) => {
+      if (!valid(v.amount, v.rate, v.years) || v.years <= 0) return null;
+      const r = v.rate / 100 / 12, n = Math.round(v.years * 12);
+      const emi = r === 0 ? v.amount / n : v.amount * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+      return { main: money(emi), sub: 'Monthly payment', rows: [['Total paid', money(emi * n)], ['Total interest', money(emi * n - v.amount)], ['Number of payments', String(n)]] };
+    }),
+    bmi: (m) => calcForm(m, [
+      { id: 'weight', label: 'Weight (kg)', value: 70 },
+      { id: 'height', label: 'Height (cm)', value: 175 }
+    ], (v) => {
+      if (!valid(v.weight, v.height) || v.height <= 0) return null;
+      const bmi = v.weight / Math.pow(v.height / 100, 2);
+      const category = bmi < 18.5 ? 'Underweight' : bmi < 25 ? 'Normal weight' : bmi < 30 ? 'Overweight' : 'Obesity';
+      return { main: num(bmi), sub: category, rows: [['BMI', bmi.toFixed(1)], ['Category', category]] };
+    }),
+    calorie: (m) => calcForm(m, [
+      { id: 'age', label: 'Age (years)', value: 30 },
+      { id: 'gender', label: 'Gender', type: 'select', options: [['male', 'Male'], ['female', 'Female']], value: 'male' },
+      { id: 'height', label: 'Height (cm)', value: 175 },
+      { id: 'weight', label: 'Weight (kg)', value: 75 },
+      { id: 'activity', label: 'Activity level', type: 'select', options: [['1.2', 'Sedentary (little exercise)'], ['1.375', 'Light (1–3 days/week)'], ['1.55', 'Moderate (3–5 days/week)'], ['1.725', 'Active (6–7 days/week)'], ['1.9', 'Very active']], value: '1.55' }
+    ], (v) => {
+      if (!valid(v.age, v.height, v.weight)) return null;
+      const bmr = 10 * v.weight + 6.25 * v.height - 5 * v.age + (v.gender === 'male' ? 5 : -161);
+      const tdee = bmr * parseFloat(v.activity);
+      return { main: `${Math.round(tdee)} kcal`, sub: 'Estimated daily calories', rows: [['BMR', `${Math.round(bmr)} kcal`], ['Lose weight', `${Math.round(tdee - 500)} kcal/day`], ['Gain weight', `${Math.round(tdee + 500)} kcal/day`]] };
+    }),
+    age: (m) => calcForm(m, [
+      { id: 'birth', label: 'Date of birth', type: 'date', value: '' },
+      { id: 'on', label: 'Age at date (optional)', type: 'date', value: '' }
+    ], (v) => {
+      if (!v.birth) return null;
+      const birth = new Date(v.birth + 'T00:00:00');
+      const until = v.on ? new Date(v.on + 'T00:00:00') : new Date();
+      if (isNaN(birth) || isNaN(until) || until < birth) return { main: '—', sub: 'Choose a date after the birth date' };
+      let y = until.getFullYear() - birth.getFullYear();
+      let mo = until.getMonth() - birth.getMonth();
+      let d = until.getDate() - birth.getDate();
+      if (d < 0) { mo--; d += new Date(until.getFullYear(), until.getMonth(), 0).getDate(); }
+      if (mo < 0) { y--; mo += 12; }
+      const days = Math.floor((until - birth) / 86400000);
+      return { main: `${y} years, ${mo} months, ${d} days`, sub: 'Exact age', rows: [['Total days', days.toLocaleString()], ['Total weeks', Math.floor(days / 7).toLocaleString()], ['Total hours', (days * 24).toLocaleString()]] };
+    }),
+    dateDiff: (m) => calcForm(m, [
+      { id: 'start', label: 'Start date', type: 'date', value: '' },
+      { id: 'end', label: 'End date', type: 'date', value: '' }
+    ], (v) => {
+      if (!v.start || !v.end) return null;
+      const a = new Date(v.start + 'T00:00:00'), b = new Date(v.end + 'T00:00:00');
+      const days = Math.round((b - a) / 86400000);
+      return { main: `${Math.abs(days).toLocaleString()} days`, sub: days >= 0 ? 'From start to end' : 'End date is before the start date', rows: [['Weeks', num(Math.abs(days) / 7)], ['Months (approx.)', num(Math.abs(days) / 30.44)], ['Hours', Math.abs(days * 24).toLocaleString()]] };
+    }),
+    dateAdd: (m) => calcForm(m, [
+      { id: 'date', label: 'Start date', type: 'date', value: '' },
+      { id: 'days', label: 'Add / subtract days', value: 30 },
+      { id: 'months', label: 'Add / subtract months', value: 0 },
+      { id: 'years', label: 'Add / subtract years', value: 0 }
+    ], (v) => {
+      if (!v.date || !valid(v.days, v.months, v.years)) return null;
+      const d = new Date(v.date + 'T00:00:00');
+      d.setDate(d.getDate() + Math.round(v.days));
+      d.setMonth(d.getMonth() + Math.round(v.months));
+      d.setFullYear(d.getFullYear() + Math.round(v.years));
+      return { main: d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }), sub: 'Resulting date', rows: [['ISO date', d.toISOString().slice(0, 10)]] };
+    }),
+    timeDuration: (m) => calcForm(m, [
+      { id: 'start', label: 'Start time', type: 'time', value: '09:00' },
+      { id: 'end', label: 'End time', type: 'time', value: '17:30' }
+    ], (v) => {
+      if (!v.start || !v.end) return null;
+      const toMin = (t) => { const [hh, mm] = t.split(':').map(Number); return hh * 60 + mm; };
+      let diff = toMin(v.end) - toMin(v.start);
+      if (diff < 0) diff += 1440;
+      return { main: `${Math.floor(diff / 60)} h ${diff % 60} min`, sub: 'Duration', rows: [['Total minutes', String(diff)], ['Decimal hours', (diff / 60).toFixed(2)]] };
+    }),
+    aspectRatio: (m) => calcForm(m, [
+      { id: 'w', label: 'Original width', value: 1920 },
+      { id: 'h', label: 'Original height', value: 1080 },
+      { id: 'nw', label: 'New width', value: 1280 }
+    ], (v) => {
+      if (!valid(v.w, v.h, v.nw) || v.w === 0) return null;
+      const nh = v.nw * v.h / v.w;
+      const g = (a, b) => (b ? g(b, a % b) : a);
+      const gcd = g(Math.round(v.w), Math.round(v.h));
+      return { main: `${num(nh)} px`, sub: 'New height (same aspect ratio)', rows: [['Aspect ratio', `${Math.round(v.w / gcd)} : ${Math.round(v.h / gcd)}`]] };
+    }),
+    average: (m) => calcForm(m, [
+      { id: 'list', label: 'Numbers (comma separated)', type: 'text', value: '10, 20, 30, 40, 50' }
+    ], (v) => {
+      const nums = v.list.split(/[,\s;]+/).map(Number).filter((x) => Number.isFinite(x));
+      if (!nums.length) return null;
+      const sorted = [...nums].sort((a, b) => a - b);
+      const sum = nums.reduce((a, b) => a + b, 0);
+      const mid = sorted.length >> 1;
+      const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+      const freq = new Map();
+      nums.forEach((x) => freq.set(x, (freq.get(x) || 0) + 1));
+      const maxFreq = Math.max(...freq.values());
+      const mode = maxFreq > 1 ? [...freq.entries()].filter(([, c]) => c === maxFreq).map(([k]) => k).join(', ') : 'No mode';
+      return { main: num(sum / nums.length), sub: 'Average (mean)', rows: [['Count', nums.length], ['Sum', num(sum)], ['Median', num(median)], ['Mode', mode], ['Min', num(sorted[0])], ['Max', num(sorted[sorted.length - 1])]] };
+    }),
+    stddev: (m) => calcForm(m, [
+      { id: 'list', label: 'Numbers (comma separated)', type: 'text', value: '4, 9, 11, 15, 20' }
+    ], (v) => {
+      const nums = v.list.split(/[,\s;]+/).map(Number).filter((x) => Number.isFinite(x));
+      if (nums.length < 2) return null;
+      const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+      const variance = nums.reduce((a, b) => a + (b - mean) ** 2, 0);
+      const pop = Math.sqrt(variance / nums.length);
+      const sample = Math.sqrt(variance / (nums.length - 1));
+      return { main: num(sample), sub: 'Sample standard deviation', rows: [['Population SD', num(pop)], ['Mean', num(mean)], ['Count', nums.length]] };
+    }),
+    fraction: (m) => calcForm(m, [
+      { id: 'n', label: 'Numerator', value: 3 },
+      { id: 'd', label: 'Denominator', value: 8 }
+    ], (v) => {
+      if (!valid(v.n, v.d) || v.d === 0) return null;
+      const g = (a, b) => (b ? g(b, a % b) : a);
+      const div = g(Math.abs(v.n), Math.abs(v.d)) || 1;
+      return { main: num(v.n / v.d), sub: `${v.n}/${v.d} as a decimal`, rows: [['Percentage', `${num(v.n / v.d * 100)}%`], ['Simplified fraction', `${v.n / div}/${v.d / div}`]] };
+    }),
+    roman: (m) => calcForm(m, [
+      { id: 'value', label: 'Number (1–3999) or Roman numeral', type: 'text', value: '2026' }
+    ], (v) => {
+      const raw = v.value.trim().toUpperCase();
+      if (!raw) return null;
+      if (/^\d+$/.test(raw)) {
+        const n = parseInt(raw, 10);
+        if (n < 1 || n > 3999) return { main: '—', sub: 'Enter a number between 1 and 3999' };
+        const map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+        let out = '';
+        for (const [val, sym] of map) while (n >= val) { out += sym; n -= val; }
+        return { main: out, sub: 'Roman numeral', rows: [['Decimal', raw]] };
+      }
+      if (!/^[MDCLXVI]+$/.test(raw)) return { main: '—', sub: 'Enter a number or a valid Roman numeral' };
+      const vals = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+      let total = 0;
+      for (let i = 0; i < raw.length; i++) {
+        const cur = vals[raw[i]], next = vals[raw[i + 1]];
+        total += next && cur < next ? -cur : cur;
+      }
+      return { main: String(total), sub: 'Decimal value', rows: [['Roman numeral', raw]] };
+    }),
+    electricity: (m) => calcForm(m, [
+      { id: 'watts', label: 'Power (watts)', value: 100 },
+      { id: 'hours', label: 'Hours used per day', value: 5 },
+      { id: 'rate', label: 'Price per kWh', value: 0.15 }
+    ], (v) => {
+      if (!valid(v.watts, v.hours, v.rate)) return null;
+      const perDay = v.watts / 1000 * v.hours * v.rate;
+      return { main: money(perDay), sub: 'Cost per day', rows: [['Per month (30 days)', money(perDay * 30)], ['Per year', money(perDay * 365)], ['Energy per day', `${num(v.watts / 1000 * v.hours)} kWh`]] };
+    }),
+    fuel: (m) => calcForm(m, [
+      { id: 'distance', label: 'Distance (km)', value: 500 },
+      { id: 'consumption', label: 'Consumption (L / 100 km)', value: 7 },
+      { id: 'price', label: 'Fuel price per liter', value: 1.5 }
+    ], (v) => {
+      if (!valid(v.distance, v.consumption, v.price)) return null;
+      const liters = v.distance * v.consumption / 100;
+      return { main: money(liters * v.price), sub: 'Estimated trip fuel cost', rows: [['Fuel needed', `${num(liters)} L`], ['Cost per 100 km', money(v.consumption * v.price)]] };
+    }),
+    sqrt: (m) => calcForm(m, [
+      { id: 'n', label: 'Number', value: 144 }
+    ], (v) => {
+      if (!valid(v.n)) return null;
+      if (v.n < 0) return { main: '—', sub: 'Square root is not a real number for negatives' };
+      return { main: num(Math.sqrt(v.n)), sub: 'Square root', rows: [['Cube root', num(Math.cbrt(v.n))], ['Squared', num(v.n * v.n)]] };
+    })
+  };
+
+  registerEngine('calc', (mount, p) => {
+    const builder = CALCS[p.kind];
+    if (builder) builder(mount);
+  });
+})();

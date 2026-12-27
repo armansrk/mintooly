@@ -1,0 +1,15 @@
+{
+  "name": "AllTools — 150+ Free Online Tools",
+  "short_name": "AllTools",
+  "description": "150+ free online tools for PDF, images, text, developers, converters and calculators. Private, fast and works offline.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fc",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

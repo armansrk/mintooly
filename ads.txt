@@ -1,0 +1,4 @@
+# ads.txt — authorized digital sellers
+# After your AdSense application is approved, replace the ID below with your real
+# publisher ID and uncomment the line (remove the leading #):
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

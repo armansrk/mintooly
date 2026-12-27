@@ -1,0 +1,340 @@
+/* AllTools static site generator
+   Usage: node scripts/build.mjs
+   Generates: tools/<slug>/index.html (150 tool pages), categories/<hub>/index.html (8 hubs), sitemap.xml
+   Set SITE_URL env var to override https://alltools-aku.pages.dev
+*/
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const SITE = (process.env.SITE_URL || 'https://alltools-aku.pages.dev').replace(/\/$/, '');
+const OG_IMAGE = `${SITE}/assets/og-image.png`;
+
+await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
+const { tools, categories } = globalThis.AllToolsData;
+const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+
+const CAT_SLUG = {
+  pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
+  convert: 'unit-converters', calc: 'calculators', web: 'web-seo-tools', gen: 'generators'
+};
+const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
+
+const ICONS = {
+  pdf: '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-9 9"/>',
+  text: '<path d="M4 6h16M4 11h10M4 16h13M4 21h7"/>',
+  dev: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+  convert: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/>',
+  gen: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/>'
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.gen}</svg>`;
+const BRAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg>';
+
+function head({ title, description, canonical, depth = 2, extraJsonLd = [], type = 'website' }) {
+  const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
+  return `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(description)}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="${canonical}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="AllTools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${OG_IMAGE}">
+<meta name="theme-color" content="#05070f">
+<link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="${p}manifest.webmanifest">
+<link rel="stylesheet" href="${p}assets/styles.css">
+${extraJsonLd.map(jsonLd).join('\n')}`;
+}
+
+function header(depth = 2) {
+  const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
+  return `<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>AllTools</a>
+    <nav class="tn-nav" aria-label="Categories">
+      <a href="${p}categories/pdf-tools/index.html">PDF</a><a href="${p}categories/image-tools/index.html">Image</a><a href="${p}categories/text-tools/index.html">Text</a><a href="${p}categories/developer-tools/index.html">Developer</a><a href="${p}categories/calculators/index.html">Calculators</a>
+    </nav>
+    <div class="tn-header-actions">
+      <a class="tn-icon-btn" href="${p}index.html#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
+    </div>
+  </div>
+</header>`;
+}
+
+function footer(depth = 2) {
+  const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
+  return `<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>AllTools</a>
+        <p>150+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+      </div>
+      <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
+      <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
+      <div><h3>Site</h3><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a><a href="${p}index.html#tools">All tools</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> AllTools</span><span>No uploads · No sign-up · Free forever</span></div>
+  </div>
+</footer>`;
+}
+
+const card = (tool) => {
+  const cat = catById[tool.cat];
+  return `<a class="tn-card" href="../../tools/${tool.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(tool.title)}</strong><small>${esc(tool.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`;
+};
+
+/* ============================ TOOL PAGES ============================ */
+const toolPage = (tool) => {
+  const cat = catById[tool.cat];
+  const title = tool.title;
+  const desc = tool.desc;
+  const url = `${SITE}/tools/${tool.slug}/`;
+  const catSlug = CAT_SLUG[cat.id];
+  const faqs = [
+    [`Is ${title} really free?`, `Yes. ${title} is 100% free with no sign-up, no watermark and no daily limits. Optional ads keep AllTools running.`],
+    [`Are my files or text uploaded to a server?`, `No. ${title} runs entirely in your browser using JavaScript, so your input never leaves your device.`],
+    [`Does ${title} work offline and on mobile?`, `Yes. After it loads once, AllTools caches the tool for offline use. It works on modern desktop and mobile browsers, and you can install it as an app.`],
+    [`Do I need to install anything to use ${title}?`, `No installation is required. Open this page, use the tool, then copy the result or download the file.`]
+  ];
+  const steps = [
+    `Open ${title} — it loads instantly and works offline after the first visit.`,
+    `Add your input in the box above: ${desc}`,
+    `Adjust the options, then copy the result or download the file.`
+  ];
+  const related = tools.filter((t) => t.cat === tool.cat && t.slug !== tool.slug).slice(0, 6);
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title, description: desc, url,
+      applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@type': 'Organization', name: 'AllTools', url: SITE + '/' }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use ${title}`,
+      step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text }))
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: cat.name, item: catUrl(cat.id) },
+        { '@type': 'ListItem', position: 3, name: title, item: url }
+      ]
+    }
+  ];
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | AllTools`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+</head>
+<body data-page="tool">
+${header(2)}
+<main class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a><span>/</span><a href="../../categories/${catSlug}/index.html">${esc(cat.name)}</a><span>/</span><span>${esc(title)}</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">${esc(cat.name)}</span>
+    <h1>${esc(title)}</h1>
+    <p class="tn-lead">${esc(desc)}</p>
+  </header>
+  <section class="tn-tool-card" aria-label="${esc(title)}">
+    <div id="tool-mount" data-tool="${tool.slug}"></div>
+  </section>
+  <div class="tn-trustrow">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>100% free</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No sign-up</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Files never leave your device</span>
+  </div>
+  <div class="tn-ad" data-ad="inline"></div>
+  <div class="tn-content">
+    <div class="tn-main">
+      <section class="tn-panel">
+        <h2>How to use ${esc(title)}</h2>
+        <ol>
+          <li><strong>Open the tool.</strong> It loads instantly — and works offline after the first visit.</li>
+          <li><strong>Add your input.</strong> Drop a file, paste text or type a value in the box above.</li>
+          <li><strong>Get the result.</strong> Adjust the options, then copy the output or download the file.</li>
+        </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Why use AllTools’ ${esc(title)}?</h2>
+        <p>${esc(desc)}</p>
+        <ul>
+          <li>Free forever with no account, watermark or daily limits.</li>
+          <li>Private by design: processing happens in your browser, not on a server.</li>
+          <li>Installable as an app and available offline.</li>
+        </ul>
+      </section>
+      <section class="tn-panel tn-faq">
+        <h2>Frequently asked questions</h2>
+        ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </section>
+      <section class="tn-panel">
+        <h2>Related ${esc(cat.name.toLowerCase())}</h2>
+        <div class="tn-grid" id="related-tools">${related.map((t) => `<a class="tn-card" href="../${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('')}</div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/${catSlug}/index.html">Browse all ${esc(cat.name)} →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>Popular tools</strong>
+        ${['merge-pdf', 'compress-image', 'word-counter', 'qr-code-generator', 'password-generator', 'json-formatter'].map((s) => { const t = tools.find((x) => x.slug === s); return t ? `<a href="../${t.slug}/index.html">${esc(t.title)}</a>` : ''; }).join('')}
+      </div>
+    </aside>
+  </div>
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/engines-text.js"></script>
+<script src="../../assets/js/engines-dev.js"></script>
+<script src="../../assets/js/engines-calc.js"></script>
+<script src="../../assets/js/engines-file.js"></script>
+<script src="../../assets/js/engines-webgen.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
+/* ============================ CATEGORY HUB PAGES ============================ */
+const categoryPage = (cat) => {
+  const list = tools.filter((t) => t.cat === cat.id);
+  const slug = CAT_SLUG[cat.id];
+  const url = `${SITE}/categories/${slug}/`;
+  const title = `${cat.name} — ${list.length} Free Online ${cat.name} | AllTools`;
+  const desc = `${cat.blurb} ${list.length} free, browser-based ${cat.name.toLowerCase()} that work offline and never upload your files.`;
+  const faqs = [
+    [`Are these ${cat.name.toLowerCase()} free?`, `Yes — every ${cat.name.replace(/s$/, '').toLowerCase()} on AllTools is free with no sign-up, no watermark and no limits.`],
+    [`Do ${cat.name.toLowerCase()} upload my files?`, `No. Each tool runs entirely inside your browser, so your files and text never leave your device.`],
+    [`Do these tools work offline?`, `Yes. Install AllTools as an app (PWA) and the cached tools keep working without an internet connection.`]
+  ];
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url,
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: list.length,
+        itemListElement: list.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${SITE}/tools/${t.slug}/` }))
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: cat.name, item: url }
+      ]
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    }
+  ];
+  const others = categories.filter((c) => c.id !== cat.id);
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+</head>
+<body data-page="category">
+${header(2)}
+<main class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a><span>/</span><span>${esc(cat.name)}</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">${list.length} free tools</span>
+    <h1>${esc(cat.name)}</h1>
+    <p class="tn-lead">${esc(cat.blurb)} Every tool runs in your browser — no uploads, no sign-up, free forever.</p>
+  </header>
+  <img class="tn-cat-banner" src="../../assets/img/cat-${cat.id}.svg" alt="${esc(cat.name)} on AllTools" width="1200" height="420" decoding="async">
+  <div class="tn-ad" data-ad="top"></div>
+  <div class="tn-grid">
+    ${list.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
+  </div>
+  <div class="tn-ad" data-ad="inline"></div>
+  <div class="tn-content" style="grid-template-columns:1fr;max-width:840px">
+    <div class="tn-main">
+      <section class="tn-panel tn-faq">
+        <h2>${esc(cat.name)} — frequently asked questions</h2>
+        ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </section>
+      <section class="tn-panel">
+        <h2>Other categories</h2>
+        <div class="tn-grid">
+          ${others.map((c) => `<a class="tn-card" href="../${CAT_SLUG[c.id]}/index.html"><span class="tn-card-icon">${icon(c.icon)}</span><span class="tn-card-body"><strong>${esc(c.name)}</strong><small>${esc(c.blurb)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n          ')}
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
+/* ============================ WRITE FILES ============================ */
+let count = 0;
+for (const tool of tools) {
+  const dir = path.join(ROOT, 'tools', tool.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), toolPage(tool), 'utf8');
+  count++;
+}
+for (const cat of categories) {
+  const dir = path.join(ROOT, 'categories', CAT_SLUG[cat.id]);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), categoryPage(cat), 'utf8');
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const staticPages = ['', 'about/', 'privacy/', 'terms/'];
+const allUrls = [
+  ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
+  ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
+  ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, priority: '0.9', freq: 'monthly' }))
+];
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
+</urlset>
+`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+
+console.log(`Built ${count} tool pages, ${categories.length} category hubs, sitemap.xml (${allUrls.length} URLs)`);
+console.log('SITE =', SITE);
