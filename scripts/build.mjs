@@ -72,7 +72,7 @@ function header(depth = 2) {
   <div class="tn-wrap tn-header-in">
     <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Toolmint</a>
     <nav class="tn-nav" aria-label="Categories">
-      <a href="${p}categories/pdf-tools/index.html">PDF</a><a href="${p}categories/image-tools/index.html">Image</a><a href="${p}categories/text-tools/index.html">Text</a><a href="${p}categories/developer-tools/index.html">Developer</a><a href="${p}categories/calculators/index.html">Calculators</a>
+      <a href="${p}categories/pdf-tools/index.html">PDF</a><a href="${p}categories/image-tools/index.html">Image</a><a href="${p}categories/text-tools/index.html">Text</a><a href="${p}categories/developer-tools/index.html">Developer</a><a href="${p}categories/calculators/index.html">Calculators</a><a href="${p}guides/index.html">Guides</a>
     </nav>
     <div class="tn-header-actions">
       <a class="tn-icon-btn" href="${p}index.html#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
