@@ -1,4 +1,4 @@
-/* AllTools homepage — cinematic motion (GSAP ScrollTrigger + Lenis + living canvas) */
+/* Toolmint homepage — cinematic motion (GSAP ScrollTrigger + Lenis + living canvas) */
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

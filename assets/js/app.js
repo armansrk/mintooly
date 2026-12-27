@@ -1,7 +1,7 @@
-/* AllTools app shell: catalog, search, tool mounting, theme, PWA, ads */
+/* Toolmint app shell: catalog, search, tool mounting, theme, PWA, ads */
 (function () {
-  const { tools, categories } = window.AllToolsData;
-  const config = window.ALLTOOLS_CONFIG || {};
+  const { tools, categories } = window.ToolmintData;
+  const config = window.TOOLMINT_CONFIG || {};
   const page = document.body.dataset.page || 'home';
   const base = page === 'tool' ? '../../' : '';
   Nivra.asset = (p) => base + p;

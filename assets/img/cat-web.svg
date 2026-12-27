@@ -23,7 +23,7 @@
   <circle cx="1030" cy="210" r="196" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
   <circle cx="1030" cy="210" r="104" fill="#0b1020" fill-opacity=".72" stroke="#ffffff" stroke-opacity=".14"/>
   <g transform="translate(958 138) scale(6)" fill="none" stroke="url(#glyph-web)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></g>
-  <text x="64" y="92" fill="url(#glyph-web)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="4">ALLTOOLS</text>
+  <text x="64" y="92" fill="url(#glyph-web)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="4">TOOLMINT</text>
   <text x="64" y="176" fill="#f4f6ff" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5">Web & SEO Tools</text>
   <text x="64" y="228" fill="#a6b0cf" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="24">Meta tags, robots.txt, slugs, UTM links and more</text>
   <rect x="64" y="288" width="330" height="58" rx="29" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>

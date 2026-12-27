@@ -1,7 +1,7 @@
-/* AllTools static site generator
+/* Toolmint static site generator
    Usage: node scripts/build.mjs
    Generates: tools/<slug>/index.html (150 tool pages), categories/<hub>/index.html (8 hubs), sitemap.xml
-   Set SITE_URL env var to override https://alltools-aku.pages.dev
+   Set SITE_URL env var to override https://toolmint-7cx.pages.dev
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,11 +9,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE = (process.env.SITE_URL || 'https://alltools-aku.pages.dev').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://toolmint-7cx.pages.dev').replace(/\/$/, '');
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 
 await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
-const { tools, categories } = globalThis.AllToolsData;
+const { tools, categories } = globalThis.ToolmintData;
+const { toolCopy, categoryFaqs } = await import('./content.mjs');
+const { GUIDES } = await import('./guides.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
 const CAT_SLUG = {
@@ -47,7 +49,7 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="AllTools">
+<meta property="og:site_name" content="Toolmint">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -68,7 +70,7 @@ function header(depth = 2) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
   return `<header class="tn-header">
   <div class="tn-wrap tn-header-in">
-    <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>AllTools</a>
+    <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Toolmint</a>
     <nav class="tn-nav" aria-label="Categories">
       <a href="${p}categories/pdf-tools/index.html">PDF</a><a href="${p}categories/image-tools/index.html">Image</a><a href="${p}categories/text-tools/index.html">Text</a><a href="${p}categories/developer-tools/index.html">Developer</a><a href="${p}categories/calculators/index.html">Calculators</a>
     </nav>
@@ -87,14 +89,14 @@ function footer(depth = 2) {
   <div class="tn-wrap">
     <div class="tn-footer-grid">
       <div>
-        <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>AllTools</a>
+        <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Toolmint</a>
         <p>150+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a><a href="${p}index.html#tools">All tools</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a><a href="${p}index.html#tools">All tools</a></div>
     </div>
-    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> AllTools</span><span>No uploads · No sign-up · Free forever</span></div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> Toolmint</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
 </footer>`;
 }
@@ -111,24 +113,17 @@ const toolPage = (tool) => {
   const desc = tool.desc;
   const url = `${SITE}/tools/${tool.slug}/`;
   const catSlug = CAT_SLUG[cat.id];
-  const faqs = [
-    [`Is ${title} really free?`, `Yes. ${title} is 100% free with no sign-up, no watermark and no daily limits. Optional ads keep AllTools running.`],
-    [`Are my files or text uploaded to a server?`, `No. ${title} runs entirely in your browser using JavaScript, so your input never leaves your device.`],
-    [`Does ${title} work offline and on mobile?`, `Yes. After it loads once, AllTools caches the tool for offline use. It works on modern desktop and mobile browsers, and you can install it as an app.`],
-    [`Do I need to install anything to use ${title}?`, `No installation is required. Open this page, use the tool, then copy the result or download the file.`]
-  ];
-  const steps = [
-    `Open ${title} — it loads instantly and works offline after the first visit.`,
-    `Add your input in the box above: ${desc}`,
-    `Adjust the options, then copy the result or download the file.`
-  ];
+  const copy = toolCopy(tool, cat);
+  const faqs = copy.faqs;
+  const steps = copy.steps;
+  const guide = GUIDES.find((g) => g.cat === cat.id);
   const related = tools.filter((t) => t.cat === tool.cat && t.slug !== tool.slug).slice(0, 6);
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title, description: desc, url,
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      publisher: { '@type': 'Organization', name: 'AllTools', url: SITE + '/' }
+      publisher: { '@type': 'Organization', name: 'Toolmint', url: SITE + '/' }
     },
     {
       '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use ${title}`,
@@ -151,7 +146,7 @@ const toolPage = (tool) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | AllTools`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | Toolmint`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
 </head>
 <body data-page="tool">
 ${header(2)}
@@ -177,24 +172,28 @@ ${header(2)}
   <div class="tn-content">
     <div class="tn-main">
       <section class="tn-panel">
+        <h2>What is ${esc(title)}?</h2>
+        <p>${esc(copy.intro)}</p>
+        <ul>
+          ${copy.bullets.map((b) => `<li>${esc(b)}</li>`).join('\n          ')}
+        </ul>
+      </section>
+      <section class="tn-panel">
         <h2>How to use ${esc(title)}</h2>
         <ol>
-          <li><strong>Open the tool.</strong> It loads instantly — and works offline after the first visit.</li>
-          <li><strong>Add your input.</strong> Drop a file, paste text or type a value in the box above.</li>
-          <li><strong>Get the result.</strong> Adjust the options, then copy the output or download the file.</li>
+          ${steps.map((s) => `<li>${esc(s)}</li>`).join('\n          ')}
         </ol>
       </section>
       <section class="tn-panel">
-        <h2>Why use AllTools’ ${esc(title)}?</h2>
-        <p>${esc(desc)}</p>
+        <h2>Tips for ${esc(title)}</h2>
         <ul>
-          <li>Free forever with no account, watermark or daily limits.</li>
-          <li>Private by design: processing happens in your browser, not on a server.</li>
-          <li>Installable as an app and available offline.</li>
+          ${copy.tips.map((t) => `<li>${esc(t)}</li>`).join('\n          ')}
         </ul>
+        <p>${esc(copy.catIntro)}</p>
+        ${guide ? `<p><a class="tn-btn secondary" href="../../guides/${guide.slug}/index.html">Read the guide: ${esc(guide.title)} →</a></p>` : ''}
       </section>
       <section class="tn-panel tn-faq">
-        <h2>Frequently asked questions</h2>
+        <h2>${esc(title)} — frequently asked questions</h2>
         ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       <section class="tn-panel">
@@ -232,13 +231,9 @@ const categoryPage = (cat) => {
   const list = tools.filter((t) => t.cat === cat.id);
   const slug = CAT_SLUG[cat.id];
   const url = `${SITE}/categories/${slug}/`;
-  const title = `${cat.name} — ${list.length} Free Online ${cat.name} | AllTools`;
+  const title = `${cat.name} — ${list.length} Free Online ${cat.name} | Toolmint`;
   const desc = `${cat.blurb} ${list.length} free, browser-based ${cat.name.toLowerCase()} that work offline and never upload your files.`;
-  const faqs = [
-    [`Are these ${cat.name.toLowerCase()} free?`, `Yes — every ${cat.name.replace(/s$/, '').toLowerCase()} on AllTools is free with no sign-up, no watermark and no limits.`],
-    [`Do ${cat.name.toLowerCase()} upload my files?`, `No. Each tool runs entirely inside your browser, so your files and text never leave your device.`],
-    [`Do these tools work offline?`, `Yes. Install AllTools as an app (PWA) and the cached tools keep working without an internet connection.`]
-  ];
+  const faqs = categoryFaqs(cat, list.length);
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url,
@@ -277,7 +272,7 @@ ${header(2)}
     <h1>${esc(cat.name)}</h1>
     <p class="tn-lead">${esc(cat.blurb)} Every tool runs in your browser — no uploads, no sign-up, free forever.</p>
   </header>
-  <img class="tn-cat-banner" src="../../assets/img/cat-${cat.id}.svg" alt="${esc(cat.name)} on AllTools" width="1200" height="420" decoding="async">
+  <img class="tn-cat-banner" src="../../assets/img/cat-${cat.id}.svg" alt="${esc(cat.name)} on Toolmint" width="1200" height="420" decoding="async">
   <div class="tn-ad" data-ad="top"></div>
   <div class="tn-grid">
     ${list.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
@@ -289,6 +284,7 @@ ${header(2)}
         <h2>${esc(cat.name)} — frequently asked questions</h2>
         ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
+      ${GUIDES.filter((g) => g.cat === cat.id).map((g) => `<section class="tn-panel"><h2>Guide</h2><p><a href="../../guides/${g.slug}/index.html"><strong>${esc(g.title)}</strong></a> — ${esc(g.description)}</p></section>`).join('\n      ')}
       <section class="tn-panel">
         <h2>Other categories</h2>
         <div class="tn-grid">
@@ -296,6 +292,119 @@ ${header(2)}
         </div>
       </section>
     </div>
+  </div>
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
+/* ============================ GUIDES ============================ */
+const guideUrl = (g) => `${SITE}/guides/${g.slug}/`;
+
+const guidePage = (g) => {
+  const url = guideUrl(g);
+  const cat = catById[g.cat];
+  const related = g.tools.map((s) => tools.find((t) => t.slug === s)).filter(Boolean);
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description,
+      datePublished: g.date, dateModified: g.date, inLanguage: 'en',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      author: { '@type': 'Organization', name: 'Toolmint', url: SITE + '/' },
+      publisher: { '@type': 'Organization', name: 'Toolmint', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/og-image.png` } },
+      image: `${SITE}/assets/og-image.png`, articleSection: cat.name, wordCount: g.body.split(/\s+/).length
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: g.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides/` },
+        { '@type': 'ListItem', position: 3, name: g.title, item: url }
+      ]
+    }
+  ];
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title: `${g.title} | Toolmint`, description: g.description, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
+</head>
+<body data-page="sub">
+${header(2)}
+<main class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a><span>/</span><a href="../index.html">Guides</a><span>/</span><span>${esc(g.title)}</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">${esc(cat.name)} · ${g.mins} min read</span>
+    <h1>${esc(g.title)}</h1>
+    <p class="tn-lead">${esc(g.description)}</p>
+  </header>
+  <div class="tn-content">
+    <div class="tn-main">
+      <article class="tn-panel tn-article">${g.body}</article>
+      <section class="tn-panel tn-faq">
+        <h2>Frequently asked questions</h2>
+        ${g.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </section>
+      <section class="tn-panel">
+        <h2>Tools mentioned in this guide</h2>
+        <div class="tn-grid">${related.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('')}</div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/${CAT_SLUG[cat.id]}/index.html">Browse all ${esc(cat.name)} →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>More guides</strong>
+        ${GUIDES.filter((x) => x.slug !== g.slug).map((x) => `<a href="../${x.slug}/index.html">${esc(x.title)}</a>`).join('')}
+      </div>
+    </aside>
+  </div>
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
+const guidesIndex = () => {
+  const url = `${SITE}/guides/`;
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Toolmint Guides', url,
+      mainEntity: { '@type': 'ItemList', numberOfItems: GUIDES.length, itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: guideUrl(g) })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Guides', item: url }] }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title: 'Toolmint Guides — Practical How-To Articles for Everyday Tools', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 2, extraJsonLd: ld })}
+</head>
+<body data-page="sub">
+${header(2)}
+<main class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>Guides</span></nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Guides</span>
+    <h1>Toolmint Guides</h1>
+    <p class="tn-lead">Practical, no-fluff walkthroughs for the tasks people actually search for — written to be useful even if you never open a tool.</p>
+  </header>
+  <div class="tn-grid">
+    ${GUIDES.map((g) => `<a class="tn-card" href="../${g.slug}/index.html"><span class="tn-card-icon">${icon(catById[g.cat].icon)}</span><span class="tn-card-body"><strong>${esc(g.title)}</strong><small>${esc(g.description)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
   </div>
 </main>
 ${footer(2)}
@@ -321,13 +430,21 @@ for (const cat of categories) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), categoryPage(cat), 'utf8');
 }
+for (const g of GUIDES) {
+  const dir = path.join(ROOT, 'guides', g.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), guidePage(g), 'utf8');
+}
+fs.mkdirSync(path.join(ROOT, 'guides'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), guidesIndex(), 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
-const staticPages = ['', 'about/', 'privacy/', 'terms/'];
+const staticPages = ['', 'about/', 'privacy/', 'terms/', 'guides/'];
 const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
-  ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, priority: '0.9', freq: 'monthly' }))
+  ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, priority: '0.9', freq: 'monthly' })),
+  ...GUIDES.map((g) => ({ loc: guideUrl(g), priority: '0.8', freq: 'monthly' }))
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

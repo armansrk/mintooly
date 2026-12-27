@@ -23,7 +23,7 @@
   <circle cx="1030" cy="210" r="196" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
   <circle cx="1030" cy="210" r="104" fill="#0b1020" fill-opacity=".72" stroke="#ffffff" stroke-opacity=".14"/>
   <g transform="translate(958 138) scale(6)" fill="none" stroke="url(#glyph-gen)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></g>
-  <text x="64" y="92" fill="url(#glyph-gen)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="4">ALLTOOLS</text>
+  <text x="64" y="92" fill="url(#glyph-gen)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="4">TOOLMINT</text>
   <text x="64" y="176" fill="#f4f6ff" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5">Generators</text>
   <text x="64" y="228" fill="#a6b0cf" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="24">Passwords, QR codes, UUIDs and random data</text>
   <rect x="64" y="288" width="330" height="58" rx="29" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>

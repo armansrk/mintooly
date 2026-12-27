@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AllTools — configuration & monetization
+   Toolmint — configuration & monetization
    --------------------------------------------------------------------------
    1) Google AdSense (display ads)
       - Apply at https://www.google.com/adsense → add your site.
@@ -18,9 +18,9 @@
       - Popunder / interstitial scripts go in `customScripts.head` (raw HTML).
    3) Set showAdPlaceholders to false once real ads are live.
    ========================================================================== */
-window.ALLTOOLS_CONFIG = {
-  siteName: 'AllTools',
-  siteUrl: '', // e.g. 'https://alltools-aku.pages.dev' (used in docs only)
+window.TOOLMINT_CONFIG = {
+  siteName: 'Toolmint',
+  siteUrl: '', // e.g. 'https://toolmint-7cx.pages.dev' (used in docs only)
 
   showAdPlaceholders: false,
 

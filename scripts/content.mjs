@@ -1,0 +1,112 @@
+/* Toolmint editorial copy generator: per-tool and per-category unique-ish content. */
+
+export const CAT_COPY = {
+  pdf: {
+    verb: 'edit',
+    unit: 'PDF files',
+    intro: 'PDF is the format contracts, invoices and resumes arrive in — and the one format that is hardest to change without paid software. Toolmint’s PDF tools open the file in your browser tab instead of a server, so you can change it right where it already sits on your disk.',
+    steps: ['Choose your PDF file from your computer (or drag it into the box).', 'Pick the options you need — page ranges, order, rotation or quality.', 'Download the finished PDF. The original stays untouched on your device.'],
+    tips: ['Keep a backup of the original file before making PDF edits. Page removal and reordering are not reversible.', 'Very large PDFs (50 MB+) may take a few seconds on older phones — keep the tab open until the progress bar ends.', 'If a PDF is password protected, unlock it first, then run the other PDF tools on the unlocked copy.'],
+    cap: ['Pages are processed at their original resolution, so text stays sharp.', 'Up to hundreds of pages can be handled at once — the limit is your device’s memory, not a server quota.', 'Works offline once loaded: airplane mode will not stop you.']
+  },
+  image: {
+    verb: 'prepare',
+    unit: 'images',
+    intro: 'Images are the heaviest part of most pages — and the easiest place to give away privacy or performance. These tools read the pixels directly in your browser with the Canvas API, so photos never have to leave your device.',
+    steps: ['Drop an image (PNG, JPG, WebP or GIF) into the tool.', 'Adjust the settings — quality, dimensions, rotation or format.', 'Download the result and preview it side-by-side with the original.'],
+    tips: ['For the web, aim for a target file size instead of a fixed quality slider: most product images look great under 150 KB.', 'WebP usually beats PNG for photos by 25–40% at the same visual quality.', 'Always check the output at 100% zoom after cropping or resizing to catch soft edges.'],
+    cap: ['EXIF metadata (including GPS coordinates) is never uploaded anywhere.', 'Transparency is preserved where the output format supports it.', 'Batch-friendly: repeat the same action on several images without reloading.']
+  },
+  text: {
+    verb: 'clean up',
+    unit: 'text',
+    intro: 'Text work is repetitive: counting, de-duplicating, changing case, pulling out numbers. Doing it in a one-off tool beats writing a throwaway script — and because the text is processed locally, passwords, drafts and private notes stay private.',
+    steps: ['Paste or type your text into the left box.', 'Choose the option or transformation you need.', 'Copy the result from the right box — you can press the copy button to grab it in one click.'],
+    tips: ['Work on a copy: keep the original text in a notes app until the output looks right.', 'For very large inputs (100k+ characters), trimming the text first makes the result easier to verify.', 'Use the character and word counters after cleanup to confirm nothing was lost.'],
+    cap: ['Nothing is sent over the network — you can disconnect from the internet after the page loads.', 'Unicode, emoji and right-to-left text are handled as UTF-8.', 'The result can be copied, downloaded or edited further without losing formatting.']
+  },
+  dev: {
+    verb: 'inspect',
+    unit: 'developer tasks',
+    intro: 'Small developer chores should not require installing a CLI or uploading a payload to a stranger’s server. These utilities run the same algorithms a library would — JSON parsing, hashing, encoding, regex — right in the tab, so they also work on an air-gapped machine.',
+    steps: ['Paste your input — JSON, text, a URL, a token or a hash target.', 'Pick the format or option you need (indent size, encoding, algorithm).', 'Copy the result or download it as a file.'],
+    tips: ['Double-check the input before hashing: a single whitespace change produces a completely different digest.', 'Use the byte/character counts shown next to the output to confirm nothing was truncated.', 'Keep a test vector handy when debugging — the same input should always give the same output offline.'],
+    cap: ['Runs client-side, so secrets never leave your machine.', 'Deterministic: the same input always returns the same output.', 'Zero dependencies to install — the page is the tool.']
+  },
+  convert: {
+    verb: 'convert',
+    unit: 'units',
+    intro: 'Unit conversions are simple arithmetic wrapped in a forgotten constant. Having every conversion factor in one place — with the formula shown — makes it easy to check the maths instead of trusting a black box.',
+    steps: ['Enter the value you want to convert.', 'Choose the source unit and the target unit.', 'Read the converted value — the formula is shown underneath so you can verify it.'],
+    tips: ['Watch for US and imperial units: a US gallon differs from an imperial gallon by about 20%.', 'Temperature conversions are not simple multiples — offset is applied after the scale factor.', 'When precision matters, round only at the end of a chain of calculations.'],
+    cap: ['The exact factor is displayed with every result.', 'No rounding is applied to intermediate steps.', 'Works offline once the page is loaded.']
+  },
+  calc: {
+    verb: 'calculate',
+    unit: 'calculations',
+    intro: 'Everyday maths — loans, percentages, tips, dates, BMI — is where people make the most expensive mistakes. A calculator that transparently shows the formula and each step lets you check the result rather than hope for it.',
+    steps: ['Fill in the fields with your numbers.', 'The result updates as you type — the formula and a breakdown appear underneath.', 'Copy or note the result; adjust a field to explore scenarios.'],
+    tips: ['For loans, check whether the rate is yearly and whether the term is in months or years.', 'Percentage changes are not reversible: +20% followed by −20% leaves you at 96% of where you started.', 'Use realistic rounding in money calculations but keep the unrounded value for later steps.'],
+    cap: ['Formula and intermediate values are shown for every calculation.', 'Nothing is stored — refreshing clears the inputs.', 'Works offline.']
+  },
+  web: {
+    verb: 'generate',
+    unit: 'web assets',
+    intro: 'SEO and web metadata are small pieces of text that decide how your page looks in search results, social cards and AI answers. These generators produce valid, copy-paste-ready snippets in the right order for the platforms that read them.',
+    steps: ['Fill in the fields for your page or campaign.', 'Preview the generated snippet.', 'Copy it into your HTML head, robots.txt or campaign spreadsheet.'],
+    tips: ['Keep meta descriptions under ~155 characters so search engines do not cut them mid-sentence.', 'One canonical URL per page — duplicates split ranking signals.', 'Test the output with a link preview tool after pasting it into the site.'],
+    cap: ['Generates standards-compliant markup (Open Graph, Twitter cards, schema hints).', 'Escapes special characters for you.', 'Everything is generated locally.']
+  },
+  gen: {
+    verb: 'create',
+    unit: 'random data',
+    intro: 'Passwords, UUIDs, QR codes and sample data need to be unpredictable or unique — not retrieved from a server. These generators use the browser’s cryptographic RNG, so the values are created on your device and never seen by anyone else.',
+    steps: ['Choose the generator and set its options (length, type, quantity).', 'Generate — values appear instantly and can be regenerated with one click.', 'Copy or download what you need.'],
+    tips: ['Longer beats complex: a 20-character passphrase is stronger and easier to remember than a short symbol soup.', 'Never reuse a generated password for two accounts.', 'Store passwords in a password manager — the generator cannot be reset.'],
+    cap: ['Uses crypto.getRandomValues, not Math.random.', 'Nothing is logged or transmitted.', 'Works offline.']
+  }
+};
+
+const pick = (arr, i) => arr[i % arr.length];
+
+export function toolCopy(tool, cat) {
+  const c = CAT_COPY[cat.id];
+  const kw = (tool.keywords || '').split(',').map((s) => s.trim()).filter(Boolean);
+  const kwList = kw.length ? kw : [tool.title.toLowerCase()];
+  const kwSentence = kwList.slice(0, 3).join(kwList.length > 1 ? ', ' : '');
+  const index = (tool.slug || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  const isFile = ['pdf', 'image'].includes(cat.id);
+
+  const kwNote = kwList.length > 1 ? ` It is also searched for as ${kwSentence}.` : '';
+  const intro = `${tool.title} is a free browser-based tool from Toolmint. ${tool.desc}${kwNote} It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. ${pick(c.cap, index)}`;
+
+  const bullets = [
+    `Works on desktop, tablet and phone — no app, install or account required.`,
+    `People also search for it as ${kwSentence}, so it covers the same job under different names.`,
+    pick(c.cap, index)
+  ];
+
+  const steps = c.steps.map((s) => s.replace('your PDF file', 'your file'));
+
+  const tips = [pick(c.tips, index), pick(c.tips, index + 1)];
+
+  const faqs = [
+    [`Is ${tool.title} really free?`, `Yes. ${tool.title} is free with no sign-up, no watermark and no daily limit. Optional ads keep Toolmint running.`],
+    [`Does ${tool.title} upload my ${isFile ? 'file' : 'data'}?`, `No. ${tool.title} runs entirely in your browser, so your ${isFile ? 'files' : 'input'} never leaves your device.`],
+    [`Can I use ${tool.title} offline?`, `Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.`],
+    [`What is ${tool.title} used for?`, `${tool.desc} It is handy for ${c.verb} ${c.unit} quickly without installing software.`],
+    [`Is there a limit on ${tool.title}?`, `No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.`]
+  ];
+
+  return { intro, bullets, steps, tips, faqs, catIntro: c.intro };
+}
+
+export function categoryFaqs(cat, count) {
+  return [
+    [`Are these ${cat.name.toLowerCase()} really free?`, `Yes — every tool in ${cat.name} is free, with no sign-up, no watermark and no limits.`],
+    [`Do ${cat.name.toLowerCase()} upload my files?`, `No. Every tool runs inside your browser with JavaScript, so files and text never leave your device.`],
+    [`Do these tools work offline?`, `Yes. Install Toolmint as a PWA and the cached tools keep working without internet.`],
+    [`How many ${cat.name.toLowerCase()} are there?`, `There are ${count} tools in this category, and the whole Toolmint collection has 150+ tools across 8 categories.`],
+    [`Which ${cat.name.replace(/s$/, '')} should I start with?`, `Pick the most popular tool at the top of the list — or use search to jump straight to the task you need.`]
+  ];
+}

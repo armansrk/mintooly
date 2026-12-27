@@ -373,5 +373,5 @@
       'Pick random winners or items from a list — great for giveaways.', 'random picker, choose random, winner picker')
   ];
 
-  global.AllToolsData = { categories: CATEGORIES, tools: TOOLS };
+  global.ToolmintData = { categories: CATEGORIES, tools: TOOLS };
 })(typeof window !== 'undefined' ? window : globalThis);

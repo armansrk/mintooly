@@ -21,7 +21,7 @@
 
   /* ---------------- Meta tags ---------------- */
   registerEngine('metaTags', (mount) => {
-    const title = ui.input({ value: 'AllTools — Free Online Tools', placeholder: 'Page title' });
+    const title = ui.input({ value: 'Toolmint — Free Online Tools', placeholder: 'Page title' });
     const desc = ui.input({ value: '150+ free online tools for PDF, images, text and more. Private, fast and works offline.', placeholder: 'Meta description' });
     const url = ui.input({ value: 'https://example.com/tools/', placeholder: 'https://…' });
     const image = ui.input({ placeholder: 'Social preview image URL (optional)', });

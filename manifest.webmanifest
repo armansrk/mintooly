@@ -1,6 +1,6 @@
 {
-  "name": "AllTools — 150+ Free Online Tools",
-  "short_name": "AllTools",
+  "name": "Toolmint — 150+ Free Online Tools",
+  "short_name": "Toolmint",
   "description": "150+ free online tools for PDF, images, text, developers, converters and calculators. Private, fast and works offline.",
   "start_url": "./index.html",
   "scope": "./",

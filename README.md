@@ -1,6 +1,6 @@
-# AllTools — 150+ Free Online Tools (Private · Offline-Ready · PWA)
+# Toolmint — 150+ Free Online Tools (Private · Offline-Ready · PWA)
 
-AllTools is a free, static progressive web app with **150 browser-based tools** across
+Toolmint is a free, static progressive web app with **150 browser-based tools** across
 8 categories. Every tool runs **entirely on the user's device** — files are never uploaded —
 and the whole toolbox works **offline** after the first visit.
 
@@ -34,7 +34,7 @@ Calculators, Web/SEO and Generators.
 ## Project structure
 
 ```
-alltools/
+toolmint/
 ├─ index.html                 # cinematic homepage + live catalog
 ├─ manifest.webmanifest, sw.js
 ├─ robots.txt, sitemap.xml, ads.txt
@@ -57,7 +57,7 @@ alltools/
 ## Run locally
 
 ```bash
-cd alltools
+cd toolmint
 python -m http.server 4180
 # open http://127.0.0.1:4180/
 ```

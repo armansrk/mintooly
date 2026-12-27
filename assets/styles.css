@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AllTools — cinematic "Nocturne Glass" interface
+   Toolmint — cinematic "Nocturne Glass" interface
    Dark-first design system · violet → mint aurora · glass surfaces
    ========================================================================== */
 
@@ -708,3 +708,13 @@ body[data-page="home"] .tn-header { z-index: 50; }
   .cine-hero-stage { grid-template-columns: minmax(0, 1fr); }
   .cine-hero-copy { min-width: 0; }
 }
+
+/* ============================ guide articles ============================ */
+.tn-article h2 { margin: 28px 0 10px; font-size: 1.32rem; letter-spacing: -.01em; }
+.tn-article h2:first-child { margin-top: 0; }
+.tn-article p { color: var(--muted); line-height: 1.72; margin: 0 0 12px; }
+.tn-article ul, .tn-article ol { margin: 10px 0 16px; padding-left: 22px; color: var(--muted); line-height: 1.7; }
+.tn-article li { margin: 6px 0; }
+.tn-article strong { color: var(--text); }
+.tn-article code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: 2px 6px; border-radius: 6px; color: var(--text); }
+.tn-article a { color: var(--brand-2); text-decoration: underline; text-underline-offset: 3px; }

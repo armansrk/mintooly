@@ -1,5 +1,5 @@
-/* AllTools service worker — offline-first for the whole toolbox */
-const VERSION = 'alltools-v4';
+/* Toolmint service worker — offline-first for the whole toolbox */
+const VERSION = 'toolmint-v4';
 const CORE = [
   './',
   './index.html',
