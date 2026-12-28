@@ -736,3 +736,8 @@ body[data-page="home"] .tn-header { z-index: 50; }
 .tn-az-list li { display: flex; flex-direction: column; gap: 2px; }
 .tn-az-list a { font-weight: 650; }
 .tn-az-list small { color: var(--muted); font-size: .86rem; }
+
+/* ============================ share box ============================ */
+.tn-share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tn-share-row a { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: .8rem; font-weight: 600; color: var(--text); }
+.tn-share-row a:hover { border-color: var(--line-strong); background: var(--surface-2); }

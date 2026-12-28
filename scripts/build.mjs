@@ -208,6 +208,7 @@ ${header(2)}
         <strong>Popular tools</strong>
         ${['merge-pdf', 'compress-image', 'word-counter', 'qr-code-generator', 'password-generator', 'json-formatter'].map((s) => { const t = tools.find((x) => x.slug === s); return t ? `<a href="../${t.slug}/index.html">${esc(t.title)}</a>` : ''; }).join('')}
       </div>
+      ${shareBox(url, `${title} — free online tool on Toolmint`)}
     </aside>
   </div>
 </main>
@@ -302,6 +303,21 @@ ${footer(2)}
 </body>
 </html>
 `;
+};
+
+/* ============================ SHARE BOX ============================ */
+const shareBox = (url, text) => {
+  const u = encodeURIComponent(url), t = encodeURIComponent(text);
+  return `<div class="tn-side-links tn-share">
+        <strong>Share this tool</strong>
+        <div class="tn-share-row">
+          <a href="https://twitter.com/intent/tweet?url=${u}&text=${t}" target="_blank" rel="noopener nofollow" aria-label="Share on X">X</a>
+          <a href="https://api.whatsapp.com/send?text=${t}%20${u}" target="_blank" rel="noopener nofollow" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a href="https://t.me/share/url?url=${u}&text=${t}" target="_blank" rel="noopener nofollow" aria-label="Share on Telegram">Telegram</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener nofollow" aria-label="Share on Facebook">Facebook</a>
+        </div>
+      </div>`;
 };
 
 /* ============================ ALL TOOLS A–Z INDEX ============================ */
@@ -411,6 +427,7 @@ ${header(2)}
         <strong>More guides</strong>
         ${GUIDES.filter((x) => x.slug !== g.slug).map((x) => `<a href="../${x.slug}/index.html">${esc(x.title)}</a>`).join('')}
       </div>
+      ${shareBox(url, g.title)}
     </aside>
   </div>
 </main>
