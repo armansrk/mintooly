@@ -1,7 +1,7 @@
 /* Mintooly static site generator
    Usage: node scripts/build.mjs
    Generates: tools/<slug>/index.html (150 tool pages), categories/<hub>/index.html (8 hubs), sitemap.xml
-   Set SITE_URL env var to override https://toolmint-7cx.pages.dev
+   Set SITE_URL env var to override https://mintooly.pages.dev
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE = (process.env.SITE_URL || 'https://toolmint-7cx.pages.dev').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://mintooly.pages.dev').replace(/\/$/, '');
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 
 await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);

@@ -20,7 +20,7 @@
    ========================================================================== */
 window.MINTOOLY_CONFIG = {
   siteName: 'Mintooly',
-  siteUrl: '', // e.g. 'https://toolmint-7cx.pages.dev' (used in docs only)
+  siteUrl: '', // e.g. 'https://mintooly.pages.dev' (used in docs only)
 
   showAdPlaceholders: false,
 

@@ -45,7 +45,7 @@ Set `showAdPlaceholders: false` once real ads are live.
 **Approval tips (important):**
 - The site already ships with 150 content-rich tool pages, privacy policy, terms, about
   page, sitemap and fast static hosting — the main things reviewers check.
-- Replace the example email (`hello@toolmint-7cx.pages.dev`), domain (`toolmint-7cx.pages.dev`)
+- Replace the example email (`hello@mintooly.pages.dev`), domain (`mintooly.pages.dev`)
   and "example" links with your real details before applying.
 - Only place ads on the reserved slots. Never put ads next to or disguised as tool buttons
   (AdSense policy violation).
