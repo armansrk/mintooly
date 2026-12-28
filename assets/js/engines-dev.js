@@ -134,7 +134,7 @@
 
   /* ---------------- JSON ---------------- */
   registerEngine('jsonTool', (mount, p) => {
-    const input = ui.textarea({ placeholder: '{"name":"Toolmint","tools":150}', rows: 10 });
+    const input = ui.textarea({ placeholder: '{"name":"Mintooly","tools":150}', rows: 10 });
     const status = h('span', { class: 'tn-badge', text: 'Waiting for JSON…' });
     const indent = ui.select([['2', '2 spaces'], ['4', '4 spaces'], ['tab', 'Tab'], ['0', 'Compact']]);
     const out = ui.resultText(p.op === 'toCsv' ? 'CSV output' : 'Output', p.op === 'toCsv' ? 'data.csv' : 'data.json', { rows: 10, mime: p.op === 'toCsv' ? 'text/csv' : 'application/json' });
@@ -462,7 +462,7 @@
     return html;
   }
   registerEngine('markdown', (mount) => {
-    const input = ui.textarea({ rows: 9, placeholder: '# Hello Toolmint\n\nWrite **Markdown** and see the preview instantly.' });
+    const input = ui.textarea({ rows: 9, placeholder: '# Hello Mintooly\n\nWrite **Markdown** and see the preview instantly.' });
     const preview = h('div', { class: 'tn-preview' });
     const out = ui.resultText('HTML output', 'markdown.html', { rows: 6, mime: 'text/html' });
     const run = () => { const html = mdToHtml(input.value); preview.innerHTML = html || '<p class="tn-empty">Preview appears here…</p>'; out.set(html); };

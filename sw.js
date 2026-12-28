@@ -1,5 +1,5 @@
-/* Toolmint service worker — offline-first for the whole toolbox */
-const VERSION = 'toolmint-v5';
+/* Mintooly service worker — offline-first for the whole toolbox */
+const VERSION = 'mintooly-v5';
 const CORE = [
   './',
   './index.html',

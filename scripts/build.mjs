@@ -1,4 +1,4 @@
-/* Toolmint static site generator
+/* Mintooly static site generator
    Usage: node scripts/build.mjs
    Generates: tools/<slug>/index.html (150 tool pages), categories/<hub>/index.html (8 hubs), sitemap.xml
    Set SITE_URL env var to override https://toolmint-7cx.pages.dev
@@ -13,7 +13,7 @@ const SITE = (process.env.SITE_URL || 'https://toolmint-7cx.pages.dev').replace(
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 
 await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
-const { tools, categories } = globalThis.ToolmintData;
+const { tools, categories } = globalThis.MintoolyData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
@@ -49,7 +49,7 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="${type}">
-<meta property="og:site_name" content="Toolmint">
+<meta property="og:site_name" content="Mintooly">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
@@ -71,7 +71,7 @@ function header(depth = 2) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
   return `<header class="tn-header">
   <div class="tn-wrap tn-header-in">
-    <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Toolmint</a>
+    <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Mintooly</a>
     <nav class="tn-nav" aria-label="Categories">
       <a href="${p}categories/pdf-tools/index.html">PDF</a><a href="${p}categories/image-tools/index.html">Image</a><a href="${p}categories/text-tools/index.html">Text</a><a href="${p}categories/developer-tools/index.html">Developer</a><a href="${p}categories/calculators/index.html">Calculators</a><a href="${p}guides/index.html">Guides</a>
     </nav>
@@ -90,14 +90,14 @@ function footer(depth = 2) {
   <div class="tn-wrap">
     <div class="tn-footer-grid">
       <div>
-        <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Toolmint</a>
+        <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Mintooly</a>
         <p>150+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
       <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
-    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> Toolmint</span><span>No uploads · No sign-up · Free forever</span></div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> Mintooly</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
 </footer>`;
 }
@@ -124,7 +124,7 @@ const toolPage = (tool) => {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title, description: desc, url,
       applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      publisher: { '@type': 'Organization', name: 'Toolmint', url: SITE + '/' }
+      publisher: { '@type': 'Organization', name: 'Mintooly', url: SITE + '/' }
     },
     {
       '@context': 'https://schema.org', '@type': 'HowTo', name: `How to use ${title}`,
@@ -147,7 +147,7 @@ const toolPage = (tool) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | Toolmint`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | Mintooly`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
 </head>
 <body data-page="tool">
 ${header(2)}
@@ -209,7 +209,7 @@ ${header(2)}
         <strong>Popular tools</strong>
         ${['merge-pdf', 'compress-image', 'word-counter', 'qr-code-generator', 'password-generator', 'json-formatter'].map((s) => { const t = tools.find((x) => x.slug === s); return t ? `<a href="../${t.slug}/index.html">${esc(t.title)}</a>` : ''; }).join('')}
       </div>
-      ${shareBox(url, `${title} — free online tool on Toolmint`)}
+      ${shareBox(url, `${title} — free online tool on Mintooly`)}
     </aside>
   </div>
 </main>
@@ -233,7 +233,7 @@ const categoryPage = (cat) => {
   const list = tools.filter((t) => t.cat === cat.id);
   const slug = CAT_SLUG[cat.id];
   const url = `${SITE}/categories/${slug}/`;
-  const title = `${cat.name} — ${list.length} Free Online ${cat.name} | Toolmint`;
+  const title = `${cat.name} — ${list.length} Free Online ${cat.name} | Mintooly`;
   const desc = `${cat.blurb} ${list.length} free, browser-based ${cat.name.toLowerCase()} that work offline and never upload your files.`;
   const faqs = categoryFaqs(cat, list.length);
   const ld = [
@@ -274,7 +274,7 @@ ${header(2)}
     <h1>${esc(cat.name)}</h1>
     <p class="tn-lead">${esc(cat.blurb)} Every tool runs in your browser — no uploads, no sign-up, free forever.</p>
   </header>
-  <img class="tn-cat-banner" src="../../assets/img/cat-${cat.id}.svg" alt="${esc(cat.name)} on Toolmint" width="1200" height="420" decoding="async">
+  <img class="tn-cat-banner" src="../../assets/img/cat-${cat.id}.svg" alt="${esc(cat.name)} on Mintooly" width="1200" height="420" decoding="async">
   <div class="tn-ad" data-ad="top"></div>
   <div class="tn-grid">
     ${list.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
@@ -339,7 +339,7 @@ const toolsIndex = () => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | Toolmint`, description: `Browse every Toolmint tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | Mintooly`, description: `Browse every Mintooly tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 2, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
 ${header(2)}
@@ -348,7 +348,7 @@ ${header(2)}
   <header class="tn-tool-head">
     <span class="tn-pill">${tools.length} tools</span>
     <h1>All tools A–Z</h1>
-    <p class="tn-lead">Every Toolmint tool in alphabetical order. All free, none upload your files, and all work offline once loaded.</p>
+    <p class="tn-lead">Every Mintooly tool in alphabetical order. All free, none upload your files, and all work offline once loaded.</p>
   </header>
   <div class="tn-az-index">${letters.map((l) => `<a href="#az-${l}">${l}</a>`).join('')}</div>
   ${letters.map((l) => `<section class="tn-panel" id="az-${l}"><h2>${l}</h2><ul class="tn-az-list">${groups[l].map((t) => `<li><a href="../../tools/${t.slug}/index.html">${esc(t.title)}</a><small>${esc(t.desc)}</small></li>`).join('')}</ul></section>`).join('\n  ')}
@@ -375,8 +375,8 @@ const guidePage = (g) => {
       '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description,
       datePublished: g.date, dateModified: g.date, inLanguage: 'en',
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      author: { '@type': 'Organization', name: 'Toolmint', url: SITE + '/' },
-      publisher: { '@type': 'Organization', name: 'Toolmint', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/og-image.png` } },
+      author: { '@type': 'Organization', name: 'Mintooly', url: SITE + '/' },
+      publisher: { '@type': 'Organization', name: 'Mintooly', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/og-image.png` } },
       image: `${SITE}/assets/og-image.png`, articleSection: cat.name, wordCount: g.body.split(/\s+/).length
     },
     {
@@ -396,7 +396,7 @@ const guidePage = (g) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${g.title} | Toolmint`, description: g.description, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
+${head({ title: `${g.title} | Mintooly`, description: g.description, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
 </head>
 <body data-page="sub">
 ${header(2)}
@@ -445,14 +445,14 @@ ${footer(2)}
 const guidesIndex = () => {
   const url = `${SITE}/guides/`;
   const ld = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Toolmint Guides', url,
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Mintooly Guides', url,
       mainEntity: { '@type': 'ItemList', numberOfItems: GUIDES.length, itemListElement: GUIDES.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.title, url: guideUrl(g) })) } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Guides', item: url }] }
   ];
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: 'Toolmint Guides — Practical How-To Articles for Everyday Tools', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: 'Mintooly Guides — Practical How-To Articles for Everyday Tools', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 2, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
 ${header(2)}
@@ -460,7 +460,7 @@ ${header(2)}
   <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>Guides</span></nav>
   <header class="tn-tool-head">
     <span class="tn-pill">Guides</span>
-    <h1>Toolmint Guides</h1>
+    <h1>Mintooly Guides</h1>
     <p class="tn-lead">Practical, no-fluff walkthroughs for the tasks people actually search for — written to be useful even if you never open a tool.</p>
   </header>
   <div class="tn-grid">

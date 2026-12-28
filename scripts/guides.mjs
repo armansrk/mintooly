@@ -1,4 +1,4 @@
-/* Long-form guides for Toolmint (each becomes /guides/<slug>/ with Article + FAQ schema). */
+/* Long-form guides for Mintooly (each becomes /guides/<slug>/ with Article + FAQ schema). */
 
 export const GUIDES = [
   {
@@ -34,7 +34,7 @@ export const GUIDES = [
 <h2>How to check that nothing important was lost</h2>
 <p>Open the compressed file at 100% and look at three areas: text edges, faces and gradients (sky, walls, shadows). Banding in gradients is the first sign you went too far; if you see it, raise the quality by 10 points. For product photos, compare a small crop from the original and the compressed version side by side.</p>
 <h2>Privacy: why local compression matters</h2>
-<p>Uploading private photos — ID documents, medical scans, unreleased product designs — to an online compressor means trusting a third party with the original. Toolmint processes images with the browser’s Canvas API, so the pixels never leave your device. You can even disconnect from the internet after the page loads and it will keep working.</p>
+<p>Uploading private photos — ID documents, medical scans, unreleased product designs — to an online compressor means trusting a third party with the original. Mintooly processes images with the browser’s Canvas API, so the pixels never leave your device. You can even disconnect from the internet after the page loads and it will keep working.</p>
 <h2>Quick checklist</h2>
 <ul>
 <li>Resize to 2× the display size.</li>
@@ -45,7 +45,7 @@ export const GUIDES = [
 </ul>`,
     faqs: [
       ['Does compressing an image reduce its dimensions?', 'Not by itself. Compression reduces file size by discarding detail or colours; dimensions stay the same. Resize first if you need smaller pixel dimensions.'],
-      ['Is it safe to compress private photos online?', 'Only if the tool runs locally. Toolmint compresses images in your browser — nothing is uploaded, so private photos stay on your device.'],
+      ['Is it safe to compress private photos online?', 'Only if the tool runs locally. Mintooly compresses images in your browser — nothing is uploaded, so private photos stay on your device.'],
       ['What quality setting should I use?', 'Start at 80 for photos and compare at 100% zoom. Lower it in steps of 5 while the image still looks clean, and stop when you notice banding or blur.'],
       ['Why is my PNG still large after compression?', 'PNG is lossless, so it cannot discard detail the way JPEG does. Convert to WebP or reduce the colour count for flat graphics.']
     ]
@@ -67,7 +67,7 @@ export const GUIDES = [
 <li>Combining chapters, appendices or exported slides into a single deliverable.</li>
 <li>Adding a cover page or signature page to an existing PDF.</li>
 </ul>
-<h2>How to merge PDFs on Toolmint</h2>
+<h2>How to merge PDFs on Mintooly</h2>
 <ol>
 <li>Open <a href="/tools/merge-pdf/">Merge PDF</a>.</li>
 <li>Select two or more files. They are listed in the order you chose them.</li>
@@ -160,7 +160,7 @@ export const GUIDES = [
 </ul>
 <h2>Pretty-printing vs minifying</h2>
 <p>Pretty-printing adds indentation and line breaks. Use it for <code>package.json</code>, API examples and anything a human will read or diff. Minifying removes every unnecessary byte — useful when JSON is embedded in a response or a URL payload. It does not change the data; it only removes whitespace.</p>
-<h2>How to format and validate on Toolmint</h2>
+<h2>How to format and validate on Mintooly</h2>
 <ol>
 <li>Open <a href="/tools/json-formatter/">JSON Formatter</a>.</li>
 <li>Paste your JSON. If it is valid, it is indented instantly; if not, an error message points to the position.</li>
@@ -179,7 +179,7 @@ export const GUIDES = [
 <li>JWTs are not JSON, but their header and payload are base64url-encoded JSON — decode them with <a href="/tools/jwt-decoder/">JWT Decoder</a>.</li>
 </ul>
 <h2>Privacy note</h2>
-<p>API responses often contain tokens, personal data or internal URLs. Toolmint parses JSON inside your browser, so nothing is posted to a server — and it keeps working when you unplug from the internet.</p>`,
+<p>API responses often contain tokens, personal data or internal URLs. Mintooly parses JSON inside your browser, so nothing is posted to a server — and it keeps working when you unplug from the internet.</p>`,
     faqs: [
       ['Is JSON the same as JavaScript object syntax?', 'Almost, but not quite. JSON requires double-quoted keys, forbids trailing commas, comments and undefined, and has no functions.'],
       ['Can I format JSON with a 4-space indent?', 'Yes. The formatter lets you choose between 2 spaces, 4 spaces or a tab.'],
@@ -333,7 +333,7 @@ export const GUIDES = [
 <li><strong>Turn on two-factor authentication.</strong> A leaked password should not be enough.</li>
 </ul>
 <h2>How a good generator works</h2>
-<p>A secure generator uses a cryptographically secure random source — in a browser that is <code>crypto.getRandomValues</code>. Toolmint's <a href="/tools/password-generator/">Password Generator</a> runs entirely in your tab, so the generated password never travels over the network and is not logged anywhere. You can disconnect from the internet and still generate one.</p>
+<p>A secure generator uses a cryptographically secure random source — in a browser that is <code>crypto.getRandomValues</code>. Mintooly's <a href="/tools/password-generator/">Password Generator</a> runs entirely in your tab, so the generated password never travels over the network and is not logged anywhere. You can disconnect from the internet and still generate one.</p>
 <h2>UUIDs and random numbers</h2>
 <p>A UUID v4 is 122 random bits — fine as a database key or a correlation id, not as a secret token. For tokens, generate at least 128 bits of randomness and store only a hash. <a href="/tools/uuid-generator/">UUID Generator</a> and <a href="/tools/random-number-generator/">Random Number Generator</a> cover the day-to-day cases.</p>
 <h2>QR codes: convenience with an attack surface</h2>
@@ -450,7 +450,7 @@ export const GUIDES = [
 <li><strong>Split into every page</strong> — one file per page. Best for scanning, bulk signing or attaching pages individually.</li>
 <li><strong>Delete pages</strong> — keep the rest. Best when removing blank pages, ads or already-signed covers.</li>
 </ul>
-<h2>How to split PDF pages on Toolmint</h2>
+<h2>How to split PDF pages on Mintooly</h2>
 <ol>
 <li>Open <a href="/tools/split-pdf/">Split PDF</a>.</li>
 <li>Choose the file and select the page ranges (e.g. <code>1-3, 5, 7-10</code>).</li>
@@ -677,7 +677,7 @@ export const GUIDES = [
 <li><strong>alg</strong> — the algorithm should match what your server supports; never accept <code>none</code>.</li>
 </ul>
 <h2>Security note</h2>
-<p>Decoding is not verifying. A decoded payload can be edited freely; only the signature proves authenticity, and that must be checked on the server with the correct secret or public key. Never paste production tokens into random online sites — use a local tool like this one, or decode offline. Since Toolmint runs in your browser, the token is never sent anywhere.</p>
+<p>Decoding is not verifying. A decoded payload can be edited freely; only the signature proves authenticity, and that must be checked on the server with the correct secret or public key. Never paste production tokens into random online sites — use a local tool like this one, or decode offline. Since Mintooly runs in your browser, the token is never sent anywhere.</p>
 <h2>Common mistakes</h2>
 <ul>
 <li>Confusing base64url with base64 standard encoding.</li>
@@ -687,7 +687,7 @@ export const GUIDES = [
     faqs: [
       ['Can I decode a JWT without the secret?', 'Yes. The header and payload are just base64url text. The signature cannot be verified without the key.'],
       ['Is a JWT encrypted?', 'No, it is signed. Anyone holding the token can read the payload.'],
-      ['Is it safe to decode tokens in the browser?', 'Yes when the tool runs locally — Toolmint processes the token in your tab and never sends it to a server.']
+      ['Is it safe to decode tokens in the browser?', 'Yes when the tool runs locally — Mintooly processes the token in your tab and never sends it to a server.']
     ]
   },
   {

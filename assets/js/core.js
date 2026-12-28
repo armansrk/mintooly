@@ -1,4 +1,4 @@
-/* Toolmint core helpers: DOM, downloads, clipboard, ZIP, toasts, CSV. */
+/* Mintooly core helpers: DOM, downloads, clipboard, ZIP, toasts, CSV. */
 (function (global) {
   const Nivra = (global.Nivra = global.Nivra || {});
   Nivra.engines = Nivra.engines || {};

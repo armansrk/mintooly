@@ -1,4 +1,4 @@
-# Toolmint — Monetization Guide (Google AdSense + CPI/CPA offers)
+# Mintooly — Monetization Guide (Google AdSense + CPI/CPA offers)
 
 Everything ad-related lives in **`assets/js/config.js`**. You paste your IDs there; the
 app loads the right script and renders ads into the reserved slots on every page.

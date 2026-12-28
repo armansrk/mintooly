@@ -397,5 +397,5 @@
       'salary to hourly, hourly wage calculator, yearly salary calculator')
   ];
 
-  global.ToolmintData = { categories: CATEGORIES, tools: TOOLS };
+  global.MintoolyData = { categories: CATEGORIES, tools: TOOLS };
 })(typeof window !== 'undefined' ? window : globalThis);
