@@ -1,32 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Unit Converters">
   <defs>
-    <radialGradient id="g1-convert" cx="18%" cy="12%" r="80%"><stop offset="0" stop-color="#34d399" stop-opacity=".55"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
-    <radialGradient id="g2-convert" cx="88%" cy="92%" r="70%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".5"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sheen-convert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="glyph-convert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
-    <pattern id="dots-convert" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.2" fill="#ffffff" fill-opacity=".09"/></pattern>
-    <filter id="blur-convert" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="46"/></filter>
+    <radialGradient id="g1-convert" cx="16%" cy="8%" r="80%"><stop offset="0" stop-color="#0E9F6E" stop-opacity=".34"/><stop offset="1" stop-color="#0E9F6E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2-convert" cx="90%" cy="96%" r="74%"><stop offset="0" stop-color="#0A6B52" stop-opacity=".26"/><stop offset="1" stop-color="#0A6B52" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glyph-convert" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E"/><stop offset="1" stop-color="#0A6B52"/></linearGradient>
+    <pattern id="dots-convert" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.15" fill="#0C1410" fill-opacity=".1"/></pattern>
+    <filter id="blur-convert" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="52"/></filter>
   </defs>
-  <rect width="1200" height="420" rx="28" fill="#070a16"/>
-  <rect width="1200" height="420" rx="28" fill="url(#dots-convert)"/>
+  <rect width="1200" height="420" rx="26" fill="#F7F8F4"/>
+  <rect width="1200" height="420" rx="26" fill="url(#dots-convert)"/>
   <g filter="url(#blur-convert)">
-    <circle cx="180" cy="60" r="200" fill="#34d399" fill-opacity=".38"/>
-    <circle cx="1020" cy="380" r="220" fill="#22d3ee" fill-opacity=".34"/>
+    <circle cx="170" cy="40" r="200" fill="#0E9F6E" fill-opacity=".3"/>
+    <circle cx="1040" cy="400" r="210" fill="#0A6B52" fill-opacity=".22"/>
   </g>
-  <rect width="1200" height="420" rx="28" fill="url(#g1-convert)"/>
-  <rect width="1200" height="420" rx="28" fill="url(#g2-convert)"/>
-  <g opacity=".5">
+  <rect width="1200" height="420" rx="26" fill="url(#g1-convert)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#g2-convert)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="25" fill="none" stroke="#0C1410" stroke-opacity=".12"/>
+  <g opacity=".55">
     <path d="M-40 330 C 240 180 430 420 720 250 S 1080 140 1260 210" fill="none" stroke="url(#glyph-convert)" stroke-width="2"/>
-    <path d="M-40 370 C 240 230 460 470 740 300 S 1090 190 1260 260" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.5"/>
   </g>
-  <circle cx="1030" cy="210" r="150" fill="none" stroke="url(#glyph-convert)" stroke-opacity=".5" stroke-width="1.5"/>
-  <circle cx="1030" cy="210" r="196" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
-  <circle cx="1030" cy="210" r="104" fill="#0b1020" fill-opacity=".72" stroke="#ffffff" stroke-opacity=".14"/>
-  <g transform="translate(958 138) scale(6)" fill="none" stroke="url(#glyph-convert)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g>
-  <text x="64" y="92" fill="url(#glyph-convert)" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="4">TOOLMINT</text>
-  <text x="64" y="176" fill="#f4f6ff" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="62" font-weight="800" letter-spacing="-1.5">Unit Converters</text>
-  <text x="64" y="228" fill="#a6b0cf" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="24">Length, weight, temperature, data, speed and more</text>
-  <rect x="64" y="288" width="330" height="58" rx="29" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".12"/>
-  <text x="96" y="324" fill="#e7ebff" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="21" font-weight="600">Free · No uploads · Offline</text>
-  <rect x="0" y="0" width="1200" height="420" rx="28" fill="url(#sheen-convert)"/>
+  <circle cx="1032" cy="210" r="146" fill="none" stroke="#0C1410" stroke-opacity=".14" stroke-width="1.5"/>
+  <circle cx="1032" cy="210" r="192" fill="none" stroke="#0C1410" stroke-opacity=".1" stroke-width="1.5" stroke-dasharray="5 9"/>
+  <circle cx="1032" cy="210" r="104" fill="#ffffff" stroke="#0C1410" stroke-opacity=".18"/>
+  <g transform="translate(960 138) scale(6)" fill="none" stroke="url(#glyph-convert)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g>
+  <text x="64" y="92" fill="#0C1410" fill-opacity=".55" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="4">TOOLMINT</text>
+  <text x="64" y="176" fill="#0C1410" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6">Unit Converters</text>
+  <text x="64" y="228" fill="#58655C" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="23">Length, weight, temperature, data, speed and more</text>
+  <rect x="64" y="290" width="318" height="52" rx="26" fill="#0C1410"/>
+  <text x="94" y="323" fill="#ECEFE8" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Free · No uploads · Offline</text>
 </svg>
