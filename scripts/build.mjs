@@ -59,10 +59,11 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${OG_IMAGE}">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#ECEFE8">
 <link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="${p}manifest.webmanifest">
 <link rel="stylesheet" href="${p}assets/styles.css">
+<link rel="stylesheet" href="${p}assets/theme-v2.css">
 ${extraJsonLd.map(jsonLd).join('\n')}`;
 }
 

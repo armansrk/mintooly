@@ -26,7 +26,7 @@
   const storedTheme = localStorage.getItem('tn-theme');
   if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
   const themeBtn = document.querySelector('[data-theme-toggle]');
-  const isDarkTheme = () => (root.dataset.theme || 'dark') !== 'light';
+  const isDarkTheme = () => (root.dataset.theme || 'light') === 'dark';
   const paintThemeBtn = () => {
     if (!themeBtn) return;
     const dark = isDarkTheme();

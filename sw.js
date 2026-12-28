@@ -1,5 +1,5 @@
 /* Toolmint service worker — offline-first for the whole toolbox */
-const VERSION = 'toolmint-v4';
+const VERSION = 'toolmint-v5';
 const CORE = [
   './',
   './index.html',
@@ -8,6 +8,7 @@ const CORE = [
   './assets/og-image.png',
   './assets/img/privacy-art.svg',
   './assets/styles.css',
+  './assets/theme-v2.css',
   './assets/js/tools-data.js',
   './assets/js/core.js',
   './assets/js/engines-text.js',
