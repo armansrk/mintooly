@@ -370,7 +370,31 @@
     T('dice-roller', 'Dice Roller', 'gen', 'randomPick', { kind: 'dice' },
       'Roll one or more virtual dice with any number of sides.', 'dice roller, roll dice online'),
     T('random-picker', 'Random Picker', 'gen', 'randomPick', { kind: 'pick' },
-      'Pick random winners or items from a list — great for giveaways.', 'random picker, choose random, winner picker')
+      'Pick random winners or items from a list — great for giveaways.', 'random picker, choose random, winner picker'),
+    T('fancy-text-generator', 'Fancy Text Generator', 'text', 'fancyText', {},
+      'Turn plain text into bold, italic, script and other Unicode fancy fonts you can copy anywhere.',
+      'fancy text generator, stylish text, bold text generator'),
+    T('emoji-remover', 'Emoji Remover', 'text', 'emojiRemover', {},
+      'Strip emoji from any text in one click and tidy up the leftover spaces.',
+      'emoji remover, remove emoji from text'),
+    T('reading-time-calculator', 'Reading Time Calculator', 'text', 'readingTime', {},
+      'Estimate how long an article takes to read or to speak aloud.',
+      'reading time calculator, reading speed, speaking time'),
+    T('numbers-to-words', 'Numbers to Words Converter', 'text', 'numberToWords', {},
+      'Write any number out in English words — handy for cheques, invoices and legal documents.',
+      'number to words, numbers in words converter'),
+    T('random-team-generator', 'Random Team Generator', 'gen', 'teamGen', {},
+      'Split a list of names into balanced random teams for games, classes or workshops.',
+      'random team generator, team maker, group generator'),
+    T('password-strength-checker', 'Password Strength Checker', 'gen', 'pwStrength', {},
+      'Test how strong a password is and see how long an offline attack would take.',
+      'password strength checker, how strong is my password, entropy'),
+    T('gpa-calculator', 'GPA Calculator', 'calc', 'gpa', {},
+      'Calculate your GPA on a 4.0 scale from course credits and letter grades.',
+      'gpa calculator, grade point average, college gpa'),
+    T('salary-to-hourly-calculator', 'Salary to Hourly Calculator', 'calc', 'calc', { kind: 'salary' },
+      'Convert a yearly, monthly or weekly salary into an hourly rate and back.',
+      'salary to hourly, hourly wage calculator, yearly salary calculator')
   ];
 
   global.ToolmintData = { categories: CATEGORIES, tools: TOOLS };

@@ -405,11 +405,73 @@
       if (!valid(v.n)) return null;
       if (v.n < 0) return { main: '—', sub: 'Square root is not a real number for negatives' };
       return { main: num(Math.sqrt(v.n)), sub: 'Square root', rows: [['Cube root', num(Math.cbrt(v.n))], ['Squared', num(v.n * v.n)]] };
+    }),
+    salary: (m) => calcForm(m, [
+      { id: 'amount', label: 'Pay amount', value: 60000 },
+      { id: 'period', label: 'Paid per', type: 'select', options: [['year', 'Year'], ['month', 'Month'], ['week', 'Week'], ['day', 'Day'], ['hour', 'Hour']], value: 'year' },
+      { id: 'hours', label: 'Hours worked per week', value: 40 }
+    ], (v) => {
+      if (!valid(v.amount, v.hours) || v.hours <= 0) return null;
+      const weekly = v.period === 'hour' ? v.amount * v.hours : v.period === 'day' ? v.amount * 5 : v.period === 'week' ? v.amount : v.period === 'month' ? v.amount * 12 / 52 : v.amount / 52;
+      const hourly = weekly / v.hours;
+      return {
+        main: money(hourly), sub: 'Equivalent hourly rate',
+        rows: [['Per day (8 h)', money(hourly * 8)], ['Per week', money(weekly)], ['Per month', money(weekly * 52 / 12)], ['Per year', money(weekly * 52)]]
+      };
     })
   };
 
   registerEngine('calc', (mount, p) => {
     const builder = CALCS[p.kind];
     if (builder) builder(mount);
+  });
+
+  /* ============================ GPA CALCULATOR ============================ */
+  registerEngine('gpa', (mount) => {
+    const GRADES = [['A', 4], ['A-', 3.7], ['B+', 3.3], ['B', 3], ['B-', 2.7], ['C+', 2.3], ['C', 2], ['C-', 1.7], ['D+', 1.3], ['D', 1], ['F', 0]];
+    const rows = h('div', { class: 'tn-rows' });
+    const out = h('div', { class: 'tn-result-box' });
+    const rowRefs = [];
+
+    const recalc = () => {
+      let credits = 0, points = 0, courses = 0;
+      rowRefs.forEach(({ credit, grade }) => {
+        const c = parseFloat(credit.value);
+        if (!Number.isFinite(c) || c <= 0) return;
+        const g = parseFloat(grade.value);
+        credits += c; points += c * g; courses++;
+      });
+      out.innerHTML = '';
+      if (!courses) { out.append(h('p', { class: 'tn-empty', text: 'Add at least one course with credits to see your GPA.' })); return; }
+      const gpa = points / credits;
+      out.append(h('strong', { class: 'tn-result-main', text: gpa.toFixed(2) }));
+      out.append(h('span', { class: 'tn-result-sub', text: `GPA on a 4.0 scale · ${courses} course${courses > 1 ? 's' : ''}` }));
+      const table = h('table', { class: 'tn-table' });
+      const body = h('tbody');
+      [['Total credits', num(credits)], ['Total grade points', num(points)], ['GPA', gpa.toFixed(2)]].forEach(([k, v]) => body.append(h('tr', null, h('th', { text: k }), h('td', { text: v }))));
+      table.append(body);
+      out.append(table);
+    };
+
+    const addRow = (creditVal = 3, gradeVal = '4') => {
+      const credit = ui.input({ type: 'number', min: 1, max: 12, step: 'any', value: creditVal });
+      const grade = ui.select(GRADES.map(([label, val]) => [String(val), `${label} (${val.toFixed(1)})`]), { value: gradeVal });
+      const ref = { credit, grade };
+      const remove = ui.button('Remove', () => {
+        rows.removeChild(rowEl);
+        rowRefs.splice(rowRefs.indexOf(ref), 1);
+        recalc();
+      }, 'ghost');
+      const rowEl = h('div', { class: 'tn-row tn-gpa-row' }, ui.field('Credits', credit), ui.field('Grade', grade), remove);
+      rowRefs.push(ref);
+      rows.append(rowEl);
+      credit.addEventListener('input', recalc);
+      grade.addEventListener('change', recalc);
+      recalc();
+    };
+
+    for (let i = 0; i < 3; i++) addRow();
+    mount.append(rows, ui.actions(ui.button('Add course', () => addRow())), out);
+    recalc();
   });
 })();

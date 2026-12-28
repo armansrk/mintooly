@@ -237,4 +237,138 @@
     input.addEventListener('input', run);
     mount.append(ui.field('Check a word or phrase', input), out);
   });
+
+  /* ============================ FANCY TEXT ============================ */
+  function mapRange(upperStart, lowerStart, digitStart) {
+    const out = {};
+    for (let i = 0; i < 26; i++) {
+      out[String.fromCharCode(65 + i)] = String.fromCodePoint(upperStart + i);
+      out[String.fromCharCode(97 + i)] = String.fromCodePoint(lowerStart + i);
+    }
+    if (digitStart) for (let i = 0; i < 10; i++) out[String(i)] = String.fromCodePoint(digitStart + i);
+    return out;
+  }
+  const STYLES = {
+    bold: mapRange(0x1D400, 0x1D41A, 0x1D7CE),
+    italic: mapRange(0x1D434, 0x1D44E),
+    boldItalic: mapRange(0x1D468, 0x1D482),
+    script: mapRange(0x1D49C, 0x1D4B6),
+    boldScript: mapRange(0x1D4D0, 0x1D4EA),
+    fraktur: mapRange(0x1D504, 0x1D51E),
+    doubleStruck: mapRange(0x1D538, 0x1D552, 0x1D7D8),
+    monospace: mapRange(0x1D670, 0x1D68A, 0x1D7F6),
+    circled: mapRange(0x24B6, 0x24D0),
+    squared: mapRange(0x1F130, 0x1F130),
+    fullwidth: mapRange(0xFF21, 0xFF41, 0xFF10),
+    smallCaps: (() => { const m = {}; const pairs = 'ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀsᴛᴜᴠᴡxʏᴢ'.match(/\S/g); pairs.forEach((ch, i) => { m[String.fromCharCode(65 + i)] = ch; m[String.fromCharCode(97 + i)] = ch; }); return m; })()
+  };
+  const applyStyle = (text, style) => Array.from(text).map((ch) => (STYLES[style] && STYLES[style][ch]) || ch).join('');
+
+  registerEngine('fancyText', (mount) => {
+    const input = ui.textarea({ placeholder: 'Type your text to make it fancy…', rows: 4 });
+    const list = h('div', { class: 'tn-fancy-list' });
+    const styles = Object.keys(STYLES);
+    const render = () => {
+      const text = input.value || 'Toolmint';
+      list.innerHTML = '';
+      styles.forEach((style) => {
+        const value = applyStyle(text, style);
+        const row = h('div', { class: 'tn-fancy-row' },
+          h('span', { class: 'tn-fancy-text', text: value }),
+          h('button', { type: 'button', class: 'tn-btn ghost', text: 'Copy', onClick: () => Nivra.copy(value) })
+        );
+        list.append(row);
+      });
+    };
+    input.addEventListener('input', render);
+    mount.append(ui.field('Your text', input), list);
+    render();
+  });
+
+  /* ============================ EMOJI REMOVER ============================ */
+  registerEngine('emojiRemover', (mount) => {
+    const input = ui.textarea({ placeholder: 'Paste text with emoji 😀 to clean it…', rows: 8 });
+    const out = ui.resultText('Clean text', 'clean.txt', { rows: 8 });
+    const keepSpacing = h('input', { type: 'checkbox', checked: true });
+    const run = () => {
+      const emoji = /[\p{Extended_Pictographic}\p{Emoji_Presentation}]|\uFE0F|\u200D/gu;
+      let text = input.value.replace(emoji, '');
+      text = keepSpacing.checked ? text.replace(/[ \t]{2,}/g, ' ').replace(/ +$/gm, '') : text;
+      out.set(text);
+    };
+    input.addEventListener('input', run);
+    keepSpacing.addEventListener('change', run);
+    mount.append(ui.field('Text with emoji', input), h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, keepSpacing, h('span', { text: 'Tidy leftover spaces' }))), ui.actions(ui.button('Remove emoji', run)), out.node);
+    run();
+  });
+
+  /* ============================ READING TIME ============================ */
+  registerEngine('readingTime', (mount) => {
+    const input = ui.textarea({ placeholder: 'Paste an article or paragraph…', rows: 8 });
+    const box = h('div', { class: 'tn-result-box' });
+    const run = () => {
+      const text = input.value.trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      const chars = input.value.length;
+      const slow = Math.max(1, Math.round(words / 150));
+      const avg = Math.max(1, Math.round(words / 220));
+      const fast = Math.max(1, Math.round(words / 300));
+      box.innerHTML = '';
+      if (!words) { box.append(h('p', { class: 'tn-empty', text: 'Paste text to estimate reading time.' })); return; }
+      box.append(h('strong', { class: 'tn-result-main', text: `${avg} min read` }));
+      box.append(h('span', { class: 'tn-result-sub', text: `${words.toLocaleString()} words · ${chars.toLocaleString()} characters` }));
+      const table = h('table', { class: 'tn-table' });
+      const body = h('tbody');
+      [['Fast reader (300 wpm)', `${fast} min`], ['Average (220 wpm)', `${avg} min`], ['Careful (150 wpm)', `${slow} min`], ['Speaking aloud (~130 wpm)', `${Math.max(1, Math.round(words / 130))} min`]]
+        .forEach(([label, val]) => body.append(h('tr', null, h('th', { text: label }), h('td', { text: val }))));
+      table.append(body);
+      box.append(table);
+    };
+    input.addEventListener('input', run);
+    mount.append(ui.field('Your text', input), box);
+    run();
+  });
+
+  /* ============================ NUMBERS TO WORDS ============================ */
+  const ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+  const TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+  const SCALES = ['', 'thousand', 'million', 'billion', 'trillion'];
+  function chunkToWords(n) {
+    if (n === 0) return '';
+    let out = '';
+    if (n >= 100) { out += ONES[Math.floor(n / 100)] + ' hundred'; n %= 100; if (n) out += ' '; }
+    if (n >= 20) { out += TENS[Math.floor(n / 10)]; n %= 10; if (n) out += '-' + ONES[n]; }
+    else if (n > 0) out += ONES[n];
+    return out;
+  }
+  function numberToWords(num) {
+    if (!Number.isFinite(num)) return '';
+    const neg = num < 0;
+    num = Math.abs(num);
+    const whole = Math.floor(num);
+    const frac = Math.round((num - whole) * 100);
+    if (whole === 0) {
+      return (neg ? 'minus ' : '') + 'zero' + (frac ? ' and ' + frac + '/100' : '');
+    }
+    let n = whole, scaleIndex = 0, parts = [];
+    while (n > 0) {
+      const chunk = n % 1000;
+      if (chunk) parts.unshift(chunkToWords(chunk) + (SCALES[scaleIndex] ? ' ' + SCALES[scaleIndex] : ''));
+      n = Math.floor(n / 1000); scaleIndex++;
+    }
+    let result = parts.join(' ');
+    if (frac) result += ' and ' + frac + '/100';
+    return (neg ? 'minus ' : '') + result;
+  }
+  registerEngine('numberToWords', (mount) => {
+    const input = ui.input({ type: 'number', value: 1234, step: 'any' });
+    const out = ui.resultText('In words', 'number-in-words.txt', { rows: 3 });
+    const run = () => {
+      const v = parseFloat(input.value);
+      out.set(Number.isFinite(v) ? numberToWords(v) : '');
+    };
+    input.addEventListener('input', run);
+    mount.append(ui.field('Enter a number', input), ui.actions(ui.button('Convert to words', run)), out.node);
+    run();
+  });
 })();

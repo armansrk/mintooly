@@ -375,4 +375,73 @@
     [list, count, noDup].forEach((el) => { el.addEventListener('input', pick); el.addEventListener('change', pick); });
     mount.append(ui.field('Items (one per line)', list), ui.row(ui.field('How many to pick', count), h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, noDup, h('span', { text: 'No duplicates' })))), ui.actions(ui.button('Pick random', pick)), out);
   });
+
+  /* ============================ RANDOM TEAM GENERATOR ============================ */
+  registerEngine('teamGen', (mount) => {
+    const names = ui.textarea({ rows: 6, placeholder: 'Alice\nBob\nCharlie\nDiana\nEve\nFrank' });
+    const teamCount = ui.input({ type: 'number', value: 2, min: 2, max: 50 });
+    const out = ui.resultText('Teams', 'teams.txt', { rows: 12 });
+    const shuffle = (arr) => {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1);
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const make = () => {
+      const list = names.value.split('\n').map((s) => s.trim()).filter(Boolean);
+      if (list.length < 2) { out.set('Add at least two names — one per line.'); return; }
+      const n = Math.min(list.length, Math.max(2, parseInt(teamCount.value, 10) || 2));
+      const mixed = shuffle(list);
+      const teams = Array.from({ length: n }, () => []);
+      mixed.forEach((name, i) => teams[i % n].push(name));
+      out.set(teams.map((t, i) => `Team ${i + 1} (${t.length})\n${t.map((x) => '• ' + x).join('\n')}`).join('\n\n'));
+    };
+    [names, teamCount].forEach((el) => el.addEventListener('input', make));
+    mount.append(ui.field('Names (one per line)', names), ui.field('Number of teams', teamCount), ui.actions(ui.button('Shuffle into teams', make)), out.node);
+    make();
+  });
+
+  /* ============================ PASSWORD STRENGTH ============================ */
+  registerEngine('pwStrength', (mount) => {
+    const input = ui.input({ type: 'password', value: '' });
+    input.setAttribute('autocomplete', 'off');
+    const box = h('div', { class: 'tn-result-box' });
+    const bar = h('div', { class: 'tn-strength' }, h('i'));
+    const run = () => {
+      const pwd = input.value;
+      box.innerHTML = '';
+      if (!pwd) { box.append(h('p', { class: 'tn-empty', text: 'Type a password to check its strength.' })); bar.style.setProperty('--pct', '0%'); return; }
+      let pool = 0;
+      if (/[a-z]/.test(pwd)) pool += 26;
+      if (/[A-Z]/.test(pwd)) pool += 26;
+      if (/[0-9]/.test(pwd)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(pwd)) pool += 33;
+      if (/^\d+$/.test(pwd)) pool = 10;
+      const entropy = Math.round(pwd.length * Math.log2(pool || 1));
+      const guesses = Math.pow(2, entropy) / 2;
+      const perSecond = 1e10;
+      const seconds = guesses / perSecond;
+      let label = 'Very weak', level = 0;
+      if (entropy >= 120) { label = 'Very strong'; level = 4; }
+      else if (entropy >= 90) { label = 'Strong'; level = 3; }
+      else if (entropy >= 60) { label = 'Good'; level = 2; }
+      else if (entropy >= 36) { label = 'Fair'; level = 1; }
+      bar.style.setProperty('--pct', (level + 1) * 20 + '%');
+      bar.className = 'tn-strength level-' + level;
+      const human = seconds < 1 ? 'instantly' : seconds < 60 ? `${Math.round(seconds)} seconds` : seconds < 3600 ? `${Math.round(seconds / 60)} minutes` : seconds < 86400 ? `${Math.round(seconds / 3600)} hours` : seconds < 31536000 ? `${Math.round(seconds / 86400)} days` : `${(seconds / 31536000).toExponential(1)} years`;
+      box.append(h('strong', { class: 'tn-result-main', text: label }));
+      box.append(h('span', { class: 'tn-result-sub', text: `${entropy} bits of entropy · offline crack time: ${human}` }));
+      const table = h('table', { class: 'tn-table' });
+      const body = h('tbody');
+      [['Length', `${pwd.length} characters`], ['Lowercase', /[a-z]/.test(pwd) ? 'Yes' : 'No'], ['Uppercase', /[A-Z]/.test(pwd) ? 'Yes' : 'No'], ['Numbers', /[0-9]/.test(pwd) ? 'Yes' : 'No'], ['Symbols', /[^a-zA-Z0-9]/.test(pwd) ? 'Yes' : 'No']]
+        .forEach(([k, v]) => body.append(h('tr', null, h('th', { text: k }), h('td', { text: v }))));
+      table.append(body);
+      box.append(table);
+    };
+    input.addEventListener('input', run);
+    mount.append(ui.field('Password to check', input, 'Checked locally — the password never leaves this page.'), bar, box);
+    run();
+  });
 })();

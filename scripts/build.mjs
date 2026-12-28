@@ -94,7 +94,7 @@ function footer(depth = 2) {
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a><a href="${p}index.html#tools">All tools</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> Toolmint</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
@@ -304,6 +304,48 @@ ${footer(2)}
 `;
 };
 
+/* ============================ ALL TOOLS A–Z INDEX ============================ */
+const toolsIndex = () => {
+  const url = `${SITE}/tools/`;
+  const sorted = [...tools].sort((a, b) => a.title.localeCompare(b.title));
+  const groups = {};
+  for (const t of sorted) {
+    const letter = t.title[0].toUpperCase();
+    (groups[letter] = groups[letter] || []).push(t);
+  }
+  const letters = Object.keys(groups).sort();
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'All Tools A–Z', url,
+      mainEntity: { '@type': 'ItemList', numberOfItems: sorted.length, itemListElement: sorted.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${SITE}/tools/${t.slug}/` })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'All tools', item: url }] }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | Toolmint`, description: `Browse every Toolmint tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 2, extraJsonLd: ld })}
+</head>
+<body data-page="sub">
+${header(2)}
+<main class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>All tools</span></nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">${tools.length} tools</span>
+    <h1>All tools A–Z</h1>
+    <p class="tn-lead">Every Toolmint tool in alphabetical order. All free, none upload your files, and all work offline once loaded.</p>
+  </header>
+  <div class="tn-az-index">${letters.map((l) => `<a href="#az-${l}">${l}</a>`).join('')}</div>
+  ${letters.map((l) => `<section class="tn-panel" id="az-${l}"><h2>${l}</h2><ul class="tn-az-list">${groups[l].map((t) => `<li><a href="../../tools/${t.slug}/index.html">${esc(t.title)}</a><small>${esc(t.desc)}</small></li>`).join('')}</ul></section>`).join('\n  ')}
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
 /* ============================ GUIDES ============================ */
 const guideUrl = (g) => `${SITE}/guides/${g.slug}/`;
 
@@ -437,9 +479,10 @@ for (const g of GUIDES) {
 }
 fs.mkdirSync(path.join(ROOT, 'guides'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), guidesIndex(), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), toolsIndex(), 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
-const staticPages = ['', 'about/', 'privacy/', 'terms/', 'guides/'];
+const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'guides/'];
 const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
