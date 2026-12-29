@@ -621,4 +621,57 @@
     mount.append(drop, controls, ui.actions(needsButton ? ui.button(op === 'info' ? 'Read PDF info' : 'Process file', process) : null), status, result);
     if (!state.files.length) status.textContent = hint;
   });
+
+  /* ============================== IMAGE PALETTE ============================== */
+  registerEngine('imagePalette', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Drop an image to extract its colour palette.' });
+    const swatches = h('div', { class: 'tn-palette' });
+    const cssOut = ui.resultText('CSS variables', 'palette.css', { rows: 8 });
+    const hexOf = ({ r, g, b }) => '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
+    const lum = ({ r, g, b }) => {
+      const c = [r, g, b].map((v) => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const contrast = (a, b) => { const x = lum(a), y = lum(b); return ((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05)).toFixed(2); };
+
+    const drop = ui.fileDrop('image/*', false, async (files) => {
+      const file = files[0];
+      if (!file) return;
+      status.textContent = 'Analysing colours…';
+      try {
+        const img = await loadImage(file);
+        const c = makeCanvas(96, 96);
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0, 96, 96);
+        const data = ctx.getImageData(0, 0, 96, 96).data;
+        const buckets = new Map();
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2], a = data[i + 3];
+          if (a < 128) continue;
+          const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+          const cur = buckets.get(key) || { n: 0, r: 0, g: 0, b: 0 };
+          cur.n++; cur.r += r; cur.g += g; cur.b += b;
+          buckets.set(key, cur);
+        }
+        const top = [...buckets.values()].sort((a, b) => b.n - a.n).slice(0, 6)
+          .map((v) => ({ r: Math.round(v.r / v.n), g: Math.round(v.g / v.n), b: Math.round(v.b / v.n), n: v.n }));
+        swatches.innerHTML = '';
+        if (!top.length) { status.textContent = 'No opaque pixels found in that image.'; return; }
+        top.forEach((col, i) => {
+          const hex = hexOf(col);
+          const tile = h('button', { type: 'button', class: 'tn-swatch', title: 'Copy ' + hex, onClick: () => Nivra.copy(hex) },
+            h('span', { class: 'tn-swatch-chip', style: `background:${hex}` }),
+            h('strong', { text: hex.toUpperCase() }),
+            h('small', { text: `vs white ${contrast(col, { r: 255, g: 255, b: 255 })}:1 · vs black ${contrast(col, { r: 0, g: 0, b: 0 })}:1` })
+          );
+          swatches.append(tile);
+        });
+        cssOut.set(':root {\n' + top.map((col, i) => `  --color-${i + 1}: ${hexOf(col)};`).join('\n') + '\n}\n');
+        status.textContent = `Extracted ${top.length} dominant colours from ${file.name}. Click a swatch to copy.`;
+      } catch (err) {
+        status.textContent = 'Could not read that image: ' + err.message;
+      }
+    });
+    mount.append(drop, status, swatches, cssOut.node);
+  });
 })();

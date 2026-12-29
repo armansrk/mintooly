@@ -444,4 +444,156 @@
     mount.append(ui.field('Password to check', input, 'Checked locally — the password never leaves this page.'), bar, box);
     run();
   });
+
+  /* ============================ DESIGN SYSTEM GENERATOR ============================ */
+  registerEngine('designTokens', (mount) => {
+    const hexToHsl = (hex) => {
+      const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-fd]{2})$/i.exec(hex) || /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+      let r = parseInt(m[1], 16) / 255, g = parseInt(m[2], 16) / 255, b = parseInt(m[3], 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let hh = 0, s = 0; const l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) hh = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) hh = ((b - r) / d + 2) / 6;
+        else hh = ((r - g) / d + 4) / 6;
+      }
+      return { h: Math.round(hh * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+    };
+    const hslToHex = ({ h, s, l }) => {
+      const a = (s / 100) * Math.min(l / 100, 1 - l / 100);
+      const f = (n) => { const k = (n + h / 30) % 12; const c = l / 100 - a * Math.max(-1, Math.min(k - 3, Math.min(9 - k, 1))); return Math.round(255 * c).toString(16).padStart(2, '0'); };
+      return `#${f(0)}${f(8)}${f(4)}`;
+    };
+    const base = ui.input({ type: 'color', value: '#0e9f6e' });
+    const radius = ui.input({ type: 'number', value: 12, min: 0, max: 32, step: 2 });
+    const ratio = ui.select([['1.2', '1.200 — compact'], ['1.25', '1.250 — default'], ['1.333', '1.333 — editorial']], { value: '1.25' });
+    const out = h('div', { class: 'tn-tokens' });
+    const cssOut = ui.resultText('CSS custom properties', 'design-tokens.css', { rows: 16 });
+
+    const build = () => {
+      const hsl = hexToHsl(base.value);
+      const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+      const shades = steps.map((step) => {
+        const l = Math.min(96, Math.max(8, 96 - (step / 900) * 84));
+        return { step, hex: hslToHex({ h: hsl.h, s: hsl.s, l }) };
+      });
+      const r = parseFloat(ratio.value) || 1.25;
+      const scale = [1, 1.2, 1.44, 1.728, 2.074, 2.488].map((v, i) => ({ name: ['sm', 'base', 'lg', 'xl', '2xl', '3xl'][i], px: Math.round(16 * Math.pow(r, i)) }));
+      out.innerHTML = '';
+      const swatchRow = h('div', { class: 'tn-tokens-row' });
+      shades.forEach(({ step, hex }) => {
+        swatchRow.append(h('button', { type: 'button', class: 'tn-swatch', title: 'Copy ' + hex, onClick: () => Nivra.copy(hex) },
+          h('span', { class: 'tn-swatch-chip', style: `background:${hex}` }), h('strong', { text: String(step) }), h('small', { text: hex })));
+      });
+      out.append(swatchRow);
+      const css = `:root {\n` +
+        shades.map(({ step, hex }) => `  --brand-${step}: ${hex};`).join('\n') +
+        `\n\n  /* type scale — ratio ${r} */\n` + scale.map((s) => `  --text-${s.name}: ${s.px}px;`).join('\n') +
+        `\n\n  /* spacing — 4px base */\n` + [1, 2, 3, 4, 6, 8, 12].map((n, i) => `  --space-${i + 1}: ${n * 4}px;`).join('\n') +
+        `\n\n  /* shape */\n  --radius: ${Math.max(0, parseInt(radius.value, 10) || 0)}px;\n  --radius-sm: ${Math.max(0, Math.round((parseInt(radius.value, 10) || 0) * 0.66))}px;\n}\n`;
+      cssOut.set(css);
+    };
+    [base, radius, ratio].forEach((el) => { el.addEventListener('input', build); el.addEventListener('change', build); });
+    mount.append(ui.row(ui.field('Base colour', base, 'Everything is derived from this hue.'), ui.field('Base radius (px)', radius)), ui.field('Type scale ratio', ratio), out, cssOut.node);
+    build();
+  });
+
+  /* ============================ WEB DESIGN CHECKLIST ============================ */
+  registerEngine('designAudit', (mount) => {
+    const RULES = [
+      ['Accessibility', [
+        'Icon-only buttons have an aria-label',
+        'Every form control has a visible label or aria-label',
+        'Meaningful images have alt text; decorative ones use alt=""',
+        'Headings run in order: h1 → h2 → h3, one h1 per page',
+        'A “Skip to content” link exists for keyboard users',
+        'Toasts and async updates use aria-live="polite"',
+      ]],
+      ['Keyboard & focus', [
+        'Every interactive element is reachable with Tab',
+        'Focus rings are visible (:focus-visible), never removed',
+        'Sticky headers do not cover the focused element',
+        'Buttons are <button>; navigation is <a href>',
+      ]],
+      ['Forms', [
+        'Inputs use the right type (email, number, url, search…)',
+        'Placeholders end with “…” and show a real example',
+        'Paste is never blocked on any field',
+        'Errors appear next to the field and say how to fix them',
+        'Non-auth fields have autocomplete="off"',
+      ]],
+      ['Colour & contrast', [
+        'Body text contrast is at least 4.5:1 (3:1 for large text)',
+        'Secondary or faint text still meets 4.5:1',
+        'Colour is never the only signal for state',
+        'Dark mode: <meta name="theme-color"> matches the background',
+      ]],
+      ['Typography', [
+        'Ellipsis is “…” (not "...") and quotes are curly',
+        'Headings use text-wrap: balance to avoid widows',
+        'Number columns use tabular-nums',
+        'Line length stays under 80 characters where possible',
+      ]],
+      ['Layout & motion', [
+        'No horizontal scroll at 360px width',
+        'prefers-reduced-motion disables parallax, marquees and loops',
+        'Animations only touch transform and opacity',
+        'No transition: all anywhere in the CSS',
+        'Long text truncates or wraps without breaking the layout',
+      ]],
+      ['Images & performance', [
+        'Every <img> has explicit width and height (no layout shift)',
+        'Below-the-fold images use loading="lazy"',
+        'No animated GIF where a muted video or WebP would do',
+        'Large lists stay smooth (virtualised or content-visibility)',
+      ]],
+      ['Touch & interaction', [
+        'Tap targets are at least 44×44px on mobile',
+        'touch-action: manipulation is set to kill the tap delay',
+        'Hover-only features have a tap equivalent',
+        'Destructive actions ask for confirmation or offer undo',
+      ]],
+    ];
+
+    const state = {};
+    let total = 0;
+    const box = h('div', { class: 'tn-audit' });
+    const result = h('div', { class: 'tn-result-box' });
+    const bar = h('div', { class: 'tn-strength' }, h('i'));
+
+    const score = () => {
+      const passed = Object.values(state).filter(Boolean).length;
+      const pct = Math.round((passed / total) * 100);
+      bar.style.setProperty('--pct', pct + '%');
+      result.innerHTML = '';
+      result.append(h('strong', { class: 'tn-result-main', text: `${pct}%` }));
+      result.append(h('span', { class: 'tn-result-sub', text: `${passed} of ${total} checks passed` }));
+      let verdict = 'Needs work — fix the accessibility items first.';
+      if (pct >= 90) verdict = 'Excellent — ship it.';
+      else if (pct >= 70) verdict = 'Good — polish the remaining items.';
+      else if (pct >= 45) verdict = 'Fair — several guidelines are violated.';
+      result.append(h('p', { class: 'tn-result-note', text: verdict }));
+    };
+
+    RULES.forEach(([group, items], gi) => {
+      const list = h('div', { class: 'tn-audit-items' });
+      items.forEach((text, ii) => {
+        const id = `audit-${gi}-${ii}`;
+        const cb = h('input', { type: 'checkbox', id });
+        cb.addEventListener('change', () => { state[id] = cb.checked; score(); });
+        list.append(h('label', { class: 'tn-check tn-audit-item', for: id }, cb, h('span', { text })));
+        total++;
+      });
+      box.append(h('details', { open: gi === 0 }, h('summary', { text: group }), list));
+    });
+
+    mount.append(box, bar, result, ui.actions(ui.button('Reset checklist', () => {
+      mount.querySelectorAll('.tn-audit input[type=checkbox]').forEach((cb) => { cb.checked = false; });
+      Object.keys(state).forEach((k) => { state[k] = false; });
+      score();
+    }, 'secondary')));
+    score();
+  });
 })();

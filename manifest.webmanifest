@@ -1,7 +1,7 @@
 {
-  "name": "Mintooly — 150+ Free Online Tools",
+  "name": "Mintooly — 161 Free Online Tools",
   "short_name": "Mintooly",
-  "description": "150+ free online tools for PDF, images, text, developers, converters and calculators. Private, fast and works offline.",
+  "description": "161 free online tools for PDF, images, text, developers, converters and calculators. Private, fast and works offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

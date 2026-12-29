@@ -394,7 +394,16 @@
       'gpa calculator, grade point average, college gpa'),
     T('salary-to-hourly-calculator', 'Salary to Hourly Calculator', 'calc', 'calc', { kind: 'salary' },
       'Convert a yearly, monthly or weekly salary into an hourly rate and back.',
-      'salary to hourly, hourly wage calculator, yearly salary calculator')
+      'salary to hourly, hourly wage calculator, yearly salary calculator'),
+    T('design-system-generator', 'Design System Generator', 'web', 'designTokens', {},
+      'Turn one base colour into a full colour scale, type scale, spacing and radius — copy-paste CSS variables.',
+      'design system generator, css variables generator, color scale, type scale'),
+    T('web-design-checklist', 'Web Design Checklist', 'web', 'designAudit', {},
+      'Audit a page against 30+ web design and accessibility guidelines and get a live pass score.',
+      'web design checklist, accessibility checklist, ui audit'),
+    T('image-palette-generator', 'Image Palette Extractor', 'image', 'imagePalette', {},
+      'Pull the dominant colours out of any image and copy them as hex codes or CSS variables.',
+      'image palette, extract colors from image, color palette generator')
   ];
 
   global.MintoolyData = { categories: CATEGORIES, tools: TOOLS };
