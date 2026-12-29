@@ -1,5 +1,5 @@
 /* Mintooly service worker — offline-first for the whole toolbox */
-const VERSION = 'mintooly-v5';
+const VERSION = 'mintooly-v6';
 const CORE = [
   './',
   './index.html',

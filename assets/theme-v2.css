@@ -13,10 +13,10 @@
   --surface-solid: #ffffff;
   --text: #0C1410;
   --muted: #58655C;
-  --faint: #8A968D;
+  --faint: #5F6B64;
   --line: rgba(12, 20, 16, .14);
   --line-strong: rgba(12, 20, 16, .3);
-  --brand: #0E9F6E;
+  --brand: #098050;
   --brand-2: #0A7A55;
   --accent: #FF5A1F;
   --brand-soft: rgba(14, 159, 110, .14);
@@ -355,3 +355,34 @@ body::before, body::after { display: none !important; }
   color: var(--text);
 }
 .tn-section-head h2, .wb-sec-head h2, .tn-cat-head h2, .tn-panel h2 { color: var(--text); -webkit-text-fill-color: currentColor; }
+
+/* ==========================================================================
+   Web Interface Guidelines pass (Vercel) — focus, typography, motion, touch
+   ========================================================================== */
+[id] { scroll-margin-top: 88px; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, .tn-card:focus-visible, .wb-cat:focus-visible {
+  outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 8px;
+}
+.tn-input:focus-visible { outline: none; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.tn-card-body strong, .tn-card-body small { overflow-wrap: anywhere; }
+select.tn-input, select.tn-input option { background-color: var(--bg-2); color: var(--text); }
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+@media (pointer: fine) { html { overscroll-behavior-y: none; } }
+.wb-stat b, .wb-privacy-points b, .tn-table td, .tn-stat strong { font-variant-numeric: tabular-nums; }
+.tn-footer a { translate: none; }
+
+.wb-skip {
+  position: absolute; left: 14px; top: -70px; z-index: 120;
+  background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-weight: 650;
+  transition: top .18s var(--ease-out);
+}
+.wb-skip:focus-visible { top: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .wb-marquee-track { animation: none; transform: none !important; }
+  .tn-card, .wb-cat, .wb-cat::before, .tn-btn { transition: none !important; }
+}

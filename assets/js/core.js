@@ -65,7 +65,7 @@
   Nivra.toast = function (message) {
     let node = document.querySelector('.tn-toast');
     if (!node) {
-      node = h('div', { class: 'tn-toast', role: 'status' });
+      node = h('div', { class: 'tn-toast', role: 'status', 'aria-live': 'polite' });
       document.body.append(node);
     }
     node.textContent = message;
@@ -220,10 +220,10 @@
       );
     },
     textarea(attrs = {}) {
-      return h('textarea', Object.assign({ class: 'tn-input tn-textarea', rows: 8, spellcheck: 'false' }, attrs));
+      return h('textarea', Object.assign({ class: 'tn-input tn-textarea', rows: 8, spellcheck: 'false', autocomplete: 'off' }, attrs));
     },
     input(attrs = {}) {
-      return h('input', Object.assign({ class: 'tn-input', type: 'text', spellcheck: 'false' }, attrs));
+      return h('input', Object.assign({ class: 'tn-input', type: 'text', spellcheck: 'false', autocomplete: 'off' }, attrs));
     },
     select(options, attrs = {}) {
       const el = h('select', Object.assign({ class: 'tn-input tn-select' }, attrs));

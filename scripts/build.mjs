@@ -69,7 +69,8 @@ ${extraJsonLd.map(jsonLd).join('\n')}`;
 
 function header(depth = 2) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
-  return `<header class="tn-header">
+  return `<a class="wb-skip" href="#main">Skip to content</a>
+<header class="tn-header">
   <div class="tn-wrap tn-header-in">
     <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>Mintooly</a>
     <nav class="tn-nav" aria-label="Categories">
@@ -151,7 +152,7 @@ ${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | Mintoo
 </head>
 <body data-page="tool">
 ${header(2)}
-<main class="tn-wrap tn-tool-page">
+<main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><a href="../../categories/${catSlug}/index.html">${esc(cat.name)}</a><span>/</span><span>${esc(title)}</span>
   </nav>
@@ -265,7 +266,7 @@ ${head({ title, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
 </head>
 <body data-page="category">
 ${header(2)}
-<main class="tn-wrap tn-tool-page">
+<main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><span>${esc(cat.name)}</span>
   </nav>
@@ -343,7 +344,7 @@ ${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | Mintoo
 </head>
 <body data-page="sub">
 ${header(2)}
-<main class="tn-wrap tn-tool-page">
+<main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>All tools</span></nav>
   <header class="tn-tool-head">
     <span class="tn-pill">${tools.length} tools</span>
@@ -400,7 +401,7 @@ ${head({ title: `${g.title} | Mintooly`, description: g.description, canonical: 
 </head>
 <body data-page="sub">
 ${header(2)}
-<main class="tn-wrap tn-tool-page">
+<main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><a href="../index.html">Guides</a><span>/</span><span>${esc(g.title)}</span>
   </nav>
@@ -456,7 +457,7 @@ ${head({ title: 'Mintooly Guides — Practical How-To Articles for Everyday Tool
 </head>
 <body data-page="sub">
 ${header(2)}
-<main class="tn-wrap tn-tool-page">
+<main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>Guides</span></nav>
   <header class="tn-tool-head">
     <span class="tn-pill">Guides</span>

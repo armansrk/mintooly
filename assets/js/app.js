@@ -27,7 +27,12 @@
   if (storedTheme === 'light' || storedTheme === 'dark') root.dataset.theme = storedTheme;
   const themeBtn = document.querySelector('[data-theme-toggle]');
   const isDarkTheme = () => (root.dataset.theme || 'light') === 'dark';
+  const syncThemeMeta = () => {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDarkTheme() ? '#0A0E0C' : '#ECEFE8');
+  };
   const paintThemeBtn = () => {
+    syncThemeMeta();
     if (!themeBtn) return;
     const dark = isDarkTheme();
     themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
