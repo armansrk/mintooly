@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ToolkitGenie — configuration & monetization
+   ToolkitSmith — configuration & monetization
    --------------------------------------------------------------------------
    1) Google AdSense (display ads)
       - Apply at https://www.google.com/adsense → add your site.
@@ -18,9 +18,9 @@
       - Popunder / interstitial scripts go in `customScripts.head` (raw HTML).
    3) Set showAdPlaceholders to false once real ads are live.
    ========================================================================== */
-window.TOOLKITGENIE_CONFIG = {
-  siteName: 'ToolkitGenie',
-  siteUrl: '', // e.g. 'https://toolkitgenie.pages.dev' (used in docs only)
+window.TOOLKITSMITH_CONFIG = {
+  siteName: 'ToolkitSmith',
+  siteUrl: '', // e.g. 'https://toolkitsmith.pages.dev' (used in docs only)
 
   showAdPlaceholders: false,
 

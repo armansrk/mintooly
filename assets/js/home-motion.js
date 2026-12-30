@@ -1,4 +1,4 @@
-/* ToolkitGenie — home motion: GSAP + ScrollTrigger + Lenis (Workbench edition) */
+/* ToolkitSmith — home motion: GSAP + ScrollTrigger + Lenis (Workbench edition) */
 (function () {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const q = (s) => document.querySelector(s);

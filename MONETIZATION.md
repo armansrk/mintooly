@@ -1,4 +1,4 @@
-# ToolkitGenie — Monetization Guide (Google AdSense + CPI/CPA offers)
+# ToolkitSmith — Monetization Guide (Google AdSense + CPI/CPA offers)
 
 Everything ad-related lives in **`assets/js/config.js`**. You paste your IDs there; the
 app loads the right script and renders ads into the reserved slots on every page.
@@ -45,7 +45,7 @@ Set `showAdPlaceholders: false` once real ads are live.
 **Approval tips (important):**
 - The site already ships with 150 content-rich tool pages, privacy policy, terms, about
   page, sitemap and fast static hosting — the main things reviewers check.
-- Replace the example email (`hello@toolkitgenie.pages.dev`), domain (`toolkitgenie.pages.dev`)
+- Replace the example email (`hello@toolkitsmith.pages.dev`), domain (`toolkitsmith.pages.dev`)
   and "example" links with your real details before applying.
 - Only place ads on the reserved slots. Never put ads next to or disguised as tool buttons
   (AdSense policy violation).

@@ -1,6 +1,6 @@
-# ToolkitGenie — 150+ Free Online Tools (Private · Offline-Ready · PWA)
+# ToolkitSmith — 150+ Free Online Tools (Private · Offline-Ready · PWA)
 
-ToolkitGenie is a free, static progressive web app with **150 browser-based tools** across
+ToolkitSmith is a free, static progressive web app with **150 browser-based tools** across
 8 categories. Every tool runs **entirely on the user's device** — files are never uploaded —
 and the whole toolbox works **offline** after the first visit.
 
@@ -34,7 +34,7 @@ Calculators, Web/SEO and Generators.
 ## Project structure
 
 ```
-toolkitgenie/
+toolkitsmith/
 ├─ index.html                 # cinematic homepage + live catalog
 ├─ manifest.webmanifest, sw.js
 ├─ robots.txt, sitemap.xml, ads.txt
@@ -57,7 +57,7 @@ toolkitgenie/
 ## Run locally
 
 ```bash
-cd toolkitgenie
+cd toolkitsmith
 python -m http.server 4180
 # open http://127.0.0.1:4180/
 ```

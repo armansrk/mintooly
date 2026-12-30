@@ -406,5 +406,5 @@
       'image palette, extract colors from image, color palette generator')
   ];
 
-  global.ToolkitGenieData = { categories: CATEGORIES, tools: TOOLS };
+  global.ToolkitSmithData = { categories: CATEGORIES, tools: TOOLS };
 })(typeof window !== 'undefined' ? window : globalThis);

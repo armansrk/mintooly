@@ -171,7 +171,7 @@
         };
       },
       'watermark': () => {
-        const text = ui.input({ value: '© ToolkitGenie' });
+        const text = ui.input({ value: '© ToolkitSmith' });
         const position = ui.select([['br', 'Bottom right'], ['bl', 'Bottom left'], ['tr', 'Top right'], ['tl', 'Top left'], ['c', 'Center']]);
         const size = ui.input({ type: 'number', value: 42, min: 8, max: 400 });
         const opacity = ui.input({ type: 'range', min: 10, max: 100, value: 65 });

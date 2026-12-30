@@ -1,7 +1,7 @@
-/* ToolkitGenie app shell: catalog, search, tool mounting, theme, PWA, ads */
+/* ToolkitSmith app shell: catalog, search, tool mounting, theme, PWA, ads */
 (function () {
-  const { tools, categories } = window.ToolkitGenieData;
-  const config = window.TOOLKITGENIE_CONFIG || {};
+  const { tools, categories } = window.ToolkitSmithData;
+  const config = window.TOOLKITSMITH_CONFIG || {};
   const page = document.body.dataset.page || 'home';
   const base = page === 'tool' ? '../../' : '';
   Nivra.asset = (p) => base + p;

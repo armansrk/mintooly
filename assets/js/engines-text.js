@@ -269,7 +269,7 @@
     const list = h('div', { class: 'tn-fancy-list' });
     const styles = Object.keys(STYLES);
     const render = () => {
-      const text = input.value || 'ToolkitGenie';
+      const text = input.value || 'ToolkitSmith';
       list.innerHTML = '';
       styles.forEach((style) => {
         const value = applyStyle(text, style);

@@ -1,5 +1,5 @@
-/* ToolkitGenie service worker — offline-first for the whole toolbox */
-const VERSION = 'toolkitgenie-v7';
+/* ToolkitSmith service worker — offline-first for the whole toolbox */
+const VERSION = 'toolkitsmith-v7';
 const CORE = [
   './',
   './index.html',
