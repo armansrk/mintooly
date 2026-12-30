@@ -340,25 +340,25 @@ const toolsIndex = () => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | ToolkitSmith`, description: `Browse every ToolkitSmith tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | ToolkitSmith`, description: `Browse every ToolkitSmith tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 1, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
-${header(2)}
+${header(1)}
 <main id="main" class="tn-wrap tn-tool-page">
-  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>All tools</span></nav>
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>All tools</span></nav>
   <header class="tn-tool-head">
     <span class="tn-pill">${tools.length} tools</span>
     <h1>All tools A–Z</h1>
     <p class="tn-lead">Every ToolkitSmith tool in alphabetical order. All free, none upload your files, and all work offline once loaded.</p>
   </header>
   <div class="tn-az-index">${letters.map((l) => `<a href="#az-${l}">${l}</a>`).join('')}</div>
-  ${letters.map((l) => `<section class="tn-panel" id="az-${l}"><h2>${l}</h2><ul class="tn-az-list">${groups[l].map((t) => `<li><a href="../../tools/${t.slug}/index.html">${esc(t.title)}</a><small>${esc(t.desc)}</small></li>`).join('')}</ul></section>`).join('\n  ')}
+  ${letters.map((l) => `<section class="tn-panel" id="az-${l}"><h2>${l}</h2><ul class="tn-az-list">${groups[l].map((t) => `<li><a href="./${t.slug}/index.html">${esc(t.title)}</a><small>${esc(t.desc)}</small></li>`).join('')}</ul></section>`).join('\n  ')}
 </main>
-${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
 </body>
 </html>
 `;
@@ -403,7 +403,7 @@ ${head({ title: `${g.title} | ToolkitSmith`, description: g.description, canonic
 ${header(2)}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
-    <a href="../../index.html">Home</a><span>/</span><a href="../index.html">Guides</a><span>/</span><span>${esc(g.title)}</span>
+    <a href="../../index.html">Home</a><span>/</span><a href="../../guides/index.html">Guides</a><span>/</span><span>${esc(g.title)}</span>
   </nav>
   <header class="tn-tool-head">
     <span class="tn-pill">${esc(cat.name)} · ${g.mins} min read</span>
@@ -453,26 +453,26 @@ const guidesIndex = () => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: 'ToolkitSmith Guides — Practical How-To Articles for Everyday Tools', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: 'ToolkitSmith Guides — Practical How-To Articles for Everyday Tools', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 1, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
-${header(2)}
+${header(1)}
 <main id="main" class="tn-wrap tn-tool-page">
-  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span>/</span><span>Guides</span></nav>
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Guides</span></nav>
   <header class="tn-tool-head">
     <span class="tn-pill">Guides</span>
     <h1>ToolkitSmith Guides</h1>
     <p class="tn-lead">Practical, no-fluff walkthroughs for the tasks people actually search for — written to be useful even if you never open a tool.</p>
   </header>
   <div class="tn-grid">
-    ${GUIDES.map((g) => `<a class="tn-card" href="../${g.slug}/index.html"><span class="tn-card-icon">${icon(catById[g.cat].icon)}</span><span class="tn-card-body"><strong>${esc(g.title)}</strong><small>${esc(g.description)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
+    ${GUIDES.map((g) => `<a class="tn-card" href="${g.slug}/index.html"><span class="tn-card-icon">${icon(catById[g.cat].icon)}</span><span class="tn-card-body"><strong>${esc(g.title)}</strong><small>${esc(g.description)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
   </div>
 </main>
-${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
 </body>
 </html>
 `;

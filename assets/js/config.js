@@ -20,7 +20,7 @@
    ========================================================================== */
 window.TOOLKITSMITH_CONFIG = {
   siteName: 'ToolkitSmith',
-  siteUrl: '', // e.g. 'https://toolkitsmith.com' (used in docs only)
+  siteUrl: 'https://toolkitsmith.com', // used in docs only
 
   showAdPlaceholders: false,
 
