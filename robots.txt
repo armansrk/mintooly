@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://toolkitsmith.pages.dev/sitemap.xml
+Sitemap: https://toolkitsmith.com/sitemap.xml

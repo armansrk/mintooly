@@ -1,7 +1,7 @@
 /* ToolkitSmith static site generator
    Usage: node scripts/build.mjs
    Generates: tools/<slug>/index.html (150 tool pages), categories/<hub>/index.html (8 hubs), sitemap.xml
-   Set SITE_URL env var to override https://toolkitsmith.pages.dev
+   Set SITE_URL env var to override https://toolkitsmith.com
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const SITE = (process.env.SITE_URL || 'https://toolkitsmith.pages.dev').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || 'https://toolkitsmith.com').replace(/\/$/, '');
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 
 await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
@@ -96,7 +96,7 @@ function footer(depth = 2) {
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
@@ -501,7 +501,7 @@ fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), guidesIndex(), 'utf8')
 fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), toolsIndex(), 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
-const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'guides/'];
+const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
 const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
