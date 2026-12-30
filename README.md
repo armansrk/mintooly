@@ -72,9 +72,29 @@ python -m http.server 4180
 
 ## Deploy
 
-Static hosting works as-is: GitHub Pages (upload folder, enable Pages), Cloudflare Pages,
-Netlify, Vercel, or any shared host. Then update `SITE` in `scripts/build.mjs`,
-`robots.txt`, `sitemap.xml` and canonical URLs to your real domain, and re-run the build.
+The production domain is **https://toolkitsmith.com** (Cloudflare Pages project `toolkitsmith`,
+deployed from `main` by `.github/workflows/deploy.yml`). `scripts/build.mjs` defaults to that
+domain; override with the `SITE_URL` environment variable if you need a preview build.
+`robots.txt`, `sitemap.xml`, canonical/og URLs and the legal pages use the same domain.
+
+Static hosting also works as-is on GitHub Pages, Netlify, Vercel or any shared host — run
+`node scripts/build.mjs` after changing the domain.
+
+### Custom domain (Cloudflare Pages)
+
+1. In Cloudflare Pages → project `toolkitsmith` → Custom domains, add `toolkitsmith.com` and
+   `www.toolkitsmith.com`.
+2. Point the registrar nameservers (mihanwebhost) to the Cloudflare nameservers assigned to
+   the zone, then let Cloudflare create the DNS records for Pages.
+3. After TLS is active, add `www` → apex redirect (Cloudflare Redirect Rules or Pages rule).
+
+### Search Console & analytics
+
+- Google Search Console: verify the `https://toolkitsmith.com/` URL-prefix property with the
+  existing `google3e927c3ee128cf56.html` file, then submit `sitemap.xml`.
+- Analytics: add the provider snippet (or Cloudflare Web Analytics token) in
+  `assets/js/config.js` → `customScripts.head`, or paste it in `index.html` and generated
+  pages; disclose it in `/privacy/`.
 
 ## Monetization
 

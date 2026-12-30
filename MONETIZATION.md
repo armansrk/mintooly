@@ -43,10 +43,10 @@ Set `showAdPlaceholders: false` once real ads are live.
    `google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0`
 
 **Approval tips (important):**
-- The site already ships with 150 content-rich tool pages, privacy policy, terms, about
-  page, sitemap and fast static hosting — the main things reviewers check.
-- Replace the example email (`hello@toolkitsmith.pages.dev`), domain (`toolkitsmith.pages.dev`)
-  and "example" links with your real details before applying.
+- The site already ships with content-rich tool pages, privacy policy, terms, about and
+  contact pages, sitemap and fast static hosting on `https://toolkitsmith.com` — the main
+  things reviewers check.
+- Support contact is `support@toolkitsmith.com` (set in `/contact/`, `/about/` and legal pages).
 - Only place ads on the reserved slots. Never put ads next to or disguised as tool buttons
   (AdSense policy violation).
 
@@ -104,6 +104,14 @@ rewarded "continue" interstitials.
 - Don't click your own ads / offers, and never modify ad code to trigger clicks.
 
 ---
+
+## Search Console & analytics (before applying)
+
+- Verify `https://toolkitsmith.com/` in Google Search Console with the repo's
+  `google3e927c3ee128cf56.html` verification file and submit `sitemap.xml`.
+- Add a privacy-friendly analytics snippet (or Cloudflare Web Analytics) in
+  `assets/js/config.js` → `customScripts.head`; the privacy policy already describes
+  aggregate analytics and Google AdSense cookies.
 
 ## Rough revenue levers
 

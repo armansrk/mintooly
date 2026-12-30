@@ -1,5 +1,5 @@
 /* ToolkitSmith service worker — offline-first for the whole toolbox */
-const VERSION = 'toolkitsmith-v7';
+const VERSION = 'toolkitsmith-v8';
 const CORE = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const CORE = [
   './assets/vendor/lenis.min.js',
   './assets/vendor/qrcode.js',
   './about/index.html',
+  './contact/index.html',
   './privacy/index.html',
   './terms/index.html'
 ];
