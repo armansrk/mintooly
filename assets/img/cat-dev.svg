@@ -22,7 +22,7 @@
   <circle cx="1032" cy="210" r="192" fill="none" stroke="#0C1410" stroke-opacity=".1" stroke-width="1.5" stroke-dasharray="5 9"/>
   <circle cx="1032" cy="210" r="104" fill="#ffffff" stroke="#0C1410" stroke-opacity=".18"/>
   <g transform="translate(960 138) scale(6)" fill="none" stroke="url(#glyph-dev)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></g>
-  <text x="64" y="92" fill="#0C1410" fill-opacity=".55" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="4">MINTOOLY</text>
+  <text x="64" y="92" fill="#0C1410" fill-opacity=".55" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="4">TOOLKITGENIE</text>
   <text x="64" y="176" fill="#0C1410" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6">Developer Tools</text>
   <text x="64" y="228" fill="#58655C" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="23">Format, encode, hash and debug without leaving the page</text>
   <rect x="64" y="290" width="318" height="52" rx="26" fill="#0C1410"/>

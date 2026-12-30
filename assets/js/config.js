@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mintooly — configuration & monetization
+   ToolkitGenie — configuration & monetization
    --------------------------------------------------------------------------
    1) Google AdSense (display ads)
       - Apply at https://www.google.com/adsense → add your site.
@@ -18,9 +18,9 @@
       - Popunder / interstitial scripts go in `customScripts.head` (raw HTML).
    3) Set showAdPlaceholders to false once real ads are live.
    ========================================================================== */
-window.MINTOOLY_CONFIG = {
-  siteName: 'Mintooly',
-  siteUrl: '', // e.g. 'https://mintooly.pages.dev' (used in docs only)
+window.TOOLKITGENIE_CONFIG = {
+  siteName: 'ToolkitGenie',
+  siteUrl: '', // e.g. 'https://toolkitgenie.pages.dev' (used in docs only)
 
   showAdPlaceholders: false,
 

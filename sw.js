@@ -1,5 +1,5 @@
-/* Mintooly service worker — offline-first for the whole toolbox */
-const VERSION = 'mintooly-v7';
+/* ToolkitGenie service worker — offline-first for the whole toolbox */
+const VERSION = 'toolkitgenie-v7';
 const CORE = [
   './',
   './index.html',

@@ -1,7 +1,7 @@
-/* Mintooly app shell: catalog, search, tool mounting, theme, PWA, ads */
+/* ToolkitGenie app shell: catalog, search, tool mounting, theme, PWA, ads */
 (function () {
-  const { tools, categories } = window.MintoolyData;
-  const config = window.MINTOOLY_CONFIG || {};
+  const { tools, categories } = window.ToolkitGenieData;
+  const config = window.TOOLKITGENIE_CONFIG || {};
   const page = document.body.dataset.page || 'home';
   const base = page === 'tool' ? '../../' : '';
   Nivra.asset = (p) => base + p;

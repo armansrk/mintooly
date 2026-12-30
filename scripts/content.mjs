@@ -1,10 +1,10 @@
-/* Mintooly editorial copy generator: per-tool and per-category unique-ish content. */
+/* ToolkitGenie editorial copy generator: per-tool and per-category unique-ish content. */
 
 export const CAT_COPY = {
   pdf: {
     verb: 'edit',
     unit: 'PDF files',
-    intro: 'PDF is the format contracts, invoices and resumes arrive in — and the one format that is hardest to change without paid software. Mintooly’s PDF tools open the file in your browser tab instead of a server, so you can change it right where it already sits on your disk.',
+    intro: 'PDF is the format contracts, invoices and resumes arrive in — and the one format that is hardest to change without paid software. ToolkitGenie’s PDF tools open the file in your browser tab instead of a server, so you can change it right where it already sits on your disk.',
     steps: ['Choose your PDF file from your computer (or drag it into the box).', 'Pick the options you need — page ranges, order, rotation or quality.', 'Download the finished PDF. The original stays untouched on your device.'],
     tips: ['Keep a backup of the original file before making PDF edits. Page removal and reordering are not reversible.', 'Very large PDFs (50 MB+) may take a few seconds on older phones — keep the tab open until the progress bar ends.', 'If a PDF is password protected, unlock it first, then run the other PDF tools on the unlocked copy.'],
     cap: ['Pages are processed at their original resolution, so text stays sharp.', 'Up to hundreds of pages can be handled at once — the limit is your device’s memory, not a server quota.', 'Works offline once loaded: airplane mode will not stop you.']
@@ -78,7 +78,7 @@ export function toolCopy(tool, cat) {
   const isFile = ['pdf', 'image'].includes(cat.id);
 
   const kwNote = kwList.length > 1 ? ` It is also searched for as ${kwSentence}.` : '';
-  const intro = `${tool.title} is a free browser-based tool from Mintooly. ${tool.desc}${kwNote} It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. ${pick(c.cap, index)}`;
+  const intro = `${tool.title} is a free browser-based tool from ToolkitGenie. ${tool.desc}${kwNote} It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. ${pick(c.cap, index)}`;
 
   const bullets = [
     `Works on desktop, tablet and phone — no app, install or account required.`,
@@ -91,7 +91,7 @@ export function toolCopy(tool, cat) {
   const tips = [pick(c.tips, index), pick(c.tips, index + 1)];
 
   const faqs = [
-    [`Is ${tool.title} really free?`, `Yes. ${tool.title} is free with no sign-up, no watermark and no daily limit. Optional ads keep Mintooly running.`],
+    [`Is ${tool.title} really free?`, `Yes. ${tool.title} is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitGenie running.`],
     [`Does ${tool.title} upload my ${isFile ? 'file' : 'data'}?`, `No. ${tool.title} runs entirely in your browser, so your ${isFile ? 'files' : 'input'} never leaves your device.`],
     [`Can I use ${tool.title} offline?`, `Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.`],
     [`What is ${tool.title} used for?`, `${tool.desc} It is handy for ${c.verb} ${c.unit} quickly without installing software.`],
@@ -105,8 +105,8 @@ export function categoryFaqs(cat, count) {
   return [
     [`Are these ${cat.name.toLowerCase()} really free?`, `Yes — every tool in ${cat.name} is free, with no sign-up, no watermark and no limits.`],
     [`Do ${cat.name.toLowerCase()} upload my files?`, `No. Every tool runs inside your browser with JavaScript, so files and text never leave your device.`],
-    [`Do these tools work offline?`, `Yes. Install Mintooly as a PWA and the cached tools keep working without internet.`],
-    [`How many ${cat.name.toLowerCase()} are there?`, `There are ${count} tools in this category, and the whole Mintooly collection has 150+ tools across 8 categories.`],
+    [`Do these tools work offline?`, `Yes. Install ToolkitGenie as a PWA and the cached tools keep working without internet.`],
+    [`How many ${cat.name.toLowerCase()} are there?`, `There are ${count} tools in this category, and the whole ToolkitGenie collection has 150+ tools across 8 categories.`],
     [`Which ${cat.name.replace(/s$/, '')} should I start with?`, `Pick the most popular tool at the top of the list — or use search to jump straight to the task you need.`]
   ];
 }
