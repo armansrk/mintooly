@@ -967,7 +967,7 @@ export const GUIDES = [
       ['Can blurred text in a screenshot be reversed?', 'Not reliably at a radius of 8–10 px on normal text, but a light blur of 2–4 px can sometimes be reversed, and values that follow a known format — card numbers, dates, account numbers — can be brute-forced. Crop the line out when you can.'],
       ['Does Blur Image blur only the part I select?', 'No. Blur Image applies one radius across the entire frame, with no brush or rectangle. Crop to the region first, or crop the sensitive line out entirely if the rest of the image is still readable.'],
       ['Does blurring remove EXIF location data?', 'Yes. The output is saved through the browser canvas, which produces a fresh PNG with no camera, date or GPS metadata from the original file.'],
-      ['Is it safe to blur a credit card number instead of removing it?', 'Removing it is safer. A partially blurred number leaves the bank prefix and the last digits visible, and the Luhn checksum narrows the hidden digits to a few thousand possibilities. Crop the row out instead.'],
+      ['Is it safe to blur a credit card number instead of removing it?', 'Removing it is safer. A partially blurred number leaves the bank prefix and the last digits visible, and the Luhn checksum leaves about 100,000 candidates. Crop the row out instead.'],
       ['Are my images uploaded when I use these tools?', 'No. Cropping, blurring, watermarking and compressing all run locally in the browser tab, so the original never leaves your device.']
     ]
   },
@@ -1236,7 +1236,7 @@ export const GUIDES = [
   <li>Open <a href="/tools/color-converter/">Color Converter</a>.</li>
   <li>Type a hex code such as <code>#1F6FEB</code> in the text box, or paste an <code>rgb(31, 111, 235)</code> value — both are accepted, and a <code>#RGB</code> short form works too.</li>
   <li>Read the result cards: HEX, RGB, HSL and the three raw RGB values, each one click to copy.</li>
-  <li>Prefer to pick visually? Use the colour swatch beside the text box; every change updates the values immediately.</li>
+  <li>Prefer to pick visually? Open the <strong>Pick a color</strong> colour picker next to the text box; every change updates the values immediately.</li>
   </ol>
   <p>There is a live preview square, so you can see what you are converting rather than trusting the numbers.</p>
   <h2>Pick a colour from a screenshot or a logo</h2>
@@ -1248,8 +1248,8 @@ export const GUIDES = [
   </ol>
   <p>Three practical notes. Click a flat area rather than an edge — anti-aliased edges blend the shape with the background and give you a value that exists nowhere in the design. JPEG compression shifts colour by a point or two, so a PNG screenshot is always the better source. And a fully transparent pixel reads as <code>#000000</code>, so ignore the empty corners of a logo file.</p>
   <h2>Pull a palette out of a photo</h2>
-  <p>For a whole colour scheme, <a href="/tools/image-palette-generator/">Image Palette Extractor</a> samples the image and returns up to six dominant colours, each swatch showing its hex code and its contrast against white and against black. Fully transparent pixels are ignored, so cut-out logos work fine. The same colours are offered as a ready-to-paste CSS block:</p>
-  <p><code>:root {<br>&nbsp;&nbsp;--color-1: #1f6feb;<br>&nbsp;&nbsp;--color-2: #0a0e1c;<br>}</code></p>
+  <p>For a whole colour scheme, <a href="/tools/image-palette-generator/">Image Palette Extractor</a> samples the image and returns up to six dominant colours, each swatch showing its hex code and its contrast against white and against black. Fully transparent pixels are ignored, so cut-out logos work fine. The same colours are offered as a ready-to-paste CSS block with one variable per colour; the first two of its six lines look like this:</p>
+  <p><code>:root {<br>&nbsp;&nbsp;--color-1: #1f6feb;<br>&nbsp;&nbsp;--color-2: #0a0e1c;<br>&nbsp;&nbsp;/* …four more */<br>}</code></p>
   <p>That block is the start of a small design system: take the two strongest colours as your brand and text colours, then test them as text and background combinations.</p>
   <h2>Check contrast before you ship</h2>
   <p>A colour that looks fine to you can still fail WCAG 2 contrast rules, which exist so that body text stays readable for people with low vision and on bright screens. <a href="/tools/contrast-checker/">Contrast Checker</a> takes a text colour and a background colour and reports the ratio, calculated from relative luminance rather than from brightness as the eye perceives it.</p>
@@ -1315,10 +1315,10 @@ export const GUIDES = [
   <p>Do not guess the hex values. Drop the logo or a brand screenshot into <a href="/tools/image-palette-generator/">Image Palette Extractor</a>: it samples the picture and returns its six dominant colours as hex codes and CSS variables, so the icon’s tile matches the site rather than clashing with it. A reliable pairing is the darkest brand colour as the background and white, or the lightest brand colour, as the mark. Keep the same two colours across all six sizes.</p>
   <h2>Step by step: run the favicon generator</h2>
   <ol>
-  <li>Crop your logo to a square that contains only the symbol with <a href="/tools/crop-image/">Crop Image</a>.</li>
-  <li>Resize that square to 512 × 512 with <a href="/tools/resize-image/">Resize Image</a>.</li>
-  <li>If you want the colours checked or matched, run the logo through <a href="/tools/image-palette-generator/">Image Palette Extractor</a> and note the two hex codes for your CSS.</li>
-  <li>Open <a href="/tools/favicon-generator/">Favicon Generator</a> and drop the 512 px file in. It builds the six PNGs and downloads a ZIP named after your file, such as <code>logo-favicons.zip</code>.</li>
+  <li>Crop your logo to a square that contains only the symbol with Crop Image.</li>
+  <li>Resize that square to 512 × 512 with Resize Image.</li>
+  <li>If you want the colours checked or matched, run the logo through Image Palette Extractor and note the two hex codes for your CSS.</li>
+  <li>Open Favicon Generator and drop the 512 px file in. It builds the six PNGs and downloads a ZIP named after your file, such as <code>logo-favicons.zip</code>.</li>
   <li>Unzip and upload the files to your site root — or into an <code>/icons/</code> folder — keeping the names so the tags below match.</li>
   <li>Paste the tags below into the <code>&lt;head&gt;</code> of every page.</li>
   </ol>
@@ -1460,7 +1460,7 @@ export const GUIDES = [
   <h2>Pick the page size before you add photos</h2>
   <p>The <a href="/tools/images-to-pdf/">Images to PDF</a> tool offers three page-size modes and a margin in points (the default 20&nbsp;pt is roughly 7&nbsp;mm).</p>
   <ul>
-  <li><strong>Fit to image</strong> — each page takes the pixel dimensions of its photo as points. It is the default, and it is usually the wrong choice for printing: a 4032&nbsp;×&nbsp;3024&nbsp;px phone photo becomes a page 56&nbsp;×&nbsp;42&nbsp;inches, because 1&nbsp;px maps to 1&nbsp;pt (1/72&nbsp;inch).</li>
+  <li><strong>Fit to image</strong> — each page takes the pixel dimensions of its photo as points, plus the margin on each side (2 × margin). It is the default, and it is usually the wrong choice for printing: a 4032&nbsp;×&nbsp;3024&nbsp;px phone photo becomes a page 56&nbsp;×&nbsp;42&nbsp;inches, because 1&nbsp;px maps to 1&nbsp;pt (1/72&nbsp;inch).</li>
   <li><strong>A4</strong> (595&nbsp;×&nbsp;842&nbsp;pt) — the safe default for Europe, Asia and most government portals. Each image is scaled to fit inside the margins, centred, with its aspect ratio kept.</li>
   <li><strong>US Letter</strong> (612&nbsp;×&nbsp;792&nbsp;pt) — for US and Canadian employers, universities and agencies.</li>
   </ul>
@@ -1640,7 +1640,7 @@ export const GUIDES = [
   <li><strong>Compress or convert if needed.</strong> Drop the exported images into <a href="/tools/compress-image/">Compress Image</a>, pick JPG as the output format and set quality to 80–85%. The before/after sizes show what you saved.</li>
   </ol>
   <h2>Resolution and file size: what each scale produces</h2>
-  <p>A PDF page is measured in points, and one point is 1/72&nbsp;inch. The scale multiplies those points into pixels, so the three settings correspond to 72, 108 and 144 DPI.</p>
+  <p>A point is 1/72&nbsp;inch, so the three scales correspond to 72, 108 and 144 DPI.</p>
   <ul>
   <li><strong>Standard (1×)</strong> — 72 DPI. An A4 page becomes 595&nbsp;×&nbsp;842&nbsp;px, a Letter page 612&nbsp;×&nbsp;792&nbsp;px. Fine for previews and thumbnails.</li>
   <li><strong>High (1.5×)</strong> — 108 DPI. An A4 page becomes 893&nbsp;×&nbsp;1263&nbsp;px. The practical default: readable on a phone and sharp on a laptop screen.</li>
@@ -1654,10 +1654,10 @@ export const GUIDES = [
   <li>Run the PNGs through Compress Image with JPG output at quality 80. A typical page falls to roughly 300–350&nbsp;KB, so twelve pages total about <strong>4&nbsp;MB</strong> (12&nbsp;×&nbsp;330&nbsp;KB ≈ 3.9&nbsp;MB).</li>
   <li>Keep the 2× PNGs in a folder as the archive; publish the JPGs.</li>
   </ol>
-  <p>For more on picking quality values, see <a href="/guides/compress-images-without-losing-quality/">How to Compress Images Without Losing Quality</a>.</p>
+  <p>Choosing a quality value is covered in <a href="/guides/compress-images-without-losing-quality/">How to Compress Images Without Losing Quality</a>.</p>
   <h2>When a page comes out blank or enormous</h2>
   <ul>
-  <li><strong>Blank page.</strong> First check whether it is genuinely blank in the source. PDF Info gives the page count, and <a href="/tools/pdf-to-text/">PDF to Text</a> prints a <code>----- Page 5 of 12 -----</code> separator for every page — if the section under a separator has no text, that page is either a scan or an empty page. An empty page renders as a blank image. Remove unwanted pages with <a href="/tools/delete-pdf-pages/">Delete PDF Pages</a> before exporting, or keep only the pages you need by splitting the file first.</li>
+  <li><strong>Blank page.</strong> First check whether it is genuinely blank in the source. PDF Info gives the page count, and <a href="/tools/pdf-to-text/">PDF to Text</a> prints a <code>----- Page 5 of 12 -----</code> separator for every page — if the section under a separator has no text, that page is either a scan or an empty page. Remove unwanted pages with <a href="/tools/delete-pdf-pages/">Delete PDF Pages</a> before exporting.</li>
   <li><strong>Encrypted PDF.</strong> A password-protected file cannot be rendered until it is unlocked; remove the password in your PDF reader, save a copy and drop that in.</li>
   <li><strong>Enormous page.</strong> PDF Info reports the first page size. A 24&nbsp;×&nbsp;36&nbsp;inch poster is 1728&nbsp;×&nbsp;2592&nbsp;pt, so at 2× every page is 3456&nbsp;×&nbsp;5184&nbsp;px — an 18-megapixel image. Use Standard (1×) for posters and large-format pages, or split the poster into A4 tiles before rendering.</li>
   <li><strong>Huge ZIP overall.</strong> Lower the scale first, then compress the exports as JPG. Rendering 60 pages at 2× also eats memory on a phone; do it in smaller batches.</li>
