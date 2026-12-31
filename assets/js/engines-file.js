@@ -26,7 +26,7 @@
     const previewWrap = h('div', { class: 'tn-preview-wrap' });
     const result = h('div', { class: 'tn-result-area' });
     const info = h('span', { class: 'tn-badge', text: 'No image selected' });
-    const status = h('p', { class: 'tn-status' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite' });
 
     let builder;
     const showResult = (canvas, blob, filename, meta) => {
@@ -358,7 +358,7 @@
 
   registerEngine('pdf', (mount, p) => {
     const op = p.op;
-    const status = h('p', { class: 'tn-status' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite' });
     const result = h('div', { class: 'tn-result-area' });
     const state = { files: [] };
     let opts = {};
@@ -625,7 +625,7 @@
 
   /* ============================== IMAGE PALETTE ============================== */
   registerEngine('imagePalette', (mount) => {
-    const status = h('p', { class: 'tn-status', text: 'Drop an image to extract its colour palette.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Drop an image to extract its colour palette.' });
     const swatches = h('div', { class: 'tn-palette' });
     const cssOut = ui.resultText('CSS variables', 'palette.css', { rows: 8 });
     const hexOf = ({ r, g, b }) => '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -787,7 +787,7 @@
     const esc = Nivra.escapeHtml;
     const info = h('div', { class: 'tn-table-wrap' });
     const outArea = h('div', { class: 'tn-result-area' });
-    const status = h('p', { class: 'tn-status' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite' });
     const stripBtn = ui.button('Remove metadata and download', async () => { /* replaced on file load */ }, 'primary', { disabled: 'disabled' });
     let cleanFile = null;
 
@@ -867,9 +867,9 @@
     const target = ui.input({ type: 'number', value: 100, min: 5, max: 20000, step: 5 });
     const maxWidth = ui.input({ type: 'number', value: 0, min: 0, max: 20000, step: 100 });
     const formatSel = ui.select([['image/jpeg', 'JPEG'], ['image/webp', 'WebP']]);
-    const status = h('p', { class: 'tn-status', text: 'Choose an image to begin.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose an image to begin.' });
     const outArea = h('div', { class: 'tn-result-area' });
-    const preview = h('canvas', { class: 'tn-preview-canvas', style: 'max-width:100%;height:auto' });
+    const preview = h('canvas', { class: 'tn-preview-canvas', style: 'max-width:100%;height:auto', 'aria-label': 'Preview of the resized image' });
 
     const drawAt = (scale) => {
       const w = Math.max(1, Math.round(state.img.naturalWidth * scale));
@@ -924,7 +924,9 @@
       status.textContent = '';
       run();
     };
-    [target, maxWidth, formatSel].forEach((el) => { el.addEventListener('change', run); el.addEventListener('input', run); });
+    let runTimer = null;
+    const runLater = () => { clearTimeout(runTimer); runTimer = setTimeout(run, 350); };
+    [target, maxWidth, formatSel].forEach((el) => { el.addEventListener('change', run); el.addEventListener('input', runLater); });
 
     mount.append(
       ui.fileDrop('image/*', false, (files) => onFile(files[0])),
@@ -953,8 +955,8 @@
     const zoom = ui.input({ type: 'range', min: 100, max: 260, value: 100, step: 2 });
     const offX = ui.input({ type: 'range', min: -50, max: 50, value: 0, step: 1 });
     const offY = ui.input({ type: 'range', min: -50, max: 50, value: 0, step: 1 });
-    const preview = h('canvas', { style: 'max-width:260px;width:100%;height:auto;border:1px solid rgba(120,120,120,.35);background:#fff' });
-    const status = h('p', { class: 'tn-status', text: 'Choose a portrait photo to begin.' });
+    const preview = h('canvas', { style: 'max-width:260px;width:100%;height:auto;border:1px solid rgba(120,120,120,.35);background:#fff', 'aria-label': 'Passport photo preview' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a portrait photo to begin.' });
     const outArea = h('div', { class: 'tn-result-area' });
     const dims = h('p', { class: 'tn-hint' });
 
@@ -1025,7 +1027,7 @@
   });
 /* ============================ COMPRESS PDF ============================ */
   registerEngine('compressPdf', (mount) => {
-    const status = h('p', { class: 'tn-status', text: 'Choose a PDF to compress.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a PDF to compress.' });
     const result = h('div', { class: 'tn-result-area' });
     const dpiSel = ui.select([['1.2', '110 dpi — smallest'], ['1.6', '150 dpi — balanced'], ['2.2', '200 dpi — sharpest']], { value: '1.6' });
     const targetInput = ui.input({ type: 'number', min: 50, step: 10, placeholder: 'optional, e.g. 500 (KB)' });
@@ -1090,10 +1092,10 @@
 
   /* ============================ REDACT PDF ============================ */
   registerEngine('redactPdf', (mount) => {
-    const status = h('p', { class: 'tn-status', text: 'Choose a PDF, then drag black boxes over anything private.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a PDF, then drag black boxes over anything private.' });
     const result = h('div', { class: 'tn-result-area' });
-    const canvas = h('canvas', { style: 'max-width:100%;display:block' });
-    const overlay = h('canvas', { style: 'position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;touch-action:none' });
+    const canvas = h('canvas', { style: 'max-width:100%;display:block', 'aria-label': 'PDF page preview' });
+    const overlay = h('canvas', { style: 'position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;touch-action:none', 'aria-hidden': 'true' });
     const wrap = h('div', { style: 'position:relative;display:inline-block;max-width:100%;line-height:0' }, canvas, overlay);
     const nav = h('div', { class: 'tn-actions' });
     const prevBtn = ui.button('← Previous page', () => go(-1), 'secondary');
@@ -1212,8 +1214,8 @@
 
   /* ============================ SIGN PDF ============================ */
   registerEngine('signPdf', (mount) => {
-    const sig = h('canvas', { width: 600, height: 220, style: 'width:100%;max-width:440px;background:#fff;border:1px solid rgba(120,120,120,.35);border-radius:8px;touch-action:none;cursor:crosshair' });
-    const status = h('p', { class: 'tn-status', text: 'Draw your signature, then choose the PDF to sign.' });
+    const sig = h('canvas', { width: 600, height:220, role: 'img', 'aria-label': 'Signature pad — draw your signature or type your name below', style: 'width:100%;max-width:440px;background:#fff;border:1px solid rgba(120,120,120,.35);border-radius:8px;touch-action:none;cursor:crosshair' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Draw your signature, then choose the PDF to sign.' });
     const result = h('div', { class: 'tn-result-area' });
     const pageSel = ui.select([['last', 'Last page'], ['first', 'First page'], ['custom', 'Custom page number']]);
     const pageNumInput = ui.input({ type: 'number', min: 1, value: 1, step: 1 });
@@ -1283,8 +1285,24 @@
       }
     };
 
+    const typedName = ui.input({ placeholder: 'Type your name…' });
+    const useTyped = () => {
+      const name = (typedName.value || '').trim();
+      if (!name) return;
+      ctx.clearRect(0, 0, sig.width, sig.height);
+      ctx.fillStyle = '#111';
+      ctx.textBaseline = 'middle';
+      let size = 96;
+      const font = () => `italic ${size}px "Segoe Script", "Brush Script MT", "Comic Sans MS", cursive`;
+      ctx.font = font();
+      while (ctx.measureText(name).width > sig.width - 48 && size > 28) { size -= 6; ctx.font = font(); }
+      ctx.fillText(name, 24, sig.height / 2);
+      hasInk = true;
+    };
+
     mount.append(
-      ui.field('Your signature', sig, 'Draw with the mouse, a stylus or a finger. It stays on your device.'),
+      ui.field('Your signature', sig, 'Draw with the mouse, a stylus or a finger — or type your name below. It stays on your device.'),
+      ui.row(ui.field('Prefer typing?', typedName), ui.actions(ui.button('Use typed name', useTyped, 'secondary'))),
       ui.actions(ui.button('Clear signature', () => { ctx.clearRect(0, 0, sig.width, sig.height); hasInk = false; }, 'secondary')),
       ui.fileDrop('application/pdf', false, (files) => { file = files[0]; status.textContent = 'PDF loaded — press “Sign PDF”.'; }),
       ui.row(ui.field('Which page', pageSel), ui.field('Page number (custom)', pageNumInput), ui.field('Position', posSel), ui.field('Signature width (%)', widthPct)),
