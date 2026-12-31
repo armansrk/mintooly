@@ -1,10 +1,12 @@
-/* ToolkitSmith service worker — offline-first for the whole toolbox */
-const VERSION = 'toolkitsmith-v9';
+/* ToolkitSmith service worker — offline-ready app shell and tool pages */
+const VERSION = 'toolkitsmith-v10';
 const CORE = [
   './',
-  './index.html',
+  './offline.html',
   './manifest.webmanifest',
   './assets/icon.svg',
+  './assets/icons/icon-192.png',
+  './assets/icons/icon-512.png',
   './assets/og-image.png',
   './assets/img/privacy-art.svg',
   './assets/styles.css',
@@ -19,15 +21,16 @@ const CORE = [
   './assets/js/config.js',
   './assets/js/app.js',
   './assets/js/consent.js',
+  './assets/js/contact.js',
   './assets/js/home-motion.js',
   './assets/vendor/gsap.min.js',
   './assets/vendor/ScrollTrigger.min.js',
   './assets/vendor/lenis.min.js',
   './assets/vendor/qrcode.js',
-  './about/index.html',
-  './contact/index.html',
-  './privacy/index.html',
-  './terms/index.html'
+  './about/',
+  './contact/',
+  './privacy/',
+  './terms/'
 ];
 
 self.addEventListener('install', (event) => {
@@ -50,7 +53,22 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return; // let ads and third-party requests go to the network
+  if (url.origin !== self.location.origin) return; // ads and analytics go straight to the network
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(VERSION).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => (await caches.match(request)) || caches.match('./offline.html'))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(request).then((cached) => {
@@ -62,7 +80,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached || (request.mode === 'navigate' ? caches.match('./index.html') : Response.error()));
+        .catch(() => cached || Response.error());
 
       return cached || network;
     })

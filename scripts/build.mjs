@@ -40,24 +40,47 @@ const ICONS = {
 const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.gen}</svg>`;
 const BRAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg>';
 
+function fitTitle(value) {
+  const title = String(value || '').trim();
+  if (title.length <= 60) return title;
+  const withoutBrand = title.replace(/\s*\|\s*ToolkitSmith$/, '');
+  if (withoutBrand.length <= 60) return withoutBrand;
+  return withoutBrand.slice(0, 57).replace(/\s+\S*$/, '') + '…';
+}
+function fitDescription(value) {
+  let desc = String(value || '').trim().replace(/\s+/g, ' ');
+  if (desc.length < 120) desc = `${desc} Free browser-based tool that runs entirely on your device — no upload, no sign-up.`;
+  if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+  return desc;
+}
+function cleanLinks(html) {
+  return html.replace(/href="([^"]*?)index\.html(#[^"]*)?"/g, (m, prefix, hash) => {
+    if (!prefix || prefix === './') return `href="./${hash || ''}"`;
+    return `href="${prefix}${hash || ''}"`;
+  });
+}
+
 function head({ title, description, canonical, depth = 2, extraJsonLd = [], type = 'website' }) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
+  const pageTitle = fitTitle(title);
+  const pageDescription = fitDescription(description);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<title>${esc(pageTitle)}</title>
+<meta name="description" content="${esc(pageDescription)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
 <link rel="canonical" href="${canonical}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="ToolkitSmith">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
+<meta property="og:title" content="${esc(pageTitle)}">
+<meta property="og:description" content="${esc(pageDescription)}">
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${OG_IMAGE}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
-<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:title" content="${esc(pageTitle)}">
+<meta name="twitter:description" content="${esc(pageDescription)}">
 <meta name="twitter:image" content="${OG_IMAGE}">
 <meta name="theme-color" content="#ECEFE8">
 <link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
@@ -149,7 +172,7 @@ const toolPage = (tool) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${title} — Free Online ${cat.name.replace(/s$/, '')} | ToolkitSmith`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: `${title} — Free Online Tool | ToolkitSmith`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
 </head>
 <body data-page="tool">
 ${header(2)}
@@ -235,7 +258,7 @@ const categoryPage = (cat) => {
   const list = tools.filter((t) => t.cat === cat.id);
   const slug = CAT_SLUG[cat.id];
   const url = `${SITE}/categories/${slug}/`;
-  const title = `${cat.name} — ${list.length} Free Online ${cat.name} | ToolkitSmith`;
+  const title = `${cat.name} — ${list.length} Free Online Tools | ToolkitSmith`;
   const desc = `${cat.blurb} ${list.length} free, browser-based ${cat.name.toLowerCase()} that work offline and never upload your files.`;
   const faqs = categoryFaqs(cat, list.length);
   const ld = [
@@ -341,7 +364,7 @@ const toolsIndex = () => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `All ${tools.length} Free Online Tools — A to Z Index | ToolkitSmith`, description: `Browse every ToolkitSmith tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 1, extraJsonLd: ld })}
+${head({ title: `All ${tools.length} Free Online Tools A–Z | ToolkitSmith`, description: `Browse every ToolkitSmith tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 1, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
 ${header(1)}
@@ -454,7 +477,7 @@ const guidesIndex = () => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: 'ToolkitSmith Guides — Practical How-To Articles for Everyday Tools', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 1, extraJsonLd: ld })}
+${head({ title: 'ToolkitSmith Guides — Practical How-To Articles | ToolkitSmith', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 1, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
 ${header(1)}
@@ -484,22 +507,22 @@ let count = 0;
 for (const tool of tools) {
   const dir = path.join(ROOT, 'tools', tool.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), toolPage(tool), 'utf8');
+  fs.writeFileSync(path.join(dir, 'index.html'), cleanLinks(toolPage(tool)), 'utf8');
   count++;
 }
 for (const cat of categories) {
   const dir = path.join(ROOT, 'categories', CAT_SLUG[cat.id]);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), categoryPage(cat), 'utf8');
+  fs.writeFileSync(path.join(dir, 'index.html'), cleanLinks(categoryPage(cat)), 'utf8');
 }
 for (const g of GUIDES) {
   const dir = path.join(ROOT, 'guides', g.slug);
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), guidePage(g), 'utf8');
+  fs.writeFileSync(path.join(dir, 'index.html'), cleanLinks(guidePage(g)), 'utf8');
 }
 fs.mkdirSync(path.join(ROOT, 'guides'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), guidesIndex(), 'utf8');
-fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), toolsIndex(), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), cleanLinks(guidesIndex()), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), cleanLinks(toolsIndex()), 'utf8');
 
 const today = new Date().toISOString().slice(0, 10);
 const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];

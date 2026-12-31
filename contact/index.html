@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Contact | ToolkitSmith</title>
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
 <meta name="description" content="Contact ToolkitSmith for support, bug reports, tool requests or privacy questions.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://toolkitsmith.com/contact/">
@@ -28,12 +29,12 @@
 <a class="wb-skip" href="#main">Skip to content</a>
 <header class="tn-header">
   <div class="tn-wrap tn-header-in">
-    <a class="tn-brand" href="../index.html"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+    <a class="tn-brand" href="../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
     <nav class="tn-nav" aria-label="Categories">
-      <a href="../categories/pdf-tools/index.html">PDF</a><a href="../categories/image-tools/index.html">Image</a><a href="../categories/text-tools/index.html">Text</a><a href="../categories/developer-tools/index.html">Developer</a><a href="../categories/calculators/index.html">Calculators</a>
+      <a href="../categories/pdf-tools/">PDF</a><a href="../categories/image-tools/">Image</a><a href="../categories/text-tools/">Text</a><a href="../categories/developer-tools/">Developer</a><a href="../categories/calculators/">Calculators</a>
     </nav>
     <div class="tn-header-actions">
-      <a class="tn-icon-btn" href="../index.html#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <a class="tn-icon-btn" href="../#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
     </div>
   </div>
@@ -45,17 +46,35 @@
   <h2>Email</h2>
   <p>The fastest way to reach us is by email: <a href="mailto:support@toolkitsmith.com">support@toolkitsmith.com</a>.</p>
   <p>We usually reply within a few business days. When reporting a bug, please include the tool name, your browser and a short description of what you expected to happen.</p>
+  <h2>Send a message</h2>
+  <p>Fill this short form and your email app will open with everything pre-filled — or email us directly. No data is sent to a server from this page.</p>
+  <p><a class="tn-btn" href="mailto:support@toolkitsmith.com?subject=ToolkitSmith%20support" rel="nofollow">Email support@toolkitsmith.com</a> <button type="button" class="tn-btn" data-contact-preset="bug">Report a bug</button> <button type="button" class="tn-btn" data-contact-preset="tool">Request a tool</button></p>
+  <form id="contact-form" class="tn-contact-form tn-panel" action="mailto:support@toolkitsmith.com" method="post" enctype="text/plain">
+    <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+    <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Topic<select name="topic">
+      <option value="Bug report">Bug report</option>
+      <option value="Tool request">Tool request</option>
+      <option value="Advertising or partnership">Advertising or partnership</option>
+      <option value="Privacy question">Privacy question</option>
+      <option value="Other">Other</option>
+    </select></label>
+    <label>Tool name or page URL (optional)<input name="tool" type="text" placeholder="e.g. Merge PDF — /tools/merge-pdf/"></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button type="submit" class="tn-btn primary">Open email draft</button>
+    <p id="contact-status" class="tn-contact-status" role="status" aria-live="polite"></p>
+  </form>
   <h2>Common requests</h2>
   <ul>
     <li><strong>Report a problem with a tool:</strong> include the tool page URL and, if possible, the file type or input you used.</li>
     <li><strong>Request a new tool:</strong> describe the task you want to accomplish and how often you need it.</li>
     <li><strong>Advertising or partnership:</strong> write to the same address with "Advertising" in the subject line.</li>
-    <li><strong>Privacy questions:</strong> see the <a href="../privacy/index.html">Privacy Policy</a> first, then email us if you need more detail.</li>
+    <li><strong>Privacy questions:</strong> see the <a href="../privacy/">Privacy Policy</a> first, then email us if you need more detail.</li>
   </ul>
 </main>
 <footer class="tn-footer">
   <div class="tn-wrap">
-    <div class="tn-footer-bottom"><span>© ToolkitSmith</span><span><a href="../index.html">Home</a> · <a href="../about/index.html">About</a> · <a href="../contact/index.html">Contact</a> · <a href="../privacy/index.html">Privacy</a> · <a href="../terms/index.html">Terms</a></span></div>
+    <div class="tn-footer-bottom"><span>© ToolkitSmith</span><span><a href="../">Home</a> · <a href="../about/">About</a> · <a href="../contact/">Contact</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span></div>
   </div>
 </footer>
 <script src="../assets/js/tools-data.js"></script>
@@ -63,5 +82,6 @@
 <script src="../assets/js/config.js"></script>
 <script src="../assets/js/app.js"></script>
 <script src="../assets/js/consent.js" defer></script>
+<script src="../assets/js/contact.js" defer></script>
 </body>
 </html>
