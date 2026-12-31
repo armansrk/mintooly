@@ -163,7 +163,7 @@ function footer(depth = 2) {
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a><a href="${p}chrome-extension/index.html">Chrome extension</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
@@ -567,6 +567,104 @@ ${footer(1)}
 `;
 };
 
+/* ============================ CHROME EXTENSION PAGE ============================ */
+const EXT_REPO_URL = 'https://github.com/armansrk/toolkitsmith';
+const EXT_DOWNLOAD_URL = `${EXT_REPO_URL}/archive/refs/heads/main.zip`;
+const EXT_SOURCE_URL = `${EXT_REPO_URL}/tree/main/apps/chrome-extension`;
+const chromeExtensionPage = () => {
+  const url = `${SITE}/chrome-extension/`;
+  const title = 'ToolkitSmith Chrome Extension — Search and Open Tools from the Toolbar';
+  const desc = `Install the free ToolkitSmith Chrome extension from source in two minutes: search and open any of the ${TOOL_COUNT} browser tools from your toolbar. No host permissions, no remote code.`;
+  const steps = [
+    `Download the ToolkitSmith repository as a zip from GitHub (${EXT_DOWNLOAD_URL}).`,
+    'Unzip the download to any folder you can keep — Chrome loads the extension from that folder.',
+    'Open chrome://extensions in Chrome (or edge://extensions in Edge) and turn on Developer mode.',
+    'Click Load unpacked and select the apps/chrome-extension/extension/ folder inside the unzipped repository.',
+    'Pin ToolkitSmith from the extensions menu, then click its icon to open the tool search.'
+  ];
+  const howToUse = [
+    'Click the ToolkitSmith icon in the toolbar to open the popup.',
+    'Type part of a tool name, slug, description or category, or pick a category chip to narrow the list.',
+    'Click a result, or press Enter to open the first match, and the tool opens in a new tab on toolkitsmith.com.',
+    'Your last category filter is remembered on this device only.'
+  ];
+  const faqs = [
+    ['Is the ToolkitSmith Chrome extension on the Chrome Web Store?', 'Not yet. There is no store listing, so the extension installs from source in about two minutes using Chrome\'s Load unpacked button.'],
+    ['What permissions does the extension request?', 'Only storage, to remember your last category filter. It has no host permissions, loads no remote code, and sends nothing to a server.'],
+    ['Does it work in Edge or other Chromium browsers?', 'Yes. Open edge://extensions (or your browser\'s extensions page), enable Developer mode, click Load unpacked and pick the same apps/chrome-extension/extension/ folder.'],
+    ['How do I update it when new tools are added?', `Download the latest repository zip again, unzip it over the old folder, then click Reload on the extension card in chrome://extensions. The source and rebuild steps are in the ${EXT_SOURCE_URL} folder.`]
+  ];
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'HowTo',
+      name: 'How to install the ToolkitSmith Chrome extension from source',
+      description: desc,
+      totalTime: 'PT2M',
+      tool: [{ '@type': 'HowToTool', name: 'Google Chrome or Microsoft Edge' }],
+      supply: [{ '@type': 'HowToSupply', name: `ToolkitSmith repository zip (${EXT_DOWNLOAD_URL})` }],
+      step: steps.map((text, i) => ({ '@type': 'HowToStep', position: i + 1, text }))
+    },
+    faqLd(faqs),
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Chrome extension', item: url }
+      ]
+    }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
+</head>
+<body data-page="sub">
+${header(1)}
+<main id="main" class="tn-wrap tn-doc">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Chrome extension</span></nav>
+  <span class="tn-pill">Chrome extension</span>
+  <h1>ToolkitSmith Chrome extension</h1>
+  <p class="tn-lead">Search and open any of the ${TOOL_COUNT} ToolkitSmith tools straight from your browser toolbar — no uploads, no sign-up, no remote code.</p>
+  <p class="tn-notice warn">Not yet on the Chrome Web Store — install from source in 2 minutes.</p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Searches every ToolkitSmith tool by name, description, slug or category from a compact toolbar popup.</li>
+    <li>Opens the tool you pick in a new tab on toolkitsmith.com.</li>
+    <li>Contains the whole tool list inside the extension, so search works instantly and offline.</li>
+    <li>Works in Chrome and other Chromium browsers such as Edge, Brave and Opera.</li>
+  </ul>
+
+  <h2>Install from source</h2>
+  <ol>
+    ${steps.map((s) => `<li>${esc(s)}</li>`).join('\n    ')}
+  </ol>
+  <p>Prefer the command line? The same folder is at <a href="${EXT_SOURCE_URL}">apps/chrome-extension/extension/</a> in the repository, and the <a href="${EXT_DOWNLOAD_URL}">main branch zip</a> always has the latest tool list.</p>
+
+  <h2>How to use it</h2>
+  <ol>
+    ${howToUse.map((s) => `<li>${esc(s)}</li>`).join('\n    ')}
+  </ol>
+
+  <h2>Privacy and permissions</h2>
+  <p>The extension asks for one permission, <strong>storage</strong>, to remember your last category filter. It has no host permissions, loads no remote code, makes no network requests and runs no analytics. See the <a href="../privacy/index.html">privacy policy</a> for how the site itself handles data.</p>
+
+  <h2>Source code</h2>
+  <p>The extension is open source and lives in the <a href="${EXT_SOURCE_URL}">apps/chrome-extension</a> folder of the ToolkitSmith repository, alongside the build script that regenerates its tool list from the site catalog.</p>
+
+  <h2>Chrome extension — frequently asked questions</h2>
+  ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join('\n  ')}
+</main>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
 /* ============================ ABOUT PAGE ============================ */
 const aboutPage = () => {
   const url = `${SITE}/about/`;
@@ -736,6 +834,8 @@ fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), cleanLinks(guidesIndex
 fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), cleanLinks(toolsIndex()), 'utf8');
 fs.mkdirSync(path.join(ROOT, 'about'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'about', 'index.html'), cleanLinks(aboutPage()), 'utf8');
+fs.mkdirSync(path.join(ROOT, 'chrome-extension'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'chrome-extension', 'index.html'), cleanLinks(chromeExtensionPage()), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'llms.txt'), llmsTxt(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFull(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt(), 'utf8');
@@ -748,7 +848,7 @@ for (const rel of ['index.html', 'manifest.webmanifest', '404.html', 'about/inde
   const next = src.replace(/\{\{TOOL_COUNT\}\}/g, String(tools.length));
   if (next !== src) fs.writeFileSync(file, next, 'utf8');
 }
-const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
+const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/', 'chrome-extension/'];
 const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),

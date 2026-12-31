@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const extRoot = resolve(here, '..');
@@ -51,7 +52,11 @@ check(!manifest.host_permissions || manifest.host_permissions.length === 0, 'no 
 check(JSON.stringify(manifest.permissions || []) === JSON.stringify(['storage']), 'permissions is exactly ["storage"]');
 
 const data = JSON.parse(readFileSync(join(extension, 'tools.json'), 'utf8'));
-check(data.tools.length === 161 && data.count === 161, `tools.json carries ${data.tools.length} tools (count ${data.count})`);
+const catalogFile = join(resolve(extRoot, '..', '..'), 'assets', 'js', 'tools-data.js');
+const sandbox = { window: {} };
+vm.runInNewContext(readFileSync(catalogFile, 'utf8'), sandbox, { filename: catalogFile });
+const catalogCount = sandbox.window.ToolkitSmithData.tools.length;
+check(data.tools.length === data.count && data.count === catalogCount, `tools.json carries ${data.tools.length} tools (count ${data.count}, site catalog ${catalogCount})`);
 const badSlug = data.tools.filter((t) => !/^[a-z0-9-]+$/.test(t.slug)).map((t) => t.slug);
 check(badSlug.length === 0, `every slug is URL-safe (${badSlug.length} bad)`);
 
