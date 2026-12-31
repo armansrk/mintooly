@@ -1,20 +1,20 @@
 # ToolkitSmith — Full Index for AI Assistants
 
-> A free collection of 178 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
+> A free collection of 180 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
 
 Generated: 2026-12-31 (UTC). Canonical site: https://toolkitsmith.com/
 
 ## About ToolkitSmith
 
-ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 178 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 180 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
 
 ## FAQ
 
 **What is ToolkitSmith?**
-ToolkitSmith is a free collection of 178 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
+ToolkitSmith is a free collection of 180 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
 
 **What tools does ToolkitSmith have?**
-ToolkitSmith has 178 tools in 8 categories: PDF Tools (14 tools), Image Tools (18 tools), Text Tools (36 tools), Developer Tools (38 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
+ToolkitSmith has 180 tools in 8 categories: PDF Tools (14 tools), Image Tools (18 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
 
 **Is ToolkitSmith free?**
 Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.
@@ -122,7 +122,7 @@ Count, transform, clean and analyze text instantly.
 - [CSV to Markdown Table](https://toolkitsmith.com/tools/csv-to-markdown-table/) — Turn CSV, TSV or pipe-separated rows into a clean GitHub-flavoured Markdown table with automatic column alignment.
 - [Subtitle Converter (SRT ⇄ VTT)](https://toolkitsmith.com/tools/subtitle-converter/) — Convert SRT to WebVTT and back, shift every cue by a number of seconds and fix timing after a frame-rate change.
 
-### Developer Tools (38 tools)
+### Developer Tools (40 tools)
 
 Format, encode, hash and debug with zero setup.
 
@@ -130,6 +130,8 @@ Format, encode, hash and debug with zero setup.
 - [JSON Minifier](https://toolkitsmith.com/tools/json-minifier/) — Minify JSON by removing whitespace to reduce payload size.
 - [JSON to CSV](https://toolkitsmith.com/tools/json-to-csv/) — Convert a JSON array of objects into a CSV spreadsheet.
 - [CSV to JSON](https://toolkitsmith.com/tools/csv-to-json/) — Convert CSV data into a clean JSON array with automatic type detection.
+- [JSON to YAML](https://toolkitsmith.com/tools/json-to-yaml/) — Convert JSON into clean block-style YAML with readable nesting and safe quoting.
+- [YAML to JSON](https://toolkitsmith.com/tools/yaml-to-json/) — Convert YAML configuration into JSON with line-by-line error messages.
 - [XML Formatter](https://toolkitsmith.com/tools/xml-formatter/) — Pretty-print and validate XML with proper indentation.
 - [HTML Minifier](https://toolkitsmith.com/tools/html-minifier/) — Minify HTML by removing comments and unnecessary whitespace.
 - [CSS Minifier](https://toolkitsmith.com/tools/css-minifier/) — Compress CSS by stripping comments, whitespace and line breaks.

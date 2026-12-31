@@ -924,4 +924,422 @@
     );
     run();
   });
+
+  /* ---------------- YAML ---------------- */
+  const yamlQuote = (s) => JSON.stringify(s);
+  const yamlIsPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const yamlIsEmpty = (v) => (Array.isArray(v) ? v.length === 0 : yamlIsPlainObject(v) ? Object.keys(v).length === 0 : false);
+  const yamlIsSeqItem = (text) => text === '-' || /^-\s/.test(text);
+  const yamlIsBlockHeader = (text) => /^[|>][+-]?[0-9]?[+-]?$/.test(text);
+  const yamlInline = (v) => (Array.isArray(v) ? '[]' : yamlIsPlainObject(v) ? '{}' : yamlScalar(v));
+
+  function yamlString(s) {
+    if (s === '') return '""';
+    if (/^(?:true|false|null|yes|no|on|off|y|n|~)$/i.test(s)) return yamlQuote(s);
+    if (/^[-+]?(?:\.inf|\.nan|0x[0-9a-f]+|0o[0-7]+|\d+(?:\.\d+)?(?:e[-+]?\d+)?)$/i.test(s)) return yamlQuote(s);
+    if (/^\s|\s$/.test(s) || /[\n\r\t\u0000-\u001f\u007f]/.test(s)) return yamlQuote(s);
+    if (/^[-?:,\[\]{}#&*!|>'"%@`]/.test(s)) return yamlQuote(s);
+    if (/: |\s#|:$/.test(s)) return yamlQuote(s);
+    return s;
+  }
+
+  function yamlScalar(v) {
+    if (v === null || v === undefined) return 'null';
+    if (typeof v === 'boolean') return v ? 'true' : 'false';
+    if (typeof v === 'number') return Number.isFinite(v) ? String(v) : 'null';
+    return yamlString(String(v));
+  }
+
+  function yamlKey(k) {
+    const s = String(k);
+    return /^[A-Za-z_][A-Za-z0-9_.-]*$/.test(s) && !/^(?:true|false|null|yes|no|on|off|y|n)$/i.test(s) ? s : yamlQuote(s);
+  }
+
+  function yamlMapLines(obj, indent, lines) {
+    const pad = ' '.repeat(indent);
+    for (const key of Object.keys(obj)) {
+      const k = yamlKey(key);
+      const v = obj[key];
+      if (yamlIsEmpty(v)) lines.push(`${pad}${k}: ${yamlInline(v)}`);
+      else if (Array.isArray(v)) { lines.push(`${pad}${k}:`); yamlSeqLines(v, indent + 2, lines); }
+      else if (yamlIsPlainObject(v)) { lines.push(`${pad}${k}:`); yamlMapLines(v, indent + 2, lines); }
+      else lines.push(`${pad}${k}: ${yamlScalar(v)}`);
+    }
+  }
+
+  function yamlSeqLines(arr, indent, lines) {
+    const pad = ' '.repeat(indent);
+    for (const item of arr) {
+      if (yamlIsEmpty(item)) { lines.push(`${pad}- ${yamlInline(item)}`); continue; }
+      if (yamlIsPlainObject(item) || Array.isArray(item)) {
+        const sub = [];
+        if (Array.isArray(item)) yamlSeqLines(item, indent + 2, sub);
+        else yamlMapLines(item, indent + 2, sub);
+        sub[0] = `${pad}- ${sub[0].slice(indent + 2)}`;
+        lines.push(...sub);
+      } else {
+        lines.push(`${pad}- ${yamlScalar(item)}`);
+      }
+    }
+  }
+
+  function toYaml(value) {
+    if (yamlIsEmpty(value)) return yamlInline(value) + '\n';
+    const lines = [];
+    if (Array.isArray(value)) yamlSeqLines(value, 0, lines);
+    else if (yamlIsPlainObject(value)) yamlMapLines(value, 0, lines);
+    else lines.push(yamlScalar(value));
+    return lines.join('\n') + '\n';
+  }
+
+  function yamlErr(line, message) {
+    const err = new Error(`Line ${line}: ${message}`);
+    err.yamlLine = line;
+    return err;
+  }
+
+  function yamlIsQuoteStart(src, i) {
+    return i === 0 || /[\s\[{,:]/.test(src[i - 1]);
+  }
+
+  function yamlStripComment(line) {
+    let inS = false, inD = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (inD) { if (c === '\\') { i++; continue; } if (c === '"') inD = false; continue; }
+      if (inS) { if (c === "'") { if (line[i + 1] === "'") { i++; continue; } inS = false; } continue; }
+      if (c === '"' && yamlIsQuoteStart(line, i)) { inD = true; continue; }
+      if (c === "'" && yamlIsQuoteStart(line, i)) { inS = true; continue; }
+      if (c === '#' && (i === 0 || /\s/.test(line[i - 1]))) return line.slice(0, i);
+    }
+    return line;
+  }
+
+  function yamlReadQuoted(src, pos, line) {
+    const q = src[pos];
+    let i = pos + 1;
+    let out = '';
+    const simple = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', '0': '\0', '"': '"', '\\': '\\', '/': '/', ' ': ' ' };
+    while (i < src.length) {
+      const c = src[i++];
+      if (q === "'") {
+        if (c === "'") {
+          if (src[i] === "'") { out += "'"; i++; } else return { value: out, next: i };
+        } else out += c;
+      } else if (c === '"') {
+        return { value: out, next: i };
+      } else if (c === '\\') {
+        if (i >= src.length) throw yamlErr(line, 'Unterminated escape sequence in double-quoted string');
+        const e = src[i++];
+        if (e === 'u' || e === 'x') {
+          const size = e === 'u' ? 4 : 2;
+          const hex = src.slice(i, i + size);
+          if (!new RegExp('^[0-9a-fA-F]{' + size + '}$').test(hex)) throw yamlErr(line, `Invalid \\${e} escape sequence`);
+          out += String.fromCharCode(parseInt(hex, 16));
+          i += size;
+        } else if (Object.prototype.hasOwnProperty.call(simple, e)) out += simple[e];
+        else throw yamlErr(line, `Unknown escape sequence \\${e}`);
+      } else out += c;
+    }
+    throw yamlErr(line, q === "'" ? 'Unterminated single-quoted string' : 'Unterminated double-quoted string');
+  }
+
+  function yamlPlainScalar(raw) {
+    const s = String(raw).trim();
+    if (s === '' || /^(?:null|~|Null|NULL)$/.test(s)) return null;
+    if (/^(?:true|True|TRUE)$/.test(s)) return true;
+    if (/^(?:false|False|FALSE)$/.test(s)) return false;
+    if (/^[-+]?(?:0|[1-9][0-9]*)$/.test(s)) return Number(s);
+    if (/^0x[0-9a-fA-F]+$/.test(s)) return Number(s);
+    if (/^[-+]?0o[0-7]+$/.test(s)) return Number(s.replace(/0o/i, '0o'));
+    if (/^[-+]?(?:[0-9]+\.[0-9]*|\.[0-9]+|[0-9]+)(?:[eE][-+]?[0-9]+)?$/.test(s)) return Number(s);
+    if (/^[-+]?\.(?:inf|Inf|INF)$/.test(s)) return s[0] === '-' ? -Infinity : Infinity;
+    if (/^\.(?:nan|NaN|NAN)$/.test(s)) return NaN;
+    return s;
+  }
+
+  function yamlParseFlow(src, line) {
+    let i = 0;
+    const len = src.length;
+    const fail = (msg) => { throw yamlErr(line, msg); };
+    const ws = () => { while (i < len && /\s/.test(src[i])) i++; };
+    const readScalar = (isKey) => {
+      if (src[i] === '"' || src[i] === "'") {
+        const res = yamlReadQuoted(src, i, line);
+        i = res.next;
+        return res.value;
+      }
+      const start = i;
+      while (i < len) {
+        const c = src[i];
+        if (c === ',' || c === ']' || c === '}') break;
+        if (c === ':' && (isKey || i + 1 >= len || /[\s,\]}]/.test(src[i + 1]))) break;
+        i++;
+      }
+      return src.slice(start, i).trim();
+    };
+    const parseValue = () => {
+      ws();
+      if (i >= len) fail('Unexpected end of flow collection');
+      const ch = src[i];
+      if (ch === '[') return parseSeq();
+      if (ch === '{') return parseMap();
+      if (ch === '"' || ch === "'") return readScalar(false);
+      const raw = readScalar(false);
+      if (raw === '') fail('Missing value in flow collection');
+      return yamlPlainScalar(raw);
+    };
+    const parseSeq = () => {
+      i++;
+      const arr = [];
+      ws();
+      if (src[i] === ']') { i++; return arr; }
+      for (;;) {
+        ws();
+        if (i >= len) fail('Unclosed flow sequence — missing "]"');
+        arr.push(parseValue());
+        ws();
+        if (src[i] === ',') { i++; ws(); if (src[i] === ']') { i++; return arr; } continue; }
+        if (src[i] === ']') { i++; return arr; }
+        fail('Expected "," or "]" in flow sequence');
+      }
+    };
+    const parseMap = () => {
+      i++;
+      const obj = {};
+      ws();
+      if (src[i] === '}') { i++; return obj; }
+      for (;;) {
+        ws();
+        if (i >= len) fail('Unclosed flow mapping — missing "}"');
+        const key = readScalar(true);
+        if (key === '') fail('Missing key in flow mapping');
+        ws();
+        if (src[i] !== ':') fail('Expected ":" after key in flow mapping');
+        i++;
+        ws();
+        let val = null;
+        if (i < len && src[i] !== ',' && src[i] !== '}') val = parseValue();
+        obj[String(key)] = val;
+        ws();
+        if (src[i] === ',') { i++; ws(); if (src[i] === '}') { i++; return obj; } continue; }
+        if (src[i] === '}') { i++; return obj; }
+        fail('Expected "," or "}" in flow mapping');
+      }
+    };
+    const value = parseValue();
+    ws();
+    if (i < len) fail('Unexpected characters after flow collection');
+    return value;
+  }
+
+  function yamlSplitMapEntry(text) {
+    let inS = false, inD = false, depth = 0;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inD) { if (c === '\\') { i++; continue; } if (c === '"') inD = false; continue; }
+      if (inS) { if (c === "'") { if (text[i + 1] === "'") { i++; continue; } inS = false; } continue; }
+      if (c === '"' && yamlIsQuoteStart(text, i)) { inD = true; continue; }
+      if (c === "'" && yamlIsQuoteStart(text, i)) { inS = true; continue; }
+      if (c === '[' || c === '{') { depth++; continue; }
+      if (c === ']' || c === '}') { depth = Math.max(0, depth - 1); continue; }
+      if (c === ':' && depth === 0 && (i + 1 === text.length || /\s/.test(text[i + 1]))) {
+        return { key: text.slice(0, i).trim(), value: text.slice(i + 1).trim() };
+      }
+    }
+    return null;
+  }
+
+  function parseYaml(text) {
+    const rawLines = String(text).replace(/\r\n?/g, '\n').split('\n');
+    const tokens = [];
+    for (let i = 0; i < rawLines.length; i++) {
+      const cleaned = yamlStripComment(rawLines[i]);
+      const lead = /^[ \t]*/.exec(cleaned)[0];
+      const content = cleaned.slice(lead.length).replace(/\s+$/, '');
+      if (!content) continue;
+      if (lead.includes('\t')) throw yamlErr(i + 1, 'Tab characters cannot be used for indentation');
+      if (lead.length === 0 && (content === '---' || content === '...')) continue;
+      tokens.push({ indent: lead.length, text: content, line: i + 1 });
+    }
+    let idx = 0;
+    const peek = () => tokens[idx];
+
+    const parseBlockScalar = (header, parentIndent, headerLine) => {
+      const style = header[0];
+      const chomp = header.includes('-') ? 'strip' : header.includes('+') ? 'keep' : 'clip';
+      const parts = [];
+      let blockIndent = null;
+      let r = headerLine;
+      for (; r < rawLines.length; r++) {
+        const ln = rawLines[r];
+        if (!ln.trim()) { parts.push(null); continue; }
+        const ind = /^[ \t]*/.exec(ln)[0].length;
+        if (blockIndent === null) {
+          if (ind <= parentIndent) break;
+          blockIndent = ind;
+        }
+        if (ind < blockIndent) break;
+        parts.push(ln.slice(blockIndent).replace(/\s+$/, ''));
+      }
+      while (idx < tokens.length && tokens[idx].line <= r) idx++;
+      while (parts.length && parts[parts.length - 1] === null) parts.pop();
+      let value;
+      if (style === '|') {
+        value = parts.map((p) => (p === null ? '' : p)).join('\n');
+      } else {
+        let folded = '';
+        for (const p of parts) {
+          if (p === null) { folded += '\n'; continue; }
+          if (folded !== '' && !folded.endsWith('\n')) folded += ' ';
+          folded += p;
+        }
+        value = folded;
+      }
+      if (chomp === 'strip' || value === '') return value;
+      return value + '\n';
+    };
+
+    const parseInline = (text, line) => {
+      if (text === '') return null;
+      const c = text[0];
+      if (c === '[' || c === '{' || c === '"' || c === "'") return yamlParseFlow(text, line);
+      return yamlPlainScalar(text);
+    };
+
+    const parseMapping = (indent, firstText, firstLine) => {
+      const obj = {};
+      let pending = firstText !== undefined ? { text: firstText, line: firstLine } : null;
+      for (;;) {
+        let t;
+        if (pending) { t = pending; pending = null; }
+        else {
+          const p = peek();
+          if (!p) break;
+          if (p.indent < indent) break;
+          if (p.indent > indent) throw yamlErr(p.line, 'Unexpected indentation');
+          if (yamlIsSeqItem(p.text)) break;
+          idx++;
+          t = p;
+        }
+        const entry = yamlSplitMapEntry(t.text);
+        if (!entry) throw yamlErr(t.line, 'Expected "key: value" in mapping');
+        const keyRaw = entry.key;
+        const key = keyRaw[0] === '"' || keyRaw[0] === "'" ? yamlParseFlow(keyRaw, t.line) : keyRaw;
+        let val;
+        if (entry.value === '') {
+          const nxt = peek();
+          if (nxt && (nxt.indent > indent || (nxt.indent === indent && yamlIsSeqItem(nxt.text)))) val = parseBlock(nxt.indent);
+          else val = null;
+        } else if (yamlIsBlockHeader(entry.value)) {
+          val = parseBlockScalar(entry.value, indent, t.line);
+        } else {
+          val = parseInline(entry.value, t.line);
+        }
+        obj[String(key)] = val;
+      }
+      return obj;
+    };
+
+    const parseSequence = (indent, firstText, firstLine) => {
+      const arr = [];
+      let pending = firstText !== undefined ? { text: firstText, line: firstLine } : null;
+      for (;;) {
+        let t;
+        if (pending) { t = pending; pending = null; }
+        else {
+          const p = peek();
+          if (!p) break;
+          if (p.indent < indent) break;
+          if (p.indent > indent) throw yamlErr(p.line, 'Unexpected indentation');
+          if (!yamlIsSeqItem(p.text)) break;
+          idx++;
+          t = p;
+        }
+        const rest = t.text.slice(1).replace(/^\s+/, '');
+        const col = indent + (t.text.length - rest.length);
+        if (rest === '') {
+          const nxt = peek();
+          if (nxt && nxt.indent > indent) arr.push(parseBlock(nxt.indent));
+          else arr.push(null);
+        } else if (yamlIsBlockHeader(rest)) {
+          arr.push(parseBlockScalar(rest, indent, t.line));
+        } else if (yamlIsSeqItem(rest)) {
+          arr.push(parseSequence(col, rest, t.line));
+        } else if (yamlSplitMapEntry(rest)) {
+          arr.push(parseMapping(col, rest, t.line));
+        } else {
+          arr.push(parseInline(rest, t.line));
+        }
+      }
+      return arr;
+    };
+
+    const parseBlock = (indent) => {
+      const t = peek();
+      if (!t) return null;
+      if (t.indent !== indent) throw yamlErr(t.line, 'Unexpected indentation');
+      if (yamlIsSeqItem(t.text)) return parseSequence(indent);
+      if (yamlSplitMapEntry(t.text)) return parseMapping(indent);
+      idx++;
+      if (yamlIsBlockHeader(t.text)) return parseBlockScalar(t.text, indent, t.line);
+      return parseInline(t.text, t.line);
+    };
+
+    if (!tokens.length) return null;
+    if (tokens[0].indent !== 0) throw yamlErr(tokens[0].line, 'Top-level content must not be indented');
+    const value = parseBlock(0);
+    if (idx < tokens.length) throw yamlErr(tokens[idx].line, 'Unexpected content — check the indentation');
+    return value;
+  }
+
+  registerEngine('jsonToYaml', (mount) => {
+    const input = ui.textarea({ placeholder: '{"name":"ToolkitSmith","tools":["json-to-yaml","yaml-to-json"]}', rows: 10 });
+    const status = h('span', { class: 'tn-badge', text: 'Waiting for JSON…' });
+    const out = ui.resultText('YAML output', 'data.yaml', { rows: 10, mime: 'application/yaml' });
+    const run = () => {
+      const text = input.value.trim();
+      if (!text) { status.textContent = 'Waiting for JSON…'; status.className = 'tn-badge'; out.set(''); return; }
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (err) {
+        status.textContent = 'Invalid JSON: ' + err.message;
+        status.className = 'tn-badge err';
+        out.set('');
+        return;
+      }
+      status.textContent = 'Valid JSON ✓';
+      status.className = 'tn-badge ok';
+      out.set(toYaml(data));
+    };
+    input.addEventListener('input', run);
+    mount.append(ui.field('JSON input', input), ui.actions(status, ui.button('Convert', run, 'secondary')), out.node);
+    run();
+  });
+
+  registerEngine('yamlToJson', (mount) => {
+    const input = ui.textarea({ placeholder: 'name: ToolkitSmith\ntools:\n  - json-to-yaml\n  - yaml-to-json', rows: 10 });
+    const status = h('span', { class: 'tn-badge', text: 'Waiting for YAML…' });
+    const out = ui.resultText('JSON output', 'data.json', { rows: 10, mime: 'application/json' });
+    const run = () => {
+      const text = input.value;
+      if (!text.trim()) { status.textContent = 'Waiting for YAML…'; status.className = 'tn-badge'; out.set(''); return; }
+      let data;
+      try {
+        data = parseYaml(text);
+      } catch (err) {
+        status.textContent = 'Invalid YAML: ' + err.message;
+        status.className = 'tn-badge err';
+        out.set('');
+        return;
+      }
+      status.textContent = 'Valid YAML ✓';
+      status.className = 'tn-badge ok';
+      out.set(JSON.stringify(data, null, 2));
+    };
+    input.addEventListener('input', run);
+    mount.append(ui.field('YAML input', input), ui.actions(status, ui.button('Convert', run, 'secondary')), out.node);
+    run();
+  });
 })();

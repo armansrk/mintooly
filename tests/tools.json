@@ -637,6 +637,24 @@
     "page": "tools/csv-to-json/index.html"
   },
   {
+    "slug": "json-to-yaml",
+    "name": "JSON to YAML",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "jsonToYaml",
+    "params": {},
+    "page": "tools/json-to-yaml/index.html"
+  },
+  {
+    "slug": "yaml-to-json",
+    "name": "YAML to JSON",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "yamlToJson",
+    "params": {},
+    "page": "tools/yaml-to-json/index.html"
+  },
+  {
     "slug": "xml-formatter",
     "name": "XML Formatter",
     "category": "dev",
@@ -1711,5 +1729,158 @@
     "engine": "imagePalette",
     "params": {},
     "page": "tools/image-palette-generator/index.html"
+  },
+  {
+    "slug": "totp-generator",
+    "name": "TOTP Generator (2FA Code)",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "totp",
+    "params": {},
+    "page": "tools/totp-generator/index.html"
+  },
+  {
+    "slug": "cron-expression-explainer",
+    "name": "Cron Expression Explainer",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "cronExplain",
+    "params": {},
+    "page": "tools/cron-expression-explainer/index.html"
+  },
+  {
+    "slug": "iban-validator",
+    "name": "IBAN Validator",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "iban",
+    "params": {},
+    "page": "tools/iban-validator/index.html"
+  },
+  {
+    "slug": "vin-validator",
+    "name": "VIN Validator & Decoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "vin",
+    "params": {},
+    "page": "tools/vin-validator/index.html"
+  },
+  {
+    "slug": "json-to-typescript",
+    "name": "JSON to TypeScript",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "jsonToTs",
+    "params": {},
+    "page": "tools/json-to-typescript/index.html"
+  },
+  {
+    "slug": "spf-validator",
+    "name": "SPF Record Validator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "spfCheck",
+    "params": {},
+    "page": "tools/spf-validator/index.html"
+  },
+  {
+    "slug": "dmarc-record-generator",
+    "name": "DMARC Record Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "dmarc",
+    "params": {},
+    "page": "tools/dmarc-record-generator/index.html"
+  },
+  {
+    "slug": "jalali-date-converter",
+    "name": "Persian (Jalali) Date Converter",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "jalali",
+    "params": {},
+    "page": "tools/jalali-date-converter/index.html"
+  },
+  {
+    "slug": "csv-to-markdown-table",
+    "name": "CSV to Markdown Table",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "csvToMd",
+    "params": {},
+    "page": "tools/csv-to-markdown-table/index.html"
+  },
+  {
+    "slug": "subtitle-converter",
+    "name": "Subtitle Converter (SRT ⇄ VTT)",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "subtitle",
+    "params": {},
+    "page": "tools/subtitle-converter/index.html"
+  },
+  {
+    "slug": "invoice-generator",
+    "name": "Invoice Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "invoice",
+    "params": {},
+    "page": "tools/invoice-generator/index.html"
+  },
+  {
+    "slug": "remove-exif-metadata",
+    "name": "EXIF Viewer & Metadata Remover",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "exifClean",
+    "params": {},
+    "page": "tools/remove-exif-metadata/index.html"
+  },
+  {
+    "slug": "resize-image-to-kb",
+    "name": "Resize Image to KB",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "imageToKb",
+    "params": {},
+    "page": "tools/resize-image-to-kb/index.html"
+  },
+  {
+    "slug": "passport-photo-maker",
+    "name": "Passport Photo Maker",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "passportPhoto",
+    "params": {},
+    "page": "tools/passport-photo-maker/index.html"
+  },
+  {
+    "slug": "redact-pdf",
+    "name": "Redact PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "redactPdf",
+    "params": {},
+    "page": "tools/redact-pdf/index.html"
+  },
+  {
+    "slug": "compress-pdf",
+    "name": "Compress PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "compressPdf",
+    "params": {},
+    "page": "tools/compress-pdf/index.html"
+  },
+  {
+    "slug": "sign-pdf",
+    "name": "Sign PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "signPdf",
+    "params": {},
+    "page": "tools/sign-pdf/index.html"
   }
 ]

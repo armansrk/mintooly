@@ -150,6 +150,41 @@ export default {
     assert.equal(await output(page), '');
   },
 
+  'json-to-yaml': async (page) => {
+    await fillText(page, '{"name":"Ada","tags":["a","b"],"meta":{"age":36,"ok":true,"nil":null},"empty":[],"obj":{}}');
+    assert.equal(
+      await output(page),
+      'name: Ada\ntags:\n  - a\n  - b\nmeta:\n  age: 36\n  ok: true\n  nil: null\nempty: []\nobj: {}\n'
+    );
+    assert.equal(await badge(page), 'Valid JSON ✓');
+    await fillText(page, '{"text":"a: b","num":"123","line":"x\\ny"}');
+    assert.equal(await output(page), 'text: "a: b"\nnum: "123"\nline: "x\\ny"\n');
+    const { download, text } = await downloadOutput(page);
+    assert.equal(download.suggestedFilename(), 'data.yaml');
+    assert.equal(text, await output(page));
+    await fillText(page, '{"a":');
+    assert.ok((await badge(page)).startsWith('Invalid JSON:'), 'invalid JSON is reported');
+    assert.equal(await output(page), '');
+    await fillText(page, '');
+    assert.equal(await badge(page), 'Waiting for JSON…');
+  },
+
+  'yaml-to-json': async (page) => {
+    await fillText(page, '# config\nname: Ada\ntags:\n  - a\n  - b\nmeta:\n  age: 36\n  ok: true\n  nil: null\nflow: [1, "two", {x: 1}]\n');
+    assert.deepEqual(JSON.parse(await output(page)), {
+      name: 'Ada',
+      tags: ['a', 'b'],
+      meta: { age: 36, ok: true, nil: null },
+      flow: [1, 'two', { x: 1 }],
+    });
+    assert.equal(await badge(page), 'Valid YAML ✓');
+    await fillText(page, 'list: [1, 2\n');
+    assert.ok((await badge(page)).startsWith('Invalid YAML: Line 1:'), 'malformed YAML reports a line');
+    assert.equal(await output(page), '');
+    await fillText(page, '');
+    assert.equal(await badge(page), 'Waiting for YAML…');
+  },
+
   /* ---------------- xmlFormat ---------------- */
   'xml-formatter': async (page) => {
     await fillText(page, '<root><item id="1">Hello</item></root>');
