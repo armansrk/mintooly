@@ -382,6 +382,65 @@ export default {
     assert.ok(buf.length > 1000, 'PNG has content');
   },
 
+  'barcode-generator': async (page) => {
+    const svg = page.locator('#tool-mount svg[role="img"]');
+    await svg.waitFor({ state: 'visible', timeout: 10000 });
+    assert.equal(await svg.getAttribute('aria-label'), 'Code 128 barcode for TOOLKITSMITH-128');
+    assert.equal(await svg.locator('text').textContent(), 'TOOLKITSMITH-128');
+
+    await F(page, 'Text or number').fill('ABC');
+    await F(page, 'Bar width').selectOption('1');
+    await F(page, 'Height (px)').fill('100');
+    await CHK(page, 'Show text below').uncheck();
+    await page.waitForFunction(() => document.querySelector('#tool-mount svg[role="img"]')?.getAttribute('width') === '88');
+
+    const dims = await svg.evaluate((el) => ({ w: el.getAttribute('width'), h: el.getAttribute('height') }));
+    assert.deepEqual(dims, { w: '88', h: '120' }, 'SVG fits the 68-module Code 128B pattern plus quiet zones');
+    const bars = await svg.evaluate((el) => [...el.querySelectorAll('g rect')].map((r) => ({
+      x: Number(r.getAttribute('x')), y: Number(r.getAttribute('y')),
+      w: Number(r.getAttribute('width')), h: Number(r.getAttribute('height')),
+    })));
+    assert.deepEqual(bars.map((b) => b.w), [2, 1, 1, 1, 1, 2, 1, 1, 2, 1, 1, 2, 2, 2, 2, 2, 3, 1, 2], 'bar widths follow the Code 128B pattern for ABC');
+    assert.equal(bars[0].x, 10, 'left quiet zone is 10 modules');
+    for (const b of bars) {
+      assert.equal(b.y, 10);
+      assert.equal(b.h, 100);
+    }
+
+    await CHK(page, 'Show text below').check();
+    assert.equal(await svg.locator('text').textContent(), 'ABC');
+    assert.equal(await svg.getAttribute('height'), '152', 'text adds height when shown');
+
+    await F(page, 'Text or number').fill('café');
+    await page.waitForFunction(() => !document.querySelector('#tool-mount svg[role="img"]'));
+    assert.match(await page.locator('#tool-mount .tn-qr-holder').textContent(), /Code 128B cannot encode/);
+    assert.ok(await page.locator('#tool-mount button:has-text("Download SVG")').isDisabled(), 'SVG download disabled on invalid input');
+
+    await F(page, 'Text or number').fill('ABC');
+    await CHK(page, 'Show text below').uncheck();
+    await svg.waitFor({ state: 'visible' });
+
+    const [svgDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#tool-mount button:has-text("Download SVG")').click(),
+    ]);
+    assert.equal(svgDl.suggestedFilename(), 'barcode.svg');
+    const svgText = await readFile(await svgDl.path(), 'utf8');
+    assert.ok(svgText.includes('aria-label="Code 128 barcode for ABC"'));
+    assert.ok(svgText.includes('width="88"'));
+
+    const [pngDl] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#tool-mount button:has-text("Download PNG")').click(),
+    ]);
+    assert.equal(pngDl.suggestedFilename(), 'barcode.png');
+    const png = await readFile(await pngDl.path());
+    assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 'PNG signature');
+    assert.equal(png.readUInt32BE(16), 176, 'PNG width is 2x the SVG width');
+    assert.equal(png.readUInt32BE(20), 240, 'PNG height is 2x the SVG height');
+    assert.ok(png.length > 500, 'PNG has content');
+  },
+
   'lorem-ipsum-generator': async (page) => {
     const paras = (await output(page)).split('\n\n');
     assert.equal(paras.length, 3);
