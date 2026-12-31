@@ -1,0 +1,156 @@
+{
+  "ui": {
+    "skipToContent": "Lewati ke konten",
+    "brand": "ToolkitSmith",
+    "navAria": "Kategori",
+    "nav": {
+      "pdf": "PDF",
+      "image": "Gambar",
+      "text": "Teks",
+      "dev": "Pengembang",
+      "calc": "Kalkulator",
+      "guides": "Panduan"
+    },
+    "allTools": "Semua alat",
+    "toggleTheme": "Ubah tema",
+    "themeDark": "Beralih ke tema gelap",
+    "themeLight": "Beralih ke tema terang",
+    "installApp": "Pasang aplikasi",
+    "orgDescription": "ToolkitSmith adalah kumpulan gratis {n} alat berbasis browser yang berjalan sepenuhnya di browser pengguna — tanpa upload, tanpa daftar, gratis selamanya.",
+    "trust": [
+      "100% gratis",
+      "Tanpa daftar",
+      "Berfungsi offline",
+      "File tidak pernah meninggalkan perangkat Anda"
+    ],
+    "footerTagline": "{n}+ alat online gratis untuk PDF, gambar, teks, dan lainnya. Privat sejak awal — semuanya berjalan di browser Anda dan berfungsi offline.",
+    "footerPopular": "Populer",
+    "footerCategories": "Kategori",
+    "footerSite": "Situs",
+    "footerGuides": "Panduan",
+    "footerAllTools": "Semua alat A–Z",
+    "footerAbout": "Tentang",
+    "footerContact": "Kontak",
+    "footerPrivacy": "Privasi",
+    "footerTerms": "Ketentuan",
+    "footerBottom": "Tanpa upload · Tanpa daftar · Gratis selamanya",
+    "home": "Beranda",
+    "breadcrumbAria": "Jejak navigasi",
+    "language": "Bahasa",
+    "guidesHeading": "Panduan",
+    "otherCategories": "Kategori lain",
+    "faqHeading": "{title} — pertanyaan yang sering diajukan",
+    "categoryFaqHeading": "{name} — pertanyaan yang sering diajukan",
+    "whatIs": "Apa itu {title}?",
+    "howToUse": "Cara memakai {title}",
+    "exampleHeading": "{title}: contoh nyata",
+    "tipsHeading": "Tips untuk {title}",
+    "privacyHeading": "{title}: privasi dan keamanan",
+    "relatedCategory": "Terkait {category}",
+    "browseAllCategory": "Jelajahi semua {category}",
+    "readGuide": "Baca panduannya: {title}",
+    "popularTools": "Alat populer",
+    "freeToolsPill": "{n} alat gratis",
+    "categoryLead": "{blurb} Semua alat berjalan di browser Anda — tanpa upload, tanpa daftar, gratis selamanya.",
+    "categoryBannerAlt": "{name} di ToolkitSmith",
+    "toolTitle": "{title} — Alat Online Gratis | ToolkitSmith",
+    "categoryTitle": "{name} — {n} Alat Online Gratis | ToolkitSmith",
+    "categoryMetaDesc": "{blurb} {n} {nameLower} berbasis browser, gratis, berfungsi offline, dan tidak mengunggah file Anda.",
+    "shareHeading": "Bagikan alat ini",
+    "shareText": "{title} — alat online gratis di ToolkitSmith",
+    "shareOn": {
+      "x": "Bagikan di X",
+      "whatsapp": "Bagikan di WhatsApp",
+      "telegram": "Bagikan di Telegram",
+      "linkedin": "Bagikan di LinkedIn",
+      "facebook": "Bagikan di Facebook"
+    }
+  },
+  "home": {
+    "title": "ToolkitSmith — {n} Alat Online Gratis",
+    "description": "{n} alat gratis untuk PDF, gambar, teks, developer, konverter, dan kalkulator. File tidak pernah keluar dari perangkat Anda, tanpa daftar, berfungsi offline.",
+    "ogTitle": "ToolkitSmith — {n} Alat Online Gratis, Privat & Siap Offline",
+    "ogDescription": "Gabung PDF, kompres gambar, konversi satuan, buat kode QR, dan banyak lagi. Gratis selamanya, privat sejak awal, berfungsi offline.",
+    "imageAlt": "ToolkitSmith — {n} alat online gratis yang berjalan di browser Anda",
+    "footerTagline": "{n} alat online gratis untuk PDF, gambar, teks, dan lainnya. Privat sejak awal — semuanya berjalan di browser Anda dan berfungsi offline.",
+    "kicker": "{n} alat · 0 upload · gratis selamanya",
+    "headline": [
+      "Semua alat yang Anda butuhkan,",
+      "ditempa langsung di",
+      "browser Anda."
+    ],
+    "subtitle": "Gabung PDF, kompres gambar, konversi satuan, tulis kode yang lebih rapi, dan masih banyak lagi — gratis, privat sejak awal, dan siap dipakai tanpa internet.",
+    "searchPlaceholder": "Cari di {n} alat — coba “pdf”, “kompres”, “json”…",
+    "searchAria": "Cari alat",
+    "chips": {
+      "pdf": "PDF",
+      "image": "Gambar",
+      "text": "Teks",
+      "dev": "Pengembang",
+      "convert": "Konverter",
+      "calc": "Kalkulator",
+      "gen": "Generator"
+    },
+    "stats": [
+      "alat",
+      "upload",
+      "gratis"
+    ],
+    "heroTags": [
+      "Gabung PDF",
+      "Kompres Gambar",
+      "Formatter JSON",
+      "Kode QR"
+    ],
+    "categoriesPill": "Jelajahi",
+    "categoriesHeading": [
+      "Delapan area kerja.",
+      "Satu meja kerja."
+    ],
+    "categoriesSub": "Setiap kategori dibuka dengan panduan, indeks yang bisa dicari, dan alat yang menyelesaikan pekerjaan dalam hitungan detik.",
+    "categoryTiles": {
+      "pdf": "Gabung, pisah, putar, beri watermark, konversi",
+      "image": "Kompres, ubah ukuran, potong, konversi, ambil warna",
+      "text": "Hitung, ubah, rapikan, bandingkan, ekstrak",
+      "dev": "Format, encode, hash, dekode, uji regex",
+      "convert": "Panjang, berat, suhu, data, kecepatan",
+      "calc": "Keuangan, kesehatan, tanggal, matematika, IPK",
+      "web": "Meta tag, robots.txt, sitemap, UTM",
+      "gen": "Kata sandi, kode QR, UUID, data acak"
+    },
+    "categoryCount": "{n} alat",
+    "privacyPill": "Nol upload",
+    "privacyHeading": [
+      "Dibuat untuk berjalan",
+      "di perangkat Anda."
+    ],
+    "privacyBody": "File Anda diproses di dalam browser — tidak pernah di server. Itulah sebabnya ToolkitSmith instan, privat, dan tetap berfungsi saat internet tidak ada.",
+    "privacyPoints": [
+      "diunggah",
+      "alat offline",
+      "akun"
+    ],
+    "privacyArtAlt": "File Anda tetap di perangkat Anda — 0 byte diunggah",
+    "catalogPill": "Semua alat",
+    "catalogHeading": "Temukan alat Anda",
+    "catalogCountAll": "{n} alat dalam {c} kategori",
+    "catalogCountMatch": "{shown} dari {total} alat cocok dengan “{q}”",
+    "catalogNoResults": "Tidak ada alat yang cocok dengan pencarian Anda. Coba kata kunci lain, seperti “pdf”, “gambar”, atau “json”.",
+    "guidesPill": "Panduan",
+    "guidesHeading": "Pelajari cara dan alasannya",
+    "guidesCta": "Semua {n} panduan →",
+    "ctaPill": "Mulai sekarang",
+    "ctaHeading": "Siap menyelesaikan pekerjaan?",
+    "ctaBody": "{n} alat. Nol upload. Tanpa perlu akun. Pilih alat dan selesaikan pekerjaan dalam hitungan detik.",
+    "ctaButton": "Jelajahi semua alat"
+  },
+  "toolsIndex": {
+    "title": "Semua {n} Alat Online Gratis A–Z | ToolkitSmith",
+    "description": "Telusuri semua alat ToolkitSmith dalam urutan abjad: {n} alat berbasis browser gratis untuk PDF, gambar, teks, developer, konverter, kalkulator, dan generator.",
+    "h1": "Semua alat A–Z",
+    "lead": "Semua alat ToolkitSmith dalam urutan abjad. Semuanya gratis, tidak satu pun mengunggah file Anda, dan semuanya berfungsi offline setelah dimuat.",
+    "pill": "{n} alat",
+    "home": "Beranda",
+    "allTools": "Semua alat"
+  }
+}

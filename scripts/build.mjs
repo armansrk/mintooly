@@ -16,7 +16,14 @@ await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
+const { EN, LOCALES, PRIORITY_TOOLS, alternates, pagePath } = await import('./i18n/locales.mjs');
+const { esc, jsonLd, icon, BRAND_ICON } = await import('./i18n/shared.mjs');
+const { languageSwitcher, switcherTargets, hreflangTags } = await import('./i18n/switcher.mjs');
+const { loadEnSource } = await import('./i18n/load.mjs');
+const { renderHome } = await import('./i18n/home.mjs');
+const { renderLocalized } = await import('./i18n/render.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+const enText = loadEnSource();
 
 const CAT_SLUG = {
   pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
@@ -24,8 +31,6 @@ const CAT_SLUG = {
 };
 const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
 
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
 const today = new Date().toISOString().slice(0, 10);
 
 const TOOL_COUNT = tools.length;
@@ -70,18 +75,6 @@ const faqLd = (faqs) => ({
   mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
 });
 
-const ICONS = {
-  pdf: '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
-  image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 16-5-5-9 9"/>',
-  text: '<path d="M4 6h16M4 11h10M4 16h13M4 21h7"/>',
-  dev: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
-  convert: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
-  calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
-  web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/>',
-  gen: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/>'
-};
-const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.gen}</svg>`;
-const BRAND_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg>';
 
 function fitTitle(value) {
   const title = String(value || '').trim();
@@ -103,7 +96,7 @@ function cleanLinks(html) {
   });
 }
 
-function head({ title, description, canonical, depth = 2, extraJsonLd = [], type = 'website' }) {
+function head({ title, description, canonical, depth = 2, extraJsonLd = [], type = 'website', hreflang = '' }) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
   const pageTitle = fitTitle(title);
   const pageDescription = fitDescription(description);
@@ -114,7 +107,7 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="google-site-verification" content="google3e927c3ee128cf56">
 <link rel="canonical" href="${canonical}">
-<meta property="og:type" content="${type}">
+${hreflang ? hreflang + '\n' : ''}<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="ToolkitSmith">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="${esc(pageTitle)}">
@@ -134,8 +127,9 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 ${[siteGraph(), ...extraJsonLd].map(jsonLd).join('\n')}`;
 }
 
-function header(depth = 2) {
+function header(depth = 2, ctx = {}) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
+  const switcher = languageSwitcher({ lang: EN, ui: enText.ui, targets: switcherTargets({ kind: ctx.kind, slug: ctx.slug, enPath: ctx.enPath || '/' }) });
   return `<a class="wb-skip" href="#main">Skip to content</a>
 <header class="tn-header">
   <div class="tn-wrap tn-header-in">
@@ -146,6 +140,7 @@ function header(depth = 2) {
     <div class="tn-header-actions">
       <a class="tn-icon-btn" href="${p}index.html#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
       <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      ${switcher}
       <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
     </div>
   </div>
@@ -185,6 +180,7 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
 /* ============================ TOOL PAGES ============================ */
 const toolPage = (tool) => {
   const cat = catById[tool.cat];
+  const priority = PRIORITY_TOOLS.includes(tool.slug);
   const title = tool.title;
   const desc = tool.desc;
   const url = `${SITE}/tools/${tool.slug}/`;
@@ -225,10 +221,10 @@ const toolPage = (tool) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${title} — Free Online Tool | ToolkitSmith`, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title: `${title} — Free Online Tool | ToolkitSmith`, description: desc, canonical: url, depth: 2, extraJsonLd: ld, hreflang: priority ? hreflangTags(SITE, 'tool', tool.slug) : '' })}
 </head>
 <body data-page="tool">
-${header(2)}
+${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><a href="../../categories/${catSlug}/index.html">${esc(cat.name)}</a><span>/</span><span>${esc(title)}</span>
@@ -351,10 +347,10 @@ const categoryPage = (cat) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title, description: desc, canonical: url, depth: 2, extraJsonLd: ld })}
+${head({ title, description: desc, canonical: url, depth: 2, extraJsonLd: ld, hreflang: hreflangTags(SITE, 'category', cat.id) })}
 </head>
 <body data-page="category">
-${header(2)}
+${header(2, { kind: 'category', slug: cat.id, enPath: `/categories/${slug}/` })}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><span>${esc(cat.name)}</span>
@@ -429,10 +425,10 @@ const toolsIndex = () => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `All ${tools.length} Free Online Tools A–Z | ToolkitSmith`, description: `Browse every ToolkitSmith tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 1, extraJsonLd: ld })}
+${head({ title: `All ${tools.length} Free Online Tools A–Z | ToolkitSmith`, description: `Browse every ToolkitSmith tool in alphabetical order: ${tools.length} free browser-based tools for PDF, images, text, developers, converters, calculators and generators.`, canonical: url, depth: 1, extraJsonLd: ld, hreflang: hreflangTags(SITE, 'tools') })}
 </head>
 <body data-page="sub">
-${header(1)}
+${header(1, { kind: 'tools', enPath: '/tools/' })}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>All tools</span></nav>
   <header class="tn-tool-head">
@@ -489,7 +485,7 @@ const guidePage = (g) => {
 ${head({ title: `${g.title} | ToolkitSmith`, description: g.description, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
 </head>
 <body data-page="sub">
-${header(2)}
+${header(2, { kind: 'guide', enPath: `/guides/${g.slug}/` })}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><a href="../../guides/index.html">Guides</a><span>/</span><span>${esc(g.title)}</span>
@@ -545,7 +541,7 @@ const guidesIndex = () => {
 ${head({ title: 'ToolkitSmith Guides — Practical How-To Articles | ToolkitSmith', description: 'Step-by-step guides on compressing images, merging PDFs, counting words, formatting JSON, converting units, calculating loans and more.', canonical: url, depth: 1, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
-${header(1)}
+${header(1, { kind: 'guides', enPath: '/guides/' })}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Guides</span></nav>
   <header class="tn-tool-head">
@@ -597,7 +593,7 @@ const aboutPage = () => {
 ${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
 </head>
 <body data-page="sub">
-${header(1)}
+${header(1, { kind: 'about', enPath: '/about/' })}
 <main id="main" class="tn-wrap tn-doc">
   <span class="tn-pill">About</span>
   <h1>Tools that respect your privacy.</h1>
@@ -740,27 +736,52 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), llmsTxt(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFull(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt(), 'utf8');
 
+/* ============================ ENGLISH HOMEPAGE ============================ */
+fs.writeFileSync(path.join(ROOT, 'index.html'), renderHome({ lang: EN, strings: enText, tools, categories, GUIDES, site: SITE }), 'utf8');
+
+/* ============================ LOCALIZED PAGES ============================ */
+const localized = renderLocalized({ root: ROOT, site: SITE, tools, categories, GUIDES, catById, en: enText });
+
 /* ============================ TOOL COUNT TOKENS ============================ */
-for (const rel of ['index.html', 'manifest.webmanifest', '404.html', 'about/index.html']) {
+for (const rel of ['manifest.webmanifest', '404.html', 'about/index.html']) {
   const file = path.join(ROOT, rel);
   if (!fs.existsSync(file)) continue;
   const src = fs.readFileSync(file, 'utf8');
   const next = src.replace(/\{\{TOOL_COUNT\}\}/g, String(tools.length));
   if (next !== src) fs.writeFileSync(file, next, 'utf8');
 }
+
+/* ============================ SITEMAP ============================ */
+const altLinks = (kind, slug = '') => alternates(kind, slug)
+  .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${esc(SITE + a.href)}"/>`)
+  .join('');
+const urlEntry = (loc, priority, freq, kind, slug) =>
+  `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority>${kind ? altLinks(kind, slug) : ''}</url>`;
+
 const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
 const allUrls = [
-  ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
-  ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
-  ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, priority: '0.9', freq: 'monthly' })),
-  ...GUIDES.map((g) => ({ loc: guideUrl(g), priority: '0.8', freq: 'monthly' }))
+  ...staticPages.map((p) => {
+    const kind = p === '' ? 'home' : p === 'tools/' ? 'tools' : null;
+    return urlEntry(`${SITE}/${p}`, p ? '0.5' : '1.0', 'weekly', kind);
+  }),
+  ...categories.map((c) => urlEntry(catUrl(c.id), '0.8', 'weekly', 'category', c.id)),
+  ...tools.map((t) => urlEntry(`${SITE}/tools/${t.slug}/`, '0.9', 'monthly', PRIORITY_TOOLS.includes(t.slug) ? 'tool' : null, t.slug)),
+  ...GUIDES.map((g) => urlEntry(guideUrl(g), '0.8', 'monthly')),
+  ...LOCALES.flatMap((l) => [
+    urlEntry(`${SITE}${pagePath(l.code, 'home')}`, '0.9', 'weekly', 'home'),
+    urlEntry(`${SITE}${pagePath(l.code, 'tools')}`, '0.7', 'weekly', 'tools'),
+    ...categories.map((c) => urlEntry(`${SITE}${pagePath(l.code, 'category', c.id)}`, '0.7', 'weekly', 'category', c.id)),
+    ...PRIORITY_TOOLS.map((slug) => urlEntry(`${SITE}${pagePath(l.code, 'tool', slug)}`, '0.7', 'monthly', 'tool', slug))
+  ])
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>${u.freq}</changefreq><priority>${u.priority}</priority></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${allUrls.join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
+const localesSummary = Object.entries(localized.summary).map(([code, n]) => `${code}:${n}`).join(' ');
 console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`Built ${localized.written.length} localized pages across ${LOCALES.length} locales (${localesSummary}) + English homepage`);
 console.log('SITE =', SITE);

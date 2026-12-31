@@ -1,0 +1,469 @@
+{
+  "tools": {
+    "character-counter": {
+      "title": "Compteur de caractères",
+      "desc": "Comptez les caractères avec et sans espaces — idéal pour les publications sociales et les métadonnées.",
+      "intro": "Le Compteur de caractères donne la longueur exacte d'un texte qui doit tenir dans un emplacement fixe : métadescriptions, publications sociales, SMS, champs de formulaire, titres publicitaires et noms de produits. Collez le texte dans la zone Votre texte et la carte Caractères se met à jour pendant la saisie, en comptant chaque caractère de la chaîne tel que JavaScript le mesure. La carte distincte Caractères (sans espaces) retire tous les blancs, y compris espaces, tabulations et retours à la ligne, pour que vous voyiez la différence entre les caractères visibles et la longueur totale. La même grille indique aussi Mots, Phrases, Paragraphes, Lignes, Temps de lecture et Mots uniques, pratique quand une plateforme donne à la fois des consignes en mots et en caractères. Il n'y a ni préréglages de plateforme ni barres de limite, juste les chiffres bruts et un bouton Effacer. Comme le comptage repose sur les unités de code, un emoji peut consommer deux caractères ou plus : d'où l'intérêt de vérifier avant de publier.",
+      "bullets": [
+        "Un total Caractères en direct qui couvre lettres, ponctuation, espaces et retours à la ligne dans la zone de texte.",
+        "Un chiffre Caractères (sans espaces) qui retire chaque caractère blanc pour comparer les deux longueurs.",
+        "Des cartes supplémentaires pour Mots, Phrases, Paragraphes, Lignes, Temps de lecture et Mots uniques dans la même vue.",
+        "Les résultats se mettent à jour à chaque frappe ; aucun bouton de calcul séparé à actionner.",
+        "Un bouton Effacer vide le texte et remet tous les compteurs à zéro pour le champ suivant."
+      ],
+      "steps": [
+        "Collez votre titre, votre publication ou votre métadescription dans la zone Votre texte.",
+        "Lisez la carte Caractères pour le total, espaces et ponctuation compris.",
+        "Vérifiez Caractères (sans espaces) quand un champ ou un client ne s'intéresse qu'aux caractères hors blancs.",
+        "Raccourcissez les formulations ou la ponctuation et regardez les totaux se mettre à jour pendant la modification.",
+        "Utilisez Mots et Phrases quand la destination mentionne aussi une limite de mots ou de phrases.",
+        "Copiez le texte final depuis votre éditeur, puis appuyez sur Effacer avant de vérifier l'élément suivant."
+      ],
+      "tips": [
+        "Un emoji comme un smiley ou un drapeau est généralement stocké sur deux unités de code UTF-16, et certains emojis combinés en utilisent davantage : la carte Caractères peut donc dépasser le nombre de symboles visibles. Vérifiez la limite sur la plateforme de destination quand des emojis sont impliqués.",
+        "Caractères (sans espaces) retire aussi bien les espaces que les tabulations et les retours à la ligne. Une bio sur deux lignes avec un seul retour à la ligne perd ce retour dans le second chiffre : utilisez la première carte quand les retours comptent dans la limite.",
+        "Il n'y a pas d'avertissement intégré à 280 ou 160 caractères. Comparez directement le chiffre à la limite de la destination et gardez quelques caractères de marge au cas où la plateforme normalise la ponctuation ou ajoute un aperçu de lien.",
+        "Le total des caractères compte la ponctuation et les espaces : raccourcir une phrase est donc souvent plus efficace que supprimer un seul mot. Surveillez la carte Caractères pendant la modification plutôt que d'estimer à l'œil."
+      ],
+      "example": "Une marketeuse rédige une métadescription de recherche visant la limite d'affichage de 160 caractères et la colle dans la zone. La carte Caractères affiche 164, tandis que Caractères (sans espaces) en indique 137, ce qui révèle 27 espaces disponibles. Retirer une expression superflue fait descendre Caractères à 156, et la dernière phrase reste naturelle. Un seul emoji placé à la fin fait grimper le compteur de deux unités plutôt que d'une, ce qui explique qu'un aperçu de plateforme puisse afficher un autre nombre de symboles visibles. Après avoir copié le texte final, appuyer sur Effacer remet l'outil à zéro pour la fiche produit suivante.",
+      "privacy": [
+        "Le texte est compté dans la page en JavaScript simple et ne quitte jamais votre navigateur ; aucun brouillon, e-mail ni texte social n'est envoyé à un serveur.",
+        "Comme rien n'est stocké, recharger l'onglet ou appuyer sur Effacer retire le texte de l'outil. Seul un contenu que vous collez volontairement ailleurs peut persister.",
+        "Le compteur fait partie d'un site statique qui peut fonctionner hors ligne après la première visite : un texte confidentiel peut donc être vérifié sur une machine déconnectée."
+      ],
+      "faqs": [
+        [
+          "Pourquoi un emoji compte-t-il pour deux caractères ?",
+          "Les chaînes JavaScript sont mesurées en unités de code UTF-16, et la plupart des emojis se situent hors du plan multilingue de base : ils occupent donc une paire de substitution de deux unités. Les emojis combinés et les drapeaux peuvent en utiliser davantage. La carte suit ce décompte en unités de code, tandis qu'une plateforme peut compter des grappes de graphèmes visibles."
+        ],
+        [
+          "Caractères (sans espaces) retire-t-il aussi les retours à la ligne et les tabulations ?",
+          "Oui. La carte retire chaque caractère reconnu comme blanc, ce qui comprend les espaces ordinaires, les tabulations et les retours à la ligne. C'est pourquoi elle peut être nettement plus basse sur une bio de plusieurs lignes. Utilisez la carte Caractères simple quand les retours à la ligne occupent de la place dans le champ que vous remplissez."
+        ],
+        [
+          "Puis-je définir une limite de 280 caractères et voir ce qu'il reste ?",
+          "Non. L'outil indique la longueur actuelle plutôt qu'un budget restant, et il n'a ni préréglages de plateforme ni barre de progression. Rédigez ou collez le texte, lisez la carte Caractères et comparez-la vous-même à la longueur visée. La page reste ainsi utile pour n'importe quelle limite, pas pour un seul service."
+        ],
+        [
+          "Le texte collé est-il conservé après la fermeture de la page ?",
+          "Non. La zone de texte n'existe que dans la page ouverte, et le comptage se fait localement sans envoi ni compte. Recharger ou fermer l'onglet supprime le brouillon, et le bouton Effacer le vide immédiatement. Copiez le texte à garder dans votre propre document avant de partir."
+        ]
+      ]
+    },
+    "remove-duplicate-lines": {
+      "title": "Supprimer les lignes en double",
+      "desc": "Supprimez les lignes répétées d'une liste tout en conservant l'ordre d'origine.",
+      "intro": "Supprimer les lignes en double prend une liste avec un élément par ligne et supprime chaque répétition après la première occurrence, en laissant les lignes restantes dans leur ordre d'origine. Collez la liste dans la zone Entrée ; la zone Résultat se remplit aussitôt. La section Options contient une seule case Sensible à la casse, cochée au départ. Quand elle est activée, Apple et apple sont deux entrées différentes. Quand vous la décochez, chaque ligne est comparée après passage en minuscules et suppression des blancs en début et en fin : ces deux lignes se réduisent alors à une seule et la première version est conservée. Les lignes vides passent sans être modifiées plutôt que d'être traitées comme des doublons, et c'est le texte d'origine de la ligne qui est écrit dans le résultat, pas une copie normalisée. Le bouton Traiter relance la comparaison, et Copier ou Télécharger (lines.txt) emporte la liste nettoyée. C'est un moyen simple de dédoublonner des listes d'e-mails, des exports de mots-clés, des listes d'URL, des codes d'inventaire et des colonnes CSV avant un import ou une comparaison.",
+      "bullets": [
+        "Garde la première occurrence de chaque ligne et préserve l'ordre d'origine de la liste.",
+        "Une case Sensible à la casse, cochée par défaut, contrôle si Apple et apple sont traités comme la même entrée.",
+        "Décocher Sensible à la casse compare les lignes après suppression des blancs en début et en fin, tout en gardant la première ligne telle qu'elle est écrite.",
+        "Les lignes vides sont conservées exactement telles qu'elles apparaissent, sans être supprimées ni regroupées.",
+        "Zone Résultat avec Copier en un clic et un bouton Télécharger produisant lines.txt ; Traiter relance le filtre à la demande."
+      ],
+      "steps": [
+        "Collez une liste avec un élément par ligne dans la zone Entrée, en remplaçant le texte indicatif.",
+        "Laissez Sensible à la casse cochée quand les majuscules et minuscules ont un sens différent, comme pour des codes, des chemins ou des noms.",
+        "Décochez Sensible à la casse pour les e-mails, les domaines ou les listes de mots ordinaires où la casse est accidentelle ; la détection des doublons ignore alors la casse et les espaces autour.",
+        "Appuyez sur Traiter pour relancer la comparaison après une modification, ou fiez-vous à la mise à jour automatique pendant la saisie.",
+        "Vérifiez la zone Résultat pour confirmer que la première occurrence de chaque valeur est bien celle à garder.",
+        "Cliquez sur Copier pour mettre les lignes nettoyées dans le presse-papiers, ou sur Télécharger pour les enregistrer dans lines.txt."
+      ],
+      "tips": [
+        "L'ordre compte après avoir décoché Sensible à la casse : la première orthographe rencontrée est celle qui survit. Triez ou placez d'abord la capitalisation voulue si cela compte pour un annuaire ou une liste d'affichage.",
+        "Les lignes vides ne sont pas comptées comme des doublons. Passez la liste nettoyée dans Supprimer les lignes vides si vous voulez un bloc continu sans séparateurs vides.",
+        "Le mode insensible à la casse ne retire que les blancs en début et en fin avant la comparaison. New York et New  York, avec deux espaces au milieu, restent des entrées différentes : nettoyez d'abord les espaces internes répétés si cette variation existe.",
+        "Il n'y a pas de correspondance approximative : la ponctuation, les caractères Unicode qui se ressemblent et l'ordre des mots inversé sont traités comme des lignes différentes. Relisez le résultat pour repérer les quasi-doublons avant de l'importer dans une base de données ou une plateforme d'e-mailing."
+      ],
+      "example": "Une personne qui organise une collecte a collé une liste d'inscriptions par e-mail où plusieurs personnes apparaissent deux fois avec des majuscules différentes. La première passe avec Sensible à la casse laissée cochée produit des doublons comme Priya@Example.org et priya@example.org. En décochant l'option, la comparaison passe en minuscules et retire les espaces autour : ces deux lignes deviennent une seule entrée et la première orthographe reste dans la sortie. Une ligne vide entre deux groupes demeure dans la zone Résultat, ce qui est utile quand la liste est ensuite découpée en sections. Si deux lignes ne diffèrent que par un espace supplémentaire au milieu, elles restent séparées, car la comparaison ne réduit pas les blancs internes.",
+      "privacy": [
+        "La liste est traitée entièrement dans votre navigateur en découpant la zone de texte en lignes et en les filtrant avec un Set ; rien n'est transmis à un serveur.",
+        "Télécharger crée lines.txt localement à partir d'un Blob : le résultat enregistré correspond au contenu visible dans la zone Résultat.",
+        "Le texte ne vit que dans la page ouverte et n'est enregistré ni dans un compte ni dans une base de données ; recharger l'onglet le supprime."
+      ],
+      "faqs": [
+        [
+          "La suppression des doublons conserve-t-elle l'ordre d'origine ?",
+          "Oui. Le filtre retient la première occurrence de chaque ligne et écarte les suivantes. La sortie suit donc l'ordre de l'entrée, avec seulement les répétitions en moins. Rien n'est trié ni redistribué : la première apparition d'une ligne reste à sa position d'origine."
+        ],
+        [
+          "Que change la case Sensible à la casse ?",
+          "Quand elle est cochée, les lignes sont comparées exactement : Apple et apple sont donc toutes deux conservées. Quand elle est décochée, la clé de comparaison est passée en minuscules et débarrassée des blancs autour : ces lignes sont traitées comme des doublons et seule la première est gardée. La sortie utilise toujours l'orthographe d'origine de la première ligne."
+        ],
+        [
+          "Les lignes vides sont-elles supprimées automatiquement ?",
+          "Non. Chaque ligne vide passe le filtre, y compris les lignes vides répétées, et n'est jamais traitée comme un doublon. Si vous voulez aussi les retirer, utilisez l'outil distinct Supprimer les lignes vides après le dédoublonnage, ou retirez-les de la liste avant de la coller ici."
+        ],
+        [
+          "Détecte-t-il les lignes presque identiques ?",
+          "Non. Il n'y a ni score de similarité ni correspondance approximative. Deux lignes sont des doublons seulement si elles correspondent exactement, ou correspondent après normalisation de la casse et des espaces autour quand Sensible à la casse est désactivé. Des différences d'espacement interne, de ponctuation ou d'ordre des mots les laissent séparées."
+        ]
+      ]
+    },
+    "text-diff": {
+      "title": "Comparateur de textes",
+      "desc": "Comparez deux blocs de texte et mettez en évidence les lignes ajoutées ou supprimées.",
+      "intro": "Le Comparateur de textes est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Comparez deux blocs de texte et mettez en évidence les lignes ajoutées ou supprimées. Il est aussi recherché sous les noms différence de texte, comparateur de texte, diff checker. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. L'Unicode, les emojis et les textes de droite à gauche sont gérés en UTF-8.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms différence de texte, comparateur de texte, diff checker : il couvre donc la même tâche sous d'autres noms.",
+        "L'Unicode, les emojis et les textes de droite à gauche sont gérés en UTF-8."
+      ],
+      "steps": [
+        "Collez ou saisissez votre texte dans la zone de gauche.",
+        "Choisissez l'option ou la transformation souhaitée.",
+        "Copiez le résultat depuis la zone de droite — le bouton Copier permet de le récupérer en un clic."
+      ],
+      "tips": [
+        "Pour les entrées très volumineuses (100 000 caractères et plus), réduire le texte au préalable rend le résultat plus facile à vérifier.",
+        "Utilisez les compteurs de caractères et de mots après le nettoyage pour confirmer que rien n'a été perdu."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Comparateur de textes est-il vraiment gratuit ?",
+          "Oui. Le Comparateur de textes est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Comparateur de textes envoie-t-il mes données ?",
+          "Non. Le Comparateur de textes s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Comparateur de textes hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Comparateur de textes ?",
+          "Comparer deux blocs de texte et mettre en évidence les lignes ajoutées ou supprimées. C'est pratique pour nettoyer rapidement du texte sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Comparateur de textes ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "json-formatter": {
+      "title": "Formateur JSON",
+      "desc": "Embellissez, validez et explorez du JSON avec des messages d'erreur clairs et des options d'indentation.",
+      "intro": "Collez un document JSON dans la zone d'entrée JSON : ce formateur vous dit en une frappe s'il est syntaxiquement valide, puis imprime les mêmes données avec une indentation lisible. Il fait un seul travail : l'analyseur JSON du navigateur lit votre texte et son sérialiseur le réécrit avec l'espacement choisi. Le badge d'état à côté du bouton Formater donne le verdict — JSON valide après une analyse réussie, ou JSON invalide suivi du message de l'analyseur quand quelque chose ne passe pas. Le menu Indentation propose 2 espaces, 4 espaces, Tabulation et Compact : la même page couvre donc une sortie indentée et une compaction rapide. Les réponses d'API minifiées, les charges utiles de webhooks, les fichiers de configuration et les manifestes de paquets sont les entrées habituelles, et l'outil côtoie les autres utilitaires de développeur pour la minification, la conversion CSV et le hachage. Le travail se fait dans l'onglet avec JSON.parse et JSON.stringify : des charges internes comme des fiches client ou des réglages d'environnement ne quittent donc jamais la machine.",
+      "bullets": [
+        "Validation en direct : le badge d'état passe à JSON valide ou JSON invalide avec le message de l'analyseur dès que le texte change.",
+        "Quatre choix d'indentation — 2 espaces, 4 espaces, Tabulation et Compact — appliqués quand vous changez le menu ou appuyez sur Formater.",
+        "Accepte n'importe quelle valeur JSON au premier niveau, y compris objets, tableaux, chaînes, nombres, booléens et null.",
+        "Copier en un clic ou Télécharger depuis la zone Sortie, enregistré sous data.json avec le type application/json.",
+        "L'ordre des clés est conservé exactement tel que l'analyseur l'a lu ; l'outil ne trie pas les clés et ne filtre aucun champ."
+      ],
+      "steps": [
+        "Collez ou saisissez votre JSON dans la zone d'entrée JSON ; un petit objet d'exemple s'affiche comme texte indicatif.",
+        "Vérifiez le badge d'état à côté du bouton Formater — JSON valide signifie que le texte a été analysé, et JSON invalide cite le message de l'analyseur.",
+        "Choisissez la présentation voulue dans le menu Indentation : 2 espaces, 4 espaces, Tabulation ou Compact.",
+        "Appuyez sur Formater pour relancer manuellement ; la zone Sortie se rafraîchit aussi à chaque modification et quand l'indentation change.",
+        "Lisez le résultat dans la zone Sortie, où le JSON resérialisé s'affiche avec l'espacement choisi.",
+        "Copiez le texte dans le presse-papiers ou téléchargez-le sous data.json."
+      ],
+      "tips": [
+        "Les virgules finales et les commentaires sont refusés, car JSON est plus strict qu'un littéral d'objet JavaScript — supprimez la virgule après la dernière propriété avant de formater.",
+        "La resérialisation normalise les nombres : 1.0 devient 1 et 1e3 devient 1000 ; les entiers au-delà de 9007199254740991 peuvent perdre en précision, alors gardez les longs identifiants sous forme de chaînes.",
+        "Les clés en double ne sont pas une erreur : la dernière l'emporte à l'analyse du texte, et seule cette valeur est réécrite.",
+        "Choisissez Compact dans le menu Indentation pour une sortie minifiée ; c'est le même sérialiseur sans espacement, si bien que le Minificateur JSON séparé est facultatif."
+      ],
+      "example": "Un développeur récupère un devis d'expédition de six kilooctets depuis une API et le reçoit sur une seule ligne ininterrompue. En le collant dans la zone d'entrée JSON, le badge passe à JSON valide, et avec 2 espaces sélectionnés la zone Sortie montre le devis, ses lignes d'articles et un bloc d'adresse imbriqué chacun sur sa propre ligne. En passant l'Indentation sur Tabulation, le même texte est reformaté pour un projet qui utilise des tabulations, et le choix Compact produit la version sur une ligne à recoller dans une requête ou une valeur de configuration. Si une virgule finale avait été laissée après la dernière valeur, le badge passerait à JSON invalide et citerait le jeton inattendu, ce qui désigne directement le caractère à corriger.",
+      "privacy": [
+        "Votre JSON est analysé et sérialisé par JavaScript dans l'onglet ; le texte n'est envoyé à aucun serveur : jetons, fiches client et exports de base de données restent sur votre appareil.",
+        "Télécharger construit data.json localement à partir d'un Blob : le fichier enregistré correspond au texte affiché dans la zone Sortie.",
+        "Après le premier chargement, la page est mise en cache par le service worker : le formatage continue de fonctionner avec le réseau coupé."
+      ],
+      "faqs": [
+        [
+          "Pourquoi indique-t-il JSON invalide alors que mon objet fonctionne en code ?",
+          "Les littéraux d'objet JavaScript autorisent les virgules finales, les commentaires, les clés entre guillemets simples et les noms de propriétés sans guillemets, ce que JSON refuse. Le badge cite le message de l'analyseur du navigateur, souvent quelque chose sur un jeton inattendu ou une fin d'entrée inattendue, ce qui désigne le premier caractère qui enfreint la norme. Corrigez cet endroit et le texte s'analyse ici comme dans tout lecteur JSON strict."
+        ],
+        [
+          "Le formatage change-t-il mes données ?",
+          "Seuls les blancs et les détails de sérialisation changent. Les clés gardent l'ordre dans lequel elles ont été écrites, les échappements de chaîne sont réécrits sous une forme canonique et les nombres sont normalisés, si bien que 1.0 devient 1. Les clés en double se réduisent à la dernière valeur, et les entiers au-delà d'environ 2 puissance 53 peuvent perdre en précision. Gardez les longs identifiants sous forme de chaînes entre guillemets si les chiffres exacts importent."
+        ],
+        [
+          "Puis-je formater un tableau JSON ou une simple chaîne ?",
+          "Oui. L'analyseur accepte toute valeur JSON au premier niveau, pas seulement les objets : tableaux, chaînes entre guillemets, nombres, true, false et null se formatent tous en version indentée ou compacte. Un tableau d'enregistrements est le cas courant, mais une seule chaîne ou un seul nombre fonctionne aussi et apparaît dans la zone Sortie avec seulement l'espacement modifié."
+        ],
+        [
+          "Peut-il trier les clés ou valider selon un schéma ?",
+          "Non. Cette page analyse le texte et le réimprime avec l'espacement choisi. L'ordre des clés est conservé exactement tel qu'écrit : pas de tri alphabétique, pas de zone de requête et pas de validation de schéma. Si vous devez remodeler le contenu, formatez-le d'abord et modifiez les champs à la main, ou utilisez le convertisseur JSON en CSV de la même catégorie."
+        ]
+      ]
+    },
+    "base64-encoder": {
+      "title": "Encodeur Base64",
+      "desc": "Encodez du texte en Base64 (compatible UTF-8) pour les data URIs, les en-têtes et les jetons.",
+      "intro": "Base64 transforme n'importe quelle séquence d'octets en une chaîne de A–Z, a–z, 0–9, + et / pour qu'elle puisse circuler dans les canaux qui n'attendent que du texte : en-têtes d'e-mail, champs JSON, data URIs, en-têtes d'authentification Basic et charges utiles d'API. Cet encodeur lit votre texte sous forme d'octets UTF-8 avec le TextEncoder du navigateur et exécute btoa dans l'onglet : les lettres accentuées, le cyrillique, l'arabe et les emojis sont donc encodés à partir de leurs vrais octets plutôt que de casser comme le ferait un appel naïf sur des codes de caractères. Tapez ou collez dans la zone Votre texte et la zone Résultat se met à jour immédiatement ; Copier ou Télécharger emporte la sortie dans output.txt. La sortie est du Base64 standard avec remplissage par =, pas la variante adaptée aux URL, et les retours à la ligne de votre entrée sont encodés comme de vrais octets plutôt qu'ignorés. Son compagnon le Décodeur Base64 accepte aussi bien les chaînes standard que celles adaptées aux URL pour le retour.",
+      "bullets": [
+        "Compatible UTF-8 : les caractères multioctets comme é, le texte japonais ou un emoji sont encodés à partir de leurs vrais octets au lieu d'échouer.",
+        "Alphabet Base64 standard avec + / et remplissage par =, comme l'attendent la plupart des API, des en-têtes et des data URIs.",
+        "La zone Résultat se rafraîchit pendant la saisie dans Votre texte, et le bouton Lancer relance le même encodage à la demande.",
+        "Copiez le Résultat en un clic ou téléchargez-le sous output.txt.",
+        "Le sens inverse et d'autres entrées sont couverts par le Décodeur Base64 et l'outil Fichier en Base64 de la même catégorie."
+      ],
+      "steps": [
+        "Collez ou saisissez le texte à encoder dans la zone Votre texte.",
+        "Surveillez la zone Résultat : elle se met à jour à chaque frappe avec la chaîne Base64 des octets UTF-8 de votre entrée.",
+        "Appuyez sur Lancer si vous voulez relancer l'encodeur après avoir collé un gros bloc.",
+        "Vérifiez que la sortie est complète — une chaîne Base64 standard se termine par = ou == quand la longueur de l'entrée n'est pas un multiple de trois.",
+        "Utilisez Copier pour mettre la chaîne dans le presse-papiers, ou Télécharger pour l'enregistrer sous output.txt.",
+        "Pour le retour, collez la chaîne dans le Décodeur Base64 plutôt que de la retaper."
+      ],
+      "tips": [
+        "Il n'y a pas de retour à la ligne automatique : une longue entrée produit une seule chaîne Base64 continue, idéale pour les champs JSON et les data URIs, mais les corps MIME et certains en-têtes d'e-mail attendent des lignes coupées à 76 caractères.",
+        "La sortie utilise + et / plutôt que les caractères - et _ adaptés aux URL : faites donc passer le résultat par l'Encodeur d'URL avant de le mettre dans une chaîne de requête.",
+        "Base64 agrandit les données d'environ un tiers : c'est pourquoi il sert au transport et à l'intégration plutôt qu'à économiser du stockage.",
+        "Les espaces et retours à la ligne de Votre texte sont encodés comme des données, pas supprimés : retirez d'abord les lignes vides parasites d'un bloc collé."
+      ],
+      "example": "Un ingénieur support a besoin d'un en-tête d'authentification Basic pour une requête de test avec le nom d'utilisateur alice et le mot de passe p@ssw0rd. Saisir alice:p@ssw0rd dans la zone Votre texte produit YWxpY2U6cEBzc3cwcmQ= dans la zone Résultat : collé après Basic dans un en-tête Authorization, c'est exactement ce que l'API attend. La même méthode construit un data URI : encodez le texte ou le balisage voulu, puis préfixez-le par data:text/plain;base64, pour l'intégrer dans un lien ou un attribut style. Comme l'encodeur passe d'abord par les octets UTF-8, un mot de passe ou un message contenant é ou un autre caractère non ASCII produit quand même une chaîne propre et valide.",
+      "privacy": [
+        "L'encodage s'exécute entièrement dans l'onglet du navigateur sur les octets UTF-8 de votre texte : les mots de passe, jetons et en-têtes que vous collez ne sont jamais envoyés à un serveur.",
+        "Base64 n'est pas du chiffrement. Quiconque tient la chaîne peut la décoder pour retrouver l'entrée exacte avec le Décodeur Base64 en quelques secondes : il ne faut donc pas s'en servir pour cacher des secrets.",
+        "Copier utilise l'API presse-papiers et Télécharger écrit output.txt localement ; le site ne conserve aucune copie de ce que vous avez encodé."
+      ],
+      "faqs": [
+        [
+          "Pourquoi le résultat se termine-t-il par des signes égal ?",
+          "Base64 regroupe trois octets en quatre caractères. Quand la longueur de l'entrée n'est pas un multiple de trois, le dernier groupe est complété par des caractères = pour que la chaîne se décode proprement : un = signifie deux octets dans le dernier groupe, deux = signifient un octet restant. Le remplissage fait partie d'une chaîne Base64 valide et ne doit pas être retiré à la main."
+        ],
+        [
+          "Gère-t-il les emojis et les textes non anglais ?",
+          "Oui. L'entrée est convertie en octets UTF-8 avant l'encodage : emojis, arabe, chinois, accents et autres caractères multioctets produisent donc le Base64 de leurs vrais octets. Le Décodeur Base64 correspondant inverse cette étape et décode les octets en UTF-8 : un aller-retour par les deux outils conserve donc le texte d'origine."
+        ],
+        [
+          "La sortie est-elle adaptée aux URL ?",
+          "Pas par défaut. L'encodeur produit l'alphabet standard, où les 62e et 63e caractères sont + et /, avec un remplissage par =. C'est correct pour les en-têtes, les data URIs et les champs JSON. Pour un paramètre de requête ou un nom de fichier, encodez d'abord le résultat avec l'Encodeur d'URL ; au retour, le Décodeur Base64 accepte aussi bien - que _."
+        ],
+        [
+          "Puis-je encoder un fichier ou une image ici ?",
+          "Non, cette page dispose d'une zone de texte : elle encode ce que vous tapez ou collez. Pour un vrai fichier comme un PNG, un PDF ou un document binaire, ouvrez l'outil Fichier en Base64 dans la même catégorie Outils développeurs, qui lit le fichier et produit un data URI avec le préfixe MIME qui convient."
+        ]
+      ]
+    },
+    "regex-tester": {
+      "title": "Testeur de regex",
+      "desc": "Testez vos expressions régulières en direct, listez toutes les correspondances et prévisualisez les remplacements.",
+      "intro": "Le Testeur de regex est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Testez vos expressions régulières en direct, listez toutes les correspondances et prévisualisez les remplacements. Il est aussi recherché sous les noms testeur de regex, testeur d'expressions régulières. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Aucune dépendance à installer : la page est l'outil.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms testeur de regex, testeur d'expressions régulières : il couvre donc la même tâche sous d'autres noms.",
+        "Aucune dépendance à installer : la page est l'outil."
+      ],
+      "steps": [
+        "Collez votre entrée — JSON, texte, URL, jeton ou cible de hachage.",
+        "Choisissez le format ou l'option nécessaire (taille d'indentation, encodage, algorithme).",
+        "Copiez le résultat ou téléchargez-le dans un fichier."
+      ],
+      "tips": [
+        "Gardez un vecteur de test sous la main pendant le débogage — la même entrée doit toujours donner la même sortie hors ligne.",
+        "Revérifiez l'entrée avant de calculer un hachage : un seul changement d'espace produit une empreinte complètement différente."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Testeur de regex est-il vraiment gratuit ?",
+          "Oui. Le Testeur de regex est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Testeur de regex envoie-t-il mes données ?",
+          "Non. Le Testeur de regex s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Testeur de regex hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Testeur de regex ?",
+          "Tester des expressions régulières en direct, lister toutes les correspondances et prévisualiser les remplacements. C'est pratique pour inspecter rapidement des tâches de développeur sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Testeur de regex ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "jwt-decoder": {
+      "title": "Décodeur de JWT",
+      "desc": "Décodez un JSON Web Token et inspectez son en-tête, sa charge utile et son expiration.",
+      "intro": "Collez un JSON Web Token dans la zone Jeton JWT : ce décodeur le coupe aux points, décode en Base64Url les deux premiers segments et affiche l'En-tête et la Charge utile en JSON indenté. Vous pouvez lire l'algorithme que le jeton revendique dans l'en-tête et les revendications qu'il porte dans la charge utile — sub, iss, aud, scopes et tout ce que l'émetteur y a mis. Quand la charge utile contient une revendication exp, une notice sous les blocs la convertit de secondes Unix en date locale et vous dit si le jeton a expiré ou s'il est encore valide. Le segment de signature n'est ni décodé ni vérifié, et aucune clé n'est utilisée nulle part : considérez donc la sortie comme une inspection de ce que le jeton affirme, pas comme la preuve de son authenticité. Il côtoie le Décodeur Base64, à utiliser quand un jeton est enveloppé dans un autre encodage.",
+      "bullets": [
+        "Coupe le jeton et décode son en-tête et sa charge utile depuis Base64Url, en acceptant les caractères - et _, en JSON formaté.",
+        "Affiche chaque bloc avec son propre bouton Copier, qui copie le JSON indenté plutôt que le segment brut.",
+        "Lit la revendication exp quand elle est présente et affiche une notice en heure locale précisant si le jeton a expiré ou s'il est encore valide.",
+        "Une entrée malformée produit un message lisible Impossible de décoder ce jeton au lieu d'un panneau vide.",
+        "Ne vérifie jamais la signature ni aucune autre revendication — la partie signature est entièrement ignorée."
+      ],
+      "steps": [
+        "Copiez le jeton entier, les trois parties séparées par des points, et collez-le dans la zone Jeton JWT.",
+        "Les blocs En-tête et Charge utile apparaissent pendant la saisie ; appuyez sur Décoder pour relancer l'inspection après une modification.",
+        "Lisez la valeur alg dans l'En-tête pour voir avec quel algorithme l'émetteur prétend avoir signé le jeton.",
+        "Parcourez la Charge utile pour les revendications comme sub, iss, aud, roles ou scopes — les faits que le jeton affirme.",
+        "Regardez sous les blocs quand exp est présent : la notice donne l'expiration en heure locale et indique expiré ou encore valide.",
+        "Copiez l'un ou l'autre bloc avec son bouton Copier, ou videz la zone et collez un second jeton pour comparer."
+      ],
+      "tips": [
+        "Décoder n'est pas vérifier : n'importe qui peut réécrire la charge utile et la réencoder, donc alg et les revendications ne sont dignes de confiance qu'après validation de la signature par votre serveur.",
+        "Un jeton commençant par eyJ n'est que du Base64Url pour un objet JSON ; le décodeur accepte les caractères - et _ adaptés aux URL et ignore les blancs.",
+        "Si vous obtenez Impossible de décoder ce jeton, cherchez un retour à la ligne inséré par un client e-mail ou de messagerie, et retirez tout préfixe Bearer — la zone attend uniquement le jeton nu.",
+        "exp compte les secondes depuis l'époque Unix ; la notice le multiplie par 1000 et le formate avec les paramètres régionaux de votre système : vérifiez votre horloge avant d'accuser le serveur."
+      ],
+      "example": "Un développeur front-end reçoit une réponse 401 et copie le jeton bearer dans la zone Jeton JWT. Le bloc En-tête indique un alg de HS256 et la Charge utile montre sub 1024, role admin et une valeur exp que la notice convertit en une heure plus tôt dans la journée, avec la mention ce jeton a expiré. La réponse est immédiate : la session doit être rafraîchie plutôt que le code modifié. Si la notice avait indiqué encore valide, la recherche se serait tournée vers les scopes, l'audience ou l'horloge du serveur. Dans un cas comme dans l'autre, la signature n'est pas touchée : l'outil confirme ce que le jeton affirme, pas que l'API doit lui faire confiance.",
+      "privacy": [
+        "Le jeton est décodé dans l'onglet avec atob et JSON.parse et n'est pas envoyé à un serveur : de vrais jetons de session peuvent donc être inspectés sans les confier à un site tiers.",
+        "Un JWT est du Base64Url, pas du chiffrement — toute personne qui voit la chaîne peut lire sa charge utile : ne collez donc pas de jetons dont vous ne partageriez pas le contenu.",
+        "Un jeton copié reste un identifiant actif jusqu'à son expiration : évitez de le coller sur un écran partagé ou de laisser la charge utile décodée dans une session que vous ne maîtrisez pas."
+      ],
+      "faqs": [
+        [
+          "Cet outil vérifie-t-il la signature JWT ?",
+          "Non. Le décodeur se contente de décoder en Base64Url l'en-tête et la charge utile et de les afficher ; la troisième partie, la signature, n'est jamais vérifiée ni affichée. Un jeton qui se décode ici peut tout de même être falsifié, expiré ou signé avec une clé à laquelle vous ne faites pas confiance. Votre serveur doit vérifier la signature et les revendications avant d'agir sur un jeton."
+        ],
+        [
+          "Pourquoi est-ce que j'obtiens Impossible de décoder ce jeton ?",
+          "Les raisons habituelles sont un collage tronqué, un retour à la ligne inséré au milieu du jeton ou une chaîne qui n'est pas un JWT du tout. L'outil a besoin d'au moins deux segments Base64Url séparés par des points, et tous deux doivent se décoder en JSON. Un préfixe Bearer devant le jeton casse aussi le découpage : collez uniquement le jeton lui-même."
+        ],
+        [
+          "La notice d'expiration est-elle fiable ?",
+          "Elle lit seulement la revendication exp de la charge utile, la compare à l'horloge de votre appareil et l'affiche dans votre fuseau horaire local ; les jetons sans exp n'ont pas de notice. Comme rien n'est vérifié, la mention expiré est un indice plutôt qu'une preuve. Un serveur peut rejeter un jeton pour de nombreuses raisons sans rapport, notamment des contrôles d'audience ou d'émetteur."
+        ],
+        [
+          "En quoi est-ce différent du Décodeur Base64 ?",
+          "Le Décodeur Base64 renvoie des caractères bruts, tandis qu'un JWT est formé de trois parties Base64Url jointes par des points, dont l'en-tête et la charge utile sont du JSON. Cet outil découpe ces parties, applique l'alphabet adapté aux URL, analyse et formate les deux objets JSON, puis ajoute la notice d'expiration. Le Décodeur Base64 reste utile pour le segment de signature ou pour un jeton enveloppé dans un autre encodage."
+        ]
+      ]
+    },
+    "unix-timestamp-converter": {
+      "title": "Convertisseur de timestamp Unix",
+      "desc": "Convertissez des timestamps Unix en dates lisibles et inversement, en heure locale ou UTC.",
+      "intro": "Le Convertisseur de timestamp Unix est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Convertissez des timestamps Unix en dates lisibles et inversement, en heure locale ou UTC. Il est aussi recherché sous les noms convertisseur de timestamp unix, convertisseur epoch. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Déterministe : la même entrée renvoie toujours la même sortie.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms convertisseur de timestamp unix, convertisseur epoch : il couvre donc la même tâche sous d'autres noms.",
+        "Déterministe : la même entrée renvoie toujours la même sortie."
+      ],
+      "steps": [
+        "Collez votre entrée — JSON, texte, URL, jeton ou cible de hachage.",
+        "Choisissez le format ou l'option nécessaire (taille d'indentation, encodage, algorithme).",
+        "Copiez le résultat ou téléchargez-le dans un fichier."
+      ],
+      "tips": [
+        "Utilisez les compteurs d'octets et de caractères affichés à côté de la sortie pour confirmer que rien n'a été tronqué.",
+        "Gardez un vecteur de test sous la main pendant le débogage — la même entrée doit toujours donner la même sortie hors ligne."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Convertisseur de timestamp Unix est-il vraiment gratuit ?",
+          "Oui. Le Convertisseur de timestamp Unix est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Convertisseur de timestamp Unix envoie-t-il mes données ?",
+          "Non. Le Convertisseur de timestamp Unix s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Convertisseur de timestamp Unix hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Convertisseur de timestamp Unix ?",
+          "Convertir des timestamps Unix en dates lisibles et inversement, en heure locale ou UTC. C'est pratique pour inspecter rapidement des tâches de développeur sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Convertisseur de timestamp Unix ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "temperature-converter": {
+      "title": "Convertisseur de température",
+      "desc": "Convertissez Celsius, Fahrenheit et Kelvin instantanément.",
+      "intro": "Le Convertisseur de température est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Convertissez Celsius, Fahrenheit et Kelvin instantanément. Il est aussi recherché sous les noms convertisseur de température, celsius en fahrenheit. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Aucun arrondi n'est appliqué aux étapes intermédiaires.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms convertisseur de température, celsius en fahrenheit : il couvre donc la même tâche sous d'autres noms.",
+        "Aucun arrondi n'est appliqué aux étapes intermédiaires."
+      ],
+      "steps": [
+        "Saisissez la valeur à convertir.",
+        "Choisissez l'unité source et l'unité cible.",
+        "Lisez la valeur convertie — la formule s'affiche en dessous pour que vous puissiez la vérifier."
+      ],
+      "tips": [
+        "Les conversions de température ne sont pas de simples multiplications — le décalage s'applique après le facteur d'échelle.",
+        "Quand la précision compte, n'arrondissez qu'à la fin d'une chaîne de calculs."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Convertisseur de température est-il vraiment gratuit ?",
+          "Oui. Le Convertisseur de température est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Convertisseur de température envoie-t-il mes données ?",
+          "Non. Le Convertisseur de température s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Convertisseur de température hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Convertisseur de température ?",
+          "Convertir Celsius, Fahrenheit et Kelvin instantanément. C'est pratique pour convertir des unités rapidement sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Convertisseur de température ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "length-converter": {
+      "title": "Convertisseur de longueur",
+      "desc": "Convertissez entre millimètres, mètres, kilomètres, pouces, pieds, yards et miles.",
+      "intro": "Le Convertisseur de longueur est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Convertissez entre millimètres, mètres, kilomètres, pouces, pieds, yards et miles. Il est aussi recherché sous les noms convertisseur de longueur, cm en pouces, m en pieds. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Le facteur exact est affiché avec chaque résultat.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms convertisseur de longueur, cm en pouces, m en pieds : il couvre donc la même tâche sous d'autres noms.",
+        "Le facteur exact est affiché avec chaque résultat."
+      ],
+      "steps": [
+        "Saisissez la valeur à convertir.",
+        "Choisissez l'unité source et l'unité cible.",
+        "Lisez la valeur convertie — la formule s'affiche en dessous pour que vous puissiez la vérifier."
+      ],
+      "tips": [
+        "Attention aux unités américaines et impériales : un gallon américain diffère d'un gallon impérial d'environ 20 %.",
+        "Les conversions de température ne sont pas de simples multiplications — le décalage s'applique après le facteur d'échelle."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Convertisseur de longueur est-il vraiment gratuit ?",
+          "Oui. Le Convertisseur de longueur est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Convertisseur de longueur envoie-t-il mes données ?",
+          "Non. Le Convertisseur de longueur s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Convertisseur de longueur hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Convertisseur de longueur ?",
+          "Convertir entre millimètres, mètres, kilomètres, pouces, pieds, yards et miles. C'est pratique pour convertir des unités rapidement sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Convertisseur de longueur ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    }
+  }
+}
