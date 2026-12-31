@@ -103,7 +103,7 @@ export const GUIDES = [
     title: 'Word Count, Character Count and Readability: A Practical Guide',
     description: 'How word counts are calculated, which count matters for which platform, and how to hit limits for essays, X posts, meta descriptions and more.',
     cat: 'text',
-    tools: ['word-counter', 'character-counter', 'case-converter', 'remove-extra-spaces'],
+    tools: ['word-counter', 'character-counter', 'lowercase-converter', 'uppercase-converter', 'remove-extra-spaces'],
     date: '2026-12-03',
     mins: 6,
     body: `
