@@ -596,4 +596,273 @@
     }, 'secondary')));
     score();
   });
+/* ---------------- SPF record analyzer ---------------- */
+  registerEngine('spfCheck', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+    const IPV4_CIDR = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}(\/(3[0-2]|[12]?\d))?$/;
+    const IPV6_CIDR = /^[0-9a-f:]+(\/(12[0-8]|1[01]\d|\d?\d))?$/i;
+    const QUAL = { '+': 'pass', '-': 'fail', '~': 'softfail', '?': 'neutral' };
+
+    const analyze = (raw) => {
+      const record = String(raw).trim().replace(/\s+/g, ' ');
+      const findings = [];
+      const terms = [];
+      const add = (sev, text) => findings.push({ sev, text });
+      if (!record) { add('error', 'No record pasted.'); return { findings, terms, lookups: 0, record }; }
+      if (!/^v=spf1(\s|$)/i.test(record)) add('error', 'An SPF record must start with "v=spf1". This does not look like an SPF record.');
+      if (record.length > 255) add('warning', `The record is ${record.length} characters — longer than the 255-character limit of a single DNS TXT string and must be split across multiple strings.`);
+      const tokens = record.split(' ').slice(1);
+      if (!tokens.length) add('warning', 'The record has no mechanisms — a bare "v=spf1" does nothing.');
+      let lookups = 0;
+      let sawAll = false;
+      let sawRedirect = false;
+      const includes = new Set();
+      tokens.forEach((tok, i) => {
+        if (!tok) return;
+        if (sawAll) add('error', `"${tok}" appears after the "all" mechanism — nothing after "all" is ever evaluated.`);
+        const modMatch = tok.match(/^(redirect|exp)=(.+)$/i);
+        if (modMatch) {
+          const [, key, value] = modMatch;
+          if (!DOMAIN_RE.test(value)) add('error', `"${key}=${value}" is not a valid domain name.`);
+          if (/^redirect$/i.test(key)) { sawRedirect = true; lookups++; terms.push(['redirect', value, 'counts as 1 DNS lookup']); }
+          else terms.push(['exp', value, 'does not count as a lookup']);
+          return;
+        }
+        const m = tok.match(/^([+\-~?])?(all|include|a|mx|ptr|ip4|ip6|exists)(?::(.+))?$/i);
+        if (!m) { add('error', `Unrecognised term "${tok}".`); return; }
+        const qualifier = m[1] || '+';
+        const mech = m[2].toLowerCase();
+        const arg = m[3] || '';
+        const qual = QUAL[qualifier];
+        if (mech === 'all') {
+          sawAll = true;
+          if (qualifier === '+') add('critical', '"all" with the + qualifier allows every server on the internet to send mail as your domain — anyone can spoof you. Use "~all" or "-all" instead.');
+          else if (qualifier === '?') add('warning', '"?all" (neutral) gives receivers no instruction about unauthorised mail. Use "~all" or "-all".');
+          else if (qualifier === '~') add('info', '"~all" (softfail) is the common safe default: unlisted senders are marked, not rejected.');
+          else add('info', '"-all" (fail) is the strictest ending — make sure every legitimate sender is listed first.');
+          terms.push(['all', 'qualifier ' + qualifier, qual]);
+        } else if (mech === 'include') {
+          lookups++;
+          if (!DOMAIN_RE.test(arg)) add('error', `include:${arg || '(missing)'} is not a valid domain.`);
+          else if (includes.has(arg.toLowerCase())) add('warning', `include:${arg} appears more than once.`);
+          includes.add(arg.toLowerCase());
+          terms.push(['include:' + arg, 'counts as 1 DNS lookup', qual]);
+        } else if (mech === 'a' || mech === 'mx' || mech === 'ptr' || mech === 'exists') {
+          lookups++;
+          if (arg && !DOMAIN_RE.test(arg.split('/')[0])) add('warning', `${mech}:${arg} — check the domain part; only the hostname is validated here.`);
+          if (mech === 'ptr') add('warning', 'The "ptr" mechanism is slow and widely ignored by receivers — avoid it.');
+          terms.push([mech + (arg ? ':' + arg : ''), 'counts as 1 DNS lookup', qual]);
+        } else if (mech === 'ip4') {
+          const ok = IPV4_CIDR.test(arg);
+          if (!ok) add('error', `ip4:${arg} is not a valid IPv4 address or CIDR range.`);
+          if (ok && /\/0$/.test(arg)) add('critical', `ip4:${arg} authorises every IPv4 address in the world.`);
+          terms.push(['ip4:' + arg, ok ? 'no lookup cost' : 'invalid', qual]);
+        } else if (mech === 'ip6') {
+          const ok = IPV6_CIDR.test(arg) && arg.includes(':');
+          if (!ok) add('error', `ip6:${arg} is not a valid IPv6 address or prefix.`);
+          terms.push(['ip6:' + arg, ok ? 'no lookup cost' : 'invalid', qual]);
+        }
+      });
+      if (lookups > 10) add('error', `This record uses ${lookups} DNS-lookup terms. SPF allows at most 10 per check — receivers will return a permerror and your mail may fail authentication.`);
+      else if (lookups >= 8) add('warning', `This record uses ${lookups} of the 10 allowed DNS lookups. Included domains have their own lookups, so you can hit the limit by surprise.`);
+      if (!sawAll && !sawRedirect) add('warning', 'The record has no "all" mechanism and no redirect. Add "~all" (softfail) or "-all" (fail) at the end.');
+      if (sawAll && sawRedirect) add('info', '"redirect=" is ignored when an "all" mechanism is present.');
+      if (!findings.length) add('info', 'No syntax problems found.');
+      return { findings, terms, lookups, record };
+    };
+
+    const input = ui.textarea({ rows: 3, placeholder: 'v=spf1 ip4:203.0.113.0/24 include:_spf.google.com ~all' });
+    const out = h('div', { class: 'tn-table-wrap' });
+    const run = () => {
+      const r = analyze(input.value);
+      const icon = { critical: '🛑', error: '❌', warning: '⚠️', info: '✅' };
+      const order = { critical: 0, error: 1, warning: 2, info: 3 };
+      const sorted = r.findings.slice().sort((a, b) => order[a.sev] - order[b.sev]);
+      out.innerHTML =
+        `<p class="tn-hint">DNS-lookup terms: <strong>${r.lookups}</strong> of 10 allowed · ${r.terms.length} term${r.terms.length === 1 ? '' : 's'} parsed</p>` +
+        (r.terms.length ? '<table class="tn-table"><thead><tr><th>Term</th><th>Notes</th><th>Result if matched</th></tr></thead><tbody>' +
+          r.terms.map(([t, n, q]) => `<tr><td><code>${esc(t)}</code></td><td>${esc(n)}</td><td>${esc(q)}</td></tr>`).join('') + '</tbody></table>' : '') +
+        '<ul class="tn-list">' + sorted.map((f) => `<li>${icon[f.sev]} <strong>${f.sev.toUpperCase()}</strong> — ${esc(f.text)}</li>`).join('') + '</ul>' +
+        '<p class="tn-hint">Offline analysis: this checks syntax, structure and lookup terms. It cannot fetch the included domains, so it does not know their contents or their lookup counts.</p>';
+    };
+    input.addEventListener('input', run);
+    mount.append(
+      ui.field('SPF record', input, 'Paste the TXT record your domain publishes. Everything is checked locally.'),
+      out
+    );
+    run();
+  });
+
+  /* ---------------- DMARC record generator ---------------- */
+  registerEngine('dmarc', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const domain = ui.input({ placeholder: 'example.com', value: 'example.com' });
+    const policy = ui.select([['none', 'p=none — monitor only'], ['quarantine', 'p=quarantine — send to spam'], ['reject', 'p=reject — block outright']]);
+    const sp = ui.select([['', 'same as p'], ['none', 'sp=none'], ['quarantine', 'sp=quarantine'], ['reject', 'sp=reject']]);
+    const pct = ui.select([['100', '100% of mail'], ['50', '50%'], ['25', '25%'], ['10', '10%']], { value: '100' });
+    const rua = ui.input({ placeholder: 'dmarc@example.com', value: 'dmarc@example.com' });
+    const ruf = ui.input({ placeholder: 'forensic@example.com (optional)' });
+    const adkim = ui.select([['r', 'relaxed (default)'], ['s', 'strict']]);
+    const aspf = ui.select([['r', 'relaxed (default)'], ['s', 'strict']]);
+    const fo = ui.select([['1', 'fo=1 — any failure'], ['0', 'fo=0 — SPF and DKIM both fail'], ['d', 'fo=d — DKIM failure'], ['s', 'fo=s — SPF failure']]);
+    const ri = ui.select([['86400', 'every 24 hours'], ['3600', 'every hour'], ['604800', 'every week']]);
+    const out = ui.resultText('DMARC record', 'dmarc-record.txt', { rows: 3 });
+    const hostEl = h('div', { class: 'tn-hint' });
+    const notesEl = h('div', { class: 'tn-hint' });
+
+    const mailto = (v) => String(v).trim().split(/[,\s]+/).filter(Boolean).map((a) => (/^mailto:/i.test(a) ? a : 'mailto:' + a)).join(',');
+
+    const run = () => {
+      const parts = ['v=DMARC1', 'p=' + policy.value];
+      if (sp.value) parts.push('sp=' + sp.value);
+      if (pct.value !== '100') parts.push('pct=' + pct.value);
+      const r = mailto(rua.value);
+      if (r) parts.push('rua=' + r);
+      const f = mailto(ruf.value);
+      if (f) parts.push('ruf=' + f);
+      if (fo.value !== '0') parts.push('fo=' + fo.value);
+      if (adkim.value === 's') parts.push('adkim=s');
+      if (aspf.value === 's') parts.push('aspf=s');
+      if (ri.value !== '86400') parts.push('ri=' + ri.value);
+      const record = parts.join('; ');
+      out.set(record);
+      const d = domain.value.trim().toLowerCase();
+      const validDomain = /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(d);
+      hostEl.innerHTML = validDomain
+        ? `Publish this TXT record at the host <code>_dmarc.${esc(d)}</code> · record length ${record.length} characters${record.length > 255 ? ' (⚠️ too long for one TXT string)' : ''}`
+        : 'Enter your domain (for example example.com) to see the exact DNS host name.';
+      notesEl.innerHTML = policy.value === 'none'
+        ? 'Start with p=none while you collect reports and find every legitimate sender. Once reports look clean, move to p=quarantine, then p=reject.'
+        : policy.value === 'quarantine'
+        ? 'With p=quarantine, failing mail is sent to spam. Keep rua reporting on so you can see what is still failing before switching to reject.'
+        : 'With p=reject, failing mail is refused outright. Make sure SPF and DKIM are aligned for every legitimate sender before you publish it.';
+    };
+    [domain, policy, sp, pct, rua, ruf, adkim, aspf, fo, ri].forEach((el) => {
+      el.addEventListener('input', run);
+      el.addEventListener('change', run);
+    });
+    mount.append(
+      ui.row(ui.field('Domain', domain), ui.field('Policy (p)', policy), ui.field('Subdomain policy (sp)', sp)),
+      ui.row(ui.field('Sampling (pct)', pct), ui.field('Aggregate reports (rua)', rua), ui.field('Forensic reports (ruf)', ruf)),
+      ui.row(ui.field('DKIM alignment (adkim)', adkim), ui.field('SPF alignment (aspf)', aspf), ui.field('Failure reporting (fo)', fo)),
+      ui.field('Report interval (ri)', ri),
+      out.node, hostEl, notesEl,
+      ui.actions(ui.button('Start with monitoring policy', () => { policy.value = 'none'; run(); }, 'secondary'), ui.button('Lock it down', () => { policy.value = 'reject'; sp.value = 'reject'; run(); }, 'secondary'))
+    );
+    run();
+  });
+/* ---------------- Invoice generator ---------------- */
+  registerEngine('invoice', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const CURRENCIES = { USD: '$', EUR: '€', GBP: '£', IRR: '﷼', AED: 'AED ', CAD: 'C$', AUD: 'A$', INR: '₹' };
+    const today = new Date();
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const due = new Date(today.getTime() + 14 * 86400000);
+
+    const bizName = ui.input({ value: 'Acme Studio', placeholder: 'Your business name' });
+    const bizDetails = ui.textarea({ rows: 3, placeholder: '123 Main Street\nCity, Country\nhello@example.com' });
+    const cliName = ui.input({ placeholder: 'Client name' });
+    const cliDetails = ui.textarea({ rows: 3, placeholder: 'Client address\nclient@example.com' });
+    const invNo = ui.input({ value: 'INV-0001' });
+    const issueDate = ui.input({ type: 'date', value: iso(today) });
+    const dueDate = ui.input({ type: 'date', value: iso(due) });
+    const currency = ui.select(Object.keys(CURRENCIES).map((c) => [c, c]));
+    const taxRate = ui.input({ type: 'number', value: 0, min: 0, max: 100, step: 0.1 });
+    const notes = ui.textarea({ rows: 2, placeholder: 'Payment terms, thank-you note or bank details…' });
+
+    const itemsBox = h('div', { class: 'tn-invoice-items' });
+    const items = [{ desc: '', qty: 1, rate: 0 }];
+
+    const preview = h('div', { id: 'tn-invoice-print', class: 'tn-invoice-preview' });
+    const totalLine = h('p', { class: 'tn-hint' });
+
+    if (!document.getElementById('tn-invoice-print-style')) {
+      const st = document.createElement('style');
+      st.id = 'tn-invoice-print-style';
+      st.textContent = '@media print{body *{visibility:hidden}#tn-invoice-print,#tn-invoice-print *{visibility:visible}#tn-invoice-print{position:absolute;left:0;top:0;width:100%;padding:24px;background:#fff;color:#111}}';
+      document.head.append(st);
+    }
+
+    const money = (n) => {
+      const sym = CURRENCIES[currency.value] || '';
+      return sym + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+
+    const callLine = (item) => item.qty * item.rate;
+
+    const renderItems = () => {
+      itemsBox.innerHTML = '';
+      items.forEach((item, idx) => {
+        const row = h('div', { class: 'tn-invoice-row', style: 'display:flex;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap' });
+        const desc = ui.input({ placeholder: 'Service or product', value: item.desc });
+        desc.style.flex = '1 1 200px';
+        const qty = ui.input({ type: 'number', value: item.qty, min: 0, step: 0.5 });
+        qty.style.width = '5rem';
+        const rate = ui.input({ type: 'number', value: item.rate, min: 0, step: 0.01 });
+        rate.style.width = '7rem';
+        const del = ui.button('×', () => { items.splice(idx, 1); if (!items.length) items.push({ desc: '', qty: 1, rate: 0 }); renderItems(); draw(); }, 'secondary');
+        desc.addEventListener('input', () => { item.desc = desc.value; draw(); });
+        qty.addEventListener('input', () => { item.qty = Number(qty.value) || 0; draw(); });
+        rate.addEventListener('input', () => { item.rate = Number(rate.value) || 0; draw(); });
+        row.append(desc, qty, rate, del);
+        itemsBox.append(row);
+      });
+    };
+
+    const draw = () => {
+      const subtotal = items.reduce((s, it) => s + callLine(it), 0);
+      const tax = subtotal * ((Number(taxRate.value) || 0) / 100);
+      const total = subtotal + tax;
+      const rows = items.filter((it) => it.desc.trim() || callLine(it)).map((it) =>
+        `<tr><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2">${esc(it.desc || '(item)')}</td><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2;text-align:right">${esc(String(it.qty))}</td><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2;text-align:right">${esc(money(it.rate))}</td><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2;text-align:right">${esc(money(callLine(it)))}</td></tr>`
+      ).join('');
+      preview.innerHTML = `
+        <div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;background:#fff;padding:24px;border:1px solid #e2e2e2;border-radius:10px">
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+            <div><strong style="font-size:1.15rem">${esc(bizName.value || 'Your business')}</strong>${bizDetails.value ? `<div style="white-space:pre-line;color:#555;font-size:.9rem;margin-top:4px">${esc(bizDetails.value)}</div>` : ''}</div>
+            <div style="text-align:right"><div style="font-size:1.35rem;font-weight:700;letter-spacing:.02em">INVOICE</div><div style="color:#555;font-size:.9rem">${esc(invNo.value || 'INV-0001')}</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;font-size:.9rem">
+            <div><div style="text-transform:uppercase;font-size:.7rem;letter-spacing:.08em;color:#888">Bill to</div><strong>${esc(cliName.value || 'Client name')}</strong>${cliDetails.value ? `<div style="white-space:pre-line;color:#555">${esc(cliDetails.value)}</div>` : ''}</div>
+            <div style="text-align:right"><div>Issued: ${esc(issueDate.value || '—')}</div><div>Due: ${esc(dueDate.value || '—')}</div></div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:.92rem">
+            <thead><tr style="text-align:left;border-bottom:2px solid #111">
+              <th style="padding:6px 8px">Description</th><th style="padding:6px 8px;text-align:right">Qty</th><th style="padding:6px 8px;text-align:right">Rate</th><th style="padding:6px 8px;text-align:right">Amount</th>
+            </tr></thead>
+            <tbody>${rows || '<tr><td colspan="4" style="padding:10px 8px;color:#888">Add a line item…</td></tr>'}</tbody>
+          </table>
+          <div style="margin-top:16px;margin-left:auto;width:min(280px,100%);font-size:.95rem">
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Subtotal</span><span>${esc(money(subtotal))}</span></div>
+            ${tax ? `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>Tax (${esc(String(taxRate.value || 0))}%)</span><span>${esc(money(tax))}</span></div>` : ''}
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111;font-weight:700"><span>Total</span><span>${esc(money(total))}</span></div>
+          </div>
+          ${notes.value.trim() ? `<div style="margin-top:18px;padding-top:12px;border-top:1px solid #e2e2e2;white-space:pre-line;color:#555;font-size:.88rem">${esc(notes.value)}</div>` : ''}
+        </div>`;
+      totalLine.textContent = `Total: ${money(total)}`;
+    };
+
+    [bizName, bizDetails, cliName, cliDetails, invNo, issueDate, dueDate, currency, taxRate, notes].forEach((el) => {
+      el.addEventListener('input', draw);
+      el.addEventListener('change', draw);
+    });
+
+    mount.append(
+      ui.field('Your business', bizName),
+      ui.field('Business address & contact', bizDetails),
+      ui.row(ui.field('Client name', cliName), ui.field('Invoice number', invNo)),
+      ui.field('Client address & contact', cliDetails),
+      ui.row(ui.field('Issue date', issueDate), ui.field('Due date', dueDate), ui.field('Currency', currency), ui.field('Tax %', taxRate)),
+      h('div', { class: 'tn-panel' }, h('h3', { text: 'Line items' }), itemsBox, ui.actions(ui.button('Add line item', () => { items.push({ desc: '', qty: 1, rate: 0 }); renderItems(); draw(); }, 'secondary'))),
+      ui.field('Notes / payment terms', notes),
+      h('div', { class: 'tn-panel' }, preview),
+      ui.actions(ui.button('Print or save as PDF', () => window.print()), ui.button('Download HTML', () => {
+        const html = `<!doctype html><meta charset="utf-8"><title>${esc(invNo.value || 'Invoice')}</title>${preview.innerHTML}`;
+        Nivra.downloadText(html, `${(invNo.value || 'invoice').replace(/[^\w-]+/g, '-')}.html`, 'text/html;charset=utf-8');
+      }, 'secondary'))
+    );
+    renderItems();
+    draw();
+  });
 })();

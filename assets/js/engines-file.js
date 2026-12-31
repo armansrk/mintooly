@@ -674,4 +674,621 @@
     });
     mount.append(drop, status, swatches, cssOut.node);
   });
+/* ============================ METADATA: EXIF VIEWER + CLEANER ============================ */
+  const jpegSegments = (bytes) => {
+    if (bytes[0] !== 0xFF || bytes[1] !== 0xD8) return null;
+    const segs = [];
+    let i = 2;
+    while (i < bytes.length - 1) {
+      if (bytes[i] !== 0xFF) break;
+      const marker = bytes[i + 1];
+      if (marker === 0xFF) { i += 1; continue; }
+      if (marker === 0x01 || (marker >= 0xD0 && marker <= 0xD7)) { segs.push({ marker, start: i, end: i + 2 }); i += 2; continue; }
+      if (marker === 0xDA) { segs.push({ marker, start: i, end: bytes.length }); break; }
+      const len = (bytes[i + 2] << 8) | bytes[i + 3];
+      segs.push({ marker, start: i, end: i + 2 + len });
+      i += 2 + len;
+    }
+    return segs;
+  };
+
+  const readExif = (bytes, seg) => {
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const app1 = seg.start + 4;
+    if (String.fromCharCode(...bytes.slice(app1, app1 + 4)) !== 'Exif') return null;
+    const t0 = app1 + 6;
+    const little = bytes[t0] === 0x49;
+    const u16 = (o) => dv.getUint16(t0 + o, little);
+    const u32 = (o) => dv.getUint32(t0 + o, little);
+    if (u16(2) !== 0x2A) return null;
+    const SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 7: 1, 9: 4, 10: 8 };
+    const readIfd = (offset) => {
+      const out = {};
+      const n = u16(offset);
+      for (let i = 0; i < n; i++) {
+        const e = offset + 2 + i * 12;
+        const tag = u16(e), type = u16(e + 2), count = u32(e + 4);
+        const size = (SIZE[type] || 1) * count;
+        const at = size > 4 ? u32(e + 8) : e + 8;
+        out[tag] = { type, count, at };
+      }
+      return out;
+    };
+    const str = (ent) => {
+      if (!ent) return '';
+      let s = '';
+      for (let i = 0; i < ent.count; i++) { const c = bytes[t0 + ent.at + i]; if (!c) break; s += String.fromCharCode(c); }
+      return s.trim();
+    };
+    const num = (ent) => {
+      if (!ent) return null;
+      if (ent.type === 3) return u16(ent.at);
+      if (ent.type === 4) return u32(ent.at);
+      if (ent.type === 5) { const d = u32(ent.at + 4); return d ? u32(ent.at) / d : 0; }
+      return null;
+    };
+    const rat = (ent, i) => {
+      const off = ent.at + i * 8;
+      const d = u32(off + 4);
+      return d ? u32(off) / d : 0;
+    };
+    const out = {};
+    try {
+      const ifd0 = readIfd(u32(4));
+      out.Make = str(ifd0[0x010F]);
+      out.Model = str(ifd0[0x0110]);
+      out.Software = str(ifd0[0x0131]);
+      out.DateTime = str(ifd0[0x0132]);
+      const exifPtr = ifd0[0x8769] ? u32(ifd0[0x8769].at) : 0;
+      if (exifPtr) {
+        const ex = readIfd(exifPtr);
+        out.DateTimeOriginal = str(ex[0x9003]);
+        const exp = num(ex[0x829A]);
+        if (exp) out.ExposureTime = exp >= 1 ? exp + ' s' : '1/' + Math.round(1 / exp) + ' s';
+        const fn = num(ex[0x829D]);
+        if (fn) out.FNumber = 'f/' + fn.toFixed(1);
+        const iso = num(ex[0x8827]);
+        if (iso) out.ISO = String(iso);
+        const fl = num(ex[0x920A]);
+        if (fl) out.FocalLength = fl.toFixed(1) + ' mm';
+        const sw = num(ex[0xA002]), sh = num(ex[0xA003]);
+        if (sw && sh) out.Dimensions = sw + ' × ' + sh;
+      }
+      const gpsPtr = ifd0[0x8825] ? u32(ifd0[0x8825].at) : 0;
+      if (gpsPtr) {
+        const gps = readIfd(gpsPtr);
+        const latRef = str(gps[0x0001]), lonRef = str(gps[0x0003]);
+        if (gps[0x0002] && gps[0x0004]) {
+          const lat = rat(gps[0x0002], 0) + rat(gps[0x0002], 1) / 60 + rat(gps[0x0002], 2) / 3600;
+          const lon = rat(gps[0x0004], 0) + rat(gps[0x0004], 1) / 60 + rat(gps[0x0004], 2) / 3600;
+          out.GPS = `${lat.toFixed(6)}° ${latRef || ''}, ${lon.toFixed(6)}° ${lonRef || ''}`;
+        }
+      }
+      out.Orientation = num(ifd0[0x0112]) ? String(num(ifd0[0x0112])) : '';
+    } catch (err) { /* damaged EXIF — skip */ }
+    return out;
+  };
+
+  const pngChunks = (bytes) => {
+    const out = [];
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let i = 8;
+    while (i + 8 <= bytes.length) {
+      const len = dv.getUint32(i);
+      const type = String.fromCharCode(bytes[i + 4], bytes[i + 5], bytes[i + 6], bytes[i + 7]);
+      out.push({ type, start: i, end: i + 12 + len });
+      i += 12 + len;
+    }
+    return out;
+  };
+
+  registerEngine('exifClean', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const info = h('div', { class: 'tn-table-wrap' });
+    const outArea = h('div', { class: 'tn-result-area' });
+    const status = h('p', { class: 'tn-status' });
+    const stripBtn = ui.button('Remove metadata and download', async () => { /* replaced on file load */ }, 'primary', { disabled: 'disabled' });
+    let cleanFile = null;
+
+    const onFile = async (file) => {
+      status.textContent = 'Reading file…';
+      info.innerHTML = '';
+      outArea.innerHTML = '';
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
+      const segs = isPng ? null : jpegSegments(bytes);
+      if (!isPng && !segs) { status.textContent = 'Please choose a JPEG or PNG image.'; return; }
+
+      let meta = {};
+      let found = [];
+      if (isPng) {
+        const chunks = pngChunks(bytes);
+        const textChunks = chunks.filter((c) => ['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME'].includes(c.type));
+        if (chunks.some((c) => c.type === 'eXIf')) meta['EXIF chunk'] = 'Present';
+        if (textChunks.some((c) => c.type === 'tEXt' || c.type === 'iTXt' || c.type === 'zTXt')) meta['Text metadata'] = 'Present';
+        if (chunks.some((c) => c.type === 'tIME')) meta['Modification time'] = 'Present';
+        found = textChunks.map((c) => c.type);
+        const kept = [bytes.slice(0, 8)];
+        for (const c of chunks) if (!found.includes(c.type) || c.type === 'tIME') kept.push(bytes.slice(c.start, c.end));
+        const merged = new Uint8Array(kept.reduce((n, a) => n + a.length, 0));
+        let off = 0; for (const a of kept) { merged.set(a, off); off += a.length; }
+        cleanFile = { bytes: merged, name: baseName(file.name) + '-clean.png', mime: 'image/png', removed: found };
+      } else {
+        const exifSeg = segs.find((s) => s.marker === 0xE1);
+        if (exifSeg) {
+          const parsed = readExif(bytes, exifSeg);
+          if (parsed) Object.entries(parsed).forEach(([k, v]) => { if (v) meta[k] = v; });
+        }
+        const removedMarkers = [];
+        const keep = [bytes.slice(0, 2)];
+        let removed = 0;
+        for (const s of segs) {
+          const rm = s.marker === 0xE1 || s.marker === 0xED || s.marker === 0xFE;
+          if (rm) { removedMarkers.push('0x' + s.marker.toString(16).toUpperCase()); removed++; continue; }
+          keep.push(bytes.slice(s.start, s.end));
+          if (s.marker === 0xDA) break;
+        }
+        const merged = new Uint8Array(keep.reduce((n, a) => n + a.length, 0));
+        let off = 0; for (const a of keep) { merged.set(a, off); off += a.length; }
+        cleanFile = { bytes: merged, name: baseName(file.name) + '-clean.jpg', mime: 'image/jpeg', removed: removedMarkers, saved: bytes.length - merged.length };
+        if (!removed) meta['Metadata segments'] = 'None found';
+        else meta['Segments removed'] = removedMarkers.join(', ');
+      }
+
+      const rows = Object.entries(meta);
+      info.innerHTML = rows.length
+        ? '<table class="tn-table"><tbody>' + rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</tbody></table>'
+        : '<p class="tn-empty">No EXIF metadata found in this file.</p>';
+      if (cleanFile && cleanFile.saved > 0) info.innerHTML += `<p class="tn-hint">Stripping metadata removes ${Nivra.formatBytes(cleanFile.saved)} without re-encoding the image, so the pixels stay untouched.</p>`;
+      if (meta.GPS) info.innerHTML += '<p class="tn-notice err">⚠️ This photo contains GPS coordinates — anyone who downloads it can see where it was taken.</p>';
+      stripBtn.removeAttribute('disabled');
+      status.textContent = 'File loaded.';
+      cleanFile.mime === 'image/png' ? (cleanFile.ext = 'png') : (cleanFile.ext = 'jpg');
+      cleanFile.blob = new Blob([cleanFile.bytes], { type: cleanFile.mime });
+      outArea.innerHTML = '';
+      outArea.append(ui.fileCard(cleanFile.name, cleanFile.blob, `${Nivra.formatBytes(cleanFile.blob.size)} · metadata stripped`));
+    };
+
+    stripBtn.addEventListener('click', () => {
+      if (cleanFile) Nivra.downloadBlob(cleanFile.blob, cleanFile.name);
+    });
+
+    mount.append(
+      ui.fileDrop('image/jpeg,image/png', false, (files) => onFile(files[0])),
+      status, info, ui.actions(stripBtn), outArea
+    );
+    status.textContent = 'Choose a JPEG or PNG to see its metadata.';
+  });
+
+  /* ============================ RESIZE IMAGE TO A TARGET SIZE ============================ */
+  registerEngine('imageToKb', (mount) => {
+    const state = { img: null, file: null };
+    const target = ui.input({ type: 'number', value: 100, min: 5, max: 20000, step: 5 });
+    const maxWidth = ui.input({ type: 'number', value: 0, min: 0, max: 20000, step: 100 });
+    const formatSel = ui.select([['image/jpeg', 'JPEG'], ['image/webp', 'WebP']]);
+    const status = h('p', { class: 'tn-status', text: 'Choose an image to begin.' });
+    const outArea = h('div', { class: 'tn-result-area' });
+    const preview = h('canvas', { class: 'tn-preview-canvas', style: 'max-width:100%;height:auto' });
+
+    const drawAt = (scale) => {
+      const w = Math.max(1, Math.round(state.img.naturalWidth * scale));
+      const h = Math.max(1, Math.round(state.img.naturalHeight * scale));
+      const c = makeCanvas(w, h);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#fff';
+      if (formatSel.value === 'image/jpeg') ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(state.img, 0, 0, w, h);
+      return c;
+    };
+
+    const run = async () => {
+      if (!state.img) return;
+      const kb = Math.max(5, Number(target.value) || 100);
+      const limit = kb * 1024;
+      const maxW = Number(maxWidth.value) || 0;
+      let scale = Math.min(1, maxW ? maxW / state.img.naturalWidth : 1);
+      const mime = formatSel.value;
+      status.textContent = 'Searching for the best quality that fits…';
+      try {
+        let result = null;
+        for (let attempt = 0; attempt < 10; attempt++) {
+          const canvas = drawAt(scale);
+          const lowest = await toBlob(canvas, mime, 0.3);
+          if (lowest.size > limit) { scale *= 0.85; continue; }
+          let lo = 0.3, hi = 0.96, bestBlob = lowest, bestQ = 0.3;
+          for (let i = 0; i < 7; i++) {
+            const mid = (lo + hi) / 2;
+            const blob = await toBlob(canvas, mime, mid);
+            if (blob.size <= limit) { bestBlob = blob; bestQ = mid; lo = mid; } else hi = mid;
+          }
+          result = { blob: bestBlob, canvas, q: bestQ, scale };
+          break;
+        }
+        if (!result) { status.textContent = `Could not get under ${kb} KB even at the smallest size — lower the target or the max width.`; return; }
+        const ext = mime === 'image/webp' ? 'webp' : 'jpg';
+        const name = `${baseName(state.file.name)}-${kb}kb.${ext}`;
+        preview.width = result.canvas.width; preview.height = result.canvas.height;
+        preview.getContext('2d').drawImage(result.canvas, 0, 0);
+        outArea.innerHTML = '';
+        outArea.append(ui.fileCard(name, result.blob, `${Nivra.formatBytes(result.blob.size)} · ${result.canvas.width}×${result.canvas.height} · quality ${(result.q * 100).toFixed(0)}%`));
+        status.textContent = `Fit under ${kb} KB at ${result.canvas.width}×${result.canvas.height} (was ${Nivra.formatBytes(state.file.size)}).`;
+      } catch (err) {
+        status.textContent = 'Could not process this image: ' + err.message;
+      }
+    };
+
+    const onFile = async (file) => {
+      state.file = file;
+      state.img = await loadImage(file);
+      status.textContent = '';
+      run();
+    };
+    [target, maxWidth, formatSel].forEach((el) => { el.addEventListener('change', run); el.addEventListener('input', run); });
+
+    mount.append(
+      ui.fileDrop('image/*', false, (files) => onFile(files[0])),
+      ui.row(ui.field('Target size (KB)', target), ui.field('Max width in px (0 = keep)', maxWidth), ui.field('Output format', formatSel)),
+      status, preview, outArea
+    );
+  });
+
+  /* ============================ PASSPORT PHOTO MAKER ============================ */
+  registerEngine('passportPhoto', (mount) => {
+    const SPECS = {
+      us: { label: 'United States — 2×2 in (51×51 mm)', w: 51, h: 51 },
+      eu: { label: 'EU / Schengen — 35×45 mm', w: 35, h: 45 },
+      uk: { label: 'United Kingdom — 35×45 mm', w: 35, h: 45 },
+      ca: { label: 'Canada — 50×70 mm', w: 50, h: 70 },
+      au: { label: 'Australia — 35×45 mm', w: 35, h: 45 },
+      jp: { label: 'Japan — 35×45 mm', w: 35, h: 45 },
+      cn: { label: 'China — 33×48 mm', w: 33, h: 48 },
+      in: { label: 'India — 35×45 mm', w: 35, h: 45 }
+    };
+    const DPI = 300;
+    const mmToPx = (mm) => Math.round((mm / 25.4) * DPI);
+    const state = { img: null, file: null };
+
+    const specSel = ui.select(Object.entries(SPECS).map(([k, v]) => [k, v.label]));
+    const zoom = ui.input({ type: 'range', min: 100, max: 260, value: 100, step: 2 });
+    const offX = ui.input({ type: 'range', min: -50, max: 50, value: 0, step: 1 });
+    const offY = ui.input({ type: 'range', min: -50, max: 50, value: 0, step: 1 });
+    const preview = h('canvas', { style: 'max-width:260px;width:100%;height:auto;border:1px solid rgba(120,120,120,.35);background:#fff' });
+    const status = h('p', { class: 'tn-status', text: 'Choose a portrait photo to begin.' });
+    const outArea = h('div', { class: 'tn-result-area' });
+    const dims = h('p', { class: 'tn-hint' });
+
+    const render = () => {
+      if (!state.img) return null;
+      const spec = SPECS[specSel.value];
+      const pw = mmToPx(spec.w), ph = mmToPx(spec.h);
+      const c = makeCanvas(pw, ph);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, pw, ph);
+      const z = Number(zoom.value) / 100;
+      const cover = Math.max(pw / state.img.naturalWidth, ph / state.img.naturalHeight);
+      const scale = cover * z;
+      const w = state.img.naturalWidth * scale, h = state.img.naturalHeight * scale;
+      const dx = (pw - w) / 2 + (Number(offX.value) / 100) * pw * 0.5;
+      const dy = (ph - h) / 2 + (Number(offY.value) / 100) * ph * 0.5;
+      ctx.drawImage(state.img, dx, dy, w, h);
+      preview.width = pw; preview.height = ph;
+      preview.getContext('2d').drawImage(c, 0, 0);
+      dims.textContent = `${spec.w} × ${spec.h} mm at ${DPI} DPI = ${pw} × ${ph} px`;
+      return c;
+    };
+
+    const update = async () => {
+      const c = render();
+      if (!c) return;
+      const blob = await toBlob(c, 'image/jpeg', 0.92);
+      const spec = SPECS[specSel.value];
+      // 6×4 inch print sheet at 300 dpi
+      const sheet = makeCanvas(1800, 1200);
+      const sx = sheet.getContext('2d');
+      sx.fillStyle = '#ffffff';
+      sx.fillRect(0, 0, 1800, 1200);
+      const cols = Math.max(1, Math.floor(1760 / (c.width + 20)));
+      const rows = Math.max(1, Math.floor(1160 / (c.height + 20)));
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) {
+        const x = 20 + k * (c.width + 20), y = 20 + r * (c.height + 20);
+        sx.drawImage(c, x, y);
+        sx.strokeStyle = '#d0d0d0';
+        sx.strokeRect(x + 0.5, y + 0.5, c.width, c.height);
+      }
+      const sheetBlob = await toBlob(sheet, 'image/jpeg', 0.92);
+      const name = `${baseName(state.file.name || 'photo')}-${spec.w}x${spec.h}mm.jpg`;
+      outArea.innerHTML = '';
+      outArea.append(
+        ui.fileCard(name, blob, `${c.width}×${c.height} px · ${Nivra.formatBytes(blob.size)}`),
+        ui.fileCard(`${baseName(state.file.name || 'photo')}-print-sheet-4x6.jpg`, sheetBlob, `${cols * rows} photos on a 6×4 inch sheet`)
+      );
+    };
+
+    [specSel, zoom, offX, offY].forEach((el) => { el.addEventListener('input', () => { render(); debounce(); }); el.addEventListener('change', () => { render(); update(); }); });
+    let timer = null;
+    const debounce = () => { clearTimeout(timer); timer = setTimeout(update, 250); };
+
+    mount.append(
+      ui.fileDrop('image/*', false, async (files) => {
+        state.file = files[0];
+        state.img = await loadImage(files[0]);
+        status.textContent = 'Photo loaded — adjust zoom and position.';
+        render();
+        update();
+      }),
+      ui.field('Photo specification', specSel),
+      ui.row(ui.field('Zoom', zoom), ui.field('Move horizontally', offX), ui.field('Move vertically', offY)),
+      dims, preview, status, outArea
+    );
+  });
+/* ============================ COMPRESS PDF ============================ */
+  registerEngine('compressPdf', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Choose a PDF to compress.' });
+    const result = h('div', { class: 'tn-result-area' });
+    const dpiSel = ui.select([['1.2', '110 dpi — smallest'], ['1.6', '150 dpi — balanced'], ['2.2', '200 dpi — sharpest']], { value: '1.6' });
+    const targetInput = ui.input({ type: 'number', min: 50, step: 10, placeholder: 'optional, e.g. 500 (KB)' });
+    let file = null;
+    let busy = false;
+
+    const renderDoc = async (pdfjsLib, PDFDocument, src, scale, quality) => {
+      const out = await PDFDocument.create();
+      for (let i = 1; i <= src.numPages; i++) {
+        const page = await src.getPage(i);
+        const vp = page.getViewport({ scale });
+        const canvas = makeCanvas(Math.max(1, Math.round(vp.width)), Math.max(1, Math.round(vp.height)));
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+        const jpg = await toBlob(canvas, 'image/jpeg', quality);
+        const img = await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
+        const base = page.getViewport({ scale: 1 });
+        const p = out.addPage([base.width, base.height]);
+        p.drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
+        status.textContent = `Rendering page ${i} of ${src.numPages}…`;
+      }
+      return out.save();
+    };
+
+    const run = async () => {
+      if (!file || busy) return;
+      busy = true;
+      result.innerHTML = '';
+      try {
+        const lib = await pdfjs();
+        const { PDFDocument } = await PDFLib();
+        const src = await lib.getDocument({ data: await bytesOf(file) }).promise;
+        const baseScale = Number(dpiSel.value);
+        const targetKB = Number(targetInput.value) || 0;
+        let bytes;
+        if (targetKB) {
+          const attempts = [[baseScale, 0.65], [baseScale, 0.5], [baseScale * 0.85, 0.5], [baseScale * 0.85, 0.35], [baseScale * 0.7, 0.3]];
+          for (const [sc, q] of attempts) {
+            bytes = await renderDoc(lib, PDFDocument, src, sc, q);
+            if (bytes.length <= targetKB * 1024) break;
+          }
+        } else {
+          bytes = await renderDoc(lib, PDFDocument, src, baseScale, 0.6);
+        }
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const saved = Math.max(0, Math.round((1 - blob.size / file.size) * 100));
+        result.append(ui.fileCard(`${baseName(file.name)}-compressed.pdf`, blob, `${Nivra.formatBytes(file.size)} → ${Nivra.formatBytes(blob.size)} (${saved}% smaller)`));
+        status.textContent = blob.size > file.size
+          ? 'This PDF was already well optimised — the rasterised copy is bigger. Try 110 dpi or keep the original.'
+          : `Done — ${Nivra.formatBytes(file.size)} → ${Nivra.formatBytes(blob.size)}.`;
+      } catch (err) {
+        status.textContent = 'Could not compress this PDF: ' + err.message;
+      } finally { busy = false; }
+    };
+
+    mount.append(
+      ui.fileDrop('application/pdf', false, (files) => { file = files[0]; status.textContent = 'File loaded — compressing…'; run(); }),
+      ui.row(ui.field('Quality profile', dpiSel), ui.field('Target size (KB, optional)', targetInput)),
+      ui.actions(ui.button('Apply settings', run, 'secondary')),
+      status, result
+    );
+  });
+
+  /* ============================ REDACT PDF ============================ */
+  registerEngine('redactPdf', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Choose a PDF, then drag black boxes over anything private.' });
+    const result = h('div', { class: 'tn-result-area' });
+    const canvas = h('canvas', { style: 'max-width:100%;display:block' });
+    const overlay = h('canvas', { style: 'position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;touch-action:none' });
+    const wrap = h('div', { style: 'position:relative;display:inline-block;max-width:100%;line-height:0' }, canvas, overlay);
+    const nav = h('div', { class: 'tn-actions' });
+    const prevBtn = ui.button('← Previous page', () => go(-1), 'secondary');
+    const nextBtn = ui.button('Next page →', () => go(1), 'secondary');
+    const info = h('span', { class: 'tn-hint' });
+    const bars = [];
+    let doc = null, pageNum = 1, pageCount = 0, drag = null;
+    const boxes = new Map();
+
+    const totalBoxes = () => [...boxes.values()].reduce((n, a) => n + a.length, 0);
+
+    const drawOverlay = () => {
+      const ctx = overlay.getContext('2d');
+      ctx.clearRect(0, 0, overlay.width, overlay.height);
+      ctx.fillStyle = '#000';
+      for (const b of boxes.get(pageNum) || []) ctx.fillRect(b.x * overlay.width, b.y * overlay.height, b.w * overlay.width, b.h * overlay.height);
+      if (drag) {
+        const r = drag;
+        ctx.fillStyle = 'rgba(0,0,0,.65)';
+        ctx.fillRect(Math.min(r.x0, r.x1) * overlay.width, Math.min(r.y0, r.y1) * overlay.height, Math.abs(r.x1 - r.x0) * overlay.width, Math.abs(r.y1 - r.y0) * overlay.height);
+      }
+    };
+
+    const renderPage = async (n) => {
+      const page = await doc.getPage(n);
+      const vp = page.getViewport({ scale: 1.4 });
+      canvas.width = Math.round(vp.width); canvas.height = Math.round(vp.height);
+      overlay.width = canvas.width; overlay.height = canvas.height;
+      await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+      drawOverlay();
+      info.textContent = `Page ${pageNum} of ${pageCount} · ${totalBoxes()} box${totalBoxes() === 1 ? '' : 'es'} across the document`;
+    };
+
+    const go = async (delta) => {
+      if (!doc) return;
+      const next = Math.min(pageCount, Math.max(1, pageNum + delta));
+      if (next === pageNum) return;
+      pageNum = next;
+      await renderPage(pageNum);
+    };
+
+    const pt = (e) => {
+      const r = overlay.getBoundingClientRect();
+      return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) };
+    };
+    overlay.addEventListener('pointerdown', (e) => { overlay.setPointerCapture(e.pointerId); const p = pt(e); drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; });
+    overlay.addEventListener('pointermove', (e) => { if (!drag) return; const p = pt(e); drag.x1 = p.x; drag.y1 = p.y; drawOverlay(); });
+    const finish = () => {
+      if (!drag) return;
+      const x = Math.min(drag.x0, drag.x1), y = Math.min(drag.y0, drag.y1);
+      const w = Math.abs(drag.x1 - drag.x0), h = Math.abs(drag.y1 - drag.y0);
+      drag = null;
+      if (w > 0.008 && h > 0.008) {
+        if (!boxes.has(pageNum)) boxes.set(pageNum, []);
+        boxes.get(pageNum).push({ x, y, w, h });
+      }
+      drawOverlay();
+      info.textContent = `Page ${pageNum} of ${pageCount} · ${totalBoxes()} box${totalBoxes() === 1 ? '' : 'es'} across the document`;
+    };
+    overlay.addEventListener('pointerup', finish);
+    overlay.addEventListener('pointercancel', finish);
+    overlay.addEventListener('pointerleave', () => { if (drag) finish(); });
+
+    const apply = async () => {
+      if (!doc) return;
+      if (!totalBoxes()) { status.textContent = 'Draw at least one black box first.'; return; }
+      status.textContent = 'Flattening every page with the boxes burned in…';
+      try {
+        const { PDFDocument } = await PDFLib();
+        const out = await PDFDocument.create();
+        for (let i = 1; i <= pageCount; i++) {
+          const page = await doc.getPage(i);
+          const vp = page.getViewport({ scale: 1.7 });
+          const c = makeCanvas(Math.round(vp.width), Math.round(vp.height));
+          const ctx = c.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport: vp }).promise;
+          ctx.fillStyle = '#000';
+          for (const b of boxes.get(i) || []) ctx.fillRect(b.x * c.width, b.y * c.height, b.w * c.width, b.h * c.height);
+          const jpg = await toBlob(c, 'image/jpeg', 0.85);
+          const img = await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
+          const base = page.getViewport({ scale: 1 });
+          const p = out.addPage([base.width, base.height]);
+          p.drawImage(img, { x: 0, y: 0, width: base.width, height: base.height });
+          status.textContent = `Redacting page ${i} of ${pageCount}…`;
+        }
+        const bytes = await out.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        result.innerHTML = '';
+        result.append(ui.fileCard('redacted.pdf', blob, `${Nivra.formatBytes(blob.size)} · ${totalBoxes()} area${totalBoxes() === 1 ? '' : 's'} permanently removed`));
+        status.textContent = 'Redaction applied: pages were rasterised, so the hidden text and metadata no longer exist in the file.';
+      } catch (err) {
+        status.textContent = 'Could not redact this PDF: ' + err.message;
+      }
+    };
+
+    nav.append(prevBtn, nextBtn, ui.button('Undo box on this page', () => { const list = boxes.get(pageNum); if (list && list.length) { list.pop(); drawOverlay(); info.textContent = `Page ${pageNum} of ${pageCount} · ${totalBoxes()} box${totalBoxes() === 1 ? '' : 'es'}`; } }, 'secondary'));
+    mount.append(
+      ui.fileDrop('application/pdf', false, async (files) => {
+        try {
+          const lib = await pdfjs();
+          status.textContent = 'Opening PDF…';
+          doc = await lib.getDocument({ data: await new Uint8Array(await files[0].arrayBuffer()) }).promise;
+          pageCount = doc.numPages;
+          pageNum = 1;
+          boxes.clear();
+          await renderPage(1);
+          status.textContent = 'Drag across a page to mark text for removal. Anything under a box is deleted permanently.';
+        } catch (err) { status.textContent = 'Could not open this PDF: ' + err.message; }
+      }),
+      ui.field('Mark the areas to redact', wrap, 'Draw with the mouse or a finger. Boxes are stored per page.'),
+      nav, info,
+      ui.actions(ui.button('Apply redaction & download', apply)),
+      status, result
+    );
+  });
+
+  /* ============================ SIGN PDF ============================ */
+  registerEngine('signPdf', (mount) => {
+    const sig = h('canvas', { width: 600, height: 220, style: 'width:100%;max-width:440px;background:#fff;border:1px solid rgba(120,120,120,.35);border-radius:8px;touch-action:none;cursor:crosshair' });
+    const status = h('p', { class: 'tn-status', text: 'Draw your signature, then choose the PDF to sign.' });
+    const result = h('div', { class: 'tn-result-area' });
+    const pageSel = ui.select([['last', 'Last page'], ['first', 'First page'], ['custom', 'Custom page number']]);
+    const pageNumInput = ui.input({ type: 'number', min: 1, value: 1, step: 1 });
+    const posSel = ui.select([['br', 'Bottom right'], ['bl', 'Bottom left'], ['tr', 'Top right'], ['tl', 'Top left'], ['c', 'Centre']]);
+    const widthPct = ui.input({ type: 'number', min: 5, max: 80, value: 28, step: 1 });
+    let file = null;
+    let hasInk = false;
+
+    const ctx = sig.getContext('2d');
+    ctx.lineWidth = 3.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111';
+    let drawing = false;
+    const pos = (e) => { const r = sig.getBoundingClientRect(); return { x: (e.clientX - r.left) * (sig.width / r.width), y: (e.clientY - r.top) * (sig.height / r.height) }; };
+    sig.addEventListener('pointerdown', (e) => { sig.setPointerCapture(e.pointerId); drawing = true; hasInk = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    sig.addEventListener('pointermove', (e) => { if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    const stop = () => { drawing = false; };
+    sig.addEventListener('pointerup', stop);
+    sig.addEventListener('pointercancel', stop);
+
+    const trimmedSignature = () => {
+      const data = ctx.getImageData(0, 0, sig.width, sig.height).data;
+      let minX = sig.width, minY = sig.height, maxX = 0, maxY = 0;
+      for (let y = 0; y < sig.height; y++) for (let x = 0; x < sig.width; x++) {
+        if (data[(y * sig.width + x) * 4 + 3] > 10) {
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+      }
+      if (minX > maxX) return null;
+      const pad = 8;
+      minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+      maxX = Math.min(sig.width - 1, maxX + pad); maxY = Math.min(sig.height - 1, maxY + pad);
+      const c = makeCanvas(maxX - minX + 1, maxY - minY + 1);
+      c.getContext('2d').drawImage(sig, minX, minY, c.width, c.height, 0, 0, c.width, c.height);
+      return c;
+    };
+
+    const apply = async () => {
+      if (!file) { status.textContent = 'Choose a PDF first.'; return; }
+      const trimmed = trimmedSignature();
+      if (!trimmed) { status.textContent = 'Draw your signature first.'; return; }
+      status.textContent = 'Signing…';
+      try {
+        const { PDFDocument } = await PDFLib();
+        const doc = await PDFDocument.load(await bytesOf(file));
+        const pages = doc.getPages();
+        const idx = pageSel.value === 'last' ? pages.length - 1 : pageSel.value === 'first' ? 0 : Math.min(pages.length, Math.max(1, Number(pageNumInput.value) || 1)) - 1;
+        const page = pages[idx];
+        const pngBytes = new Uint8Array(await (await toBlob(trimmed, 'image/png')).arrayBuffer());
+        const image = await doc.embedPng(pngBytes);
+        const { width: pw, height: ph } = page.getSize();
+        const w = pw * Math.min(80, Math.max(5, Number(widthPct.value) || 25)) / 100;
+        const h = w * (image.height / image.width);
+        const m = Math.max(18, pw * 0.05);
+        let x = pw - w - m, y = m;
+        if (posSel.value === 'bl') { x = m; y = m; }
+        else if (posSel.value === 'tr') { x = pw - w - m; y = ph - h - m; }
+        else if (posSel.value === 'tl') { x = m; y = ph - h - m; }
+        else if (posSel.value === 'c') { x = (pw - w) / 2; y = (ph - h) / 2; }
+        page.drawImage(image, { x, y, width: w, height: h });
+        const bytes = await doc.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        result.innerHTML = '';
+        result.append(ui.fileCard(`${baseName(file.name)}-signed.pdf`, blob, `${Nivra.formatBytes(blob.size)} · signed on page ${idx + 1}`));
+        status.textContent = `Signed page ${idx + 1} of ${pages.length}.`;
+      } catch (err) {
+        status.textContent = 'Could not sign this PDF: ' + err.message;
+      }
+    };
+
+    mount.append(
+      ui.field('Your signature', sig, 'Draw with the mouse, a stylus or a finger. It stays on your device.'),
+      ui.actions(ui.button('Clear signature', () => { ctx.clearRect(0, 0, sig.width, sig.height); hasInk = false; }, 'secondary')),
+      ui.fileDrop('application/pdf', false, (files) => { file = files[0]; status.textContent = 'PDF loaded — press “Sign PDF”.'; }),
+      ui.row(ui.field('Which page', pageSel), ui.field('Page number (custom)', pageNumInput), ui.field('Position', posSel), ui.field('Signature width (%)', widthPct)),
+      ui.actions(ui.button('Sign PDF', apply)),
+      status, result
+    );
+  });
 })();
