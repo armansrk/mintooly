@@ -371,4 +371,63 @@
     mount.append(ui.field('Enter a number', input), ui.actions(ui.button('Convert to words', run)), out.node);
     run();
   });
+/* ---------------- CSV to Markdown table ---------------- */
+  registerEngine('csvToMd', (mount) => {
+    const parse = (text, delimiter) => {
+      const rows = [];
+      let row = [], field = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (inQuotes) {
+          if (c === '"') {
+            if (text[i + 1] === '"') { field += '"'; i++; }
+            else inQuotes = false;
+          } else field += c;
+        } else if (c === '"') inQuotes = true;
+        else if (c === delimiter) { row.push(field); field = ''; }
+        else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+        else if (c !== '\r') field += c;
+      }
+      if (field.length || row.length) { row.push(field); rows.push(row); }
+      return rows.filter((r) => r.some((cell) => cell.trim() !== ''));
+    };
+    const detect = (text) => {
+      const first = text.split(/\r?\n/).find((l) => l.trim()) || '';
+      const counts = [',', '\t', ';', '|'].map((d) => [d, first.split(d).length - 1]);
+      counts.sort((a, b) => b[1] - a[1]);
+      return counts[0][1] > 0 ? counts[0][0] : ',';
+    };
+    const cell = (v) => String(v).replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>').trim();
+
+    const input = ui.textarea({ rows: 10, placeholder: 'name,role,score\nAda,engineer,99\nLinus,maintainer,95' });
+    const delimSel = ui.select([['auto', 'Auto-detect'], [',', 'Comma ,'], ['\t', 'Tab'], [';', 'Semicolon ;'], ['|', 'Pipe |']]);
+    const out = ui.resultText('Markdown table', 'table.md', { rows: 12 });
+    const run = () => {
+      const text = input.value;
+      if (!text.trim()) { out.set('Paste CSV, TSV or pipe-separated data to get a ready-to-paste Markdown table.'); return; }
+      const delimiter = delimSel.value === 'auto' ? detect(text) : delimSel.value;
+      const rows = parse(text, delimiter);
+      if (!rows.length) { out.set('No rows found.'); return; }
+      const width = Math.max(...rows.map((r) => r.length));
+      const grid = rows.map((r) => Array.from({ length: width }, (_, i) => cell(r[i] ?? '')));
+      const header = grid[0];
+      const body = grid.slice(1);
+      const numeric = header.map((_, i) => body.length > 0 && body.every((r) => r[i] === '' || /^-?[\d.,]+%?$/.test(r[i])));
+      const align = header.map((_, i) => (numeric[i] ? '---:' : '---'));
+      const lines = [
+        '| ' + header.join(' | ') + ' |',
+        '| ' + align.join(' | ') + ' |',
+        ...body.map((r) => '| ' + r.join(' | ') + ' |')
+      ];
+      out.set(lines.join('\n'));
+    };
+    input.addEventListener('input', run);
+    delimSel.addEventListener('change', run);
+    mount.append(
+      ui.field('Paste your CSV, TSV or pipe-separated rows', input, 'The first row becomes the table header. Numeric columns are right-aligned automatically.'),
+      ui.row(ui.field('Delimiter', delimSel)),
+      out.node
+    );
+    run();
+  });
 })();

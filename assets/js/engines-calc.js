@@ -474,4 +474,153 @@
     mount.append(rows, ui.actions(ui.button('Add course', () => addRow())), out);
     recalc();
   });
+/* ---------------- Jalali (Persian / Solar Hijri) date converter ---------------- */
+  registerEngine('jalali', (mount) => {
+    const div = (a, b) => Math.trunc(a / b);
+    const mod = (a, b) => a - Math.trunc(a / b) * b;
+    const BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+    const jalCal = (jy, withoutLeap) => {
+      const bl = BREAKS.length;
+      const gy = jy + 621;
+      let leapJ = -14;
+      let jp = BREAKS[0];
+      if (jy < jp || jy >= BREAKS[bl - 1]) throw new Error('Year out of supported range (1178–3177 Jalali).');
+      let jm = 0, jump = 0;
+      for (let i = 1; i < bl; i += 1) {
+        jm = BREAKS[i];
+        jump = jm - jp;
+        if (jy < jm) break;
+        leapJ = leapJ + div(jump, 33) * 8 + div(mod(jump, 33), 4);
+        jp = jm;
+      }
+      let n = jy - jp;
+      leapJ = leapJ + div(n, 33) * 8 + div(mod(n, 33) + 3, 4);
+      if (mod(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+      const leapG = div(gy, 4) - div((div(gy, 100) + 1) * 3, 4) - 150;
+      const march = 20 + leapJ - leapG;
+      if (!withoutLeap) {
+        if (jump - n < 6) n = n - jump + div(jump + 4, 33) * 33;
+        let leap = mod(mod(n + 1, 33) - 1, 4);
+        if (leap === -1) leap = 4;
+        return { leap, gy, march };
+      }
+      return { gy, march };
+    };
+    const g2d = (gy, gm, gd) => {
+      let d = div((gy + div(gm - 8, 6) + 100100) * 1461, 4) + div(153 * mod(gm + 9, 12) + 2, 5) + gd - 34840408;
+      d = d - div(div(gy + 100100 + div(gm - 8, 6), 100) * 3, 4) + 752;
+      return d;
+    };
+    const d2g = (jdn) => {
+      let j = 4 * jdn + 139361631;
+      j = j + div(div(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+      const i = div(mod(j, 1461), 4) * 5 + 308;
+      const gd = div(mod(i, 153), 5) + 1;
+      const gm = mod(div(i, 153), 12) + 1;
+      const gy = div(j, 1461) - 100100 + div(8 - gm, 6);
+      return { gy, gm, gd };
+    };
+    const j2d = (jy, jm, jd) => {
+      const r = jalCal(jy, true);
+      return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - div(jm, 7) * (jm - 7) + jd - 1;
+    };
+    const d2j = (jdn) => {
+      const gy = d2g(jdn).gy;
+      let jy = gy - 621;
+      const r = jalCal(jy, false);
+      const jdn1f = g2d(gy, 3, r.march);
+      let k = jdn - jdn1f;
+      if (k >= 0) {
+        if (k <= 185) return { jy, jm: 1 + div(k, 31), jd: mod(k, 31) + 1 };
+        k -= 186;
+      } else {
+        jy -= 1;
+        k += 179;
+        if (r.leap === 1) k += 1;
+      }
+      return { jy, jm: 7 + div(k, 30), jd: mod(k, 30) + 1 };
+    };
+    const toJalali = (gy, gm, gd) => d2j(g2d(gy, gm, gd));
+    const toGregorian = (jy, jm, jd) => d2g(j2d(jy, jm, jd));
+
+    const J_MONTHS = ['Farvardin', 'Ordibehesht', 'Khordad', 'Tir', 'Mordad', 'Shahrivar', 'Mehr', 'Aban', 'Azar', 'Dey', 'Bahman', 'Esfand'];
+    const G_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const monthDays = (jy, jm) => (jm <= 6 ? 31 : jm <= 11 ? 30 : jalCal(jy, false).leap === 0 ? 30 : 29);
+
+    const today = new Date();
+    const tJ = toJalali(today.getFullYear(), today.getMonth() + 1, today.getDate());
+
+    const gInput = ui.input({ type: 'date', value: `${today.getFullYear()}-${pad2(today.getMonth() + 1)}-${pad2(today.getDate())}` });
+    const jyInput = ui.input({ type: 'number', value: tJ.jy, min: 1178, max: 3177, step: 1 });
+    const jmSelect = ui.select(J_MONTHS.map((m, i) => [String(i + 1), `${i + 1} — ${m}`]), { value: String(tJ.jm) });
+    const jdSelect = ui.select(Array.from({ length: 31 }, (_, i) => [String(i + 1), String(i + 1)]), { value: String(tJ.jd) });
+    const out = h('div', { class: 'tn-table-wrap' });
+
+    const render = (gy, gm, gd) => {
+      const g = new Date(gy, gm - 1, gd);
+      const j = toJalali(gy, gm, gd);
+      const leap = jalCal(j.jy, false).leap === 0;
+      let nextNowruz = toGregorian(j.jy + 1, 1, 1);
+      let nextDate = new Date(nextNowruz.gy, nextNowruz.gm - 1, nextNowruz.gd);
+      if (nextDate < new Date(gy, gm - 1, gd)) {
+        nextNowruz = toGregorian(j.jy + 2, 1, 1);
+        nextDate = new Date(nextNowruz.gy, nextNowruz.gm - 1, nextNowruz.gd);
+      }
+      const days = Math.round((nextDate - new Date(gy, gm - 1, gd)) / 86400000);
+      const rows = [
+        ['Gregorian', `${WEEKDAYS[g.getDay()]}, ${gd} ${G_MONTHS[gm - 1]} ${gy}`],
+        ['Jalali (Solar Hijri)', `${WEEKDAYS[g.getDay()]}, ${j.jd} ${J_MONTHS[j.jm - 1]} ${j.jy}`],
+        ['ISO', `${gy}-${pad2(gm)}-${pad2(gd)}`],
+        ['Jalali year length', leap ? 'Leap year (366 days) — Esfand has 30 days' : 'Common year (365 days) — Esfand has 29 days'],
+        ['Next Nowruz', `${nextNowruz.gy}-${pad2(nextNowruz.gm)}-${pad2(nextNowruz.gd)} — ${days} day${days === 1 ? '' : 's'} away`]
+      ];
+      out.innerHTML = '<table class="tn-table"><tbody>' + rows.map(([k, v]) => `<tr><th>${Nivra.escapeHtml(k)}</th><td>${Nivra.escapeHtml(v)}</td></tr>`).join('') + '</tbody></table>';
+    };
+
+    let syncing = false;
+    const fromGregorian = () => {
+      if (syncing) return;
+      syncing = true;
+      const [y, m, d] = (gInput.value || '').split('-').map(Number);
+      if (y && m && d) {
+        const j = toJalali(y, m, d);
+        jyInput.value = j.jy;
+        jmSelect.value = String(j.jm);
+        jdSelect.value = String(j.jd);
+        render(y, m, d);
+      }
+      syncing = false;
+    };
+    const fromJalali = () => {
+      if (syncing) return;
+      syncing = true;
+      const jy = Number(jyInput.value), jm = Number(jmSelect.value), jd = Number(jdSelect.value);
+      try {
+        const maxDay = monthDays(jy, jm);
+        jdSelect.value = String(Math.min(jd, maxDay));
+        const g = toGregorian(jy, jm, Math.min(jd, maxDay));
+        gInput.value = `${g.gy}-${pad2(g.gm)}-${pad2(g.gd)}`;
+        render(g.gy, g.gm, g.gd);
+      } catch (err) {
+        out.innerHTML = `<p class="tn-empty">${Nivra.escapeHtml(err.message)}</p>`;
+      }
+      syncing = false;
+    };
+    gInput.addEventListener('change', fromGregorian);
+    gInput.addEventListener('input', fromGregorian);
+    [jyInput, jmSelect, jdSelect].forEach((el) => {
+      el.addEventListener('change', fromJalali);
+      el.addEventListener('input', fromJalali);
+    });
+
+    mount.append(
+      ui.field('Gregorian date', gInput, 'Pick any date — the Persian (Solar Hijri) date updates instantly.'),
+      ui.row(ui.field('Jalali year', jyInput), ui.field('Month', jmSelect), ui.field('Day', jdSelect)),
+      out,
+      ui.actions(ui.button('Today', () => { const n = new Date(); gInput.value = `${n.getFullYear()}-${pad2(n.getMonth() + 1)}-${pad2(n.getDate())}`; fromGregorian(); }, 'secondary'))
+    );
+    render(today.getFullYear(), today.getMonth() + 1, today.getDate());
+  });
 })();

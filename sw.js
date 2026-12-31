@@ -1,5 +1,5 @@
 /* ToolkitSmith service worker — offline-first for the whole toolbox */
-const VERSION = 'toolkitsmith-v8';
+const VERSION = 'toolkitsmith-v9';
 const CORE = [
   './',
   './index.html',
