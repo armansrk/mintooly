@@ -331,6 +331,7 @@ ${header(2)}
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline</span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Files never leave your device</span>
   </div>
+  <p class="tn-tool-report"><a href="mailto:support@toolkitsmith.com?subject=${encodeURIComponent(`Problem with ${title}`)}&amp;body=${encodeURIComponent(`Tool: ${title}\nURL: ${url}\n\nWhat happened:\nWhat I expected:\nBrowser: `)}">Report a problem with this tool</a></p>
   <div class="tn-ad" data-ad="inline"></div>
   <div class="tn-content">
     <div class="tn-main">
