@@ -1,0 +1,260 @@
+# ToolkitSmith
+
+> ToolkitSmith is a free collection of 178 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+
+ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
+
+## PDF Tools
+
+Merge, split, rotate and convert PDF files right in your browser.
+
+- [Merge PDF](https://toolkitsmith.com/tools/merge-pdf/): Combine several PDF files into one tidy document. Everything runs in your browser, so nothing is uploaded.
+- [Split PDF](https://toolkitsmith.com/tools/split-pdf/): Split a PDF into separate files by page ranges, or extract every page as its own document.
+- [Extract PDF Pages](https://toolkitsmith.com/tools/extract-pdf-pages/): Pick the pages you need from a PDF and save them as a new, smaller file.
+- [Delete PDF Pages](https://toolkitsmith.com/tools/delete-pdf-pages/): Remove unwanted pages from a PDF and download the cleaned document instantly.
+- [Rotate PDF](https://toolkitsmith.com/tools/rotate-pdf/): Rotate all pages or only the ones you choose by 90, 180 or 270 degrees.
+- [Images to PDF](https://toolkitsmith.com/tools/images-to-pdf/): Turn JPG, PNG and WebP images into a single PDF with a custom page size and margins.
+- [PDF to JPG](https://toolkitsmith.com/tools/pdf-to-jpg/): Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP.
+- [PDF to Text](https://toolkitsmith.com/tools/pdf-to-text/): Extract selectable text from any PDF quickly, without sending the file to a server.
+- [Add Page Numbers to PDF](https://toolkitsmith.com/tools/add-page-numbers-pdf/): Insert clean page numbers in any corner of your PDF with a custom position and starting number.
+- [Watermark PDF](https://toolkitsmith.com/tools/watermark-pdf/): Stamp a text watermark across every page of a PDF to mark drafts or confidential files.
+- [PDF Info](https://toolkitsmith.com/tools/pdf-info/): Inspect a PDF file: page count, page sizes, title, author and creation date.
+- [Redact PDF](https://toolkitsmith.com/tools/redact-pdf/): Black out private text in a PDF and flatten the page, so the hidden content is truly removed instead of covered up.
+- [Compress PDF](https://toolkitsmith.com/tools/compress-pdf/): Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.
+- [Sign PDF](https://toolkitsmith.com/tools/sign-pdf/): Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.
+
+## Image Tools
+
+Compress, resize, convert and edit images without uploading them.
+
+- [Compress Image](https://toolkitsmith.com/tools/compress-image/): Shrink JPG, PNG and WebP images to the size you want with a live before/after preview.
+- [Resize Image](https://toolkitsmith.com/tools/resize-image/): Resize any picture to exact pixel dimensions while keeping the aspect ratio.
+- [Image Converter](https://toolkitsmith.com/tools/convert-image/): Convert images between PNG, JPG and WebP in one click, right in your browser.
+- [Rotate Image](https://toolkitsmith.com/tools/rotate-image/): Rotate a photo by 90, 180 or 270 degrees and download the result instantly.
+- [Flip Image](https://toolkitsmith.com/tools/flip-image/): Mirror an image horizontally or vertically without losing quality.
+- [Grayscale Image](https://toolkitsmith.com/tools/grayscale-image/): Convert any photo to black and white with one click.
+- [Blur Image](https://toolkitsmith.com/tools/blur-image/): Apply a soft blur to hide sensitive details or create a background effect.
+- [Watermark Image](https://toolkitsmith.com/tools/watermark-image/): Add a custom text watermark to your photos with adjustable position and opacity.
+- [Crop Image](https://toolkitsmith.com/tools/crop-image/): Crop an image by trimming pixels from any side or using percentage values.
+- [Favicon Generator](https://toolkitsmith.com/tools/favicon-generator/): Generate a complete favicon pack (16, 32, 180, 192 and 512 px PNGs) from one square image.
+- [Circle Crop Image](https://toolkitsmith.com/tools/circle-crop-image/): Crop any photo into a perfect circle with a transparent background — ideal for avatars.
+- [Image Color Picker](https://toolkitsmith.com/tools/color-picker-image/): Pick the exact HEX and RGB color of any pixel in an uploaded image.
+- [Image to Base64](https://toolkitsmith.com/tools/image-to-base64/): Convert an image into a Base64 data URI for CSS, HTML or JSON.
+- [Base64 to Image](https://toolkitsmith.com/tools/base64-to-image/): Paste a Base64 string or data URI and preview or download the decoded image.
+- [Image Palette Extractor](https://toolkitsmith.com/tools/image-palette-generator/): Pull the dominant colours out of any image and copy them as hex codes or CSS variables.
+- [EXIF Viewer & Metadata Remover](https://toolkitsmith.com/tools/remove-exif-metadata/): See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.
+- [Resize Image to KB](https://toolkitsmith.com/tools/resize-image-to-kb/): Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.
+- [Passport Photo Maker](https://toolkitsmith.com/tools/passport-photo-maker/): Crop a photo to official passport or visa sizes (US 2×2 in, EU 35×45 mm and more) and get a printable 6×4 sheet.
+
+## Text Tools
+
+Count, transform, clean and analyze text instantly.
+
+- [Uppercase Converter](https://toolkitsmith.com/tools/uppercase-converter/): Turn any text into ALL CAPS in one click.
+- [Lowercase Converter](https://toolkitsmith.com/tools/lowercase-converter/): Turn any text into lowercase letters instantly.
+- [Title Case Converter](https://toolkitsmith.com/tools/title-case-converter/): Capitalize the first letter of every word — perfect for headings and titles.
+- [Sentence Case Converter](https://toolkitsmith.com/tools/sentence-case-converter/): Make every sentence start with a capital letter while keeping the rest lowercase.
+- [camelCase Converter](https://toolkitsmith.com/tools/camel-case-converter/): Convert phrases to camelCase for variables, keys and identifiers.
+- [PascalCase Converter](https://toolkitsmith.com/tools/pascal-case-converter/): Convert text to PascalCase — ideal for class and component names.
+- [snake_case Converter](https://toolkitsmith.com/tools/snake-case-converter/): Convert text to snake_case for Python, databases and slugs.
+- [kebab-case Converter](https://toolkitsmith.com/tools/kebab-case-converter/): Convert text to kebab-case for URLs, CSS classes and file names.
+- [CONSTANT_CASE Converter](https://toolkitsmith.com/tools/constant-case-converter/): Convert text to CONSTANT_CASE for environment variables and constants.
+- [Alternating Case Converter](https://toolkitsmith.com/tools/alternating-case-converter/): Turn text into aLtErNaTiNg CaSe fun in one click.
+- [Inverse Case Converter](https://toolkitsmith.com/tools/inverse-case-converter/): Swap uppercase and lowercase letters throughout your text.
+- [Reverse Text](https://toolkitsmith.com/tools/reverse-text/): Reverse the characters of any text, backwards for fun or checks.
+- [Word Counter](https://toolkitsmith.com/tools/word-counter/): Count words, characters, sentences and paragraphs while you type.
+- [Character Counter](https://toolkitsmith.com/tools/character-counter/): Count characters with and without spaces — perfect for social posts and meta descriptions.
+- [Remove Duplicate Lines](https://toolkitsmith.com/tools/remove-duplicate-lines/): Delete repeated lines from a list while keeping the original order.
+- [Sort Lines](https://toolkitsmith.com/tools/sort-lines/): Sort lines alphabetically, numerically, by length or in reverse order.
+- [Remove Empty Lines](https://toolkitsmith.com/tools/remove-empty-lines/): Strip blank lines from any text or list.
+- [Reverse Lines](https://toolkitsmith.com/tools/reverse-lines/): Flip the order of lines in a list from last to first.
+- [Shuffle Lines](https://toolkitsmith.com/tools/shuffle-lines/): Randomly reorder lines for raffles, lists and brainstorming.
+- [Add Line Numbers](https://toolkitsmith.com/tools/add-line-numbers/): Prefix every line with a number for code listings and references.
+- [Remove Line Breaks](https://toolkitsmith.com/tools/remove-line-breaks/): Join multiple lines into one paragraph by removing line breaks.
+- [Remove Extra Spaces](https://toolkitsmith.com/tools/remove-extra-spaces/): Collapse repeated spaces and remove spacing around the text.
+- [Remove Punctuation](https://toolkitsmith.com/tools/remove-punctuation/): Strip punctuation marks from text, leaving letters and numbers.
+- [Find and Replace Text](https://toolkitsmith.com/tools/find-and-replace/): Find and replace text with support for regular expressions and case sensitivity.
+- [Extract Emails](https://toolkitsmith.com/tools/extract-emails/): Pull every email address out of a text or pasted list.
+- [Extract URLs](https://toolkitsmith.com/tools/extract-urls/): Extract all links from text and remove duplicates automatically.
+- [Extract Numbers](https://toolkitsmith.com/tools/extract-numbers/): Pull every number out of a paragraph or dataset.
+- [Word Frequency Counter](https://toolkitsmith.com/tools/word-frequency/): Count how often each word appears and sort by frequency.
+- [Text Diff Checker](https://toolkitsmith.com/tools/text-diff/): Compare two blocks of text and highlight the lines that were added or removed.
+- [Palindrome Checker](https://toolkitsmith.com/tools/palindrome-checker/): Check whether a word or sentence reads the same forwards and backwards.
+- [Fancy Text Generator](https://toolkitsmith.com/tools/fancy-text-generator/): Turn plain text into bold, italic, script and other Unicode fancy fonts you can copy anywhere.
+- [Emoji Remover](https://toolkitsmith.com/tools/emoji-remover/): Strip emoji from any text in one click and tidy up the leftover spaces.
+- [Reading Time Calculator](https://toolkitsmith.com/tools/reading-time-calculator/): Estimate how long an article takes to read or to speak aloud.
+- [Numbers to Words Converter](https://toolkitsmith.com/tools/numbers-to-words/): Write any number out in English words — handy for cheques, invoices and legal documents.
+- [CSV to Markdown Table](https://toolkitsmith.com/tools/csv-to-markdown-table/): Turn CSV, TSV or pipe-separated rows into a clean GitHub-flavoured Markdown table with automatic column alignment.
+- [Subtitle Converter (SRT ⇄ VTT)](https://toolkitsmith.com/tools/subtitle-converter/): Convert SRT to WebVTT and back, shift every cue by a number of seconds and fix timing after a frame-rate change.
+
+## Developer Tools
+
+Format, encode, hash and debug with zero setup.
+
+- [JSON Formatter](https://toolkitsmith.com/tools/json-formatter/): Beautify, validate and explore JSON with clear error messages and indentation options.
+- [JSON Minifier](https://toolkitsmith.com/tools/json-minifier/): Minify JSON by removing whitespace to reduce payload size.
+- [JSON to CSV](https://toolkitsmith.com/tools/json-to-csv/): Convert a JSON array of objects into a CSV spreadsheet.
+- [CSV to JSON](https://toolkitsmith.com/tools/csv-to-json/): Convert CSV data into a clean JSON array with automatic type detection.
+- [XML Formatter](https://toolkitsmith.com/tools/xml-formatter/): Pretty-print and validate XML with proper indentation.
+- [HTML Minifier](https://toolkitsmith.com/tools/html-minifier/): Minify HTML by removing comments and unnecessary whitespace.
+- [CSS Minifier](https://toolkitsmith.com/tools/css-minifier/): Compress CSS by stripping comments, whitespace and line breaks.
+- [JS Minifier](https://toolkitsmith.com/tools/js-minifier/): Quickly shrink JavaScript with safe whitespace and comment removal.
+- [Base64 Encoder](https://toolkitsmith.com/tools/base64-encoder/): Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens.
+- [Base64 Decoder](https://toolkitsmith.com/tools/base64-decoder/): Decode Base64 text back to readable UTF-8 text.
+- [URL Encoder](https://toolkitsmith.com/tools/url-encoder/): Encode text for safe use in URLs and query strings.
+- [URL Decoder](https://toolkitsmith.com/tools/url-decoder/): Decode percent-encoded URLs and query strings back to plain text.
+- [HTML Escape](https://toolkitsmith.com/tools/html-escape/): Escape HTML special characters so code displays safely as text.
+- [HTML Unescape](https://toolkitsmith.com/tools/html-unescape/): Turn HTML entities like &amp;amp; back into normal characters.
+- [Hex Encoder](https://toolkitsmith.com/tools/hex-encoder/): Convert plain text to its hexadecimal byte representation.
+- [Hex Decoder](https://toolkitsmith.com/tools/hex-decoder/): Decode a hexadecimal string back to readable text.
+- [Binary Encoder](https://toolkitsmith.com/tools/binary-encoder/): Convert text into binary (base 2) digits.
+- [Binary Decoder](https://toolkitsmith.com/tools/binary-decoder/): Decode binary digits back into readable text.
+- [ROT13 Converter](https://toolkitsmith.com/tools/rot13-converter/): Apply the classic ROT13 cipher to letters — encode and decode in one step.
+- [Caesar Cipher](https://toolkitsmith.com/tools/caesar-cipher/): Encrypt or decrypt text with a Caesar shift of your choice.
+- [Morse Code Converter](https://toolkitsmith.com/tools/morse-code-converter/): Translate text into Morse code and Morse code back into text.
+- [MD5 Hash Generator](https://toolkitsmith.com/tools/md5-generator/): Generate an MD5 hash from any text, right in your browser.
+- [SHA-1 Hash Generator](https://toolkitsmith.com/tools/sha1-generator/): Generate a SHA-1 digest for any string.
+- [SHA-256 Hash Generator](https://toolkitsmith.com/tools/sha256-generator/): Generate a secure SHA-256 hash from text.
+- [SHA-512 Hash Generator](https://toolkitsmith.com/tools/sha512-generator/): Generate a long SHA-512 hash from any text.
+- [Regex Tester](https://toolkitsmith.com/tools/regex-tester/): Test regular expressions live, list all matches and preview replacements.
+- [JWT Decoder](https://toolkitsmith.com/tools/jwt-decoder/): Decode a JSON Web Token and inspect its header, payload and expiration.
+- [Unix Timestamp Converter](https://toolkitsmith.com/tools/unix-timestamp-converter/): Convert Unix timestamps to human dates and back in local or UTC time.
+- [Color Converter](https://toolkitsmith.com/tools/color-converter/): Convert colors between HEX, RGB and HSL with a live preview.
+- [Contrast Checker](https://toolkitsmith.com/tools/contrast-checker/): Check text and background contrast against WCAG accessibility levels.
+- [Markdown Preview](https://toolkitsmith.com/tools/markdown-preview/): Write Markdown and see a clean live HTML preview instantly.
+- [File to Base64](https://toolkitsmith.com/tools/file-to-base64/): Encode any file into a Base64 data URI.
+- [URL Parser](https://toolkitsmith.com/tools/url-parser/): Break a URL into protocol, host, path, query parameters and hash.
+- [TOTP Generator (2FA Code)](https://toolkitsmith.com/tools/totp-generator/): Generate 6- or 8-digit two-factor codes from any Base32 secret, with a live countdown. The key never leaves your browser.
+- [Cron Expression Explainer](https://toolkitsmith.com/tools/cron-expression-explainer/): Decode any 5-field cron expression into plain English and see the next 10 run times in your timezone.
+- [IBAN Validator](https://toolkitsmith.com/tools/iban-validator/): Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four.
+- [VIN Validator & Decoder](https://toolkitsmith.com/tools/vin-validator/): Check a 17-character VIN, recompute its ISO 3779 check digit and read the manufacturer region, model year and plant code.
+- [JSON to TypeScript](https://toolkitsmith.com/tools/json-to-typescript/): Turn a JSON payload into clean nested TypeScript interfaces, merging arrays of objects into a single type.
+
+## Unit Converters
+
+Convert length, weight, temperature, data and much more.
+
+- [Length Converter](https://toolkitsmith.com/tools/length-converter/): Convert between millimeters, meters, kilometers, inches, feet, yards and miles.
+- [Weight Converter](https://toolkitsmith.com/tools/weight-converter/): Convert kilograms, grams, milligrams, pounds, ounces and tons.
+- [Temperature Converter](https://toolkitsmith.com/tools/temperature-converter/): Convert Celsius, Fahrenheit and Kelvin instantly.
+- [Area Converter](https://toolkitsmith.com/tools/area-converter/): Convert square meters, square feet, hectares, acres and more.
+- [Volume Converter](https://toolkitsmith.com/tools/volume-converter/): Convert liters, milliliters, gallons, cups and cubic meters.
+- [Speed Converter](https://toolkitsmith.com/tools/speed-converter/): Convert km/h, mph, m/s, knots and feet per second.
+- [Time Converter](https://toolkitsmith.com/tools/time-converter/): Convert seconds, minutes, hours, days, weeks, months and years.
+- [Data Storage Converter](https://toolkitsmith.com/tools/data-storage-converter/): Convert bytes, KB, MB, GB, TB and bits.
+- [Pressure Converter](https://toolkitsmith.com/tools/pressure-converter/): Convert pascals, bars, PSI, atmospheres and torr.
+- [Energy Converter](https://toolkitsmith.com/tools/energy-converter/): Convert joules, calories, kilocalories, watt-hours and kilowatt-hours.
+- [Power Converter](https://toolkitsmith.com/tools/power-converter/): Convert watts, kilowatts, horsepower and BTU per hour.
+- [Angle Converter](https://toolkitsmith.com/tools/angle-converter/): Convert degrees, radians and gradians.
+- [Frequency Converter](https://toolkitsmith.com/tools/frequency-converter/): Convert hertz, kilohertz, megahertz and gigahertz.
+- [Fuel Economy Converter](https://toolkitsmith.com/tools/fuel-economy-converter/): Convert kilometers per liter, liters per 100 km and miles per gallon.
+- [Number Base Converter](https://toolkitsmith.com/tools/number-base-converter/): Convert numbers between binary, octal, decimal and hexadecimal.
+- [kg to lbs](https://toolkitsmith.com/tools/kg-to-lbs/): Quickly convert kilograms to pounds.
+- [lbs to kg](https://toolkitsmith.com/tools/lbs-to-kg/): Quickly convert pounds to kilograms.
+- [cm to inches](https://toolkitsmith.com/tools/cm-to-inches/): Convert centimeters to inches.
+- [inches to cm](https://toolkitsmith.com/tools/inches-to-cm/): Convert inches to centimeters.
+- [km to miles](https://toolkitsmith.com/tools/km-to-miles/): Convert kilometers to miles.
+- [miles to km](https://toolkitsmith.com/tools/miles-to-km/): Convert miles to kilometers.
+- [Celsius to Fahrenheit](https://toolkitsmith.com/tools/celsius-to-fahrenheit/): Convert temperatures from Celsius to Fahrenheit.
+- [Fahrenheit to Celsius](https://toolkitsmith.com/tools/fahrenheit-to-celsius/): Convert temperatures from Fahrenheit to Celsius.
+
+## Calculators
+
+Finance, health, date and everyday math calculators.
+
+- [Percentage Calculator](https://toolkitsmith.com/tools/percentage-calculator/): Find a percentage of a number, or work out what percentage one number is of another.
+- [Percentage Change Calculator](https://toolkitsmith.com/tools/percent-change-calculator/): Calculate the percentage increase or decrease between two values.
+- [Discount Calculator](https://toolkitsmith.com/tools/discount-calculator/): Work out the sale price and the amount you save.
+- [Tip Calculator](https://toolkitsmith.com/tools/tip-calculator/): Split a bill and calculate tips per person.
+- [VAT Calculator](https://toolkitsmith.com/tools/vat-calculator/): Add or remove VAT from an amount with any tax rate.
+- [Markup Calculator](https://toolkitsmith.com/tools/markup-calculator/): Calculate selling price, profit and markup percentage from cost.
+- [Margin Calculator](https://toolkitsmith.com/tools/margin-calculator/): Calculate profit margin and markup from cost and revenue.
+- [Simple Interest Calculator](https://toolkitsmith.com/tools/simple-interest-calculator/): Calculate simple interest on a loan or savings amount.
+- [Compound Interest Calculator](https://toolkitsmith.com/tools/compound-interest-calculator/): See how an investment grows with compound interest and monthly contributions.
+- [Loan EMI Calculator](https://toolkitsmith.com/tools/loan-emi-calculator/): Calculate monthly loan payments, total interest and repayment cost.
+- [BMI Calculator](https://toolkitsmith.com/tools/bmi-calculator/): Calculate your Body Mass Index in metric or imperial units.
+- [Calorie Calculator](https://toolkitsmith.com/tools/calorie-calculator/): Estimate daily calories needed based on your age, height, weight and activity.
+- [Age Calculator](https://toolkitsmith.com/tools/age-calculator/): Calculate your exact age in years, months and days from a birth date.
+- [Date Difference Calculator](https://toolkitsmith.com/tools/date-difference-calculator/): Find the number of days, weeks and months between two dates.
+- [Date Add Calculator](https://toolkitsmith.com/tools/date-add-calculator/): Add or subtract days, months or years from a date.
+- [Time Duration Calculator](https://toolkitsmith.com/tools/time-duration-calculator/): Calculate how long an activity lasts between a start and end time.
+- [Aspect Ratio Calculator](https://toolkitsmith.com/tools/aspect-ratio-calculator/): Find the missing width or height that keeps the same aspect ratio.
+- [Average Calculator](https://toolkitsmith.com/tools/average-calculator/): Calculate average, median, mode, sum and count for a list of numbers.
+- [Standard Deviation Calculator](https://toolkitsmith.com/tools/standard-deviation-calculator/): Calculate sample and population standard deviation for a dataset.
+- [Fraction to Decimal Converter](https://toolkitsmith.com/tools/fraction-to-decimal-converter/): Convert a fraction into a decimal and a percentage.
+- [Roman Numeral Converter](https://toolkitsmith.com/tools/roman-numeral-converter/): Convert numbers to Roman numerals and Roman numerals back to numbers.
+- [Electricity Cost Calculator](https://toolkitsmith.com/tools/electricity-cost-calculator/): Estimate the running cost of an appliance from its wattage and usage hours.
+- [Fuel Cost Calculator](https://toolkitsmith.com/tools/fuel-cost-calculator/): Estimate the fuel and cost needed for a trip.
+- [Square Root Calculator](https://toolkitsmith.com/tools/square-root-calculator/): Calculate square roots and cube roots of any number.
+- [GPA Calculator](https://toolkitsmith.com/tools/gpa-calculator/): Calculate your GPA on a 4.0 scale from course credits and letter grades.
+- [Salary to Hourly Calculator](https://toolkitsmith.com/tools/salary-to-hourly-calculator/): Convert a yearly, monthly or weekly salary into an hourly rate and back.
+- [Persian (Jalali) Date Converter](https://toolkitsmith.com/tools/jalali-date-converter/): Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.
+
+## Web & SEO
+
+Generate meta tags, robots.txt, slugs and campaign links.
+
+- [Slug Generator](https://toolkitsmith.com/tools/slug-generator/): Turn any title into a clean URL slug with lowercase, dash-separated words.
+- [Meta Tag Generator](https://toolkitsmith.com/tools/meta-tag-generator/): Generate SEO-friendly title, description, canonical, robots and Open Graph tags.
+- [Open Graph Generator](https://toolkitsmith.com/tools/open-graph-generator/): Create Open Graph and Twitter Card tags so links look great when shared.
+- [Robots.txt Generator](https://toolkitsmith.com/tools/robots-txt-generator/): Build a clean robots.txt with sitemap and crawl rules in seconds.
+- [XML Sitemap Generator](https://toolkitsmith.com/tools/sitemap-generator/): Generate a valid XML sitemap from a list of URLs.
+- [UTM Builder](https://toolkitsmith.com/tools/utm-builder/): Add UTM parameters to any link so you can track campaigns in analytics.
+- [Htaccess Redirect Generator](https://toolkitsmith.com/tools/htaccess-redirect-generator/): Generate 301 or 302 redirect rules for Apache .htaccess files.
+- [Design System Generator](https://toolkitsmith.com/tools/design-system-generator/): Turn one base colour into a full colour scale, type scale, spacing and radius — copy-paste CSS variables.
+- [Web Design Checklist](https://toolkitsmith.com/tools/web-design-checklist/): Audit a page against 30+ web design and accessibility guidelines and get a live pass score.
+- [SPF Record Validator](https://toolkitsmith.com/tools/spf-validator/): Analyse an SPF record offline: check every mechanism, count DNS lookups against the limit of 10 and flag weak qualifiers.
+- [DMARC Record Generator](https://toolkitsmith.com/tools/dmarc-record-generator/): Build a valid DMARC record with policy, subdomain policy, reporting addresses and alignment tags — plus the exact DNS host for it.
+- [Invoice Generator](https://toolkitsmith.com/tools/invoice-generator/): Build a clean invoice with line items, tax and totals, then print it or save it as a PDF — nothing is uploaded.
+
+## Generators
+
+Passwords, QR codes, UUIDs, lorem ipsum and random data.
+
+- [Password Generator](https://toolkitsmith.com/tools/password-generator/): Create strong, random passwords with adjustable length and character sets.
+- [UUID Generator](https://toolkitsmith.com/tools/uuid-generator/): Generate one or many RFC 4122 version 4 UUIDs instantly.
+- [QR Code Generator](https://toolkitsmith.com/tools/qr-code-generator/): Create a QR code for a link, text, phone number or Wi-Fi password and download it as PNG.
+- [Lorem Ipsum Generator](https://toolkitsmith.com/tools/lorem-ipsum-generator/): Generate placeholder paragraphs for mockups and design drafts.
+- [Random Number Generator](https://toolkitsmith.com/tools/random-number-generator/): Generate random numbers in any range, with or without duplicates.
+- [Coin Flip](https://toolkitsmith.com/tools/coin-flip/): Flip a virtual coin and get heads or tails instantly.
+- [Dice Roller](https://toolkitsmith.com/tools/dice-roller/): Roll one or more virtual dice with any number of sides.
+- [Random Picker](https://toolkitsmith.com/tools/random-picker/): Pick random winners or items from a list — great for giveaways.
+- [Random Team Generator](https://toolkitsmith.com/tools/random-team-generator/): Split a list of names into balanced random teams for games, classes or workshops.
+- [Password Strength Checker](https://toolkitsmith.com/tools/password-strength-checker/): Test how strong a password is and see how long an offline attack would take.
+
+## Guides
+
+- [How to Compress Images Without Losing Quality (2026 Guide)](https://toolkitsmith.com/guides/compress-images-without-losing-quality/): A practical guide to shrinking PNG, JPG and WebP images for the web: what quality actually means, which format to pick, and how to check the result.
+- [How to Merge PDF Files for Free — Without Uploading Them](https://toolkitsmith.com/guides/merge-pdf-files-free/): Combine PDFs into one document in seconds, keep page order intact, and understand the pitfalls (bookmarks, page sizes, scanned pages).
+- [Word Count, Character Count and Readability: A Practical Guide](https://toolkitsmith.com/guides/word-count-and-readability-guide/): How word counts are calculated, which count matters for which platform, and how to hit limits for essays, X posts, meta descriptions and more.
+- [JSON Formatting, Validation and Minification: A Practical Guide](https://toolkitsmith.com/guides/json-formatting-guide/): Learn how JSON parsers actually work, why whitespace matters, how to read an error message, and when to minify.
+- [Unit Conversion Guide: Length, Weight, Temperature and Data](https://toolkitsmith.com/guides/unit-conversion-guide/): Exact conversion factors, the traps in temperature and US vs imperial units, and how to check any conversion by hand.
+- [Loan EMI, Interest and Percentages Explained with Examples](https://toolkitsmith.com/guides/loan-emi-and-interest-explained/): How EMI is really calculated, why the early years are mostly interest, and how to compare offers without being fooled by the monthly payment.
+- [Meta Tags, Open Graph and robots.txt: A Practical SEO Checklist](https://toolkitsmith.com/guides/seo-meta-tags-checklist/): Everything a page needs in its head to look right in Google, social cards and AI answers — with copy-paste snippets.
+- [Strong Passwords and QR Codes: How to Generate Them Safely](https://toolkitsmith.com/guides/strong-passwords-and-qr-codes/): What makes a password actually strong in 2026, how browser-based password generators work, and how QR codes can leak your data.
+- [How to Convert Images to WebP (and When Not To)](https://toolkitsmith.com/guides/convert-images-to-webp/): WebP cuts image weight by 25–40% with no visible loss — here is how to convert your images and the cases where PNG or JPEG still wins.
+- [How to Resize an Image Without Blurring It](https://toolkitsmith.com/guides/resize-image-without-blurring/): Why resized images look soft, the difference between shrinking and enlarging, and the settings that keep edges sharp.
+- [How to Split a PDF into Separate Pages (Free, No Upload)](https://toolkitsmith.com/guides/split-pdf-into-pages/): Extract one page, a range of pages or every page from a PDF in seconds — and put them back together when needed.
+- [How to Add a Watermark to a PDF for Free](https://toolkitsmith.com/guides/add-watermark-to-pdf-free/): Protect drafts and prevent reuse by stamping text watermarks on the pages of any PDF — without uploading the file.
+- [Character Limits for Every Platform in 2026 (Cheat Sheet)](https://toolkitsmith.com/guides/character-limits-social-media/): Exact limits for X, Instagram, TikTok, YouTube, meta ads and Google titles — plus how to count them correctly.
+- [How to Remove Duplicate Lines from a List (Fast, No Upload)](https://toolkitsmith.com/guides/remove-duplicate-lines-from-list/): Dedupe and clean any list — emails, keywords, URLs, lines of code — in one pass. Keep order, trim spaces and drop empties.
+- [Base64 Encoding Explained (and When Not to Use It)](https://toolkitsmith.com/guides/base64-encoding-explained/): What Base64 actually does, why it is not encryption, and the everyday cases where it is useful — with a browser-based converter.
+- [How to Decode a JWT Safely (and What to Check)](https://toolkitsmith.com/guides/how-to-decode-jwt/): Read the header and payload of any JSON Web Token in your browser, spot expiry and clock issues, and never paste a token into an unknown site.
+- [Common Unit Conversions: kg to lbs, cm to inches and More](https://toolkitsmith.com/guides/common-unit-conversions-guide/): The exact factors for the conversions people look up most — plus how to convert any value by hand when you have no calculator.
+- [How to Calculate Percentage Increase, Discounts and Tips](https://toolkitsmith.com/guides/percentage-increase-discount-guide/): The percentage formulas you actually need — increase, decrease, discounts, V.A.T. and tips — with worked examples.
+- [How to Calculate BMI (Formula, Limits and What It Misses)](https://toolkitsmith.com/guides/how-to-calculate-bmi/): The BMI formula in metric and imperial units, a quick reference table, and why athletes and children need different measures.
+- [Open Graph Cards That Get Clicked: Sizes, Tags and Common Mistakes](https://toolkitsmith.com/guides/open-graph-cards-that-get-clicks/): How to build a link preview that looks good on every platform — the tags, the image sizes and the caching traps.
+- [How to Make QR Codes People Actually Scan](https://toolkitsmith.com/guides/qr-codes-that-get-scanned/): QR code design rules that keep them scannable — size, contrast, error correction, quiet zone — plus the mistakes that break them.
+
+## About
+
+- [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 178 tools.
+- [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
+- [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
+- [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.
+
+## Optional
+
+- [llms-full.txt](https://toolkitsmith.com/llms-full.txt): Full machine-readable index — every tool with its description, guides, FAQ answers and citation notes.
+- [Sitemap](https://toolkitsmith.com/sitemap.xml): XML sitemap of every page on the site.
