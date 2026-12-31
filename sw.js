@@ -2,7 +2,7 @@
 const VERSION = 'toolkitsmith-v10';
 const CORE = [
   './',
-  './offline.html',
+  './offline',
   './manifest.webmanifest',
   './assets/icon.svg',
   './assets/icons/icon-192.png',
@@ -65,7 +65,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || caches.match('./offline.html'))
+        .catch(async () => (await caches.match(request)) || caches.match('./offline'))
     );
     return;
   }
