@@ -1,4 +1,7 @@
 /* ToolkitSmith editorial copy generator: per-tool and per-category unique-ish content. */
+import { loadToolContent } from './tool-content/index.mjs';
+
+const RICH_TOOL_CONTENT = await loadToolContent();
 
 export const CAT_COPY = {
   pdf: {
@@ -71,6 +74,19 @@ const pick = (arr, i) => arr[i % arr.length];
 
 export function toolCopy(tool, cat) {
   const c = CAT_COPY[cat.id];
+  const rich = RICH_TOOL_CONTENT[tool.slug];
+  if (rich) {
+    return {
+      intro: rich.intro,
+      bullets: rich.bullets,
+      steps: rich.steps,
+      tips: rich.tips,
+      faqs: rich.faqs,
+      example: rich.example,
+      privacy: rich.privacy,
+      catIntro: c.intro
+    };
+  }
   const kw = (tool.keywords || '').split(',').map((s) => s.trim()).filter(Boolean);
   const kwList = kw.length ? kw : [tool.title.toLowerCase()];
   const kwSentence = kwList.slice(0, 3).join(kwList.length > 1 ? ', ' : '');
