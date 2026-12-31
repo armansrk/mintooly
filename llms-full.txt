@@ -1,20 +1,20 @@
 # ToolkitSmith — Full Index for AI Assistants
 
-> A free collection of 181 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
+> A free collection of 182 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
 
 Generated: 2026-12-31 (UTC). Canonical site: https://toolkitsmith.com/
 
 ## About ToolkitSmith
 
-ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 181 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 182 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
 
 ## FAQ
 
 **What is ToolkitSmith?**
-ToolkitSmith is a free collection of 181 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
+ToolkitSmith is a free collection of 182 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
 
 **What tools does ToolkitSmith have?**
-ToolkitSmith has 181 tools in 8 categories: PDF Tools (14 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
+ToolkitSmith has 182 tools in 8 categories: PDF Tools (14 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (11 tools). The full list is at https://toolkitsmith.com/tools/.
 
 **Is ToolkitSmith free?**
 Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.
@@ -245,13 +245,14 @@ Generate meta tags, robots.txt, slugs and campaign links.
 - [DMARC Record Generator](https://toolkitsmith.com/tools/dmarc-record-generator/) — Build a valid DMARC record with policy, subdomain policy, reporting addresses and alignment tags — plus the exact DNS host for it.
 - [Invoice Generator](https://toolkitsmith.com/tools/invoice-generator/) — Build a clean invoice with line items, tax and totals, then print it or save it as a PDF — nothing is uploaded.
 
-### Generators (10 tools)
+### Generators (11 tools)
 
 Passwords, QR codes, UUIDs, lorem ipsum and random data.
 
 - [Password Generator](https://toolkitsmith.com/tools/password-generator/) — Create strong, random passwords with adjustable length and character sets.
 - [UUID Generator](https://toolkitsmith.com/tools/uuid-generator/) — Generate one or many RFC 4122 version 4 UUIDs instantly.
 - [QR Code Generator](https://toolkitsmith.com/tools/qr-code-generator/) — Create a QR code for a link, text, phone number or Wi-Fi password and download it as PNG.
+- [Barcode Generator](https://toolkitsmith.com/tools/barcode-generator/) — Generate a Code 128 barcode from text or numbers and download it as SVG or PNG.
 - [Lorem Ipsum Generator](https://toolkitsmith.com/tools/lorem-ipsum-generator/) — Generate placeholder paragraphs for mockups and design drafts.
 - [Random Number Generator](https://toolkitsmith.com/tools/random-number-generator/) — Generate random numbers in any range, with or without duplicates.
 - [Coin Flip](https://toolkitsmith.com/tools/coin-flip/) — Flip a virtual coin and get heads or tails instantly.
