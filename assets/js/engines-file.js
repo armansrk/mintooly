@@ -239,6 +239,47 @@
           return { canvas: previewCanvas, blob: zip, filename: baseName(file.name || 'favicon') + '-favicons.zip', meta: `${sizes.length} PNG icons (16–512 px)` };
         }
       }),
+      'ico': () => {
+        const allSizes = [16, 32, 48, 64, 256];
+        const defaults = [16, 32, 48, 256];
+        const boxes = {};
+        const frames = h('div', { class: 'tn-ico-frames' });
+        let runSeq = 0;
+        const pickers = allSizes.map((s) => {
+          const box = h('input', { type: 'checkbox', checked: defaults.includes(s) });
+          boxes[s] = box;
+          return h('label', { class: 'tn-check' }, box, h('span', { text: `${s}×${s}` }));
+        });
+        return {
+          controls: [ui.field('Sizes to include', h('div', { class: 'tn-inline-options' }, pickers)), frames],
+          auto: true, watch: allSizes.map((s) => boxes[s]),
+          run: async (img, file) => {
+            const chosen = allSizes.filter((s) => boxes[s].checked);
+            if (!chosen.length) throw new Error('choose at least one icon size');
+            const seq = ++runSeq;
+            const entries = [];
+            const nodes = [];
+            let largest = null;
+            for (const s of chosen) {
+              const canvas = makeCanvas(s, s);
+              const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, s, s);
+              const blob = await toBlob(canvas, 'image/png');
+              entries.push({ size: s, data: new Uint8Array(await blob.arrayBuffer()) });
+              const frame = makeCanvas(s, s);
+              frame.getContext('2d').drawImage(canvas, 0, 0);
+              nodes.push(h('div', { class: 'tn-ico-frame' }, frame, h('span', { text: `${s}×${s}` })));
+              largest = canvas;
+            }
+            if (seq !== runSeq) return null;
+            frames.innerHTML = '';
+            nodes.forEach((node) => frames.append(node));
+            const blob = new Blob([Nivra.packIco(entries)], { type: 'image/x-icon' });
+            return { canvas: largest, blob, filename: 'favicon.ico', meta: `${chosen.length} sizes · ${chosen.join(', ')} px · ${Nivra.formatBytes(blob.size)}` };
+          }
+        };
+      },
       'circle': () => ({
         controls: [], auto: true,
         run: async (img, file) => {

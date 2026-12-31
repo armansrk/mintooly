@@ -486,6 +486,11 @@ img, svg, canvas { max-width: 100%; }
 .tn-picker-swatch { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface-2); flex: none; }
 .tn-picker-value { font-size: .9rem; font-weight: 600; }
 
+.tn-ico-frames { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; }
+.tn-ico-frames:empty { display: none; }
+.tn-ico-frame { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+.tn-ico-frame canvas { width: auto; height: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--code-bg); image-rendering: pixelated; }
+
 .tn-toast {
   position: fixed; left: 50%; bottom: 22px; z-index: 100; transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
   padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line-strong);
