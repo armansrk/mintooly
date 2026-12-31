@@ -88,6 +88,15 @@
     "page": "tools/pdf-to-text/index.html"
   },
   {
+    "slug": "pdf-to-excel",
+    "name": "PDF to Excel",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdfToExcel",
+    "params": {},
+    "page": "tools/pdf-to-excel/index.html"
+  },
+  {
     "slug": "add-page-numbers-pdf",
     "name": "Add Page Numbers to PDF",
     "category": "pdf",

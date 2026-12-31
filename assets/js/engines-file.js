@@ -1481,4 +1481,109 @@
       status, result
     );
   });
+
+  /* ============================ PDF TO EXCEL ============================ */
+  registerEngine('pdfToExcel', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Select a PDF file with selectable text.' });
+    const result = h('div', { class: 'tn-result-area' });
+    let file = null;
+
+    const xmlEsc = (s) => String(s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const linesOf = (content) => {
+      const rows = [];
+      for (const item of content.items) {
+        const str = (item.str || '').trim();
+        if (!str) continue;
+        const x = item.transform[4], y = item.transform[5];
+        let row = rows.find((r) => Math.abs(r.y - y) <= 2.5);
+        if (!row) { row = { y, parts: [] }; rows.push(row); }
+        row.parts.push({ x, str });
+      }
+      return rows
+        .sort((a, b) => b.y - a.y)
+        .map((r) => r.parts.sort((a, b) => a.x - b.x).map((p) => p.str).join(' ').replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    };
+
+    const sheetXml = (lines) => {
+      const rows = lines.map((line, i) =>
+        `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(line.slice(0, 32767))}</t></is></c></row>`
+      ).join('');
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;
+    };
+
+    const buildXlsx = (pages) => {
+      const enc = new TextEncoder();
+      const files = [];
+      const sheetOverrides = pages.map((_, i) =>
+        `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+      ).join('');
+      files.push({
+        name: '[Content_Types].xml',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetOverrides}</Types>`)
+      });
+      files.push({
+        name: '_rels/.rels',
+        data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+      });
+      const sheets = pages.map((_, i) => `<sheet name="Page ${i + 1}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('');
+      files.push({
+        name: 'xl/workbook.xml',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets}</sheets></workbook>`)
+      });
+      const rels = pages.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('');
+      files.push({
+        name: 'xl/_rels/workbook.xml.rels',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`)
+      });
+      pages.forEach((lines, i) => files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: enc.encode(sheetXml(lines)) }));
+      return Nivra.makeZip(files);
+    };
+
+    const convert = async () => {
+      if (!file) { status.textContent = 'Choose a PDF file first.'; status.classList.add('err'); return; }
+      status.textContent = 'Opening PDF…';
+      status.classList.remove('err');
+      result.innerHTML = '';
+      try {
+        const lib = await pdfjs();
+        const doc = await lib.getDocument({ data: await bytesOf(file) }).promise;
+        const pages = [];
+        let totalLines = 0;
+        for (let i = 1; i <= doc.numPages; i++) {
+          status.textContent = `Reading page ${i} of ${doc.numPages}…`;
+          const page = await doc.getPage(i);
+          const lines = linesOf(await page.getTextContent());
+          totalLines += lines.length;
+          pages.push(lines);
+        }
+        if (!totalLines) {
+          status.textContent = 'This PDF looks scanned — no selectable text was found. Run OCR on it first, then convert again.';
+          status.classList.add('err');
+          return;
+        }
+        status.textContent = 'Building spreadsheet…';
+        const blob = buildXlsx(pages);
+        result.append(ui.fileCard(baseName(file.name) + '.xlsx', blob, `${totalLines} line${totalLines === 1 ? '' : 's'} · ${pages.length} sheet${pages.length === 1 ? '' : 's'} · ${Nivra.formatBytes(blob.size)}`));
+        status.textContent = `Converted ${pages.length} page${pages.length === 1 ? '' : 's'} into ${pages.length} sheet${pages.length === 1 ? '' : 's'}.`;
+      } catch (err) {
+        status.classList.add('err');
+        status.textContent = 'Could not convert this PDF: ' + (err && err.message ? err.message : 'unknown error');
+      }
+    };
+
+    mount.append(
+      ui.fileDrop('application/pdf,.pdf', false, (files) => {
+        file = files[0];
+        status.classList.remove('err');
+        result.innerHTML = '';
+        status.textContent = `${file.name} is ready — press “Convert to Excel”.`;
+      }),
+      ui.actions(ui.button('Convert to Excel', convert)),
+      status, result
+    );
+  });
 })();

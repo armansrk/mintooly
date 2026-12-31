@@ -100,6 +100,7 @@ await saveFixture('pdf-2.pdf', buildPdf(['Alpha page one', 'Beta page two'], { t
 await saveFixture('pdf-3.pdf', buildPdf(['First', 'Second', 'Third']));
 await saveFixture('pdf-5.pdf', buildPdf(['P1', 'P2', 'P3', 'P4', 'P5']));
 await saveFixture('pdf-scanned.pdf', buildPdf(['', '']));
+await saveFixture('pdf-empty.pdf', buildPdf(['', '']));
 
 /* ----------------------------- byte validators ----------------------------- */
 
@@ -337,6 +338,30 @@ export default {
     ]);
     assert.equal(d.suggestedFilename(), 'pdf-2.txt');
     assert.equal(await readFile(await d.path(), 'utf8'), text);
+  },
+
+  'pdf-to-excel': async (page) => {
+    await upload(page, 'pdf-2.pdf');
+    await page.locator('#tool-mount button:has-text("Convert to Excel")').click();
+    await statusHas(page, 'Converted 2 pages into 2 sheets.');
+    const { name, buf } = await downloadCard(page, '.xlsx');
+    assert.equal(name, 'pdf-2.xlsx');
+    const entries = readZip(buf);
+    const names = entries.map((e) => e.name);
+    for (const part of ['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml']) {
+      assert.ok(names.includes(part), `XLSX contains ${part}: ${names.join(', ')}`);
+    }
+    const byName = Object.fromEntries(entries.map((e) => [e.name, e.data.toString('utf8')]));
+    assert.ok(byName['xl/workbook.xml'].includes('name="Page 1"'), 'sheet 1 is named Page 1');
+    assert.ok(byName['xl/workbook.xml'].includes('name="Page 2"'), 'sheet 2 is named Page 2');
+    assert.ok(byName['xl/worksheets/sheet1.xml'].includes('<t xml:space="preserve">Alpha page one</t>'), 'sheet 1 holds page 1 text');
+    assert.ok(byName['xl/worksheets/sheet2.xml'].includes('<t xml:space="preserve">Beta page two</t>'), 'sheet 2 holds page 2 text');
+    assert.ok(byName['xl/worksheets/sheet1.xml'].includes('<row r="1">'), 'text lands in row 1');
+
+    await upload(page, 'pdf-empty.pdf');
+    await page.locator('#tool-mount button:has-text("Convert to Excel")').click();
+    await statusHas(page, 'looks scanned');
+    assert.equal(await page.locator('#tool-mount .tn-file-card').count(), 0, 'no empty workbook is offered for a scanned PDF');
   },
 
   'add-page-numbers-pdf': async (page) => {
