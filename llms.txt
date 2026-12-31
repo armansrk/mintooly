@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 181 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 182 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -18,6 +18,7 @@ Merge, split, rotate and convert PDF files right in your browser.
 - [PDF to Text](https://toolkitsmith.com/tools/pdf-to-text/): Extract selectable text from any PDF quickly, without sending the file to a server.
 - [Add Page Numbers to PDF](https://toolkitsmith.com/tools/add-page-numbers-pdf/): Insert clean page numbers in any corner of your PDF with a custom position and starting number.
 - [Watermark PDF](https://toolkitsmith.com/tools/watermark-pdf/): Stamp a text watermark across every page of a PDF to mark drafts or confidential files.
+- [PDF to Word](https://toolkitsmith.com/tools/pdf-to-word/): Turn a PDF into a real .docx Word document with its text in reading order — converted in your browser, nothing uploaded.
 - [PDF Info](https://toolkitsmith.com/tools/pdf-info/): Inspect a PDF file: page count, page sizes, title, author and creation date.
 - [Redact PDF](https://toolkitsmith.com/tools/redact-pdf/): Black out private text in a PDF and flatten the page, so the hidden content is truly removed instead of covered up.
 - [Compress PDF](https://toolkitsmith.com/tools/compress-pdf/): Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.
@@ -273,7 +274,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 ## About
 
 - [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
-- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 181 tools.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 182 tools.
 - [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
 - [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
 - [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.
