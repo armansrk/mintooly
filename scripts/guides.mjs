@@ -1770,5 +1770,182 @@ export const GUIDES = [
       ['Is a coin flip really 50/50?', 'A fair coin has two equally likely outcomes, so it covers two choices exactly. Three options need a dice roll or a random number, not two coins.'],
       ['What is the fairest way to pick several winners from one list?', 'Draw without replacement — remove each winner before the next pick — and announce a cap on how many times one person can be picked, if any, before the draw.']
     ]
+  },
+  {
+    slug: 'celsius-to-fahrenheit-formula',
+    title: 'Celsius to Fahrenheit: The Formula, Mental Shortcuts and a Quick Reference',
+    description: 'The exact °C to °F formula, two mental shortcuts that land within a couple of degrees, a quick reference table and the mistakes people make.',
+    cat: 'convert',
+    tools: ['celsius-to-fahrenheit', 'fahrenheit-to-celsius', 'temperature-converter'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+<p>Temperature is the one everyday conversion that cannot be done with a single multiplication. The Celsius and Fahrenheit scales start at different zero points — water freezes at 0&nbsp;°C but at 32&nbsp;°F — so a value has to be scaled and then shifted. That is why doubling 20&nbsp;°C and calling it 40&nbsp;°F goes wrong: 40&nbsp;°F is only 4.4&nbsp;°C.</p>
+<h2>The exact formula</h2>
+<p><code>°F = °C × 9/5 + 32</code>, which is the same as <code>°F = °C × 1.8 + 32</code>. Going the other way: <code>°C = (°F − 32) × 5/9</code>.</p>
+<p>Both come from the same two fixed points: water freezes at 0&nbsp;°C and 32&nbsp;°F, and boils at 100&nbsp;°C and 212&nbsp;°F. The gap is 100 Celsius degrees against 180 Fahrenheit degrees — a ratio of 5 to 9 — and the 32 accounts for the different zero points. There is no rounding hiding in either formula.</p>
+<h2>Worked examples</h2>
+<ul>
+<li>20&nbsp;°C: 20 × 1.8 = 36, then 36 + 32 = <strong>68&nbsp;°F</strong>.</li>
+<li>37&nbsp;°C: 37 × 1.8 = 66.6, so <strong>98.6&nbsp;°F</strong> — normal body temperature.</li>
+<li>25&nbsp;°C: 25 × 1.8 = 45, so <strong>77&nbsp;°F</strong>.</li>
+<li>−40&nbsp;°C: −40 × 1.8 = −72, and −72 + 32 = <strong>−40&nbsp;°F</strong>.</li>
+<li>100&nbsp;°C: 100 × 1.8 = 180, so <strong>212&nbsp;°F</strong>.</li>
+</ul>
+<h2>Shortcut 1: double and add 30</h2>
+<p><code>°F ≈ °C × 2 + 30</code> is the version to use when you only need a rough number. It is exact at 10&nbsp;°C (50&nbsp;°F), reads 70 for 20&nbsp;°C against the true 68, and 90 for 30&nbsp;°C against 86. At 0&nbsp;°C it gives 30 rather than 32. Between 0 and 30&nbsp;°C the error stays within about four degrees — fine for small talk, not for a recipe, a fever or a sensor log.</p>
+<h2>Shortcut 2: exact by hand</h2>
+<p>Because 1.8 is 2 minus 0.2, you can multiply accurately without a calculator: <strong>double the Celsius value, subtract a tenth of the doubled value, then add 32</strong>. For 25&nbsp;°C: 50, minus 5 = 45, plus 32 = 77&nbsp;°F. For 18&nbsp;°C: 36, minus 3.6 = 32.4, plus 32 = 64.4&nbsp;°F. This version matches the formula exactly for any value.</p>
+<p>In reverse, a quick approximation is to subtract 30 and halve: 70&nbsp;°F → 20&nbsp;°C (the real answer is 21.1), 86&nbsp;°F → 28&nbsp;°C (real answer 30). The reverse shortcut drifts more because the offset has to be removed before dividing, so for anything that matters use <code>(°F − 32) × 5/9</code>.</p>
+<h2>Quick reference points</h2>
+<ul>
+<li>−20&nbsp;°C = −4&nbsp;°F · −10&nbsp;°C = 14&nbsp;°F · 0&nbsp;°C = 32&nbsp;°F</li>
+<li>5&nbsp;°C = 41&nbsp;°F · 10&nbsp;°C = 50&nbsp;°F · 15&nbsp;°C = 59&nbsp;°F</li>
+<li>20&nbsp;°C = 68&nbsp;°F · 25&nbsp;°C = 77&nbsp;°F · 30&nbsp;°C = 86&nbsp;°F</li>
+<li>35&nbsp;°C = 95&nbsp;°F · 37&nbsp;°C = 98.6&nbsp;°F · 40&nbsp;°C = 104&nbsp;°F</li>
+<li>50&nbsp;°C = 122&nbsp;°F · 60&nbsp;°C = 140&nbsp;°F · 100&nbsp;°C = 212&nbsp;°F</li>
+</ul>
+<h2>Where the conversion bites</h2>
+<p><strong>Oven temperatures.</strong> Printed recipes use the round numbers Fahrenheit ovens were marked with, so 180&nbsp;°C (356&nbsp;°F) is usually written as 350&nbsp;°F and 200&nbsp;°C (392&nbsp;°F) as 400&nbsp;°F. A 10–15&nbsp;°C gap matters when baking; a 10&nbsp;°F rounding is the normal tolerance.</p>
+<p><strong>Fever.</strong> 38&nbsp;°C is 100.4&nbsp;°F. Because each Fahrenheit degree is only 5/9 of a Celsius degree, a change of 1&nbsp;°C is a change of 1.8&nbsp;°F — which is why a reading of 100&nbsp;°F is not “almost 38”.</p>
+<p><strong>Kelvin.</strong> Kelvin uses the Celsius degree size but starts at absolute zero: <code>K = °C + 273.15</code>. A kelvin value is never negative, which is why scientific work prefers it.</p>
+<h2>Checking your answer</h2>
+<p>The two formulas should undo each other. Take 68&nbsp;°F back: (68 − 32) × 5/9 = 36 × 5/9 = 20&nbsp;°C. If a conversion does not return the original number, the order was probably wrong — the offset of 32 is applied after multiplying, never before. A second sanity check: Fahrenheit numbers for weather are larger than the Celsius number, so 30&nbsp;°C being 86&nbsp;°F is right while 30&nbsp;°F being 86&nbsp;°C is nonsense.</p>
+<h2>Convert in the browser</h2>
+<ol>
+<li>Open <a href="/tools/celsius-to-fahrenheit/">Celsius to Fahrenheit</a> and type the value.</li>
+<li>Going the other way, use <a href="/tools/fahrenheit-to-celsius/">Fahrenheit to Celsius</a>.</li>
+<li>Need kelvin, or a chain of readings to check? <a href="/tools/temperature-converter/">Temperature Converter</a> covers Celsius, Fahrenheit and Kelvin in one place.</li>
+</ol>
+<p>All three run entirely in your tab with no upload, and they keep working offline once the page has loaded.</p>`,
+    faqs: [
+      ['At what temperature are Celsius and Fahrenheit the same?', 'At −40 degrees: −40 °C equals −40 °F. It is the single crossing point of the two scales, and a useful sanity check that a conversion formula is right.'],
+      ['What is 100 °F in Celsius?', '(100 − 32) × 5/9 = 68 × 5/9 ≈ 37.8 °C. A reading of 100 °F is therefore just under normal body temperature in Celsius terms, since 37 °C is 98.6 °F.'],
+      ['How do I convert Celsius to Kelvin?', 'Add 273.15: K = °C + 273.15. Kelvin uses the same degree size as Celsius, only shifted so that 0 K is absolute zero.'],
+      ['How do I convert an oven temperature from Celsius to Fahrenheit?', 'Multiply by 1.8 and add 32. 180 °C is 356 °F, which recipes round to 350 °F; 200 °C is 392 °F, rounded to 400 °F; 220 °C is 428 °F, written as 425 °F.']
+    ]
+  },
+  {
+    slug: 'kg-to-lbs-conversion-guide',
+    title: 'kg to lbs and Back: Converting Weight Without a Calculator',
+    description: 'The exact kilogram and pound factors, a mental shortcut accurate to about 1%, a quick table, and the cases where rounding costs you.',
+    cat: 'convert',
+    tools: ['kg-to-lbs', 'lbs-to-kg', 'weight-converter'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+<p>Kilograms and pounds are the most common weight conversion people need: a body-weight scale in the wrong unit, a gym plate marked lb, a suitcase limit written in kg, a recipe from an American site. The exact factors have been fixed since 1959, and the arithmetic is one multiplication — the interesting part is knowing how much you can shortcut and where you cannot.</p>
+<h2>The exact factors</h2>
+<ul>
+<li>1 kilogram = <strong>2.20462262 pounds</strong></li>
+<li>1 pound = <strong>0.45359237 kg</strong> exactly</li>
+<li>1 pound = 16 ounces · 1 ounce = 28.3495 g</li>
+<li>1 stone = 14 pounds = 6.35029 kg</li>
+<li>1 US ton = 2,000 lb = 907.18 kg · 1 metric tonne = 1,000 kg = 2,204.62 lb</li>
+</ul>
+<p>Those two definitions are consistent: 0.45359237 × 2.20462262 = 1, so whichever direction you convert, you get the same answer back.</p>
+<h2>Worked examples</h2>
+<ul>
+<li>70 kg × 2.20462262 = <strong>154.32 lb</strong></li>
+<li>80 kg = <strong>176.37 lb</strong> · 100 kg = <strong>220.46 lb</strong></li>
+<li>5 kg = <strong>11.02 lb</strong></li>
+<li>150 lb × 0.45359237 = <strong>68.04 kg</strong></li>
+<li>200 lb = <strong>90.72 kg</strong> · 45 lb = <strong>20.41 kg</strong></li>
+</ul>
+<h2>Shortcut 1: kg → lb</h2>
+<p><strong>Double and add 10%</strong> gives 2.2 × the kilograms, which is only 0.2% below the exact factor. 70 kg → 140 + 14 = 154 lb (exact 154.32). 80 kg → 176 lb (exact 176.37). Any error is well under half a pound at typical body weights.</p>
+<h2>Shortcut 2: lb → kg</h2>
+<p><strong>Halve, then subtract 10%</strong> — the same as dividing by 2.2. 154 lb → 77 − 7.7 = 69.3 kg (exact 69.85). Because 2.2 is slightly low, this estimate errs low by about 0.8%: roughly 0.7 kg at 90 kg. For a 0.5 kg round-trip error to matter, as it does for a medical dose or a shipping invoice, use the calculator instead.</p>
+<h2>Quick table</h2>
+<ul>
+<li>1 kg = 2.20 lb · 5 kg = 11.02 lb · 10 kg = 22.05 lb</li>
+<li>25 kg = 55.12 lb · 50 kg = 110.23 lb · 60 kg = 132.28 lb</li>
+<li>70 kg = 154.32 lb · 75 kg = 165.35 lb · 80 kg = 176.37 lb</li>
+<li>90 kg = 198.42 lb · 100 kg = 220.46 lb</li>
+<li>150 kg = 330.69 lb · 200 kg = 440.92 lb</li>
+</ul>
+<h2>Where the rounding bites</h2>
+<p><strong>Airline baggage.</strong> A common limit is 23&nbsp;kg, which is 50.71&nbsp;lb — a scale that shows 50 lb is not the same as 23&nbsp;kg, it is 22.68&nbsp;kg. Re-weigh after packing with the right unit selected rather than trusting the mental shortcut.</p>
+<p><strong>Gym plates.</strong> A 45&nbsp;lb plate is 20.41&nbsp;kg, not 20, while a 20&nbsp;kg bar is 44.09&nbsp;lb. A lift that “looks” the same is about 1% heavier on the pound-based set, which adds up across a barbell.</p>
+<p><strong>Stone for body weight.</strong> In the UK, weight is often still given in stone: 11 st = 154 lb = 69.85&nbsp;kg, 12 st = 168 lb = 76.20&nbsp;kg, 13 st = 182 lb = 82.55&nbsp;kg. Convert stone to pounds first, then to kilograms.</p>
+<p><strong>Troy ounces.</strong> Gold, silver and gemstones are weighed in troy ounces, which are 31.1035&nbsp;g — heavier than the 28.3495&nbsp;g avoirdupois ounce. Using the ordinary ounce for precious metal is a 10% error, and a common one.</p>
+<h2>Converting for BMI</h2>
+<p>When your measurements are in pounds and inches, the BMI formula is <code>BMI = 703 × lb ÷ in²</code>. The constant 703 exists to make pound-based inputs match the metric <code>kg ÷ m²</code>; converting to kilograms and metres directly avoids it. 154&nbsp;lb at 5&nbsp;ft 10&nbsp;in (70&nbsp;in): 703 × 154 ÷ 4900 = 22.1, which is the same as 69.85 ÷ 1.778² = 22.1.</p>
+<h2>How precise should the answer be?</h2>
+<p>For body weight, one decimal place in pounds is enough; for a recipe, whole grams or ounces; for customs paperwork, follow the form’s rounding rule rather than your own. Multiply on the raw value and round once at the end. Rounding 2.2046 to 2.2 first and then multiplying 80&nbsp;kg introduces exactly the 0.4&nbsp;lb error described above, which is avoidable by keeping the extra digits until the last step.</p>
+<h2>Convert without typing the factor</h2>
+<ol>
+<li><a href="/tools/kg-to-lbs/">kg to lbs</a> multiplies by 2.20462262 and shows the result instantly.</li>
+<li><a href="/tools/lbs-to-kg/">lbs to kg</a> handles the reverse direction.</li>
+<li>For ounces, grams, stone or tonnes in one place, use <a href="/tools/weight-converter/">Weight Converter</a>.</li>
+</ol>
+<p>Everything runs in the browser, so it works offline and nothing is uploaded.</p>`,
+    faqs: [
+      ['How many pounds are in a kilogram?', '1 kilogram is 2.20462262 pounds. For a quick estimate, double the kilograms and add 10% — 70 kg → 154 lb, against an exact 154.32 lb.'],
+      ['What is 70 kg in pounds?', '70 × 2.20462262 = 154.32 lb. In stone that is 11 st 0.3 lb, since one stone is 14 pounds.'],
+      ['How do I convert pounds to kilograms quickly?', 'Halve the value and subtract 10%: 154 lb → 69.3 kg. The exact answer is 69.85 kg, so the shortcut runs about 0.8% low.'],
+      ['Is an ounce the same as a troy ounce?', 'No. A normal (avoirdupois) ounce is 28.3495 g, a troy ounce is 31.1035 g. Precious metals and gemstones use troy ounces.']
+    ]
+  },
+  {
+    slug: 'kb-kib-mb-mib-data-units',
+    title: 'KB vs KiB, MB vs MiB: Which Data-Storage Unit Is Which',
+    description: 'Why a 1 TB disk shows up as 931 GB, what the i in KiB means, and how to tell decimal from binary storage units before comparing sizes.',
+    cat: 'convert',
+    tools: ['data-storage-converter'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+<p>“1&nbsp;TB” on a hard drive box, “1,000,000,000,000 bytes” to the manufacturer, and “931&nbsp;GB” in Windows File Explorer. All three describe the same disk. The gap is not a scam or a bug — it is two different definitions of the same prefixes: decimal, based on powers of 10, and binary, based on powers of 2. Knowing which is which settles most storage arguments.</p>
+<h2>Two naming systems</h2>
+<ul>
+<li><strong>Decimal (SI, powers of 10):</strong> 1 KB = 1,000 bytes, 1 MB = 10<sup>6</sup> bytes, 1 GB = 10<sup>9</sup>, 1 TB = 10<sup>12</sup>.</li>
+<li><strong>Binary (IEC, powers of 2):</strong> 1 KiB = 1,024 bytes, 1 MiB = 2<sup>20</sup> = 1,048,576, 1 GiB = 2<sup>30</sup> = 1,073,741,824, 1 TiB = 2<sup>40</sup> = 1,099,511,627,776.</li>
+</ul>
+<p>The “i” in the middle is the tell: <strong>KiB</strong> is a kibibyte, <strong>MiB</strong> a mebibyte, <strong>GiB</strong> a gibibyte — names the IEC introduced in 1998 to stop “kilobyte” meaning two different things. In casual writing, and in most operating systems, “KB” is still used for the binary value, which is exactly why the confusion persists.</p>
+<h2>How far apart are they?</h2>
+<ul>
+<li>1 KiB is 2.4% larger than 1 KB (1,024 vs 1,000 bytes).</li>
+<li>1 MiB is 4.9% larger than 1 MB.</li>
+<li>1 GiB is 7.4% larger than 1 GB.</li>
+<li>1 TiB is 10.0% larger than 1 TB.</li>
+</ul>
+<p>The gap widens with each step because it is 1.024, 1.0486, 1.0737, 1.0995 — the extra 2.4% compounds. At terabyte scale it becomes big enough to notice on a receipt. Cloud storage plans are usually sold in decimal GB, so a 10&nbsp;GB allowance holds 10,000,000,000 bytes — reported by Windows as 9.31&nbsp;GB, which makes the plan look smaller than it is.</p>
+<h2>Why a 1 TB drive shows 931 GB</h2>
+<p>Disks are sold in decimal units: a 1&nbsp;TB drive holds 1,000,000,000,000 bytes. Windows divides by 1,073,741,824 for each “GB”, so the drive reads 10<sup>12</sup> ÷ 2<sup>30</sup> = <strong>931.32</strong> — displayed as 931&nbsp;GB. The same arithmetic applies to every drive size:</p>
+<ul>
+<li>128 GB drive → <strong>119.2 GiB</strong></li>
+<li>256 GB drive → <strong>238.4 GiB</strong></li>
+<li>500 GB drive → <strong>465.7 GiB</strong></li>
+<li>1 TB drive → <strong>931.3 GiB</strong></li>
+<li>4 TB drive → <strong>3.64 TiB</strong></li>
+</ul>
+<h2>Who uses which</h2>
+<ul>
+<li><strong>Drive and SSD makers:</strong> decimal. A 500&nbsp;GB SSD simply has 500,000,000,000 bytes.</li>
+<li><strong>Windows:</strong> binary maths, but labels it “GB”. This is the mismatch you see in File Explorer.</li>
+<li><strong>macOS:</strong> decimal since Snow Leopard (2009), so the same drive reads 500&nbsp;GB in Finder.</li>
+<li><strong>Linux command-line tools:</strong> <code>ls -h</code> and <code>du -h</code> use powers of 1024; add <code>--si</code> for powers of 1000.</li>
+<li><strong>RAM:</strong> always binary. An “8&nbsp;GB” module is 8 GiB = 8,589,934,592 bytes.</li>
+<li><strong>Network speeds:</strong> decimal bits per second — a different unit again, covered next.</li>
+</ul>
+<h2>Bits vs bytes: the other factor of 8</h2>
+<p>ISP plans quote megabits per second, while download managers show megabytes per second. One byte is 8 bits, so divide by 8: a 100&nbsp;Mbps connection tops out at <strong>12.5&nbsp;MB/s</strong>, a 500&nbsp;Mbps plan at 62.5&nbsp;MB/s, and 1&nbsp;Gbps at 125&nbsp;MB/s. Protocol overhead takes a little off those numbers, which is why a “100&nbsp;Mbps” line usually measures around 11–12&nbsp;MB/s in practice.</p>
+<h2>Places the two systems meet</h2>
+<p>Optical media and older storage are full of mixed units. A CD holds 700&nbsp;MB decimal; a DVD is 4.7&nbsp;GB decimal, which Explorer reports as 4.38&nbsp;GiB; a 25&nbsp;GB Blu-ray shows as 23.3&nbsp;GiB. The “1.44&nbsp;MB” floppy held 1,474,560 bytes — 1,440&nbsp;KiB, or 1.41&nbsp;MiB — because its label multiplied 1.44 by 1,000 by 1,024. When two numbers disagree by roughly the same fraction every time, the units are the explanation, not a faulty device.</p>
+<h2>How to avoid the mistake</h2>
+<ol>
+<li>Before comparing two sizes, state the unit system: decimal (KB) or binary (KiB).</li>
+<li>When in doubt, convert both numbers to bytes — the only unambiguous unit.</li>
+<li><a href="/tools/data-storage-converter/">Data Storage Converter</a> converts between bytes, KB, MB, GB, TB and bits. It uses 1&nbsp;KB = 1,024 bytes, the same convention Windows uses, so “1 GB” in the tool matches what File Explorer shows.</li>
+<li>For a quick check of a drive’s real capacity, multiply the labelled TB by 0.931 to get the GiB that Windows will report.</li>
+</ol>
+<p>Everything runs in the browser tab, so the converter works offline and nothing is sent anywhere.</p>`,
+    faqs: [
+      ['What is the difference between KB and KiB?', '1 KB is 1,000 bytes (decimal), while 1 KiB is 1,024 bytes (binary, 2^10). KiB is the stricter name; many systems still write KB when they mean KiB.'],
+      ['Why does my 1 TB drive show 931 GB in Windows?', 'The manufacturer counts 1 TB as 1,000,000,000,000 bytes, while Windows divides by 1,073,741,824 (2^30) and labels the result GB. The drive is full size; the units differ.'],
+      ['What is a MiB compared to an MB?', '1 MiB is 1,048,576 bytes and 1 MB is 1,000,000 bytes, so 1 MiB is about 4.9% larger than 1 MB.'],
+      ['Is a 100 Mbps internet connection 100 MB per second?', 'No. Mega bits, not mega bytes: divide by 8. 100 Mbps is 12.5 MB/s at best, and real-world throughput is slightly lower because of protocol overhead.']
+    ]
   }
 ];

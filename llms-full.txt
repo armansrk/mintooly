@@ -292,6 +292,9 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 - [PDF to JPG: How to Save Every Page as an Image](https://toolkitsmith.com/guides/pdf-to-jpg-every-page-as-image/) — Save every page of a PDF as an image in your browser: pick the right resolution, fix blank or huge pages, and compress the exports before sharing. (2026-12-31)
 - [How Password Strength Is Measured: Entropy, Crack Time and Breach Checks](https://toolkitsmith.com/guides/how-password-strength-is-measured/) — What a password meter is really estimating, how entropy and guess counts differ, and how to test whether your own passwords are already leaked. (2026-12-31)
 - [Random Picker Fairness: How to Pick Winners and Build Balanced Teams](https://toolkitsmith.com/guides/fair-random-picker-guide/) — How to run a giveaway, pick a winner or split people into teams without bias — and the small mistakes that make a random draw anything but random. (2026-12-31)
+- [Celsius to Fahrenheit: The Formula, Mental Shortcuts and a Quick Reference](https://toolkitsmith.com/guides/celsius-to-fahrenheit-formula/) — The exact °C to °F formula, two mental shortcuts that land within a couple of degrees, a quick reference table and the mistakes people make. (2026-12-31)
+- [kg to lbs and Back: Converting Weight Without a Calculator](https://toolkitsmith.com/guides/kg-to-lbs-conversion-guide/) — The exact kilogram and pound factors, a mental shortcut accurate to about 1%, a quick table, and the cases where rounding costs you. (2026-12-31)
+- [KB vs KiB, MB vs MiB: Which Data-Storage Unit Is Which](https://toolkitsmith.com/guides/kb-kib-mb-mib-data-units/) — Why a 1 TB disk shows up as 931 GB, what the i in KiB means, and how to tell decimal from binary storage units before comparing sizes. (2026-12-31)
 
 ## Optional
 
