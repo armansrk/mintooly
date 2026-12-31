@@ -1,0 +1,478 @@
+{
+  "tools": {
+    "kg-to-lbs": {
+      "title": "kg en livres",
+      "desc": "Convertissez rapidement des kilogrammes en livres.",
+      "intro": "Des kilogrammes aux livres, en un seul champ. Saisissez un poids en kilogrammes dans le champ intitulé Kilogramme → Livre : la page le multiplie par un divisé par 0,453592 — le facteur de la livre stocké dans la table de poids du site — et affiche la réponse en livres dès la saisie. La zone de résultat répète l'équation en dessous sous la forme 80 Kilogramme = 176,3699536 Livre, pour que vous voyiez à la fois la réponse et ce qui a été converti. Les valeurs sont affichées avec jusqu'à dix chiffres significatifs et au maximum huit décimales, avec des séparateurs de milliers, et un champ vide vous invite à saisir une valeur. Il n'y a pas de bouton d'inversion sur cette page : le sens inverse se trouve sur la page livres en kg, tandis que le Convertisseur de poids général ajoute grammes, onces, stones et tonnes métriques.",
+      "bullets": [
+        "Un seul champ numérique avec 1 par défaut, pour que la page affiche tout de suite le facteur de conversion.",
+        "Convertit avec une livre de 0,453592 kilogramme, ce qui donne 2,20462442 livres pour 1 kilogramme.",
+        "Affiche l'équation complète sous le résultat, par exemple 80 Kilogramme = 176,3699536 Livre.",
+        "La sortie est arrondie à dix chiffres significatifs avec au plus huit décimales et un groupement par virgules.",
+        "Se met à jour à chaque frappe et affiche Saisissez une valeur à convertir quand le champ est vide."
+      ],
+      "steps": [
+        "Cliquez dans le champ Kilogramme → Livre, qui démarre à 1.",
+        "Saisissez le poids en kilogrammes, avec un point pour les décimales, par exemple 72.5.",
+        "Lisez le grand chiffre en livres sous le champ.",
+        "Vérifiez la ligne plus petite en dessous, qui répète l'entrée et le signe égal avec le résultat en livres.",
+        "Videz le champ avec la touche Retour arrière pour voir le message, ou remplacez-le par le poids suivant.",
+        "Pour des livres en kilogrammes, passez à l'outil livres en kg ; pour d'autres unités, ouvrez le Convertisseur de poids."
+      ],
+      "tips": [
+        "Le facteur utilisé est 0,453592, un chiffre de moins que la définition internationale exacte de 0,45359237 kg par livre ; sur quelques centaines de kilogrammes, l'écart reste dans la septième décimale et n'a donc aucune importance pour l'expédition ou la salle de sport.",
+        "Le champ est une saisie numérique : les navigateurs refusent les séparateurs de milliers comme 1,000 ; tapez 1000 ou 1000.5 et laissez le résultat ajouter ses propres virgules.",
+        "Les nombres négatifs sont acceptés et convertis tels quels — l'outil ne traite pas le poids comme une grandeur uniquement positive.",
+        "Il n'y a pas de bouton Copier sur cette page ; sélectionnez le texte du résultat ou recopiez le chiffre depuis la ligne d'équation."
+      ],
+      "example": "La valeur par défaut de 1 kilogramme affiche déjà 2,20462442 livres. Saisissez 70 et le résultat devient 154,3237094 livres, ce qui correspond au facteur que beaucoup gardent en tête. Un bagage en soute de 23 kg ressort à 50,70636166 livres, juste au-dessus de la franchise de 50 livres qu'annoncent certains transporteurs — le genre de comparaison pour laquelle cette page est pratique. Comme le résultat est calculé en direct, vous pouvez essayer des poids successifs et regarder le chiffre en livres évoluer jusqu'à tomber sur la valeur nécessaire pour une étiquette ou un formulaire.",
+      "privacy": [
+        "La conversion est une simple multiplication dans la page ; le poids que vous saisissez n'est jamais transmis.",
+        "Rien de vos saisies n'est enregistré, et un rechargement remet le champ à 1.",
+        "La page est mise en cache par le service worker et continue de convertir sans connexion réseau."
+      ],
+      "faqs": [
+        [
+          "Combien de livres fait un kilogramme ?",
+          "Cette page multiplie par 1 divisé par 0,453592 : un kilogramme s'affiche donc comme 2,20462442 livres. C'est la valeur de la livre stockée sur le site ; la définition exacte de la livre internationale est 0,45359237 kg, ce qui donne 2,20462262. Pour les poids du quotidien, l'écart est négligeable, bien inférieur à la précision d'une balance de salle de bain."
+        ],
+        [
+          "Puis-je reconvertir des livres en kilogrammes ici ?",
+          "Non. Cette page est à sens unique : il n'y a pas de commande d'inversion et la paire d'unités est fixée à Kilogramme vers Livre. Utilisez l'outil livres en kg pour le sens inverse, ou le Convertisseur de poids général, qui propose des menus De et Vers ainsi qu'un bouton Inverser les unités pour les grammes, onces ou stones."
+        ],
+        [
+          "Pourquoi le résultat a-t-il autant de décimales ?",
+          "Les résultats sont affichés à dix chiffres significatifs avec jusqu'à huit décimales, plutôt qu'arrondis à un nombre fixe de décimales. C'est utile pour vérifier l'arithmétique, mais quand vous copiez un chiffre dans un document, arrondissez à la précision réellement nécessaire, par exemple une décimale pour un poids corporel."
+        ],
+        [
+          "Le champ accepte-t-il des valeurs avec des virgules ?",
+          "C'est une saisie numérique, et les navigateurs refusent les séparateurs de milliers comme 1,000 dans ce type de champ : tapez 1000 ou 1000.5 et le résultat ajoute lui-même le groupement. Les claviers qui produisent une virgule décimale peuvent aussi être refusés : utilisez un point pour la partie fractionnaire."
+        ]
+      ]
+    },
+    "cm-to-inches": {
+      "title": "cm en pouces",
+      "desc": "Convertissez des centimètres en pouces.",
+      "intro": "cm en pouces est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Convertissez des centimètres en pouces. Il est aussi recherché sous les noms cm en pouces, centimètres en pouces. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Aucun arrondi n'est appliqué aux étapes intermédiaires.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms cm en pouces, centimètres en pouces : il couvre donc la même tâche sous d'autres noms.",
+        "Aucun arrondi n'est appliqué aux étapes intermédiaires."
+      ],
+      "steps": [
+        "Saisissez la valeur à convertir.",
+        "Choisissez l'unité source et l'unité cible.",
+        "Lisez la valeur convertie — la formule s'affiche en dessous pour que vous puissiez la vérifier."
+      ],
+      "tips": [
+        "Les conversions de température ne sont pas de simples multiplications — le décalage s'applique après le facteur d'échelle.",
+        "Quand la précision compte, n'arrondissez qu'à la fin d'une chaîne de calculs."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "cm en pouces est-il vraiment gratuit ?",
+          "Oui. cm en pouces est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "cm en pouces envoie-t-il mes données ?",
+          "Non. cm en pouces s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser cm en pouces hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert cm en pouces ?",
+          "Convertir des centimètres en pouces. C'est pratique pour convertir des unités rapidement sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur cm en pouces ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "percentage-calculator": {
+      "title": "Calculatrice de pourcentage",
+      "desc": "Trouvez un pourcentage d'un nombre, ou calculez quel pourcentage un nombre représente d'un autre.",
+      "intro": "Deux questions de pourcentage du quotidien partagent un même formulaire. La première demande ce que vaut un taux d'un nombre : saisissez le taux dans Pourcentage (%) et la somme dans Montant de, et la zone de résultat affiche la réponse avec une phrase comme 15 % de 200 = 30. La seconde fonctionne à l'envers : mettez une partie dans Ou : valeur et un total dans Est quel % de, et la ligne La valeur est % du total donne la part en pourcentage — 50 sur 400 fait 12,5 %. Les deux calculs se mettent à jour pendant la saisie, sans bouton de validation ; les champs vides ou non numériques laissent simplement la zone vide tant que les nombres ne sont pas valides. Cette page partage son moteur de formulaire avec les calculatrices de variation, de remise, de pourboire et de TVA, mais elle se limite aux deux questions les plus fréquentes : une fraction de quelque chose, et un nombre en tant que part d'un autre.",
+      "bullets": [
+        "Deux calculs indépendants sur un même écran : ce que représente un pourcentage d'un nombre, et quel pourcentage un nombre représente d'un autre.",
+        "Les résultats se mettent à jour à chaque frappe sans bouton de validation, et la réponse principale est reprise dans une phrase lisible.",
+        "Une ligne de décomposition affiche la part en pourcentage en regard de la première réponse, pour que les deux résultats soient visibles en même temps.",
+        "Les décimales, les valeurs négatives et les taux supérieurs à 100 fonctionnent sans cas particuliers ; la sortie est arrondie à huit décimales au maximum.",
+        "Les champs par défaut contiennent un exemple résolu — 15 % de 200 et 50 sur 400 — dès le chargement de la page."
+      ],
+      "steps": [
+        "Ouvrez l'outil : le formulaire démarre avec 15, 200, 50 et 400 déjà remplis, si bien que la zone de résultat montre un exemple résolu.",
+        "Pour « combien font X % de Y », réglez Pourcentage (%) sur le taux et Montant de sur la somme.",
+        "Lisez le résultat principal sous les champs ; la phrase en dessous le répète sous la forme 15 % de 200 = 30.",
+        "Pour « X représente quel pourcentage de Y », remplacez Ou : valeur par la partie et Est quel % de par le tout.",
+        "Lisez la ligne La valeur est % du total dans le tableau sous la réponse pour obtenir la part en pourcentage.",
+        "Modifiez n'importe quel champ et les nombres se recalculent immédiatement ; videz un champ pour effacer le résultat le temps de réfléchir."
+      ],
+      "tips": [
+        "Les deux moitiés sont indépendantes : modifier Pourcentage (%) ou Montant de ne change que le premier résultat et sa phrase, tandis que la ligne La valeur est % du total suit Ou : valeur et Est quel % de.",
+        "Les résultats conservent jusqu'à huit décimales et ne sont pas arrondis au centime : arrondissez donc vous-même à deux décimales quand la réponse est une somme d'argent.",
+        "Un zéro dans Est quel % de n'a pas de part significative — la division par zéro n'est pas bloquée, la ligne affiche donc l'infini ; gardez ce champ positif.",
+        "Pour les augmentations et diminutions, utilisez la Calculatrice de variation en pourcentage voisine, qui prend une valeur d'origine et une nouvelle valeur ; cette page se contente de multiplier par un taux et de diviser une valeur par une autre."
+      ],
+      "example": "Une cliente compare deux prix pour le même ordinateur portable. Le premier magasin offre 12 % de remise sur un prix catalogue de 850 dollars : elle saisit 12 dans Pourcentage (%) et 850 dans Montant de et lit 102, le montant de la remise. Le second magasin affiche l'ordinateur à 749 dollars ; pour comparer, elle met 749 dans Ou : valeur et 850 dans Est quel % de, et la ligne La valeur est % du total répond 88,11764706 %. Deux lignes sur un téléphone suffisent pour savoir quelle offre est la meilleure, et la phrase sous le premier résultat confirme qu'elle a bien saisi 12 % de 850 avant de se fier au chiffre.",
+      "privacy": [
+        "Les quatre nombres restent dans la page et sont évalués avec l'arithmétique JavaScript ordinaire ; rien n'est journalisé ni envoyé à un serveur, ce qui permet aussi à l'outil de fonctionner hors ligne.",
+        "Pas de compte, pas d'historique ni de calcul enregistré : recharger la page restaure 15, 200, 50 et 400, et rien de ce que vous avez saisi n'est conservé.",
+        "Après le premier chargement, le service worker met la page en cache : la calculatrice continue donc de fonctionner avec le réseau coupé."
+      ],
+      "faqs": [
+        [
+          "Comment calculer 18 % de 64 ?",
+          "Mettez 18 dans le champ Pourcentage (%) et 64 dans Montant de. La zone de résultat affiche 11,52 et la phrase en dessous indique 18 % de 64 = 11,52. Rien à appuyer — la réponse se met à jour pendant la saisie, et les décimales fonctionnent de la même façon : 18,5 % de 64 donne 11,84."
+        ],
+        [
+          "À quoi sert la ligne La valeur est % du total ?",
+          "Elle utilise Ou : valeur et Est quel % de, pas le couple de pourcentage. Saisissez 50 et 400 et elle indique 12,5 %, ce qui signifie que 50 représente 12,5 % de 400. Utilisez-la quand vous avez une partie et un tout et cherchez la part, comme une note sur un total ou une ligne dans un budget."
+        ],
+        [
+          "Puis-je calculer une augmentation ou une diminution en pourcentage ici ?",
+          "Pas sur cette page. Cette calculatrice multiplie un nombre par un taux et divise un nombre par un autre ; elle ne compare pas une valeur d'origine et une nouvelle valeur. Pour passer d'une ancienne valeur à une nouvelle et voir la hausse ou la baisse, ouvrez la Calculatrice de variation en pourcentage dans la même catégorie Calculatrices, qui affiche un pourcentage signé et l'écart absolu."
+        ],
+        [
+          "Pourquoi le résultat affiche-t-il autant de décimales ?",
+          "Les réponses sont arrondies à dix chiffres significatifs et à huit décimales au maximum, ce qui est assez précis pour la plupart des questions de taux mais paraît long pour des fractions périodiques. Si vous travaillez avec de l'argent, arrondissez vous-même la valeur affichée à deux décimales, ou servez-vous des chiffres supplémentaires pour confirmer que vous avez copié le bon nombre."
+        ]
+      ]
+    },
+    "bmi-calculator": {
+      "title": "Calculatrice d'IMC",
+      "desc": "Calculez votre indice de masse corporelle en unités métriques ou impériales.",
+      "intro": "Saisissez le poids en kilogrammes et la taille en centimètres : cette page divise le poids par le carré de la taille en mètres et renvoie l'indice de masse corporelle que les cabinets et les applications de fitness utilisent comme chiffre de dépistage approximatif. Le panneau de résultat affiche le quotient brut, une version à une décimale dans le tableau et la tranche dans laquelle il tombe : Maigreur en dessous de 18,5, Poids normal en dessous de 25, Surpoids en dessous de 30, et Obésité à 30 ou plus. Il ne lit que des valeurs métriques : les livres et les pieds doivent donc être convertis au préalable — les pages livres en kg et pouces en cm du site s'en chargent. La formule est celle utilisée dans le dépistage de population, sans ajustement pour l'âge, le sexe, la masse musculaire ou la composition corporelle : c'est pourquoi la sortie se prête mieux à une discussion qu'à un diagnostic.",
+      "bullets": [
+        "Entrées uniquement métriques libellées Poids (kg) et Taille (cm), avec 70 et 175 par défaut pour qu'un exemple fonctionnel soit à l'écran au chargement.",
+        "Renvoie l'IMC non arrondi (par exemple 22,85714286) à côté d'une valeur à une décimale et d'une catégorie en clair.",
+        "Les seuils des catégories suivent les coupures adultes standard : 18,5 pour la maigreur, 25 pour le poids normal et 30 pour l'obésité.",
+        "Recalcul en direct à chaque frappe ; laisser un champ vide affiche le message de saisie au lieu de deviner une valeur.",
+        "La taille est convertie en mètres à l'intérieur de la formule : inutile de diviser par 100 avant de la saisir."
+      ],
+      "steps": [
+        "Saisissez votre poids en kilogrammes dans Poids (kg).",
+        "Saisissez votre taille en centimètres dans Taille (cm) — pas en mètres et pas en pieds.",
+        "Lisez le nombre d'IMC au-dessus du tableau ; sa valeur à une décimale et sa catégorie figurent dans les lignes en dessous.",
+        "Servez-vous du libellé de catégorie comme interprétation rapide : Maigreur, Poids normal, Surpoids ou Obésité.",
+        "Vérifiez d'abord les unités : si votre balance indique des livres ou votre mètre ruban des pieds, convertissez en kg et en cm avec les convertisseurs associés.",
+        "Modifiez un champ pour voir comment un autre poids déplace la tranche ; rien n'est stocké quand vous fermez la page."
+      ],
+      "tips": [
+        "Convertissez les mesures impériales avant de commencer : il n'y a pas de champs pieds et pouces, et saisir 5 et 10 serait lu comme 5 kg et 10 cm.",
+        "Le grand nombre descend jusqu'à dix chiffres significatifs, ce qui rend visibles de petites différences, mais la ligne à une décimale est le chiffre qu'un cabinet noterait.",
+        "Les enfants, les sportifs et les personnes enceintes nécessitent d'autres évaluations ; cette page n'applique que les seuils adultes.",
+        "Le tour de taille ou le pourcentage de masse grasse en disent plus sur la santé que l'IMC seul, surtout quand la masse musculaire est élevée."
+      ],
+      "example": "Supposons une personne de 82 kg pour 178 cm. En saisissant 82 et 178, on obtient un IMC de 25,88057064, noté 25,9 dans le tableau avec la catégorie Surpoids — juste au-dessus de la ligne de 25 qui sépare le poids normal du surpoids. En perdant environ trois kilogrammes, à 79 kg pour la même taille, le chiffre descend à 24,9 et le libellé revient à Poids normal. Comme la taille est élevée au carré au dénominateur, une petite variation de taille déplace davantage le nombre qu'une variation identique du poids : ajouter 5 cm aux mêmes 82 kg fait descendre l'IMC à environ 24,5.",
+      "privacy": [
+        "Le poids et la taille sont saisis dans l'onglet et servent uniquement au calcul ; aucune requête ne les envoie nulle part.",
+        "Les champs vivent en mémoire et reviennent à 70 kg et 175 cm au rechargement — pas de profil enregistré, pas d'historique ni de compte.",
+        "Une fois chargée, la page est mise en cache par le service worker et fonctionne hors ligne : une donnée de santé ne touche donc jamais le réseau."
+      ],
+      "faqs": [
+        [
+          "Puis-je utiliser des livres et des pieds ?",
+          "Pas sur cette page. Les champs n'acceptent que des kilogrammes et des centimètres, même si la description générale mentionne les unités impériales. Convertissez votre poids avec l'outil livres en kg et votre taille avec pouces en cm — une taille de cinq pieds dix donne environ 178 cm — puis saisissez les deux chiffres ici."
+        ],
+        [
+          "Pourquoi l'IMC diffère-t-il de celui de mon médecin ?",
+          "Les cliniciens utilisent parfois la même formule mais arrondissent à un autre nombre de décimales, mesurent la taille avec une toise ou appliquent des courbes spécifiques à l'âge. Le résultat ici est le poids divisé par la taille en mètres au carré : toute différence devrait donc être inférieure à un dixième de point, sauf si les mesures elles-mêmes diffèrent."
+        ],
+        [
+          "L'obésité est-elle une seule catégorie ici ?",
+          "Oui. Dès que l'IMC atteint 30, le libellé indique Obésité, sans distinction de classe un, deux ou trois. L'outil est volontairement simple : quatre tranches, un chiffre et aucun conseil — servez-vous de la tranche comme d'un signal approximatif pour discuter des détails avec un professionnel de santé."
+        ],
+        [
+          "Tient-elle compte de la masse musculaire ?",
+          "Non. L'IMC ne distingue pas le muscle de la graisse : une personne musclée peut donc être classée en surpoids tandis qu'une personne peu musclée peut paraître normale. La calculatrice applique uniquement la formule standard du poids divisé par la taille au carré ; traitez-la comme un point de départ de dépistage, pas comme une analyse de composition corporelle."
+        ]
+      ]
+    },
+    "loan-emi-calculator": {
+      "title": "Calculatrice de prêt",
+      "desc": "Calculez la mensualité d'un prêt, les intérêts totaux et le coût du remboursement.",
+      "intro": "Cette page prend trois nombres — le montant emprunté, le taux d'intérêt annuel et la durée du prêt en années — et renvoie la mensualité fixe nécessaire à un prêt amortissable, avec la formule standard des annuités à un taux mensuel d'un douzième du taux annuel. Le panneau de résultat commence par la mensualité, puis indique le total remboursé sur toute la durée, les intérêts totaux et le nombre de mensualités. Tout se recalcule pendant la saisie, et comme la même formule couvre les crédits immobiliers, les financements automobiles et les prêts personnels, la réponse ne vaut que ce que valent le taux et la durée saisis. Il n'y a pas de sélecteur de devise : les sorties sont des nombres simples groupés par virgules avec deux décimales, ils fonctionnent donc en dollars, en euros ou en toute autre unité. La calculatrice s'arrête au résumé et ne construit pas de tableau d'amortissement ni n'ajoute de frais.",
+      "bullets": [
+        "Mensualité, total remboursé, intérêts totaux et nombre de paiements sont affichés ensemble : vous voyez le coût du prêt, pas seulement l'échéance.",
+        "Accepte les années fractionnaires : la durée est multipliée par douze et arrondie au mois le plus proche, si bien que 1,5 année donne 18 paiements.",
+        "Gère un taux de 0 % sans diviser par zéro en répartissant le prêt également entre les échéances.",
+        "Se recalcule à chaque frappe ; les champs vides ou non numériques affichent le message de saisie au lieu d'une erreur ou d'un chiffre périmé.",
+        "Aucun symbole monétaire, compte ou historique enregistré — les trois champs sont les seules entrées et le tableau récapitulatif la seule sortie."
+      ],
+      "steps": [
+        "Saisissez le capital dans Montant du prêt ; la valeur par défaut est 200000.",
+        "Entrez le taux annuel dans Taux d'intérêt annuel (%), par exemple 6 pour six pour cent — ne divisez pas par douze vous-même.",
+        "Définissez la durée dans Durée (années) ; les décimales sont acceptées et converties en mois entiers.",
+        "Lisez le grand chiffre au-dessus du tableau : c'est la Mensualité pour chaque mois de la durée.",
+        "Vérifiez les lignes en dessous pour Total remboursé, Intérêts totaux et Nombre de paiements.",
+        "Ajustez le taux ou la durée pour comparer des offres ; le panneau se met à jour dès qu'un chiffre change, et rien n'a besoin d'être enregistré ou copié."
+      ],
+      "tips": [
+        "Le taux est annuel et la durée est en années : une offre sur 24 mois doit donc être saisie 2 — taper 24 calculerait un prêt sur 24 ans.",
+        "La formule suppose un taux fixe sur toute la durée : une offre à taux variable n'est donc qu'une estimation ; essayez deux ou trois taux pour voir l'éventail des résultats.",
+        "Le montant du prêt est indépendant de l'unité : l'outil n'ajoute jamais de symbole monétaire et ne convertit pas entre devises : étiquetez donc vous-même les chiffres avant de les coller dans un document.",
+        "Une durée plus longue abaisse toujours la mensualité et augmente les intérêts totaux : comparez la ligne Total remboursé, pas seulement la mensualité, pour juger de deux offres."
+      ],
+      "example": "Quelqu'un qui compare un crédit immobilier de 250 000 à 6 % sur 30 ans avec un crédit auto de 18 000 à 7 % sur cinq ans saisit d'abord 250000, 6 et 30. Le panneau renvoie 1 498,88 de mensualité, avec 539 595,47 remboursés au total dont 289 595,47 d'intérêts sur 360 paiements — un rappel que le taux et la durée comptent plus que le prix affiché. Saisir ensuite 18000, 7 et 5 donne une échéance de 356,42, un total remboursé de 21 385,29 et 3 385,29 d'intérêts sur 60 paiements. Raccourcir la durée du crédit immobilier augmente son échéance tout en réduisant les intérêts totaux, ce que la ligne Total remboursé permet de vérifier facilement.",
+      "privacy": [
+        "Les trois nombres restent dans la page : le calcul est du JavaScript simple dans l'onglet, aucune requête ne transporte donc le montant ou le taux de votre prêt vers un serveur.",
+        "Aucune saisie n'est conservée entre deux visites ; recharger remet les champs à 200000, 5.5 et 20.",
+        "Une fois chargée, la page est mise en cache par le service worker et continue de calculer avec le réseau coupé.",
+        "La sortie est un résultat mathématique, pas un conseil financier ; les frais, l'assurance et les règles de remboursement anticipé varient selon le prêteur et sortent du cadre de cette formule."
+      ],
+      "faqs": [
+        [
+          "Cela inclut-il les frais, les taxes ou l'assurance ?",
+          "Non. La calculatrice ne connaît que le capital, le taux annuel et la durée. Les frais de dossier, l'assurance emprunteur, la taxe foncière et l'assurance des paiements sortent du cadre de la formule ; ajoutez-les au montant emprunté ou calculez-les séparément pour voir leur effet réel sur le coût mensuel."
+        ],
+        [
+          "Pourquoi le devis de ma banque diffère-t-il de quelques centimes ?",
+          "Les prêteurs arrondissent le taux d'intérêt, l'échéance ou les deux à différents stades et peuvent utiliser le nombre réel de jours de chaque mois plutôt qu'un taux mensuel fixe. La formule ici divise le taux annuel par douze et arrondit la durée en mois entiers : des écarts de quelques centimes sont donc normaux."
+        ],
+        [
+          "Puis-je saisir une durée en mois ?",
+          "Pas directement. Le champ est libellé Durée (années), et le code la multiplie par douze puis arrondit au mois entier le plus proche. Un prêt sur 30 mois correspond à 2,5 ans, ce qui produit 30 paiements ; un prêt sur 18 mois à 1,5 an. Les fractions sont acceptées : inutile d'arrondir à la main."
+        ],
+        [
+          "Que se passe-t-il avec un prêt à 0 % d'intérêt ?",
+          "Cela fonctionne quand même. Quand le taux est nul, le code saute la formule des annuités et divise le montant du prêt par le nombre de paiements : 12000 sur 2 ans renvoie ainsi une mensualité de 500, un total remboursé égal au montant emprunté et zéro intérêt."
+        ]
+      ]
+    },
+    "age-calculator": {
+      "title": "Calculatrice d'âge",
+      "desc": "Calculez votre âge exact en années, mois et jours à partir d'une date de naissance.",
+      "intro": "La Calculatrice d'âge est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Calculez votre âge exact en années, mois et jours à partir d'une date de naissance. Il est aussi recherché sous les noms calculatrice d'âge, calcul âge date de naissance. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Fonctionne hors ligne.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms calculatrice d'âge, calcul âge date de naissance : il couvre donc la même tâche sous d'autres noms.",
+        "Fonctionne hors ligne."
+      ],
+      "steps": [
+        "Remplissez les champs avec vos nombres.",
+        "Le résultat se met à jour pendant la saisie — la formule et un détail apparaissent en dessous.",
+        "Copiez ou notez le résultat ; ajustez un champ pour explorer les scénarios."
+      ],
+      "tips": [
+        "Utilisez un arrondi réaliste dans les calculs d'argent, mais conservez la valeur non arrondie pour les étapes suivantes.",
+        "Pour les prêts, vérifiez si le taux est annuel et si la durée est en mois ou en années."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "La Calculatrice d'âge est-elle vraiment gratuite ?",
+          "Oui. La Calculatrice d'âge est gratuite, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "La Calculatrice d'âge envoie-t-elle mes données ?",
+          "Non. La Calculatrice d'âge s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser la Calculatrice d'âge hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert la Calculatrice d'âge ?",
+          "Calculer votre âge exact en années, mois et jours à partir d'une date de naissance. C'est pratique pour faire des calculs rapidement sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur la Calculatrice d'âge ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "meta-tag-generator": {
+      "title": "Générateur de balises méta",
+      "desc": "Générez des balises title, description, canonical, robots et Open Graph optimisées pour le SEO.",
+      "intro": "Le Générateur de balises méta est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Générez des balises title, description, canonical, robots et Open Graph optimisées pour le SEO. Il est aussi recherché sous les noms générateur de balises meta, générateur de balises seo. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Tout est généré localement.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms générateur de balises meta, générateur de balises seo : il couvre donc la même tâche sous d'autres noms.",
+        "Tout est généré localement."
+      ],
+      "steps": [
+        "Remplissez les champs pour votre page ou votre campagne.",
+        "Prévisualisez l'extrait généré.",
+        "Copiez-le dans la tête de votre HTML, votre robots.txt ou votre feuille de calcul de campagne."
+      ],
+      "tips": [
+        "Testez la sortie avec un outil d'aperçu de lien après l'avoir collée dans le site.",
+        "Gardez les métadescriptions sous environ 155 caractères pour que les moteurs de recherche ne les coupent pas en pleine phrase."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Générateur de balises méta est-il vraiment gratuit ?",
+          "Oui. Le Générateur de balises méta est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Générateur de balises méta envoie-t-il mes données ?",
+          "Non. Le Générateur de balises méta s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Générateur de balises méta hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Générateur de balises méta ?",
+          "Générer des balises title, description, canonical, robots et Open Graph optimisées pour le SEO. C'est pratique pour créer rapidement des éléments web sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Générateur de balises méta ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    },
+    "password-generator": {
+      "title": "Générateur de mots de passe",
+      "desc": "Créez des mots de passe forts et aléatoires avec une longueur et des jeux de caractères réglables.",
+      "intro": "Cette page fabrique des mots de passe avec le générateur de nombres aléatoires cryptographique du navigateur, crypto.getRandomValues, et tire un tampon neuf à chaque génération pour que deux clics ne répètent jamais la même séquence. Choisissez une longueur entre 4 et 128 caractères, 16 par défaut, et cochez les jeux de caractères voulus : majuscules, minuscules, chiffres et symboles. Les réservoirs sont volontairement épurés — les majuscules omettent I et O, les minuscules omettent l, et les chiffres omettent 0 et 1 — pour que le résultat soit plus facile à lire à voix haute ou à recopier d'un écran. Chaque jeu sélectionné est garanti avec au moins un caractère, et la chaîne finale apparaît dans une zone de texte simple avec des boutons Copier et Télécharger. Un badge de force note la combinaison de Faible à Très forte selon la longueur multipliée par le nombre de jeux sélectionnés.",
+      "bullets": [
+        "Repose sur crypto.getRandomValues plutôt que Math.random ; chaque génération tire de nouvelles valeurs aléatoires et mélange le résultat.",
+        "La longueur se règle de 4 à 128 caractères ; les valeurs hors limites sont ramenées dans la plage et la valeur par défaut est 16.",
+        "Quatre jeux de caractères indépendants — Majuscules A–Z, Minuscules a–z, Chiffres 0–9 et Symboles !@#$ — avec les caractères ambigus retirés.",
+        "Garantit au moins un caractère de chaque jeu coché avant le mélange, pour qu'un symbole ne soit jamais oublié par accident.",
+        "Le badge de force note la longueur multipliée par les jeux sélectionnés : 50 ou plus vaut Très forte, 30 Forte, 16 Correcte, en dessous Faible."
+      ],
+      "steps": [
+        "Réglez la Longueur du mot de passe ; 16 est la valeur par défaut et le champ accepte de 4 à 128.",
+        "Cochez ou décochez Majuscules A–Z, Minuscules a–z, Chiffres 0–9 et Symboles !@#$ — au moins un jeu doit rester sélectionné.",
+        "La zone Mot de passe généré se remplit immédiatement ; appuyez sur Générer un nouveau mot de passe pour un nouveau tirage avec les mêmes réglages.",
+        "Copiez le mot de passe dans le presse-papiers ou utilisez Télécharger pour l'enregistrer sous password.txt.",
+        "Lisez le badge de force à côté du bouton pour confirmer que les réglages actuels ne restent pas à Faible ou Correcte.",
+        "Collez le mot de passe dans votre gestionnaire de mots de passe et confirmez qu'il est arrivé intact avant de fermer l'onglet."
+      ],
+      "tips": [
+        "Le score est la longueur fois le nombre de jeux, pas une vraie estimation d'entropie : 20 caractères en minuscules seulement donnent 20 (Correcte) tandis que 12 caractères issus des quatre jeux donnent 48 (Forte).",
+        "Activer ou désactiver une case régénère immédiatement le mot de passe : terminez donc vos réglages avant de copier — un ancien collage serait périmé.",
+        "Il n'y a pas d'historique de mots de passe : dès que vous fermez ou rechargez la page, la valeur générée disparaît, enregistrez-la d'abord dans votre gestionnaire.",
+        "Le réservoir de symboles s'arrête à !@#$%^&*()-_=+[]{};:,.? — si un site refuse l'un de ces caractères, décochez Symboles et allongez le mot de passe plutôt que de vous battre avec le formulaire."
+      ],
+      "example": "Un nouveau compte professionnel a besoin d'un mot de passe saisi une seule fois, puisqu'il part directement dans un gestionnaire. En réglant la Longueur du mot de passe sur 24 avec les quatre cases cochées, on obtient un score de 96 et un badge Très forte. Un tirage typique ressemble à 9vT#kLm2!pQw8xRz@4sBdF6y — majuscules, minuscules, chiffres et symboles dans une même chaîne, sans O, 0, I, l ni 1 pour embrouiller une capture d'écran. Copier le met dans le presse-papiers et Télécharger écrit password.txt pour une machine partagée. En réduisant la longueur à 10 avec seules Majuscules et Chiffres cochées, le score tombe à 20 et le badge à Correcte, ce qui montre le compromis signalé par le badge.",
+      "privacy": [
+        "La génération se fait entièrement dans l'onglet avec l'API Web Crypto ; aucun mot de passe n'est envoyé, journalisé ni stocké sur un serveur.",
+        "La zone de sortie est du texte simple dans la page ; copier utilise l'API presse-papiers et télécharger écrit password.txt localement.",
+        "Pas d'historique, pas de compte et aucune télémétrie — recharger efface définitivement le mot de passe.",
+        "Toute personne qui voit l'écran peut lire la zone : générez au moment de l'utilisation et collez directement dans votre gestionnaire."
+      ],
+      "faqs": [
+        [
+          "Le mot de passe est-il envoyé quelque part ?",
+          "Non. Les valeurs aléatoires viennent de crypto.getRandomValues dans votre navigateur, les caractères sont assemblés en JavaScript local et le résultat est écrit dans la zone de texte de la même page. Il n'y a ni étape d'envoi ni compte : le mot de passe n'existe donc que sur votre écran jusqu'à ce que vous le copiiez."
+        ],
+        [
+          "Puis-je utiliser mes propres jeux de caractères ?",
+          "Pas dans cet outil. Les quatre cases sont fixes : majuscules, minuscules, chiffres et symboles. Désactiver Symboles laisse les caractères alphanumériques, désactiver Majuscules produit des minuscules et des chiffres, et ainsi de suite. Pour une liste exacte de caractères autorisés, générez ici et remplacez tout caractère refusé par le site."
+        ],
+        [
+          "Pourquoi certaines lettres manquent-elles dans l'alphabet ?",
+          "Les réservoirs écartent volontairement les caractères qui se ressemblent : I et O majuscules, l minuscule, et les chiffres 0 et 1. Le mot de passe est ainsi plus facile à lire sur un écran ou à recopier sans ambiguïté, et cela ne coûte presque rien en solidité car le réservoir reste vaste."
+        ],
+        [
+          "Le badge de force est-il une vraie mesure d'entropie ?",
+          "Non. Il multiplie la longueur par le nombre de jeux sélectionnés : un mot de passe de 16 caractères utilisant les quatre est donc étiqueté Très forte. Il ne peut pas savoir si une chaîne générée se trouve être devinable. Pour une estimation fondée sur l'entropie, utilisez le Vérificateur de force de mot de passe dans la même catégorie."
+        ]
+      ]
+    },
+    "qr-code-generator": {
+      "title": "Générateur de code QR",
+      "desc": "Créez un code QR pour un lien, un texte, un numéro de téléphone ou un mot de passe Wi-Fi et téléchargez-le en PNG.",
+      "intro": "Saisissez un texte ou une adresse web dans la zone Texte ou URL : cette page dessine un code QR scannable sur un canvas dans le navigateur, mis à jour pendant la saisie. Vous choisissez la taille de sortie — 256, 512 ou 1024 pixels de côté — et le niveau de correction d'erreur, de Faible (7 %) à Moyen (15 %), Quartile (25 %) puis Élevé (30 %), qui contrôle la part du motif pouvant être endommagée avant qu'un scanner n'échoue. Le code est rendu avec une zone silencieuse fixe de quatre modules sur fond blanc, les modules sombres en #0a0e1c, et la ligne d'état à côté du bouton Télécharger PNG indique les dimensions en pixels et le nombre de modules de la matrice finale. La bibliothèque d'encodage est embarquée avec le site plutôt que récupérée d'un CDN tiers, et le PNG est produit par le canvas lui-même : le lien ou le texte que vous encodez ne quitte donc jamais la page.",
+      "bullets": [
+        "Aperçu en direct : le canvas se redessine à chaque frappe, avec un badge indiquant la taille choisie en pixels et le nombre de modules.",
+        "Trois tailles de sortie — 256 × 256 px, 512 × 512 px et 1024 × 1024 px — dessinées sur le même canvas.",
+        "Quatre réglages de correction d'erreur : Moyen (15 %) par défaut, à côté de Faible (7 %), Quartile (25 %) et Élevé (30 %).",
+        "Inclut toujours une zone silencieuse blanche de quatre modules et un fond blanc, dont les scanners ont besoin pour s'accrocher.",
+        "Télécharger PNG enregistre exactement le canvas sous qr-code.png à la taille choisie ; rien n'est envoyé."
+      ],
+      "steps": [
+        "Saisissez ou collez la destination dans la zone Texte ou URL ; elle commence par https://example.com comme exemple.",
+        "Choisissez la taille en pixels dans le menu Taille de l'image : 256 × 256 px, 512 × 512 px ou 1024 × 1024 px.",
+        "Choisissez un Niveau de correction d'erreur — Moyen (15 %) convient à la plupart des liens, Élevé (30 %) si l'impression risque d'être abîmée.",
+        "Vérifiez le badge à côté de Télécharger PNG : il indique la taille en pixels et le nombre de modules une fois le code rendu.",
+        "Scannez le code affiché avec un téléphone avant de télécharger pour confirmer qu'il renvoie au bon texte.",
+        "Appuyez sur Télécharger PNG pour enregistrer qr-code.png sur votre appareil."
+      ],
+      "tips": [
+        "L'outil ne construit pas de formats de charge utiles spéciaux ; pour partager un Wi-Fi, saisissez vous-même la chaîne brute WIFI:T:WPA;S:reseau;P:motdepasse;; et vérifiez-la avec l'appareil photo d'un téléphone.",
+        "La correction Élevé ajoute de la redondance mais case le même texte dans plus de modules : chaque module est donc plus petit sur papier — choisissez-la pour les surfaces abîmées, pas pour les URL très longues.",
+        "Gardez le texte encodé court : au-delà d'une certaine longueur, le badge remplace le code par un message indiquant que le texte est trop long pour un code QR.",
+        "Pour l'impression, choisissez 1024 × 1024 px et testez la taille imprimée avec un vrai scanner ; des rognages serrés peuvent empiéter sur la zone silencieuse et empêcher la lecture."
+      ],
+      "example": "Un café veut un code QR sur une carte de table qui ouvre la page de son menu, longue d'environ 60 caractères. En collant l'URL avec la Taille de l'image réglée sur 512 × 512 px et la Correction d'erreur laissée sur Moyen (15 %), le canvas se redessine aussitôt et le badge confirme un code de 512 × 512 px avec son nombre de modules. Télécharger PNG produit qr-code.png, que l'imprimeur peut placer dans une carte d'environ cinq centimètres de large. Passer la correction d'erreur à Élevé (30 %) ajoute des modules au motif : la même URL devient plus dense — utile pour une carte imprimée qui risque de recevoir du café.",
+      "privacy": [
+        "La bibliothèque est chargée depuis les ressources du site, assets/vendor/qrcode.js, et non depuis un script tiers ; l'encodage s'exécute localement sur le canvas.",
+        "Toute URL, tout jeton ou toute coordonnée que vous saisissez reste dans l'onglet ; aucune requête ne la transporte vers un serveur.",
+        "Le fichier téléchargé est généré par canvas.toBlob sous qr-code.png — une image locale, pas un lien hébergé."
+      ],
+      "faqs": [
+        [
+          "Puis-je mettre un logo au milieu ?",
+          "Non. Le générateur dessine la grille de modules simple avec une zone silencieuse blanche et des modules sombres pleins ; il n'y a ni incrustation d'image, ni sélecteur de couleur, ni option de style. Avec la Correction d'erreur réglée sur Élevé (30 %), le code imprimé peut résister à certains dégâts, mais cette page n'ajoutera pas votre logo à votre place."
+        ],
+        [
+          "Pourquoi l'état indique-t-il que le texte est trop long ?",
+          "Les codes QR ont une capacité qui dépend du niveau de correction d'erreur, et l'encodeur embarqué signale quand une chaîne ne tient pas. Raccourcissez l'URL, ou passez la Correction d'erreur de Élevé à Moyen ou Faible pour faire tenir plus de caractères dans le même symbole."
+        ],
+        [
+          "Que change la correction d'erreur, concrètement ?",
+          "Elle fixe la part du motif qui peut être couverte ou endommagée tout en restant lisible : Faible tolère environ 7 %, Moyen environ 15 %, Quartile environ 25 % et Élevé environ 30 %. Les niveaux plus hauts ajoutent aussi des modules, ce qui densifie le code : c'est pourquoi Moyen est le réglage par défaut pour les liens ordinaires."
+        ],
+        [
+          "Puis-je obtenir un SVG ou un autre type de fichier ?",
+          "Seul le PNG est proposé. Le bouton de téléchargement convertit le canvas en blob PNG nommé qr-code.png, à la taille choisie parmi 256, 512 ou 1024 pixels. Pour l'impression, l'option 1024 offre assez de pixels pour une petite affiche ; un SVG nécessiterait un autre outil."
+        ]
+      ]
+    },
+    "uuid-generator": {
+      "title": "Générateur d'UUID",
+      "desc": "Générez instantanément un ou plusieurs UUID version 4 RFC 4122.",
+      "intro": "Le Générateur d'UUID est un outil gratuit de ToolkitSmith qui fonctionne dans le navigateur. Générez instantanément un ou plusieurs UUID version 4 RFC 4122. Il est aussi recherché sous les noms générateur d'uuid, générateur de guid. Il s'exécute dans l'onglet courant : rien à installer, aucun compte à créer — ouvrez la page et l'outil est prêt. Fonctionne hors ligne.",
+      "bullets": [
+        "Fonctionne sur ordinateur, tablette et téléphone — aucune application, installation ni compte requis.",
+        "On le recherche aussi sous les noms générateur d'uuid, générateur de guid : il couvre donc la même tâche sous d'autres noms.",
+        "Fonctionne hors ligne."
+      ],
+      "steps": [
+        "Choisissez le générateur et réglez ses options (longueur, type, quantité).",
+        "Générez — les valeurs apparaissent instantanément et peuvent être régénérées en un clic.",
+        "Copiez ou téléchargez ce dont vous avez besoin."
+      ],
+      "tips": [
+        "Stockez les mots de passe dans un gestionnaire de mots de passe — le générateur ne peut pas être réinitialisé.",
+        "La longueur vaut mieux que la complexité : une phrase secrète de 20 caractères est plus solide et plus facile à retenir qu'une courte soupe de symboles."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Le Générateur d'UUID est-il vraiment gratuit ?",
+          "Oui. Le Générateur d'UUID est gratuit, sans inscription, sans filigrane et sans limite quotidienne. Des publicités optionnelles font vivre ToolkitSmith."
+        ],
+        [
+          "Le Générateur d'UUID envoie-t-il mes données ?",
+          "Non. Le Générateur d'UUID s'exécute entièrement dans votre navigateur : vos données ne quittent jamais votre appareil."
+        ],
+        [
+          "Puis-je utiliser le Générateur d'UUID hors ligne ?",
+          "Oui. Après le premier chargement, la page est mise en cache par le service worker et continue de fonctionner sans connexion internet."
+        ],
+        [
+          "À quoi sert le Générateur d'UUID ?",
+          "Générer instantanément un ou plusieurs UUID version 4 RFC 4122. C'est pratique pour créer rapidement des données aléatoires sans installer de logiciel."
+        ],
+        [
+          "Y a-t-il une limite sur le Générateur d'UUID ?",
+          "Aucune limite artificielle — le plafond pratique est la mémoire de votre appareil. Les entrées très volumineuses peuvent prendre un instant sur les téléphones anciens."
+        ]
+      ]
+    }
+  }
+}

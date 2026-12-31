@@ -1,0 +1,220 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "PDF-Tools",
+      "blurb": "PDF-Dateien direkt im Browser zusammenführen, teilen, drehen und umwandeln.",
+      "intro": "PDF ist das Format, in dem Verträge, Rechnungen und Lebensläufe ankommen – und das Format, das sich ohne kostenpflichtige Software am schwersten ändern lässt. Die PDF-Tools von ToolkitSmith öffnen die Datei in Ihrem Browser-Tab statt auf einem Server, sodass Sie sie direkt dort ändern können, wo sie bereits auf Ihrer Festplatte liegt.",
+      "faqs": [
+        [
+          "Sind diese PDF-Tools wirklich kostenlos?",
+          "Ja – jedes Tool in den PDF-Tools ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die PDF-Tools meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele PDF-Tools gibt es?",
+          "In dieser Kategorie gibt es 14 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem PDF-Tool sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "image": {
+      "name": "Bild-Tools",
+      "blurb": "Bilder komprimieren, skalieren, umwandeln und bearbeiten, ohne sie hochzuladen.",
+      "intro": "Bilder sind der schwerste Teil der meisten Seiten – und der einfachste Ort, um Privatsphäre oder Leistung zu verschenken. Diese Tools lesen die Pixel direkt in Ihrem Browser mit der Canvas-API, sodass Fotos niemals Ihr Gerät verlassen müssen.",
+      "faqs": [
+        [
+          "Sind diese Bild-Tools wirklich kostenlos?",
+          "Ja – jedes Tool in den Bild-Tools ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Bild-Tools meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Bild-Tools gibt es?",
+          "In dieser Kategorie gibt es 18 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Bild-Tool sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "text": {
+      "name": "Text-Tools",
+      "blurb": "Text sofort zählen, umwandeln, bereinigen und analysieren.",
+      "intro": "Textarbeit ist repetitiv: zählen, Duplikate entfernen, Groß- und Kleinschreibung ändern, Zahlen herausziehen. Ein Tool für den Einmalgebrauch ist besser als ein wegwerfbares Skript – und da der Text lokal verarbeitet wird, bleiben Passwörter, Entwürfe und private Notizen privat.",
+      "faqs": [
+        [
+          "Sind diese Text-Tools wirklich kostenlos?",
+          "Ja – jedes Tool in den Text-Tools ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Text-Tools meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Text-Tools gibt es?",
+          "In dieser Kategorie gibt es 36 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Text-Tool sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "dev": {
+      "name": "Entwickler-Tools",
+      "blurb": "Formatieren, kodieren, hashen und debuggen ohne Einrichtung.",
+      "intro": "Kleine Aufgaben für Entwickler sollten weder die Installation einer CLI noch das Hochladen von Daten auf den Server eines Fremden erfordern. Diese Werkzeuge führen dieselben Algorithmen aus wie eine Bibliothek – JSON-Parsing, Hashing, Kodierung, Regex – direkt im Tab, sodass sie auch auf einer vom Netz getrennten Maschine funktionieren.",
+      "faqs": [
+        [
+          "Sind diese Entwickler-Tools wirklich kostenlos?",
+          "Ja – jedes Tool in den Entwickler-Tools ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Entwickler-Tools meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Entwickler-Tools gibt es?",
+          "In dieser Kategorie gibt es 40 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Entwickler-Tool sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "convert": {
+      "name": "Einheitenrechner",
+      "blurb": "Länge, Gewicht, Temperatur, Daten und vieles mehr umrechnen.",
+      "intro": "Einheitenumrechnungen sind einfache Arithmetik, verpackt in eine vergessene Konstante. Alle Umrechnungsfaktoren an einem Ort – mit sichtbarer Formel – machen es leicht, die Rechnung zu prüfen, statt einer Blackbox zu vertrauen.",
+      "faqs": [
+        [
+          "Sind diese Einheitenrechner wirklich kostenlos?",
+          "Ja – jedes Tool in den Einheitenrechnern ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Einheitenrechner meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Einheitenrechner gibt es?",
+          "In dieser Kategorie gibt es 23 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Einheitenrechner sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "calc": {
+      "name": "Rechner",
+      "blurb": "Rechner für Finanzen, Gesundheit, Datum und Alltagsmathematik.",
+      "intro": "Bei Alltagsmathematik – Kredite, Prozente, Trinkgeld, Datumsangaben, BMI – passieren die teuersten Fehler. Ein Rechner, der die Formel und jeden Schritt offen anzeigt, lässt Sie das Ergebnis prüfen, statt darauf zu hoffen.",
+      "faqs": [
+        [
+          "Sind diese Rechner wirklich kostenlos?",
+          "Ja – jedes Tool in den Rechnern ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Rechner meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Rechner gibt es?",
+          "In dieser Kategorie gibt es 27 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Rechner sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "web": {
+      "name": "Web & SEO-Tools",
+      "blurb": "Meta-Tags, robots.txt, Slugs und Kampagnen-Links generieren.",
+      "intro": "SEO und Web-Metadaten sind kleine Textstücke, die darüber entscheiden, wie Ihre Seite in Suchergebnissen, Social Cards und KI-Antworten erscheint. Diese Generatoren erzeugen gültige, direkt einfügbare Snippets in der richtigen Reihenfolge für die Plattformen, die sie auslesen.",
+      "faqs": [
+        [
+          "Sind diese Web-&-SEO-Tools wirklich kostenlos?",
+          "Ja – jedes Tool in Web & SEO ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Web-&-SEO-Tools meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Web-&-SEO-Tools gibt es?",
+          "In dieser Kategorie gibt es 12 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Web-&-SEO-Tool sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    },
+    "gen": {
+      "name": "Generatoren",
+      "blurb": "Passwörter, QR-Codes, UUIDs, Lorem Ipsum und Zufallsdaten.",
+      "intro": "Passwörter, UUIDs, QR-Codes und Beispieldaten müssen unvorhersehbar oder eindeutig sein – nicht von einem Server abgerufen werden. Diese Generatoren nutzen den kryptografischen Zufallsgenerator des Browsers, sodass die Werte auf Ihrem Gerät entstehen und niemand sonst sie zu sehen bekommt.",
+      "faqs": [
+        [
+          "Sind diese Generatoren wirklich kostenlos?",
+          "Ja – jedes Tool in den Generatoren ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Einschränkungen."
+        ],
+        [
+          "Laden die Generatoren meine Dateien hoch?",
+          "Nein. Jedes Tool läuft mit JavaScript in Ihrem Browser, daher verlassen Dateien und Text nie Ihr Gerät."
+        ],
+        [
+          "Funktionieren diese Tools offline?",
+          "Ja. Installieren Sie ToolkitSmith als PWA, und die zwischengespeicherten Tools funktionieren weiterhin ohne Internet."
+        ],
+        [
+          "Wie viele Generatoren gibt es?",
+          "In dieser Kategorie gibt es 10 Tools, und die gesamte ToolkitSmith-Sammlung umfasst 180 Tools in 8 Kategorien."
+        ],
+        [
+          "Mit welchem Generator sollte ich anfangen?",
+          "Wählen Sie das beliebteste Tool oben in der Liste – oder nutzen Sie die Suche, um direkt zu Ihrer Aufgabe zu springen."
+        ]
+      ]
+    }
+  }
+}

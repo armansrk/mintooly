@@ -1,0 +1,469 @@
+{
+  "tools": {
+    "character-counter": {
+      "title": "Contador de caracteres",
+      "desc": "Conte caracteres com e sem espaços — ideal para posts em redes sociais e meta descrições.",
+      "intro": "O Contador de caracteres dá o comprimento exato em caracteres para textos que precisam caber em um espaço fixo: meta descrições, posts em redes sociais, mensagens SMS, campos de formulário, títulos de anúncios e nomes de produto. Cole o texto na caixa Your text e o cartão Characters atualiza enquanto você digita, contando cada caractere da string como o JavaScript mede. O cartão separado Characters (no spaces) remove todos os espaços em branco, incluindo espaços, tabulações e quebras de linha, para você ver a diferença entre os caracteres visíveis e o comprimento total. A mesma grade também informa Words, Sentences, Paragraphs, Lines, Reading time e Unique words, o que é útil quando uma plataforma dá orientações tanto de palavras quanto de caracteres. Não há predefinições de plataforma nem barras de limite, só os números crus e um botão Clear. Como a contagem é baseada em unidades de código, um emoji pode consumir dois ou mais caracteres, e é por isso que conferir antes de publicar importa.",
+      "bullets": [
+        "Um total Characters ao vivo cobrindo letras, pontuação, espaços e quebras de linha na área de texto.",
+        "Um número Characters (no spaces) que remove todo caractere de espaço em branco para você comparar os dois comprimentos.",
+        "Cartões adicionais para Words, Sentences, Paragraphs, Lines, Reading time e Unique words na mesma visão.",
+        "Os resultados atualizam a cada tecla; não há botão separado de calcular para apertar.",
+        "Um botão Clear esvazia o texto e zera todos os contadores para o próximo campo."
+      ],
+      "steps": [
+        "Cole seu título, post ou meta descrição na caixa Your text.",
+        "Leia o cartão Characters para o total incluindo espaços e pontuação.",
+        "Confira Characters (no spaces) quando um campo ou cliente só se importa com caracteres que não são espaço em branco.",
+        "Enxugue o texto ou a pontuação e veja os totais atualizarem enquanto você edita.",
+        "Use Words e Sentences quando o destino também mencionar um limite de palavras ou frases.",
+        "Copie o texto final do seu editor e depois aperte Clear antes de conferir o próximo item."
+      ],
+      "tips": [
+        "Um emoji como um sorriso ou uma bandeira costuma ser armazenado como duas unidades de código UTF-16, e alguns emojis combinados usam mais, então o cartão Characters pode ser maior que o número de símbolos que você vê. Confirme o limite na plataforma de destino quando houver emojis.",
+        "Characters (no spaces) remove espaços, tabulações e quebras de linha do mesmo jeito. Uma bio de duas linhas com uma quebra de linha perde essa quebra no segundo número, então use o primeiro cartão quando as quebras de linha contam para o limite.",
+        "Não há aviso embutido de 280 ou 160 caracteres. Compare o número diretamente com o limite do destino e deixe alguns caracteres sobrando, caso a plataforma normalize a pontuação ou adicione uma prévia de link.",
+        "O total de caracteres conta pontuação e espaços, então enxugar uma frase costuma render mais que apagar uma única palavra. Acompanhe o cartão Characters enquanto edita em vez de estimar de olho."
+      ],
+      "example": "Uma pessoa de marketing rascunha uma meta descrição de busca mirando o limite de exibição de 160 caracteres e a cola na caixa. O cartão Characters mostra 164, enquanto Characters (no spaces) mostra 137, revelando que há 27 espaços para trabalhar. Remover uma frase redundante baixa Characters para 156, e a frase final ainda soa natural. Um único emoji no final aumenta a contagem em dois, não em um, o que explica por que a prévia da plataforma pode mostrar um número diferente de símbolos visíveis. Depois de copiar o texto pronto, apertar Clear reinicia a ferramenta para a próxima página de produto.",
+      "privacy": [
+        "O texto é contado na página com JavaScript simples e nunca sai do seu navegador; nenhum rascunho, e-mail ou texto de rede social é enviado a um servidor.",
+        "Como nada é armazenado, recarregar a aba ou apertar Clear remove o texto da ferramenta. Só persiste o conteúdo que você colar intencionalmente em outro lugar.",
+        "O contador faz parte de um site estático que pode rodar offline depois da primeira visita, então textos privados podem ser conferidos em uma máquina desconectada."
+      ],
+      "faqs": [
+        [
+          "Por que um emoji conta como dois caracteres?",
+          "Strings JavaScript são medidas em unidades de código UTF-16, e a maioria dos emojis fica fora do Plano Multilíngue Básico, então ocupam um par substituto de duas unidades. Emojis combinados e bandeiras podem usar ainda mais. O cartão segue essa contagem de unidades de código, enquanto uma plataforma pode contar clusters de grafemas visíveis em vez disso."
+        ],
+        [
+          "Characters (no spaces) também remove quebras de linha e tabulações?",
+          "Sim. O cartão remove todo caractere correspondente a espaço em branco, o que inclui espaços comuns, tabulações e caracteres de nova linha. É por isso que ele pode ficar bem menor em uma bio de várias linhas. Use o cartão Characters simples quando as quebras de linha ocupam espaço no campo que você está preenchendo."
+        ],
+        [
+          "Posso definir um limite de 280 caracteres e ver quanto resta?",
+          "Não. A ferramenta informa o comprimento atual em vez de um saldo restante, e não tem predefinições de plataforma nem barra de progresso. Escreva ou cole o texto, leia o cartão Characters e compare você mesmo com o comprimento-alvo. Isso mantém a página útil para qualquer limite em vez de um único serviço."
+        ],
+        [
+          "O texto colado fica guardado em algum lugar depois que fecho a página?",
+          "Não. A área de texto existe só na página aberta, e a contagem acontece localmente sem upload nem conta. Atualizar ou fechar a aba descarta o rascunho, e o botão Clear esvazia tudo na hora. Copie o texto que quiser manter de volta para o seu próprio documento antes de sair."
+        ]
+      ]
+    },
+    "remove-duplicate-lines": {
+      "title": "Remover linhas duplicadas",
+      "desc": "Exclua linhas repetidas de uma lista mantendo a ordem original.",
+      "intro": "O Remover linhas duplicadas pega uma lista com um item por linha e exclui cada repetição depois da primeira ocorrência, deixando as linhas sobreviventes na ordem original. Cole a lista na caixa Input; a área Result é preenchida na hora. A seção Options contém uma única caixa Case sensitive, que começa marcada. Com ela ativada, Apple e apple são entradas diferentes. Quando você a desmarca, cada linha é comparada depois de convertida para minúsculas e de seus espaços externos aparados, então essas duas se reduzem a uma e a primeira versão é mantida. Linhas vazias passam intactas em vez de serem tratadas como duplicatas, e o texto original da linha é escrito no resultado, não uma cópia normalizada. O botão Process roda a comparação de novo, e Copy ou Download (lines.txt) leva a lista limpa embora. É uma forma direta de remover duplicatas de listas de e-mail, exportações de palavras-chave, listas de URLs, códigos de inventário e colunas de CSV antes de importar ou comparar.",
+      "bullets": [
+        "Mantém a primeira ocorrência de cada linha e preserva a ordem original da lista.",
+        "Uma caixa Case sensitive, marcada por padrão, controla se Apple e apple são tratados como a mesma entrada.",
+        "Desmarcar Case sensitive compara as linhas depois de aparar espaços no início e no fim, mantendo a primeira linha como foi escrita.",
+        "Linhas em branco são preservadas exatamente como aparecem em vez de removidas ou colapsadas.",
+        "Caixa Result com Copy em um clique e um botão Download que gera lines.txt; Process roda o filtro de novo sob demanda."
+      ],
+      "steps": [
+        "Cole uma lista com um item por linha na caixa Input, substituindo o texto de exemplo.",
+        "Deixe Case sensitive marcada quando entradas em maiúsculas e minúsculas significam coisas diferentes, como códigos, caminhos ou nomes.",
+        "Desmarque Case sensitive para e-mails, domínios ou listas comuns de palavras em que maiúsculas e minúsculas são acidentais; a checagem de duplicatas então ignora maiúsculas/minúsculas e espaços ao redor.",
+        "Aperte Process para rodar a comparação de novo depois de qualquer edição, ou conte com a atualização automática que acontece enquanto você digita.",
+        "Revise a caixa Result para confirmar que a primeira ocorrência de cada valor é a que você quer manter.",
+        "Clique em Copy para pôr as linhas limpas na área de transferência, ou em Download para salvá-las como lines.txt."
+      ],
+      "tips": [
+        "A ordem importa depois de desmarcar Case sensitive: a primeira grafia encontrada é a que sobrevive. Ordene ou organize a capitalização preferida primeiro se isso importar para um diretório ou lista de exibição.",
+        "Linhas em branco não contam como duplicatas. Passe a lista limpa pelo Remove Empty Lines se precisar de um bloco contínuo sem separadores em branco.",
+        "O modo sem distinção de maiúsculas/minúsculas apara só as bordas externas antes de comparar. New York e New  York, com dois espaços no meio, continuam entradas diferentes, então arrume primeiro espaçamentos internos repetidos se essa variação existir.",
+        "Não há correspondência aproximada: pontuação, caracteres Unicode parecidos e ordem de palavras trocada são todos tratados como linhas diferentes. Revise o resultado em busca de quase duplicatas antes de importá-lo para um banco de dados ou plataforma de e-mail."
+      ],
+      "example": "Uma equipe de captação de recursos tem uma lista colada de cadastros de e-mail com várias pessoas inscritas duas vezes em capitalizações diferentes. A primeira passada com Case sensitive marcada produz duplicatas como Priya@Example.org e priya@example.org. Desmarcar a opção converte a comparação para minúsculas e apara os espaços externos, então elas viram uma entrada só, e a primeira grafia fica na saída. Uma linha em branco entre dois grupos permanece na caixa Result, o que é útil quando a lista depois é dividida em seções. Se duas linhas diferem só por um espaço extra no meio, elas continuam separadas porque a comparação não colapsa espaços internos.",
+      "privacy": [
+        "A lista é processada inteiramente no seu navegador, dividindo a área de texto em linhas e filtrando-as com um Set; nada é transmitido a um servidor.",
+        "Download cria lines.txt localmente a partir de um Blob, então o resultado salvo corresponde ao conteúdo que você vê na caixa Result.",
+        "O texto vive só na página aberta e não é salvo em conta nem banco de dados; recarregar a aba o descarta."
+      ],
+      "faqs": [
+        [
+          "Remover duplicatas mantém a ordem original?",
+          "Sim. O filtro registra a primeira ocorrência de cada linha e descarta as correspondências posteriores. A saída, portanto, segue a ordem da entrada com apenas as repetições removidas. Não ordena nem embaralha nada, então a primeira aparição de uma linha fica na posição original."
+        ],
+        [
+          "O que a caixa Case sensitive muda?",
+          "Quando marcada, as linhas são comparadas exatamente, então Apple e apple são mantidas. Quando desmarcada, a chave de comparação vai para minúsculas e é aparada, então essas linhas são tratadas como duplicatas e só a primeira fica. A saída ainda usa a grafia original da primeira linha."
+        ],
+        [
+          "Linhas vazias são removidas automaticamente?",
+          "Não. Toda linha em branco passa pelo filtro, incluindo linhas em branco repetidas, e nunca é tratada como entrada duplicada. Se você quiser removê-las também, use a ferramenta separada Remove Empty Lines depois de desduplicar, ou tire-as da lista antes de colá-la aqui."
+        ],
+        [
+          "Ela pega linhas quase iguais?",
+          "Não. Não há pontuação de similaridade nem correspondência aproximada. Duas linhas contam como duplicatas só quando combinam exatamente, ou quando combinam depois de normalizar maiúsculas/minúsculas e os espaços externos com Case sensitive desligada. Diferenças de espaçamento interno, pontuação ou ordem das palavras as mantêm separadas."
+        ]
+      ]
+    },
+    "text-diff": {
+      "title": "Comparador de textos",
+      "desc": "Compare dois blocos de texto e destaque as linhas adicionadas ou removidas.",
+      "intro": "O Comparador de textos é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Compare dois blocos de texto e destaque as linhas adicionadas ou removidas. Também é buscada como diferença de texto, diff checker, comparar texto. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Unicode, emojis e texto da direita para a esquerda são tratados como UTF-8.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por diferença de texto, diff checker, comparar texto, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Unicode, emojis e texto da direita para a esquerda são tratados como UTF-8."
+      ],
+      "steps": [
+        "Cole ou digite seu texto na caixa da esquerda.",
+        "Escolha a opção ou transformação de que precisa.",
+        "Copie o resultado da caixa da direita — você pode apertar o botão de copiar para pegá-lo em um clique."
+      ],
+      "tips": [
+        "Para entradas muito grandes (100 mil+ caracteres), enxugar o texto primeiro deixa o resultado mais fácil de conferir.",
+        "Use os contadores de caracteres e palavras depois da limpeza para confirmar que nada se perdeu."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Comparador de textos é realmente grátis?",
+          "Sim. O Comparador de textos é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Comparador de textos envia meus dados?",
+          "Não. O Comparador de textos roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Comparador de textos offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Comparador de textos?",
+          "Comparar dois blocos de texto e destacar as linhas adicionadas ou removidas. É prático para limpar textos rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Comparador de textos?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "json-formatter": {
+      "title": "Formatador JSON",
+      "desc": "Embeleze, valide e explore JSON com mensagens de erro claras e opções de indentação.",
+      "intro": "Cole um documento JSON na caixa JSON input e este formatador diz em uma tecla se ele é sintaticamente válido, depois imprime os mesmos dados com uma indentação legível. Ele faz uma coisa só: o analisador JSON do navegador lê seu texto e o serializador o grava de volta com o espaçamento que você escolheu. O selo de status ao lado do botão Format dá o veredito — Valid JSON depois de uma leitura bem-sucedida, ou Invalid JSON seguido da mensagem do próprio analisador quando algo quebra. O menu Indentation oferece 2 spaces, 4 spaces, Tab e Compact, então a mesma página cobre saída indentada e compactação rápida. Respostas de API minificadas, cargas de webhook, arquivos de configuração e manifestos de pacote são as entradas típicas, e a ferramenta fica entre os outros utilitários de desenvolvedor para minificar, converter CSV e gerar hash. O trabalho acontece na aba com JSON.parse e JSON.stringify, então cargas internas como registros de clientes ou configurações de ambiente nunca saem da máquina.",
+      "bullets": [
+        "Validação ao vivo: o selo de status muda para Valid JSON ou Invalid JSON com a mensagem do analisador assim que o texto muda.",
+        "Quatro opções de indentação — 2 spaces, 4 spaces, Tab e Compact — aplicadas quando você muda o menu ou aperta Format.",
+        "Aceita qualquer valor JSON no nível superior, incluindo objetos, arrays, strings, números, booleanos e null.",
+        "Copy ou Download em um clique na caixa Output, salvo como data.json com o tipo application/json.",
+        "A ordem das chaves é deixada exatamente como o analisador leu; a ferramenta não ordena chaves nem filtra campos."
+      ],
+      "steps": [
+        "Cole ou digite seu JSON na caixa JSON input; um pequeno objeto de exemplo aparece como texto de exemplo.",
+        "Confira o selo de status ao lado do botão Format — Valid JSON significa que o texto foi lido, e Invalid JSON cita a mensagem do analisador.",
+        "Escolha o layout desejado no menu Indentation: 2 spaces, 4 spaces, Tab ou Compact.",
+        "Aperte Format para rodar de novo manualmente; a caixa Output também atualiza a cada edição e quando a indentação muda.",
+        "Leia o resultado na caixa Output, onde o JSON reserializado aparece com o espaçamento selecionado.",
+        "Copie o texto para a área de transferência ou baixe-o como data.json."
+      ],
+      "tips": [
+        "Vírgulas finais e comentários são rejeitados porque JSON é mais rígido que um objeto literal JavaScript — apague a vírgula depois da última propriedade antes de formatar.",
+        "A reserialização normaliza números, então 1.0 vira 1 e 1e3 vira 1000; inteiros acima de 9007199254740991 podem perder precisão, então guarde identificadores longos como strings.",
+        "Chaves duplicadas não são erro: a última vence quando o texto é analisado, e só esse valor é gravado de volta.",
+        "Recorra a Compact no menu Indentation quando quiser uma saída minificada; é o mesmo serializador sem espaçamento, então o JSON Minifier separado é opcional."
+      ],
+      "example": "Um desenvolvedor puxa uma cotação de frete de seis kilobytes de uma API e ela chega como uma única linha ininterrupta. Colá-la na caixa JSON input vira o selo para Valid JSON, e com 2 spaces selecionado a caixa Output mostra a cotação, seus itens e um bloco de endereço aninhado, cada um em sua própria linha. Trocar Indentation para Tab reformata o mesmo texto para um projeto que usa tabulações, e escolher Compact produz a versão de uma linha para colar de volta em uma requisição ou um valor de configuração. Se uma vírgula final tivesse sobrado depois da última cotação, o selo passaria para Invalid JSON e citaria o token inesperado, o que aponta direto para o caractere a corrigir.",
+      "privacy": [
+        "Seu JSON é analisado e serializado por JavaScript na aba; o texto não é enviado a um servidor, então tokens, registros de clientes e exportações de banco de dados ficam no seu dispositivo.",
+        "Download monta data.json localmente a partir de um Blob, então o arquivo salvo corresponde ao texto que você viu na caixa Output.",
+        "Depois do primeiro carregamento a página fica em cache pelo service worker, então formatar continua funcionando com a rede desconectada."
+      ],
+      "faqs": [
+        [
+          "Por que aparece Invalid JSON se meu objeto funciona no código?",
+          "Objetos literais JavaScript permitem vírgulas finais, comentários, chaves com aspas simples e nomes de propriedade sem aspas, e JSON não permite nada disso. O selo cita a mensagem do analisador do navegador, geralmente algo sobre um token inesperado ou fim de entrada inesperado, o que aponta para o primeiro caractere que quebra o padrão. Corrija esse ponto e o texto será lido aqui e em qualquer leitor JSON estrito."
+        ],
+        [
+          "Formatar muda meus dados?",
+          "Só mudam espaços em branco e detalhes de serialização. As chaves mantêm a ordem em que foram escritas, escapes de string são reescritos em forma canônica e números são normalizados, então 1.0 vira 1. Chaves duplicadas colapsam para o último valor, e inteiros acima de cerca de 2 elevado a 53 podem perder precisão. Mantenha IDs longos como strings entre aspas se os dígitos exatos importam."
+        ],
+        [
+          "Posso formatar um array JSON ou uma string solta?",
+          "Sim. O analisador aceita qualquer valor JSON no nível superior, não só objetos: arrays, strings entre aspas, números, true, false e null todos são formatados em sua forma indentada ou compacta. Um array de registros é o caso comum, mas uma única string ou número também funciona e aparece na caixa Output só com o espaçamento alterado."
+        ],
+        [
+          "Ele ordena chaves ou valida contra um esquema?",
+          "Não. Esta página analisa o texto e o imprime de novo com o espaçamento selecionado. A ordem das chaves é preservada exatamente como escrita, não há ordenação alfabética, caixa de consulta nem validação de esquema. Se você precisa remodelar o conteúdo, formate primeiro e edite os campos à mão, ou use o conversor JSON para CSV na mesma categoria."
+        ]
+      ]
+    },
+    "base64-encoder": {
+      "title": "Codificador Base64",
+      "desc": "Codifique texto em Base64 (com suporte a UTF-8) para data URIs, cabeçalhos e tokens.",
+      "intro": "Base64 transforma qualquer sequência de bytes em uma string de A–Z, a–z, 0–9, + e / para que ela possa viajar por canais que só esperam texto: cabeçalhos de e-mail, campos JSON, data URIs, cabeçalhos de autenticação Basic e cargas de API. Este codificador lê seu texto como bytes UTF-8 com o TextEncoder do navegador e roda btoa na aba, então letras acentuadas, cirílico, árabe e emojis são codificados a partir dos bytes reais em vez de quebrarem como faria uma chamada ingênua de código de caractere. Digite ou cole na caixa Your text e a caixa Result atualiza imediatamente; Copy ou Download leva a saída embora como output.txt. A saída é Base64 padrão com preenchimento =, não a variante segura para URL, e quebras de linha na sua entrada são codificadas como bytes reais em vez de ignoradas. O Decodificador Base64 companheiro aceita tanto strings padrão quanto seguras para URL na volta.",
+      "bullets": [
+        "Compatível com UTF-8: caracteres multibyte como é, texto japonês ou um emoji são codificados a partir dos bytes reais em vez de falhar.",
+        "Alfabeto Base64 padrão com + / e preenchimento =, igual ao que a maioria das APIs, cabeçalhos e data URIs espera.",
+        "A caixa Result atualiza enquanto você digita em Your text, e o botão Run roda a mesma codificação de novo sob demanda.",
+        "Copie o Result em um clique ou baixe como output.txt.",
+        "A direção inversa e outras entradas são cobertas pelo Decodificador Base64 e pela ferramenta Arquivo para Base64 na mesma categoria."
+      ],
+      "steps": [
+        "Cole ou digite o texto que você quer codificar na caixa Your text.",
+        "Observe a caixa Result: ela atualiza a cada tecla com a string Base64 dos bytes UTF-8 da sua entrada.",
+        "Aperte Run se quiser rodar o codificador de novo depois de colar um bloco grande.",
+        "Confirme que a saída está completa — uma string Base64 padrão termina em = ou == quando o comprimento da entrada não é múltiplo de três.",
+        "Use Copy para pôr a string na área de transferência, ou Download para salvá-la como output.txt.",
+        "Para a volta, cole a string no Decodificador Base64 em vez de digitá-la de novo."
+      ],
+      "tips": [
+        "Não há quebra de linha: uma entrada longa produz uma string Base64 contínua, ideal para campos JSON e data URIs, mas corpos MIME e alguns cabeçalhos de e-mail esperam linhas quebradas em 76 caracteres.",
+        "A saída usa + e / em vez de - e _, que são seguros para URL, então passe o resultado pelo URL Encoder antes de colocá-lo em uma query string.",
+        "Base64 deixa os dados cerca de um terço maiores, e é por isso que serve para transporte e incorporação, não para economizar armazenamento.",
+        "Espaços e novas linhas em Your text são codificados como dados, não aparados, então limpe linhas em branco perdidas de um bloco colado primeiro."
+      ],
+      "example": "Um engenheiro de suporte precisa de um cabeçalho de autenticação Basic para uma requisição de teste com o usuário alice e a senha p@ssw0rd. Digitar alice:p@ssw0rd na caixa Your text produz YWxpY2U6cEBzc3cwcmQ= na caixa Result, que colado depois de Basic em um cabeçalho Authorization é exatamente o que a API espera. O mesmo método monta uma data URI: codifique o texto ou markup desejado e depois prefixe com data:text/plain;base64, para incorporá-lo em um link ou em um atributo style. Como o codificador passa primeiro pelos bytes UTF-8, uma senha ou mensagem com é ou outro caractere não ASCII ainda produz uma string limpa e válida.",
+      "privacy": [
+        "A codificação roda inteiramente na aba do navegador sobre os bytes UTF-8 do seu texto, então senhas, tokens e cabeçalhos que você cola nunca são enviados a um servidor.",
+        "Base64 não é criptografia. Qualquer pessoa que tenha a string pode decodificá-la de volta à entrada exata com o Decodificador Base64 em segundos, então não deve ser usado para esconder segredos.",
+        "Copy usa a API de área de transferência e Download grava output.txt localmente; o site não armazena nenhuma cópia do que você codificou."
+      ],
+      "faqs": [
+        [
+          "Por que o resultado termina com sinais de igual?",
+          "Base64 empacota três bytes em quatro caracteres. Quando o comprimento da entrada não é múltiplo de três, o grupo final é preenchido com caracteres = para a string ainda decodificar direito: um = significa dois bytes no último grupo, dois = significam um byte restante. O preenchimento faz parte de uma string Base64 válida e não deve ser removido à mão."
+        ],
+        [
+          "Ele lida com emojis e texto fora do inglês?",
+          "Sim. A entrada é convertida para bytes UTF-8 antes da codificação, então emojis, árabe, chinês, acentos e outros caracteres multibyte produzem o Base64 de seus bytes reais. O Decodificador Base64 correspondente inverte essa etapa e decodifica os bytes de volta para UTF-8, então uma ida e volta pelas duas ferramentas preserva o texto original."
+        ],
+        [
+          "A saída é segura para URL?",
+          "Não por padrão. O codificador emite o alfabeto padrão, em que o 62º e o 63º caracteres são + e /, e o preenchimento usa =. Isso é correto para cabeçalhos, data URIs e campos JSON. Para um parâmetro de consulta ou nome de arquivo, codifique o resultado com o URL Encoder primeiro; na volta, o Decodificador Base64 aceita tanto - quanto _."
+        ],
+        [
+          "Posso codificar um arquivo ou uma imagem aqui?",
+          "Não, esta página tem uma caixa de texto, então ela codifica o que você digita ou cola. Para um arquivo real como um PNG, PDF ou documento binário, abra a ferramenta Arquivo para Base64 na mesma categoria de Ferramentas de desenvolvedor, que lê o arquivo e produz uma data URI com o prefixo MIME certo."
+        ]
+      ]
+    },
+    "regex-tester": {
+      "title": "Testador de regex",
+      "desc": "Teste expressões regulares ao vivo, liste todas as correspondências e visualize substituições.",
+      "intro": "O Testador de regex é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Teste expressões regulares ao vivo, liste todas as correspondências e visualize substituições. Também é buscada como regex tester, testador de expressão regular. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Zero dependências para instalar — a página é a ferramenta.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por regex tester, testador de expressão regular, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Zero dependências para instalar — a página é a ferramenta."
+      ],
+      "steps": [
+        "Cole sua entrada — JSON, texto, uma URL, um token ou um alvo de hash.",
+        "Escolha o formato ou a opção de que precisa (tamanho da indentação, codificação, algoritmo).",
+        "Copie o resultado ou baixe-o como arquivo."
+      ],
+      "tips": [
+        "Tenha um vetor de teste em mãos ao depurar — a mesma entrada deve sempre dar a mesma saída offline.",
+        "Confira a entrada antes de gerar o hash: uma única mudança de espaço em branco produz um resumo completamente diferente."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Testador de regex é realmente grátis?",
+          "Sim. O Testador de regex é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Testador de regex envia meus dados?",
+          "Não. O Testador de regex roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Testador de regex offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Testador de regex?",
+          "Testar expressões regulares ao vivo, listar todas as correspondências e visualizar substituições. É prático para inspecionar tarefas de desenvolvedor rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Testador de regex?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "jwt-decoder": {
+      "title": "Decodificador JWT",
+      "desc": "Decodifique um JSON Web Token e inspecione seu cabeçalho, payload e expiração.",
+      "intro": "Cole um JSON Web Token na caixa JWT token e este decodificador o divide nos pontos, decodifica em Base64Url os dois primeiros segmentos e imprime o Header e o Payload como JSON indentado. Você pode ler o algoritmo que o token afirma no cabeçalho e as claims que carrega no payload — sub, iss, aud, escopos e qualquer outra coisa que o emissor colocou lá. Quando o payload tem uma claim exp, um aviso abaixo dos blocos a converte de segundos Unix para a sua data local e diz se o token expirou ou ainda é válido. O segmento de assinatura não é decodificado nem verificado e nenhuma chave é usada em lugar algum, então trate a saída como uma inspeção do que o token diz, não como prova de que é genuíno. Ele fica ao lado do Decodificador Base64, que é a ferramenta para recorrer quando um token está embrulhado em outra codificação.",
+      "bullets": [
+        "Divide o token e decodifica seu cabeçalho e payload de Base64Url, aceitando os caracteres - e _, em JSON formatado.",
+        "Mostra cada bloco com seu próprio botão Copy, copiando o JSON indentado em vez do segmento bruto.",
+        "Lê a claim exp quando presente e exibe um aviso em hora local dizendo se o token expirou ou ainda é válido.",
+        "Entrada malformada produz uma mensagem legível Could not decode this token em vez de um painel vazio.",
+        "Nunca verifica a assinatura nem qualquer outra claim — a parte da assinatura é ignorada por completo."
+      ],
+      "steps": [
+        "Copie o token inteiro, com as três partes separadas por pontos, e cole na caixa JWT token.",
+        "Os blocos Header e Payload aparecem enquanto você digita; aperte Decode para rodar a inspeção de novo depois de uma edição.",
+        "Leia o valor alg no Header para ver com qual algoritmo o emissor afirma que o token foi assinado.",
+        "Procure no Payload claims como sub, iss, aud, roles ou scopes — os fatos que o token afirma.",
+        "Olhe embaixo dos blocos quando exp estiver presente: o aviso dá a expiração no seu horário local e diz expired ou still valid.",
+        "Copie qualquer bloco com seu botão Copy, ou limpe a caixa e cole um segundo token para comparação."
+      ],
+      "tips": [
+        "Decodificar não é verificar: qualquer pessoa pode reescrever o payload e recodificá-lo, então alg e claims só são confiáveis depois que o seu servidor validou a assinatura.",
+        "Um token que começa com eyJ é só Base64Url de um objeto JSON; o decodificador aceita os caracteres - e _ seguros para URL e ignora espaços em branco.",
+        "Se aparecer Could not decode this token, procure uma quebra de linha inserida por um cliente de e-mail ou chat e remova qualquer prefixo Bearer — a caixa espera só o token puro.",
+        "exp conta segundos desde a época Unix; o aviso multiplica por 1000 e formata com o locale do seu sistema, então confira o relógio antes de culpar o servidor."
+      ],
+      "example": "Um desenvolvedor frontend recebe uma resposta 401 e copia o token bearer para a caixa JWT token. O bloco Header informa um alg HS256 e o Payload mostra sub 1024, role admin e um valor exp que o aviso converte para um horário mais cedo hoje, com o rótulo this token has expired. Isso responde a pergunta na hora: a sessão precisa ser renovada, não o código alterado. Se o aviso tivesse dito still valid, a investigação passaria para escopos, audiência ou o relógio do servidor. Em qualquer caso a assinatura não é tocada, então a ferramenta está confirmando o que o token afirma, não que a API deva confiar nele.",
+      "privacy": [
+        "O token é decodificado na aba com atob e JSON.parse e não é enviado a um servidor, então tokens de sessão reais podem ser inspecionados sem entregá-los a um site de terceiros.",
+        "Um JWT é Base64Url, não criptografia — quem vê a string consegue ler o payload, então não cole tokens cujo conteúdo você não compartilharia.",
+        "Um token copiado continua sendo uma credencial válida até expirar; evite colá-lo em uma tela compartilhada ou deixar o payload decodificado em uma sessão que você não controla."
+      ],
+      "faqs": [
+        [
+          "Esta ferramenta verifica a assinatura do JWT?",
+          "Não. O decodificador só decodifica em Base64Url o cabeçalho e o payload e os mostra; a terceira parte, a assinatura, nunca é verificada nem exibida. Um token que decodifica aqui ainda pode ser forjado, estar expirado ou assinado com uma chave em que você não confia. Seu servidor deve verificar a assinatura e as claims antes de agir com base em qualquer token."
+        ],
+        [
+          "Por que aparece Could not decode this token?",
+          "Os motivos habituais são uma colagem truncada, uma quebra de linha inserida no meio do token ou uma string que não é um JWT. A ferramenta precisa de pelo menos dois segmentos Base64Url separados por pontos, e ambos devem decodificar para JSON. Um prefixo Bearer na frente do token também quebra a divisão, então cole só o token em si."
+        ],
+        [
+          "O aviso de expiração é confiável?",
+          "Ele lê só a claim exp do payload, compara com o relógio do seu dispositivo e mostra no seu fuso local; tokens sem exp não recebem aviso. Como nada é verificado, um rótulo de expirado é uma dica, não uma prova. Um servidor pode rejeitar um token por muitos motivos não relacionados, incluindo verificações de audiência ou emissor."
+        ],
+        [
+          "Qual é a diferença em relação ao Decodificador Base64?",
+          "O Decodificador Base64 devolve caracteres crus, enquanto um JWT são três partes Base64Url unidas por pontos cujo cabeçalho e payload são JSON. Esta ferramenta divide essas partes, aplica o alfabeto seguro para URL, analisa e formata os dois objetos JSON e acrescenta o aviso de expiração. O Decodificador Base64 ainda é útil para o segmento de assinatura ou para um token embrulhado em outra codificação."
+        ]
+      ]
+    },
+    "unix-timestamp-converter": {
+      "title": "Conversor de timestamp Unix",
+      "desc": "Converta timestamps Unix em datas legíveis e de volta, em hora local ou UTC.",
+      "intro": "O Conversor de timestamp Unix é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Converta timestamps Unix em datas legíveis e de volta, em hora local ou UTC. Também é buscada como unix timestamp converter, epoch converter. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Determinística: a mesma entrada sempre devolve a mesma saída.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por unix timestamp converter, epoch converter, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Determinística: a mesma entrada sempre devolve a mesma saída."
+      ],
+      "steps": [
+        "Cole sua entrada — JSON, texto, uma URL, um token ou um alvo de hash.",
+        "Escolha o formato ou a opção de que precisa (tamanho da indentação, codificação, algoritmo).",
+        "Copie o resultado ou baixe-o como arquivo."
+      ],
+      "tips": [
+        "Use as contagens de bytes/caracteres mostradas ao lado da saída para confirmar que nada foi truncado.",
+        "Tenha um vetor de teste em mãos ao depurar — a mesma entrada deve sempre dar a mesma saída offline."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Conversor de timestamp Unix é realmente grátis?",
+          "Sim. O Conversor de timestamp Unix é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Conversor de timestamp Unix envia meus dados?",
+          "Não. O Conversor de timestamp Unix roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Conversor de timestamp Unix offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Conversor de timestamp Unix?",
+          "Converter timestamps Unix em datas legíveis e de volta, em hora local ou UTC. É prático para inspecionar tarefas de desenvolvedor rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Conversor de timestamp Unix?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "temperature-converter": {
+      "title": "Conversor de temperatura",
+      "desc": "Converta Celsius, Fahrenheit e Kelvin na hora.",
+      "intro": "O Conversor de temperatura é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Converta Celsius, Fahrenheit e Kelvin na hora. Também é buscada como temperature converter, celsius para fahrenheit. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Nenhum arredondamento é aplicado às etapas intermediárias.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por temperature converter, celsius para fahrenheit, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Nenhum arredondamento é aplicado às etapas intermediárias."
+      ],
+      "steps": [
+        "Digite o valor que você quer converter.",
+        "Escolha a unidade de origem e a unidade de destino.",
+        "Leia o valor convertido — a fórmula aparece embaixo para você conferir."
+      ],
+      "tips": [
+        "Conversões de temperatura não são múltiplos simples — o deslocamento é aplicado depois do fator de escala.",
+        "Quando a precisão importa, arredonde só no final de uma cadeia de cálculos."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Conversor de temperatura é realmente grátis?",
+          "Sim. O Conversor de temperatura é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Conversor de temperatura envia meus dados?",
+          "Não. O Conversor de temperatura roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Conversor de temperatura offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Conversor de temperatura?",
+          "Converter Celsius, Fahrenheit e Kelvin na hora. É prático para converter unidades rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Conversor de temperatura?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "length-converter": {
+      "title": "Conversor de comprimento",
+      "desc": "Converta entre milímetros, metros, quilômetros, polegadas, pés, jardas e milhas.",
+      "intro": "O Conversor de comprimento é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Converta entre milímetros, metros, quilômetros, polegadas, pés, jardas e milhas. Também é buscada como length converter, cm para polegadas, m para pés. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. O fator exato é exibido com cada resultado.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por length converter, cm para polegadas, m para pés, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "O fator exato é exibido com cada resultado."
+      ],
+      "steps": [
+        "Digite o valor que você quer converter.",
+        "Escolha a unidade de origem e a unidade de destino.",
+        "Leia o valor convertido — a fórmula aparece embaixo para você conferir."
+      ],
+      "tips": [
+        "Atenção às unidades dos EUA e imperiais: um galão americano difere de um galão imperial em cerca de 20%.",
+        "Conversões de temperatura não são múltiplos simples — o deslocamento é aplicado depois do fator de escala."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Conversor de comprimento é realmente grátis?",
+          "Sim. O Conversor de comprimento é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Conversor de comprimento envia meus dados?",
+          "Não. O Conversor de comprimento roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Conversor de comprimento offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Conversor de comprimento?",
+          "Converter entre milímetros, metros, quilômetros, polegadas, pés, jardas e milhas. É prático para converter unidades rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Conversor de comprimento?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    }
+  }
+}

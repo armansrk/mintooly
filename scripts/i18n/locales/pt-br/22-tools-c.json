@@ -1,0 +1,478 @@
+{
+  "tools": {
+    "kg-to-lbs": {
+      "title": "kg para libras",
+      "desc": "Converta quilogramas em libras rapidamente.",
+      "intro": "Quilogramas para libras, resolvido em um único campo. Digite um peso em quilogramas na caixa Kilogram → Pound e a página multiplica por um dividido por 0,453592 — o fator da libra guardado na tabela de pesos do site — e imprime a resposta em libras no momento em que você digita. A caixa de resultado repete a equação embaixo no formato 80 Kilogram = 176.3699536 Pound, para você ver tanto a resposta quanto o que foi convertido. Os valores são exibidos com até dez algarismos significativos e um máximo de oito casas decimais, com separadores de milhar, e um campo vazio pede que você digite um valor. Não há botão de troca nesta página: a direção inversa fica na página lbs-to-kg, enquanto o Conversor de peso geral adiciona gramas, onças, stone e toneladas métricas.",
+      "bullets": [
+        "Campo numérico único com padrão 1, então a página mostra o fator de conversão logo de cara.",
+        "Converte com uma libra de 0,453592 quilogramas, produzindo 2,20462442 libras para 1 quilograma.",
+        "Mostra a equação completa embaixo do resultado, por exemplo 80 Kilogram = 176.3699536 Pound.",
+        "A saída é arredondada para dez algarismos significativos com no máximo oito casas decimais e agrupamento por vírgula.",
+        "Atualiza a cada tecla e mostra Enter a value to convert quando o campo está vazio."
+      ],
+      "steps": [
+        "Clique no campo Kilogram → Pound, que começa em 1.",
+        "Digite o peso em quilogramas, usando ponto decimal para frações como 72.5.",
+        "Leia o número grande em libras abaixo do campo.",
+        "Confira a linha menor embaixo, que repete a entrada e o sinal de igual em libras.",
+        "Apague o campo com backspace para ver o aviso, ou sobrescreva com o próximo peso.",
+        "Para libras em quilogramas, mude para a ferramenta lbs-to-kg; para outras unidades, abra o Conversor de peso."
+      ],
+      "tips": [
+        "O fator usado é 0,453592, um dígito mais curto que a definição internacional exata de 0,45359237 kg por libra; em algumas centenas de quilos a diferença fica na sétima casa decimal, então não importa para frete nem para academia.",
+        "O campo é uma entrada numérica, então os navegadores rejeitam separadores de milhar como 1,000; digite 1000 ou 1000.5 e deixe o resultado adicionar as vírgulas.",
+        "Números negativos são aceitos e convertidos como estão — a ferramenta não trata o peso como quantidade só positiva.",
+        "Não há botão de copiar nesta página; selecione o texto do resultado ou digite de novo o número da linha da equação."
+      ],
+      "example": "O padrão de 1 quilograma no campo já mostra 2,20462442 libras. Digite 70 e o resultado vira 154,3237094 libras, batendo com o fator que muita gente guarda na cabeça. Uma mala despachada de 23 kg dá 50,70636166 libras, logo acima da franquia de 50 libras que algumas companhias anunciam — o tipo de comparação para o qual esta página é útil. Como o resultado é calculado ao vivo, você pode testar pesos sucessivos e ver o número em libras mudar até cair no valor de que precisa para uma etiqueta ou formulário.",
+      "privacy": [
+        "A conversão é uma única multiplicação na página; o peso que você digita nunca é transmitido.",
+        "Nada das suas entradas é salvo, e recarregar a página devolve o campo para 1.",
+        "A página fica em cache pelo service worker e continua convertendo sem conexão de rede."
+      ],
+      "faqs": [
+        [
+          "Quantas libras tem um quilograma?",
+          "Esta página multiplica por 1 dividido por 0,453592, então um quilograma aparece como 2,20462442 libras. Esse é o valor de libra guardado no site; a definição exata da libra internacional é 0,45359237 kg, o que dá 2,20462262. Para pesos do dia a dia a diferença é desprezível, muito menor que a precisão de uma balança de banheiro."
+        ],
+        [
+          "Posso converter libras de volta para quilogramas aqui?",
+          "Não. Esta página é unidirecional: não há controle de troca e o par de unidades é fixo em Kilogram para Pound. Use a ferramenta lbs para kg na direção inversa, ou o Conversor de peso geral, que tem menus From e To e um botão Swap units para gramas, onças ou stone."
+        ],
+        [
+          "Por que o resultado tem tantas casas decimais?",
+          "Os resultados são mostrados com dez algarismos significativos e até oito casas decimais em vez de arredondados para um número fixo de casas. Isso é útil para conferir a aritmética, mas quando você copiar um número para um documento, arredonde para a precisão de que realmente precisa, como uma casa decimal para peso corporal."
+        ],
+        [
+          "O campo aceita valores com vírgula?",
+          "É uma entrada numérica, e navegadores rejeitam separadores de milhar como 1,000 nesses campos; digite 1000 ou 1000.5 e o resultado adiciona o agrupamento por vírgula sozinho. Teclados que produzem vírgula decimal também podem ser rejeitados, então use ponto para a parte fracionária."
+        ]
+      ]
+    },
+    "cm-to-inches": {
+      "title": "cm para polegadas",
+      "desc": "Converta centímetros em polegadas.",
+      "intro": "Centímetros para polegadas é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Converta centímetros em polegadas. Também é buscada como cm para polegadas, centímetros para polegadas. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Nenhum arredondamento é aplicado às etapas intermediárias.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por cm para polegadas, centímetros para polegadas, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Nenhum arredondamento é aplicado às etapas intermediárias."
+      ],
+      "steps": [
+        "Digite o valor que você quer converter.",
+        "Escolha a unidade de origem e a unidade de destino.",
+        "Leia o valor convertido — a fórmula aparece embaixo para você conferir."
+      ],
+      "tips": [
+        "Conversões de temperatura não são múltiplos simples — o deslocamento é aplicado depois do fator de escala.",
+        "Quando a precisão importa, arredonde só no final de uma cadeia de cálculos."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O cm para polegadas é realmente grátis?",
+          "Sim. O cm para polegadas é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O cm para polegadas envia meus dados?",
+          "Não. O cm para polegadas roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o cm para polegadas offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o cm para polegadas?",
+          "Converter centímetros em polegadas. É prático para converter unidades rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no cm para polegadas?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "percentage-calculator": {
+      "title": "Calculadora de porcentagem",
+      "desc": "Descubra a porcentagem de um número ou quantos por cento um número é de outro.",
+      "intro": "Duas perguntas do dia a dia sobre porcentagem dividem um só formulário. A primeira pergunta quanto é uma taxa de um número: digite a taxa em Percentage (%) e a quantidade em Of number, e a caixa de resultado mostra a resposta com uma frase como 15% of 200 = 30. A segunda roda ao contrário: ponha uma parte em Or: value e um total em Is what % of, e a linha Value is % of total dá a fatia em porcentagem — 50 de 400 é 12,5%. Os dois cálculos atualizam enquanto você digita, sem botão de enviar; campos vazios ou não numéricos simplesmente deixam a caixa vazia até os números serem válidos. Ela compartilha o motor de formulário com as calculadoras de variação percentual, desconto, gorjeta e ICMS, mas foi reduzida às duas perguntas que as pessoas mais fazem: uma fração de algo, e um número como fatia de outro.",
+      "bullets": [
+        "Dois cálculos independentes em uma tela: quanto é uma porcentagem de um número, e quantos por cento um número é de outro.",
+        "Os resultados atualizam a cada tecla sem botão de enviar, e a resposta principal é repetida em uma frase legível.",
+        "Uma linha de detalhamento mostra a fatia em porcentagem junto com a primeira resposta, então os dois resultados ficam visíveis de uma vez.",
+        "Decimais, valores negativos e taxas acima de 100 funcionam sem casos especiais; a saída é arredondada para no máximo oito casas decimais.",
+        "Os campos padrão já trazem um exemplo resolvido — 15% de 200 e 50 de 400 — no momento em que a página carrega."
+      ],
+      "steps": [
+        "Abra a ferramenta: o formulário começa com 15, 200, 50 e 400 preenchidos, então a caixa de resultado já mostra um exemplo resolvido.",
+        "Para quanto é X% de Y, defina Percentage (%) como a taxa e Of number como a quantidade.",
+        "Leia o resultado principal embaixo dos campos; a frase abaixo o repete como 15% of 200 = 30.",
+        "Para X é quanto por cento de Y, troque Or: value pela parte e Is what % of pelo todo.",
+        "Leia a linha Value is % of total na tabela abaixo da resposta para a fatia em porcentagem.",
+        "Mude qualquer campo e os números recalculam na hora; limpe um campo para esvaziar o resultado enquanto você pensa."
+      ],
+      "tips": [
+        "As duas metades são independentes: editar Percentage (%) ou Of number muda só o primeiro resultado e sua frase, enquanto a linha Value is % of total segue Or: value e Is what % of.",
+        "Os resultados guardam até oito casas decimais e não são arredondados para centavos, então arredonde para duas casas você mesmo quando a resposta for dinheiro.",
+        "Um zero em Is what % of não tem fatia com sentido — a divisão por zero não é bloqueada, então a linha mostra infinito; mantenha esse campo positivo.",
+        "Para aumentos e reduções, use a Calculadora de variação percentual vizinha, que recebe um valor original e um novo; esta página só multiplica por uma taxa e divide um valor por outro."
+      ],
+      "example": "Uma pessoa compradora compara dois preços do mesmo notebook. A primeira loja oferece 12% de desconto sobre um preço de tabela de 850 dólares, então ela põe 12 em Percentage (%) e 850 em Of number e lê 102, o desconto. A segunda loja anuncia o notebook por 749 dólares; para comparar, ela põe 749 em Or: value e 850 em Is what % of, e a linha Value is % of total responde 88,11764706%. Duas linhas no celular respondem qual oferta é melhor, e a frase embaixo do primeiro resultado confirma que ela digitou 12% de 850 antes de confiar no número.",
+      "privacy": [
+        "Os quatro números ficam na página e são avaliados com aritmética JavaScript comum; nada é registrado nem enviado a um servidor, então a ferramenta também funciona offline.",
+        "Não há conta, histórico nem cálculo salvo: recarregar a página restaura 15, 200, 50 e 400, e nada do que você digitou é mantido.",
+        "Depois do primeiro carregamento o service worker coloca a página em cache, então a calculadora continua funcionando com a rede desligada."
+      ],
+      "faqs": [
+        [
+          "Como calculo 18% de 64?",
+          "Ponha 18 no campo Percentage (%) e 64 em Of number. A caixa de resultado mostra 11.52 e a frase abaixo diz 18% of 64 = 11.52. Não precisa apertar nada — a resposta atualiza enquanto você digita, e decimais funcionam do mesmo jeito, então 18,5% de 64 dá 11,84."
+        ],
+        [
+          "O que a linha Value is % of total faz?",
+          "Ela usa Or: value e Is what % of, não o par de porcentagem. Digite 50 e 400 e ela informa 12,5%, ou seja, 50 é 12,5% de 400. Use quando você tem uma parte e um todo e quer a fatia, como uma pontuação de um total ou um item de um orçamento."
+        ],
+        [
+          "Posso calcular aumento ou redução percentual aqui?",
+          "Não nesta página. Esta calculadora multiplica um número por uma taxa e divide um número por outro; não tem comparação de original contra novo. Para ir de um valor antigo a um novo e ver a alta ou a queda, abra a Calculadora de variação percentual na mesma categoria Calculadoras, que imprime uma porcentagem com sinal e a diferença absoluta."
+        ],
+        [
+          "Por que o resultado mostra tantas casas decimais?",
+          "As respostas são arredondadas para dez algarismos significativos e no máximo oito casas decimais, o que é preciso o bastante para a maioria das perguntas sobre taxas, mas parece longo em frações repetitivas. Se você está trabalhando com dinheiro, arredonde o valor exibido para duas casas você mesmo, ou use os dígitos extras para confirmar que copiou o número certo."
+        ]
+      ]
+    },
+    "bmi-calculator": {
+      "title": "Calculadora de IMC",
+      "desc": "Calcule seu Índice de Massa Corporal em unidades métricas ou imperiais.",
+      "intro": "Digite o peso em quilogramas e a altura em centímetros, e esta página divide o peso pelo quadrado da altura em metros, devolvendo o Índice de Massa Corporal que clínicas e apps de fitness usam como triagem aproximada. O painel de resultado mostra o quociente bruto, uma versão com uma casa decimal na tabela e a faixa em que ele cai: Underweight abaixo de 18,5, Normal weight abaixo de 25, Overweight abaixo de 30 e Obesity em 30 ou mais. Ela lê apenas medidas métricas, então libras e pés precisam ser convertidos antes — as páginas lbs-to-kg e inches-to-cm do site fazem isso. A fórmula é a mesma usada na triagem de populações, sem ajuste para idade, sexo, massa muscular ou composição corporal, e é por isso que a saída é melhor tratada como assunto para uma conversa com um profissional do que como diagnóstico.",
+      "bullets": [
+        "Entradas só em unidades métricas, rotuladas Weight (kg) e Height (cm), com padrões 70 e 175 para que um exemplo funcional fique na tela ao carregar.",
+        "Devolve o IMC sem arredondamento (por exemplo 22,85714286) junto com um valor de uma casa decimal e uma categoria em inglês simples.",
+        "Os limites das categorias batem com os cortes adultos padrão: 18,5 para baixo peso, 25 para peso normal e 30 para obesidade.",
+        "Recálculo ao vivo a cada tecla; deixar um campo vazio mostra o pedido de preenchimento em vez de adivinhar um valor.",
+        "A altura é convertida para metros dentro da fórmula, então não é preciso dividir por 100 antes de digitar."
+      ],
+      "steps": [
+        "Digite seu peso em quilogramas em Weight (kg).",
+        "Digite sua altura em centímetros em Height (cm) — não metros e não pés.",
+        "Leia o número do IMC acima da tabela; seu valor com uma casa decimal e a categoria aparecem nas linhas abaixo.",
+        "Use o rótulo da categoria como interpretação rápida: Underweight, Normal weight, Overweight ou Obesity.",
+        "Confira as unidades primeiro: se sua balança marca libras ou sua fita marca pés, converta para kg e cm com os conversores companheiros.",
+        "Mude um campo para ver como um peso diferente mexe na faixa; nada é armazenado quando você fecha a página."
+      ],
+      "tips": [
+        "Converta medidas imperiais antes de começar: não há campos de pés e polegadas, e digitar 5 e 10 seria lido como 5 kg e 10 cm.",
+        "O número grande vai até dez algarismos significativos, o que deixa diferenças pequenas visíveis, mas a linha com uma casa decimal é o valor que uma clínica registraria.",
+        "Crianças, atletas e pessoas grávidas precisam de avaliações diferentes; esta página aplica só os cortes de adultos.",
+        "A circunferência da cintura ou o percentual de gordura corporal dizem mais sobre a saúde do que o IMC sozinho, especialmente quando a massa muscular é alta."
+      ],
+      "example": "Suponha que alguém pese 82 kg e tenha 178 cm de altura. Digitar 82 e 178 dá um IMC de 25,88057064, listado como 25,9 na tabela com a categoria Overweight — logo acima da linha de 25 que separa peso normal de sobrepeso. Baixar cerca de três quilos, para 79 kg na mesma altura, leva o número para 24,9 e o rótulo de volta para Normal weight. Como a altura é elevada ao quadrado no denominador, uma pequena mudança de altura mexe mais no número que a mesma mudança de peso: somar 5 cm nos mesmos 82 kg derruba o IMC para cerca de 24,5.",
+      "privacy": [
+        "Peso e altura são digitados na aba e usados só na aritmética; nenhuma requisição os envia para lugar algum.",
+        "As entradas vivem em memória e voltam para 70 kg e 175 cm ao recarregar — não há perfil salvo, histórico nem conta.",
+        "Depois de carregada, a página fica em cache pelo service worker e funciona offline, então um dado de saúde nunca toca a rede."
+      ],
+      "faqs": [
+        [
+          "Posso usar libras e pés?",
+          "Não nesta página. Os campos só aceitam quilogramas e centímetros, apesar de a descrição geral mencionar unidades imperiais. Converta seu peso com a ferramenta lbs para kg e sua altura com inches para cm — uma altura de cinco pés e dez vira cerca de 178 cm — depois digite os dois números aqui."
+        ],
+        [
+          "Por que o IMC difere do número do meu médico?",
+          "Profissionais de saúde podem usar a mesma fórmula, mas arredondar para outra quantidade de casas decimais, medir a altura com estadiômetro ou aplicar tabelas específicas por idade. O resultado aqui é o peso dividido pela altura em metros ao quadrado, então qualquer diferença deve ser menor que um décimo de ponto, a menos que as próprias medidas sejam diferentes."
+        ],
+        [
+          "A obesidade é uma única categoria aqui?",
+          "Sim. Assim que o IMC chega a 30, o rótulo mostra Obesity, sem divisão em classe um, dois ou três. A ferramenta é deliberadamente simples: quatro faixas, um número e nenhum conselho anexado — use a faixa como um sinal aproximado para conversar sobre detalhes com um profissional de saúde."
+        ],
+        [
+          "Ela considera a massa muscular?",
+          "Não. O IMC não distingue músculo de gordura, então uma pessoa musculosa pode aparecer como sobrepeso enquanto alguém com pouca massa muscular pode parecer normal. A calculadora aplica só a fórmula padrão de peso sobre altura ao quadrado; trate-a como ponto de partida de triagem, não como análise de composição corporal."
+        ]
+      ]
+    },
+    "loan-emi-calculator": {
+      "title": "Calculadora de empréstimo",
+      "desc": "Calcule parcelas mensais, juros totais e o custo de quitação de um empréstimo.",
+      "intro": "Esta página recebe três números — o valor emprestado, a taxa de juros anual e o prazo do empréstimo em anos — e devolve a parcela mensal fixa que um empréstimo amortizado exige, usando a fórmula padrão de anuidade com uma taxa mensal de um doze avos da anual. O painel de resultado começa pela parcela mensal e depois lista o total pago ao longo do prazo, os juros totais e o número de parcelas mensais. Tudo recalcula enquanto você digita e, como a mesma fórmula cobre financiamento imobiliário, de carro e empréstimo pessoal, a resposta vale tanto quanto a taxa e o prazo que você informar. Não há seletor de moeda: as saídas são números simples agrupados com vírgulas e duas casas decimais, então funcionam em reais, dólares, euros ou qualquer outra unidade. A calculadora para no resumo e não monta tabela de amortização nem adiciona tarifas.",
+      "bullets": [
+        "Parcela mensal, total pago, juros totais e número de pagamentos aparecem juntos, então você vê o custo do empréstimo, não só a prestação.",
+        "Aceita anos fracionários: o prazo é multiplicado por doze e arredondado para o mês mais próximo, então 1,5 ano vira 18 pagamentos.",
+        "Trata uma taxa de 0% sem dividir por zero, repartindo o empréstimo igualmente entre os pagamentos.",
+        "Recalcula a cada tecla; campos vazios ou não numéricos mostram o pedido de preenchimento em vez de um erro ou um número desatualizado.",
+        "Sem símbolo de moeda, conta ou histórico salvo — os três campos são as únicas entradas e a tabela de resumo é a única saída."
+      ],
+      "steps": [
+        "Digite o valor principal em Loan amount; o padrão é 200000.",
+        "Informe a taxa anual em Annual interest rate (%), por exemplo 6 para seis por cento — não divida por doze você mesmo.",
+        "Defina o prazo em Term (years); decimais são permitidos e convertidos para meses inteiros.",
+        "Leia o número grande acima da tabela: é o Monthly payment de cada mês do prazo.",
+        "Confira as linhas abaixo para Total paid, Total interest e Number of payments.",
+        "Ajuste a taxa ou o prazo para comparar ofertas; o painel atualiza assim que um dígito muda, e nada precisa ser salvo ou copiado."
+      ],
+      "tips": [
+        "A taxa é anual e o prazo é em anos, então uma oferta de 24 meses precisa ser digitada como 2 — digitar 24 calcularia um empréstimo de 24 anos.",
+        "A fórmula assume uma taxa fixa para todo o prazo, então uma oferta de taxa variável é só uma estimativa; teste duas ou três taxas para ver a faixa de resultados.",
+        "O valor do empréstimo é indiferente à unidade: a ferramenta nunca adiciona símbolo de moeda nem converte entre moedas, então rotule os números você mesmo antes de colá-los em um documento.",
+        "Um prazo mais longo sempre reduz a parcela e aumenta os juros totais; compare a linha Total paid, não só o número mensal, ao julgar duas ofertas."
+      ],
+      "example": "Alguém comparando um financiamento imobiliário de 250.000 a 6% em 30 anos com um empréstimo de carro de 18.000 a 7% em cinco anos digita primeiro 250000, 6 e 30. O painel devolve 1.498,88 como parcela mensal, com 539.595,47 pagos no total e 289.595,47 disso em juros ao longo de 360 pagamentos — um lembrete de que taxa e prazo importam mais que o preço da etiqueta. Digitar depois 18000, 7 e 5 mostra uma prestação de 356,42, total pago de 21.385,29 e 3.385,29 em juros ao longo de 60 pagamentos. Encurtar o prazo do financiamento aumenta a prestação e corta os juros totais, o que a linha Total paid deixa fácil conferir.",
+      "privacy": [
+        "Os três números ficam na página: o cálculo é JavaScript simples na aba, então nenhuma requisição leva seu valor ou taxa de empréstimo a um servidor.",
+        "Nenhuma entrada é salva entre visitas; recarregar zera os campos para 200000, 5.5 e 20.",
+        "Depois de carregada, a página fica em cache pelo service worker e continua calculando com a rede desconectada.",
+        "A saída é um resultado matemático, não consultoria financeira; tarifas, seguros e regras de quitação antecipada variam por instituição e ficam fora desta fórmula."
+      ],
+      "faqs": [
+        [
+          "Isso inclui tarifas, impostos ou seguros?",
+          "Não. A calculadora só conhece principal, taxa anual e prazo. Tarifas de contratação, seguro habitacional, IPTU e proteção de pagamento ficam fora da fórmula; some-os ao valor emprestado ou calcule-os separadamente para ver o efeito real no custo mensal."
+        ],
+        [
+          "Por que a cotação do meu banco difere em alguns centavos?",
+          "As instituições arredondam a taxa de juros, a prestação ou ambas em etapas diferentes e podem usar os dias reais de cada mês em vez de uma taxa mensal fixa. A fórmula aqui divide a taxa anual por doze e arredonda o prazo para meses inteiros, então diferenças de alguns centavos são esperadas."
+        ],
+        [
+          "Posso informar o prazo em meses?",
+          "Não diretamente. O campo se chama Term (years), e o código o multiplica por doze e arredonda para o mês inteiro mais próximo. Um empréstimo de 30 meses é 2,5 anos, o que produz 30 pagamentos; um de 18 meses é 1,5 ano. Frações são aceitas, então não há arredondamento manual."
+        ],
+        [
+          "O que acontece com um empréstimo a 0% de juros?",
+          "Funciona do mesmo jeito. Quando a taxa é zero, o código pula a fórmula de anuidade e divide o valor do empréstimo pelo número de pagamentos, então 12000 em 2 anos devolve uma parcela mensal de 500, total pago igual ao valor emprestado e zero de juros."
+        ]
+      ]
+    },
+    "age-calculator": {
+      "title": "Calculadora de idade",
+      "desc": "Calcule sua idade exata em anos, meses e dias a partir da data de nascimento.",
+      "intro": "A Calculadora de idade é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Calcule sua idade exata em anos, meses e dias a partir da data de nascimento. Também é buscada como calculadora de idade, calculadora de data de nascimento. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Funciona offline.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por calculadora de idade, calculadora de data de nascimento, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Funciona offline."
+      ],
+      "steps": [
+        "Preencha os campos com seus números.",
+        "O resultado atualiza enquanto você digita — a fórmula e um detalhamento aparecem embaixo.",
+        "Copie ou anote o resultado; ajuste um campo para explorar cenários."
+      ],
+      "tips": [
+        "Use arredondamento realista em cálculos de dinheiro, mas guarde o valor sem arredondamento para as etapas seguintes.",
+        "Para empréstimos, confira se a taxa é anual e se o prazo está em meses ou anos."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "A Calculadora de idade é realmente grátis?",
+          "Sim. A Calculadora de idade é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "A Calculadora de idade envia meus dados?",
+          "Não. A Calculadora de idade roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar a Calculadora de idade offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve a Calculadora de idade?",
+          "Calcular sua idade exata em anos, meses e dias a partir de uma data de nascimento. É prático para fazer cálculos rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite na Calculadora de idade?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "meta-tag-generator": {
+      "title": "Gerador de meta tags",
+      "desc": "Gere tags de título, descrição, canonical, robots e Open Graph otimizadas para SEO.",
+      "intro": "O Gerador de meta tags é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Gere tags de título, descrição, canonical, robots e Open Graph otimizadas para SEO. Também é buscada como gerador de meta tags, gerador de tags SEO. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Tudo é gerado localmente.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por gerador de meta tags, gerador de tags SEO, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Tudo é gerado localmente."
+      ],
+      "steps": [
+        "Preencha os campos da sua página ou campanha.",
+        "Visualize o trecho gerado.",
+        "Copie-o para o head do seu HTML, para o robots.txt ou para a planilha de campanha."
+      ],
+      "tips": [
+        "Teste a saída com uma ferramenta de prévia de link depois de colá-la no site.",
+        "Mantenha as meta descrições com menos de cerca de 155 caracteres para que os buscadores não as cortem no meio de uma frase."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Gerador de meta tags é realmente grátis?",
+          "Sim. O Gerador de meta tags é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Gerador de meta tags envia meus dados?",
+          "Não. O Gerador de meta tags roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Gerador de meta tags offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Gerador de meta tags?",
+          "Gerar tags de título, descrição, canonical, robots e Open Graph otimizadas para SEO. É prático para gerar ativos web rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Gerador de meta tags?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "password-generator": {
+      "title": "Gerador de senhas",
+      "desc": "Crie senhas fortes e aleatórias com comprimento e conjuntos de caracteres ajustáveis.",
+      "intro": "Esta página monta senhas a partir do gerador de números aleatórios criptográfico do navegador, crypto.getRandomValues, e sorteia um buffer novo a cada geração, então dois cliques nunca repetem a mesma sequência. Escolha um comprimento entre 4 e 128 caracteres, com 16 como padrão, e marque os conjuntos de caracteres que quiser: letras maiúsculas, letras minúsculas, dígitos e símbolos. As listas são enxutas de propósito — as maiúsculas omitem I e O, as minúsculas omitem l, e os dígitos omitem 0 e 1 — para o resultado ser mais fácil de ler em voz alta ou copiar de uma tela. Cada conjunto selecionado é garantido com pelo menos um caractere, e a string final aparece em uma caixa de texto simples com botões Copy e Download. Um selo de força classifica a combinação de Weak a Very strong usando o comprimento multiplicado pelo número de conjuntos selecionados.",
+      "bullets": [
+        "Construído sobre crypto.getRandomValues em vez de Math.random; cada geração sorteia novos valores aleatórios e embaralha o resultado.",
+        "O comprimento pode ser definido de 4 a 128 caracteres; entradas fora da faixa são limitadas e o padrão é 16.",
+        "Quatro conjuntos independentes de caracteres — Uppercase A–Z, Lowercase a–z, Numbers 0–9 e Symbols !@#$ — com caracteres ambíguos removidos.",
+        "Garante pelo menos um caractere de cada conjunto marcado antes de embaralhar, então um símbolo nunca fica de fora por acidente.",
+        "O selo de força pontua comprimento multiplicado pelos conjuntos selecionados: 50 ou mais é Very strong, 30 Strong, 16 Okay, abaixo disso Weak."
+      ],
+      "steps": [
+        "Defina Password length; 16 é o padrão e o campo aceita de 4 a 128.",
+        "Marque ou desmarque Uppercase A–Z, Lowercase a–z, Numbers 0–9 e Symbols !@#$ — pelo menos um conjunto precisa ficar selecionado.",
+        "A caixa Generated password é preenchida na hora; aperte Generate new password para um novo sorteio com os mesmos ajustes.",
+        "Copie a senha para a área de transferência ou use Download para salvá-la como password.txt.",
+        "Leia o selo Strength ao lado do botão para confirmar que os ajustes atuais não estão em Weak ou Okay.",
+        "Cole a senha no seu gerenciador de senhas e confirme que chegou inteira antes de fechar a aba."
+      ],
+      "tips": [
+        "A pontuação é comprimento vezes número de conjuntos, não uma estimativa real de entropia: 20 caracteres só em minúsculas pontuam 20 (Okay), enquanto 12 caracteres dos quatro conjuntos pontuam 48 (Strong).",
+        "Ligar ou desligar uma caixa de seleção gera a senha de novo na hora, então termine de mudar os ajustes antes de copiar — uma colagem antiga ficará desatualizada.",
+        "Não há histórico de senhas: assim que você fecha ou recarrega a página, o valor gerado se perde, então salve-o no gerenciador primeiro.",
+        "A lista de símbolos para em !@#$%^&*()-_=+[]{};:,.? — se um site rejeitar um desses caracteres, desmarque Symbols e aumente a senha em vez de brigar com o formulário."
+      ],
+      "example": "Uma conta nova de trabalho precisa de uma senha que será digitada uma vez, porque vai direto para um gerenciador. Definir Password length como 24 com as quatro caixas marcadas dá uma pontuação de 96 e um selo Very strong. Um sorteio típico se parece com 9vT#kLm2!pQw8xRz@4sBdF6y — maiúsculas, minúsculas, dígitos e símbolos em uma string sem O, 0, I, l ou 1 para confundir uma captura de tela. Copy coloca na área de transferência e Download grava password.txt para uma máquina compartilhada. Baixar o comprimento para 10 com só Uppercase e Numbers marcados derruba a pontuação para 20 e o selo para Okay, o que mostra a troca que o selo está sinalizando.",
+      "privacy": [
+        "A geração acontece inteiramente na aba com a Web Crypto API; nenhuma senha é enviada, registrada ou armazenada em servidor algum.",
+        "A caixa de saída é texto simples na página; copiar usa a API de área de transferência e baixar grava password.txt localmente.",
+        "Não há histórico, conta nem telemetria — recarregar apaga a senha permanentemente.",
+        "Qualquer pessoa que vê a tela consegue ler a caixa, então gere na hora do uso e cole direto no seu gerenciador."
+      ],
+      "faqs": [
+        [
+          "A senha é enviada para algum lugar?",
+          "Não. Os valores aleatórios vêm de crypto.getRandomValues no seu navegador, os caracteres são montados em JavaScript local e o resultado é escrito na caixa de texto da mesma página. Não há etapa de upload nem conta, então a senha só existe na sua tela até você copiá-la."
+        ],
+        [
+          "Posso usar meus próprios conjuntos de caracteres?",
+          "Não nesta ferramenta. As quatro caixas são fixas: maiúsculas, minúsculas, números e símbolos. Desligar Symbols deixa só alfanuméricos, desligar Uppercase produz minúsculas mais dígitos, e assim por diante. Para uma lista exata de caracteres permitidos, gere aqui e substitua qualquer caractere que o site rejeitar."
+        ],
+        [
+          "Por que faltam algumas letras no alfabeto?",
+          "As listas deixam de fora de propósito caracteres parecidos: I e O maiúsculos, l minúsculo e os dígitos 0 e 1. Isso deixa a senha mais fácil de ler na tela ou anotar sem ambiguidade, e custa quase nada em força porque a lista ainda é grande."
+        ],
+        [
+          "O selo Strength é uma medida real de entropia?",
+          "Não. Ele multiplica o comprimento pelo número de conjuntos selecionados, então uma senha de 16 caracteres usando os quatro é rotulada Very strong. Ele não tem como saber se uma string gerada por acaso é adivinhável. Para uma estimativa baseada em entropia, use o Verificador de força de senha na mesma categoria."
+        ]
+      ]
+    },
+    "qr-code-generator": {
+      "title": "Gerador de QR Code",
+      "desc": "Crie um QR code para um link, texto, telefone ou senha de Wi-Fi e baixe como PNG.",
+      "intro": "Digite qualquer texto ou endereço da web na caixa Text or URL e esta página desenha um QR code escaneável em um canvas no navegador, atualizando enquanto você digita. Você escolhe o tamanho da saída — 256, 512 ou 1024 pixels de lado — e o nível de correção de erros, de Low (7%) a Medium (15%), Quartile (25%) e High (30%), que controla quanto do padrão pode ser danificado antes de um leitor falhar. O código é renderizado com uma zona silenciosa fixa de quatro módulos em um fundo branco, com módulos escuros em #0a0e1c, e a linha de status ao lado do botão Download PNG informa as dimensões em pixels e o número de módulos na matriz final. A biblioteca de codificação vem junto com o site em vez de ser buscada de um CDN de terceiros, e o PNG é produzido pelo próprio canvas, então o link ou texto que você codifica nunca sai da página.",
+      "bullets": [
+        "Prévia ao vivo: o canvas é redesenhado a cada tecla, com um selo mostrando o tamanho escolhido em pixels e a contagem de módulos.",
+        "Três tamanhos de saída — 256 × 256 px, 512 × 512 px e 1024 × 1024 px — desenhados no mesmo canvas.",
+        "Quatro ajustes de correção de erros: Medium (15%) é o padrão, ao lado de Low (7%), Quartile (25%) e High (30%).",
+        "Sempre inclui uma zona silenciosa branca de quatro módulos e um fundo branco, de que os leitores precisam para fixar a leitura.",
+        "Download PNG salva o canvas exato como qr-code.png no tamanho selecionado; nada é enviado."
+      ],
+      "steps": [
+        "Digite ou cole o destino na caixa Text or URL; ela começa com https://example.com como exemplo.",
+        "Escolha o tamanho em pixels no menu Image size: 256 × 256 px, 512 × 512 px ou 1024 × 1024 px.",
+        "Escolha um nível de Error correction — Medium (15%) serve para a maioria dos links, High (30%) se a impressão puder ficar gasta.",
+        "Confira o selo ao lado de Download PNG: ele mostra o tamanho em pixels e a contagem de módulos assim que o código é renderizado.",
+        "Escaneie o código na tela com um celular antes de baixar para confirmar que ele leva ao texto certo.",
+        "Aperte Download PNG para salvar qr-code.png no seu dispositivo."
+      ],
+      "tips": [
+        "A ferramenta não monta formatos especiais de payload; para compartilhar Wi-Fi, digite você mesmo a string crua WIFI:T:WPA;S:network;P:password;; e confira com a câmera de um celular.",
+        "A correção de erros High adiciona redundância, mas coloca o mesmo texto em mais módulos, então cada módulo fica menor no papel — escolha-a para superfícies danificadas, não para URLs muito longas.",
+        "Mantenha o texto codificado curto: passando de certo comprimento, o selo substitui o código por uma mensagem de que o texto é longo demais para um QR code.",
+        "Para impressão, escolha 1024 × 1024 px e teste o tamanho impresso com um leitor de verdade; recortes apertados podem comer a zona silenciosa e quebrar a leitura."
+      ],
+      "example": "Um café quer um QR code em um cartaz de mesa que abra sua página de menu, com cerca de 60 caracteres. Colar a URL com Image size em 512 × 512 px e Error correction em Medium (15%) redesenha o canvas na hora, e o selo confirma um código de 512 × 512 px junto com sua contagem de módulos. Download PNG produz qr-code.png, que a gráfica pode colocar em um cartão de uns cinco centímetros de largura. Subir a correção de erros para High (30%) adiciona módulos ao padrão, então a mesma URL fica mais densa — vale a pena para um cartão impresso que pode receber café.",
+      "privacy": [
+        "A biblioteca é carregada do próprio assets/vendor/qrcode.js do site, não de um script de terceiros, e a codificação roda localmente no canvas.",
+        "Qualquer URL, token ou dado de contato que você digitar fica na aba; nenhuma requisição o leva a um servidor.",
+        "O arquivo baixado é gerado por canvas.toBlob como qr-code.png — uma imagem local, não um link hospedado."
+      ],
+      "faqs": [
+        [
+          "Posso colocar um logo no meio?",
+          "Não. O gerador desenha a grade simples de módulos com uma zona silenciosa branca e módulos escuros sólidos; não há sobreposição de imagem, seletor de cor nem opção de estilo. Com Error correction em High (30%) o código impresso pode sobreviver a alguns danos, mas esta página não vai adicionar seu logo."
+        ],
+        [
+          "Por que o status diz que o texto é longo demais?",
+          "QR codes têm uma capacidade que depende do nível de correção de erros, e o codificador incluído avisa quando uma string não cabe. Encurte a URL, ou baixe Error correction de High para Medium ou Low para caber mais caracteres no mesmo símbolo."
+        ],
+        [
+          "O que a Error correction muda de fato?",
+          "Ela define quanto do padrão pode ser coberto ou danificado e continuar legível: Low tolera cerca de 7%, Medium cerca de 15%, Quartile cerca de 25% e High cerca de 30%. Níveis mais altos também adicionam módulos, deixando o código mais denso, e é por isso que Medium é o padrão para links comuns."
+        ],
+        [
+          "Posso obter um SVG ou outro tipo de arquivo?",
+          "Só PNG é oferecido. O botão de download converte o canvas em um blob PNG chamado qr-code.png em qualquer um dos tamanhos 256, 512 ou 1024 pixels escolhidos. Para impressão, a opção 1024 dá pixels suficientes para um pôster pequeno; um SVG precisaria de outra ferramenta."
+        ]
+      ]
+    },
+    "uuid-generator": {
+      "title": "Gerador de UUID",
+      "desc": "Gere um ou vários UUIDs RFC 4122 versão 4 na hora.",
+      "intro": "O Gerador de UUID é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Gere um ou vários UUIDs RFC 4122 versão 4 na hora. Também é buscada como gerador de uuid, gerador de guid. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Funciona offline.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por gerador de uuid, gerador de guid, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Funciona offline."
+      ],
+      "steps": [
+        "Escolha o gerador e defina suas opções (comprimento, tipo, quantidade).",
+        "Gere — os valores aparecem na hora e podem ser gerados de novo com um clique.",
+        "Copie ou baixe o que precisar."
+      ],
+      "tips": [
+        "Guarde senhas em um gerenciador de senhas — o gerador não pode ser reiniciado.",
+        "Mais longo vence complexo: uma frase-senha de 20 caracteres é mais forte e mais fácil de lembrar que uma sopa curta de símbolos."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Gerador de UUID é realmente grátis?",
+          "Sim. O Gerador de UUID é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Gerador de UUID envia meus dados?",
+          "Não. O Gerador de UUID roda inteiramente no seu navegador, então sua entrada nunca sai do seu dispositivo."
+        ],
+        [
+          "Posso usar o Gerador de UUID offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Gerador de UUID?",
+          "Gerar um ou vários UUIDs RFC 4122 versão 4 na hora. É prático para criar dados aleatórios rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Gerador de UUID?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    }
+  }
+}

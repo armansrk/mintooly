@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مرمّز Base64 — أداة مجانية | ToolkitSmith</title>
+<meta name="description" content="رمّز النص إلى Base64 (آمن لـUTF-8) لعناوين data URI والترويسات والرموز.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
+<link rel="canonical" href="https://toolkitsmith.com/ar/tools/base64-encoder/">
+<link rel="alternate" hreflang="en" href="https://toolkitsmith.com/tools/base64-encoder/">
+<link rel="alternate" hreflang="es" href="https://toolkitsmith.com/es/tools/base64-encoder/">
+<link rel="alternate" hreflang="pt-BR" href="https://toolkitsmith.com/pt-br/tools/base64-encoder/">
+<link rel="alternate" hreflang="de" href="https://toolkitsmith.com/de/tools/base64-encoder/">
+<link rel="alternate" hreflang="fr" href="https://toolkitsmith.com/fr/tools/base64-encoder/">
+<link rel="alternate" hreflang="ja" href="https://toolkitsmith.com/ja/tools/base64-encoder/">
+<link rel="alternate" hreflang="id" href="https://toolkitsmith.com/id/tools/base64-encoder/">
+<link rel="alternate" hreflang="hi" href="https://toolkitsmith.com/hi/tools/base64-encoder/">
+<link rel="alternate" hreflang="ar" href="https://toolkitsmith.com/ar/tools/base64-encoder/">
+<link rel="alternate" hreflang="tr" href="https://toolkitsmith.com/tr/tools/base64-encoder/">
+<link rel="alternate" hreflang="x-default" href="https://toolkitsmith.com/tools/base64-encoder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolkitSmith">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مرمّز Base64 — أداة مجانية | ToolkitSmith">
+<meta property="og:description" content="رمّز النص إلى Base64 (آمن لـUTF-8) لعناوين data URI والترويسات والرموز.">
+<meta property="og:url" content="https://toolkitsmith.com/ar/tools/base64-encoder/">
+<meta property="og:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مرمّز Base64 — أداة مجانية | ToolkitSmith">
+<meta name="twitter:description" content="رمّز النص إلى Base64 (آمن لـUTF-8) لعناوين data URI والترويسات والرموز.">
+<meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="theme-color" content="#ECEFE8">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/assets/theme-v2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith مجموعة مجانية من 182 أداة تعمل في المتصفح بالكامل — بلا رفع للملفات، وبلا تسجيل، ومجانية إلى الأبد."},{"@type":"WebSite","@id":"https://toolkitsmith.com/ar/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/ar/","inLanguage":"ar","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"مرمّز Base64","description":"رمّز النص إلى Base64 (آمن لـUTF-8) لعناوين data URI والترويسات والرموز.","url":"https://toolkitsmith.com/ar/tools/base64-encoder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"كيف تستخدم مرمّز Base64","inLanguage":"ar","step":[{"@type":"HowToStep","position":1,"text":"الصق النص الذي تريد ترميزه أو اكتبه في مربع «نصك»."},{"@type":"HowToStep","position":2,"text":"راقب مربع «النتيجة»: يتحدث عند كل ضغطة مفتاح بسلسلة Base64 لبايتات UTF-8 الخاصة بإدخالك."},{"@type":"HowToStep","position":3,"text":"اضغط «تشغيل» إذا أردت إعادة تشغيل المرمّز بعد لصق كتلة كبيرة."},{"@type":"HowToStep","position":4,"text":"تأكد أن الناتج مكتمل — تنتهي سلسلة Base64 القياسية بـ= أو == عندما لا يكون طول الإدخال من مضاعفات ثلاثة."},{"@type":"HowToStep","position":5,"text":"استخدم «نسخ» لوضع السلسلة في الحافظة، أو «تنزيل» لحفظها باسم output.txt."},{"@type":"HowToStep","position":6,"text":"لرحلة العودة، الصق السلسلة في «فاكّ ترميز Base64» بدلًا من إعادة كتابتها."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"لماذا تنتهي النتيجة بعلامات يساوي؟","acceptedAnswer":{"@type":"Answer","text":"يحزم Base64 ثلاث بايتات في أربعة أحرف. عندما لا يكون طول الإدخال من مضاعفات ثلاثة، تُحشى المجموعة الأخيرة بأحرف = لتُفكّ السلسلة بنظافة: = واحدة تعني بايتين في المجموعة الأخيرة، و= اثنتان تعني بايتًا واحدًا متبقيًا. الحشو جزء من سلسلة Base64 الصالحة ولا ينبغي إزالته يدويًا."}},{"@type":"Question","name":"هل يتعامل مع الرموز التعبيرية والنصوص غير الإنجليزية؟","acceptedAnswer":{"@type":"Answer","text":"نعم. يُحوَّل الإدخال إلى بايتات UTF-8 قبل الترميز، لذا تنتج الرموز التعبيرية والعربية والصينية والحركات والأحرف متعددة البايتات Base64 لبايتاتها الحقيقية. و«فاكّ ترميز Base64» المطابق يعكس تلك الخطوة ويفكّ البايتات عودةً إلى UTF-8، فرحلة ذهاب وعودة عبر الأداتين تحفظ النص الأصلي."}},{"@type":"Question","name":"هل الناتج آمن للاستخدام في URL؟","acceptedAnswer":{"@type":"Answer","text":"ليس افتراضيًا. ينتج المرمّز الأبجدية القياسية، حيث الحرفان 62 و63 هما + و/، ويستخدم الحشو =. وهذا صحيح للترويسات وعناوين data URI وحقول JSON. لمعامل استعلام أو اسم ملف، رمّز النتيجة بـ«مرمّز URL» أولًا؛ وفي العودة يقبل «فاكّ ترميز Base64» كلا الحرفين - و_."}},{"@type":"Question","name":"هل يمكنني ترميز ملف أو صورة هنا؟","acceptedAnswer":{"@type":"Answer","text":"لا، هذه الصفحة بها مربع نص، فترمّز ما تكتبه أو تلصقه. لملف حقيقي مثل PNG أو PDF أو مستند ثنائي، افتح أداة «تحويل الملف إلى Base64» في فئة «أدوات المطورين» نفسها، التي تقرأ الملف وتنتج عنوان data URI ببادئة MIME الصحيحة."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":"https://toolkitsmith.com/ar/"},{"@type":"ListItem","position":2,"name":"أدوات المطورين","item":"https://toolkitsmith.com/ar/categories/developer-tools/"},{"@type":"ListItem","position":3,"name":"مرمّز Base64","item":"https://toolkitsmith.com/ar/tools/base64-encoder/"}]}</script>
+</head>
+<body data-page="tool" data-base="/">
+<a class="wb-skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="/ar/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+    <nav class="tn-nav" aria-label="الفئات">
+      <a href="/ar/categories/pdf-tools/">PDF</a><a href="/ar/categories/image-tools/">الصور</a><a href="/ar/categories/text-tools/">النصوص</a><a href="/ar/categories/developer-tools/">المطورون</a><a href="/ar/categories/calculators/">الحاسبات</a><a href="/guides/">الأدلة</a>
+    </nav>
+    <div class="tn-header-actions">
+      <a class="tn-icon-btn" href="/ar/#tools" aria-label="كل الأدوات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="تبديل المظهر" data-label-dark="التبديل إلى المظهر الداكن" data-label-light="التبديل إلى المظهر الفاتح"></button>
+      <details class="tn-lang">
+<summary aria-label="اللغة: العربية" title="اللغة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg><span class="tn-lang-code">AR</span></summary>
+<ul class="tn-lang-menu"><li><a href="/tools/base64-encoder/" hreflang="en" lang="en">English</a></li><li><a href="/es/tools/base64-encoder/" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/tools/base64-encoder/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/tools/base64-encoder/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/tools/base64-encoder/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/tools/base64-encoder/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/id/tools/base64-encoder/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/hi/tools/base64-encoder/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ar/tools/base64-encoder/" hreflang="ar" lang="ar" aria-current="true">العربية</a></li><li><a href="/tr/tools/base64-encoder/" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+</details>
+      <button class="tn-install-btn" type="button" data-install hidden>تثبيت التطبيق</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="مسار التنقل">
+    <a href="/ar/">الرئيسية</a><span>/</span><a href="/ar/categories/developer-tools/">أدوات المطورين</a><span>/</span><span>مرمّز Base64</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">أدوات المطورين</span>
+    <h1>مرمّز Base64</h1>
+    <p class="tn-lead">رمّز النص إلى Base64 (آمن لـUTF-8) لعناوين data URI والترويسات والرموز.</p>
+  </header>
+  <section class="tn-tool-card" aria-label="مرمّز Base64">
+    <div id="tool-mount" data-tool="base64-encoder"></div>
+  </section>
+  <div class="tn-trustrow">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>مجانية 100%</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>بلا تسجيل</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>تعمل دون اتصال</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>الملفات لا تغادر جهازك</span>
+  </div>
+  <div class="tn-ad" data-ad="inline"></div>
+  <div class="tn-content">
+    <div class="tn-main">
+      <section class="tn-panel">
+        <h2>ما هو مرمّز Base64؟</h2>
+        <p>يحوّل Base64 أي تسلسل بايتات إلى سلسلة من A–Z وa–z و0–9 و+ و/ ليتمكن من السفر عبر القنوات التي تتوقع نصًا فقط: ترويسات البريد وحقول JSON وعناوين data URI وترويسات المصادقة الأساسية وحمولات API. يقرأ هذا المرمّز نصّك كبايتات UTF-8 عبر TextEncoder في المتصفح ويشغّل btoa داخل علامة التبويب، فتُرمَّز الحروف الملتوية والسيريلية والعربية والرموز التعبيرية من بايتاتها الحقيقية بدلًا من أن تنكسر كما يفعل نداء رمز الحرف الساذج. اكتب أو الصق في مربع «نصك» ويتحدث مربع «النتيجة» فورًا؛ و«نسخ» أو «تنزيل» يأخذ الناتج باسم output.txt. الناتج Base64 قياسي بحشو =، لا النسخة الآمنة للاستخدام في URL، وفواصل الأسطر في إدخالك تُرمَّز كبايتات حقيقية بدلًا من تجاهلها. يقبل «فاكّ ترميز Base64» المرافق السلاسل القياسية والآمنة لـURL معًا في رحلة العودة.</p>
+        <ul>
+          <li>يعي UTF-8: تُرمَّز الأحرف متعددة البايتات مثل é أو النص الياباني أو الرمز التعبيري من بايتاتها الحقيقية بدل الفشل.</li>
+          <li>أبجدية Base64 القياسية مع + و/ وحشو =، مطابقة لما تتوقعه معظم واجهات API والترويسات وعناوين data URI.</li>
+          <li>يتحدث مربع «النتيجة» أثناء الكتابة في «نصك»، ويعيد زر «تشغيل» تنفيذ الترميز نفسه عند الطلب.</li>
+          <li>انسخ «النتيجة» بنقرة واحدة أو نزّلها باسم output.txt.</li>
+          <li>الاتجاه العكسي والمدخلات الأخرى يغطيها «فاكّ ترميز Base64» وأداة «تحويل الملف إلى Base64» في الفئة نفسها.</li>
+        </ul>
+      </section>
+      <section class="tn-panel">
+        <h2>كيف تستخدم مرمّز Base64</h2>
+        <ol>
+          <li>الصق النص الذي تريد ترميزه أو اكتبه في مربع «نصك».</li>
+          <li>راقب مربع «النتيجة»: يتحدث عند كل ضغطة مفتاح بسلسلة Base64 لبايتات UTF-8 الخاصة بإدخالك.</li>
+          <li>اضغط «تشغيل» إذا أردت إعادة تشغيل المرمّز بعد لصق كتلة كبيرة.</li>
+          <li>تأكد أن الناتج مكتمل — تنتهي سلسلة Base64 القياسية بـ= أو == عندما لا يكون طول الإدخال من مضاعفات ثلاثة.</li>
+          <li>استخدم «نسخ» لوضع السلسلة في الحافظة، أو «تنزيل» لحفظها باسم output.txt.</li>
+          <li>لرحلة العودة، الصق السلسلة في «فاكّ ترميز Base64» بدلًا من إعادة كتابتها.</li>
+        </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>مرمّز Base64: مثال من الواقع</h2>
+        <p>مهندس دعم يحتاج إلى ترويسة مصادقة أساسية لطلب اختبار باسم المستخدم alice وكلمة المرور p@ssw0rd. كتابة alice:p@ssw0rd في مربع «نصك» تنتج YWxpY2U6cEBzc3cwcmQ= في مربع «النتيجة»، وهي عند لصقها بعد Basic في ترويسة Authorization مطابقة تمامًا لما تتوقعه API. الطريقة نفسها تبني عنوان data URI: رمّز النص أو الترميز الذي تريده، ثم أضف إليه البادئة data:text/plain;base64, لتضمينه في رابط أو خاصية style. ولأن المرمّز يمر عبر بايتات UTF-8 أولًا، فإن كلمة مرور أو رسالة تحتوي é أو أي حرف غير ASCII ما زالت تنتج سلسلة نظيفة صالحة.</p>
+      </section>
+      <section class="tn-panel">
+        <h2>نصائح حول مرمّز Base64</h2>
+        <ul>
+          <li>لا يوجد لفّ للأسطر: ينتج إدخال طويل سلسلة Base64 واحدة متصلة، وهي مثالية لحقول JSON وعناوين data URI، لكن أجسام MIME وبعض ترويسات البريد تتوقع أسطرًا ملفوفة عند 76 حرفًا.</li>
+          <li>يستخدم الناتج + و/ بدلًا من الآمنين لـURL - و_، لذا مرّر النتيجة عبر «مرمّز URL» قبل وضعها في سلسلة استعلام.</li>
+          <li>يجعل Base64 البيانات أكبر بنحو الثلث، ولهذا فهو للنقل والتضمين لا لتوفير التخزين.</li>
+          <li>تُرمَّز المسافات والأسطر الجديدة في «نصك» كبيانات ولا تُنظَّف، فأزل الأسطر الفارغة الشاردة من الكتلة الملصقة أولًا.</li>
+        </ul>
+        <p>المهام البرمجية الصغيرة لا ينبغي أن تتطلب تثبيت أداة سطر أوامر أو رفع بياناتك إلى خادم شخص غريب. تشغّل هذه الأدوات الخوارزميات نفسها التي تشغّلها المكتبات — تحليل JSON، والتجزئة، والترميز، والتعبيرات النمطية — مباشرةً في علامة التبويب، لذا تعمل أيضًا على جهاز معزول عن الشبكة.</p>
+        <p><a class="tn-btn secondary" href="/guides/base64-encoding-explained/">اقرأ الدليل: Base64 Encoding Explained (and When Not to Use It) →</a></p>
+      </section>
+      <section class="tn-panel">
+        <h2>مرمّز Base64: الخصوصية والأمان</h2>
+        <ul>
+          <li>يجري الترميز بالكامل في علامة تبويب المتصفح على بايتات UTF-8 لنصّك، لذا لا تُرسل كلمات المرور والرموز والترويسات التي تلصقها إلى خادم أبدًا.</li>
+          <li>Base64 ليس تشفيرًا. أي شخص يملك السلسلة يستطيع فكّها إلى الإدخال نفسه بـ«فاكّ ترميز Base64» في ثوانٍ، فلا ينبغي استخدامه لإخفاء الأسرار.</li>
+          <li>يستخدم «نسخ» واجهة الحافظة، ويكتب «تنزيل» ملف output.txt محليًا؛ ولا يخزّن الموقع أي نسخة مما رمّزته.</li>
+        </ul>
+      </section>
+      <section class="tn-panel tn-faq">
+        <h2>مرمّز Base64 — الأسئلة الشائعة</h2>
+        <details><summary>لماذا تنتهي النتيجة بعلامات يساوي؟</summary><p>يحزم Base64 ثلاث بايتات في أربعة أحرف. عندما لا يكون طول الإدخال من مضاعفات ثلاثة، تُحشى المجموعة الأخيرة بأحرف = لتُفكّ السلسلة بنظافة: = واحدة تعني بايتين في المجموعة الأخيرة، و= اثنتان تعني بايتًا واحدًا متبقيًا. الحشو جزء من سلسلة Base64 الصالحة ولا ينبغي إزالته يدويًا.</p></details>
+        <details><summary>هل يتعامل مع الرموز التعبيرية والنصوص غير الإنجليزية؟</summary><p>نعم. يُحوَّل الإدخال إلى بايتات UTF-8 قبل الترميز، لذا تنتج الرموز التعبيرية والعربية والصينية والحركات والأحرف متعددة البايتات Base64 لبايتاتها الحقيقية. و«فاكّ ترميز Base64» المطابق يعكس تلك الخطوة ويفكّ البايتات عودةً إلى UTF-8، فرحلة ذهاب وعودة عبر الأداتين تحفظ النص الأصلي.</p></details>
+        <details><summary>هل الناتج آمن للاستخدام في URL؟</summary><p>ليس افتراضيًا. ينتج المرمّز الأبجدية القياسية، حيث الحرفان 62 و63 هما + و/، ويستخدم الحشو =. وهذا صحيح للترويسات وعناوين data URI وحقول JSON. لمعامل استعلام أو اسم ملف، رمّز النتيجة بـ«مرمّز URL» أولًا؛ وفي العودة يقبل «فاكّ ترميز Base64» كلا الحرفين - و_.</p></details>
+        <details><summary>هل يمكنني ترميز ملف أو صورة هنا؟</summary><p>لا، هذه الصفحة بها مربع نص، فترمّز ما تكتبه أو تلصقه. لملف حقيقي مثل PNG أو PDF أو مستند ثنائي، افتح أداة «تحويل الملف إلى Base64» في فئة «أدوات المطورين» نفسها، التي تقرأ الملف وتنتج عنوان data URI ببادئة MIME الصحيحة.</p></details>
+      </section>
+      <section class="tn-panel">
+        <h2>الأدلة</h2>
+        <div class="tn-grid"><a class="tn-card" href="/guides/base64-encoding-explained/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>Base64 Encoding Explained (and When Not to Use It)</strong><small>What Base64 actually does, why it is not encryption, and the everyday cases where it is useful — with a browser-based converter.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+      </section>
+      <section class="tn-panel">
+        <h2>ذات صلة: أدوات المطورين</h2>
+        <div class="tn-grid" id="related-tools"><a class="tn-card" href="/ar/tools/json-formatter/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>منسّق JSON</strong><small>جمّل JSON وتحقق من صحته واستكشفه برسائل خطأ واضحة وخيارات للمسافات البادئة.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="/tools/json-minifier/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON Minifier</strong><small>Minify JSON by removing whitespace to reduce payload size.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="/tools/json-to-csv/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON to CSV</strong><small>Convert a JSON array of objects into a CSV spreadsheet.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="/tools/csv-to-json/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>CSV to JSON</strong><small>Convert CSV data into a clean JSON array with automatic type detection.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="/tools/json-to-yaml/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON to YAML</strong><small>Convert JSON into clean block-style YAML with readable nesting and safe quoting.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="/tools/yaml-to-json/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>YAML to JSON</strong><small>Convert YAML configuration into JSON with line-by-line error messages.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="/ar/categories/developer-tools/">تصفّح كل أدوات المطورين →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>الأدوات الأكثر استخدامًا</strong>
+        <a href="/ar/tools/merge-pdf/">دمج PDF</a><a href="/ar/tools/compress-image/">ضغط الصور</a><a href="/ar/tools/word-counter/">عداد الكلمات</a><a href="/ar/tools/qr-code-generator/">مولّد رموز QR</a><a href="/ar/tools/password-generator/">مولّد كلمات المرور</a><a href="/ar/tools/json-formatter/">منسّق JSON</a>
+      </div>
+      <div class="tn-side-links tn-share">
+        <strong>شارك هذه الأداة</strong>
+        <div class="tn-share-row">
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftoolkitsmith.com%2Far%2Ftools%2Fbase64-encoder%2F&text=%D9%85%D8%B1%D9%85%D9%91%D8%B2%20Base64%20%E2%80%94%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%85%D9%86%20ToolkitSmith" target="_blank" rel="noopener nofollow" aria-label="شارك على X">X</a>
+          <a href="https://api.whatsapp.com/send?text=%D9%85%D8%B1%D9%85%D9%91%D8%B2%20Base64%20%E2%80%94%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%85%D9%86%20ToolkitSmith%20https%3A%2F%2Ftoolkitsmith.com%2Far%2Ftools%2Fbase64-encoder%2F" target="_blank" rel="noopener nofollow" aria-label="شارك على WhatsApp">WhatsApp</a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Ftoolkitsmith.com%2Far%2Ftools%2Fbase64-encoder%2F&text=%D9%85%D8%B1%D9%85%D9%91%D8%B2%20Base64%20%E2%80%94%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%A5%D9%86%D8%AA%D8%B1%D9%86%D8%AA%20%D9%85%D9%86%20ToolkitSmith" target="_blank" rel="noopener nofollow" aria-label="شارك على Telegram">Telegram</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftoolkitsmith.com%2Far%2Ftools%2Fbase64-encoder%2F" target="_blank" rel="noopener nofollow" aria-label="شارك على LinkedIn">LinkedIn</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftoolkitsmith.com%2Far%2Ftools%2Fbase64-encoder%2F" target="_blank" rel="noopener nofollow" aria-label="شارك على Facebook">Facebook</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="/ar/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+        <p>182+ أداة مجانية على الإنترنت لملفات PDF والصور والنصوص والمزيد. خصوصية بالفطرة — كل شيء يعمل داخل متصفحك ويعمل دون اتصال.</p>
+      </div>
+      <div><h3>الأكثر استخدامًا</h3><a href="/ar/tools/merge-pdf/">دمج PDF</a><a href="/ar/tools/compress-image/">ضغط الصور</a><a href="/ar/tools/word-counter/">عداد الكلمات</a><a href="/ar/tools/qr-code-generator/">مولّد رموز QR</a></div>
+      <div><h3>الفئات</h3><a href="/ar/categories/pdf-tools/">أدوات PDF</a><a href="/ar/categories/image-tools/">أدوات الصور</a><a href="/ar/categories/text-tools/">أدوات النصوص</a><a href="/ar/categories/developer-tools/">أدوات المطورين</a><a href="/ar/categories/unit-converters/">محوّلات الوحدات</a><a href="/ar/categories/calculators/">الحاسبات</a></div>
+      <div><h3>الموقع</h3><a href="/guides/">الأدلة</a><a href="/ar/tools/">كل الأدوات من A إلى Z</a><a href="/about/">عن الموقع</a><a href="/contact/">اتصل بنا</a><a href="/privacy/">الخصوصية</a><a href="/terms/">الشروط</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>بلا رفع ملفات · بلا تسجيل · مجانية إلى الأبد</span></div>
+  </div>
+</footer>
+<script src="/assets/js/consent.js" defer></script>
+<script src="/assets/js/tools-data.js"></script>
+<script src="/assets/js/core.js"></script>
+<script src="/assets/js/engines-text.js"></script>
+<script src="/assets/js/engines-dev.js"></script>
+<script src="/assets/js/engines-calc.js"></script>
+<script src="/assets/js/engines-file.js"></script>
+<script src="/assets/js/engines-webgen.js"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

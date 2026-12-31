@@ -1,5 +1,5 @@
 /* ToolkitSmith service worker — offline-ready app shell and tool pages */
-const VERSION = 'toolkitsmith-v10';
+const VERSION = 'toolkitsmith-v11';
 const CORE = [
   './',
   './offline',

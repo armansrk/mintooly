@@ -1,0 +1,247 @@
+{
+  "tools": {
+    "character-counter": {
+      "title": "Karakter Sayacı",
+      "desc": "Karakterleri boşluklu ve boşluksuz sayın — sosyal medya paylaşımları ve meta açıklamalar için ideal.",
+      "intro": "Karakter Sayacı, sabit bir alana sığması gereken metinler için tam karakter uzunluğu verir: meta açıklamaları, sosyal medya paylaşımları, SMS mesajları, form alanları, reklam başlıkları ve ürün adları. Metni Your text kutusuna yapıştırın; JavaScript'in ölçtüğü gibi dizedeki her karakteri sayan Characters kartı yazdıkça güncellenir. Ayrı Characters (no spaces) kartı boşluklar, sekmeler ve satır sonları dahil tüm boşlukları kaldırır; böylece görünür karakterler ile toplam uzunluk arasındaki farkı görürsünüz. Aynı ızgara Words, Sentences, Paragraphs, Lines, Reading time ve Unique words değerlerini de bildirir; bir platform hem kelime hem karakter kılavuzu verdiğinde bu kullanışlıdır. Platform ön ayarı ya da sınır çubuğu yoktur, yalnızca ham sayılar ve bir Clear düğmesi vardır. Sayım kod birimi tabanlı olduğu için bir emoji iki veya daha fazla karakter tüketebilir; bu yüzden yayımlamadan önce kontrol etmek önemlidir.",
+      "bullets": [
+        "Metin alanındaki harfleri, noktalama işaretlerini, boşlukları ve satır sonlarını kapsayan canlı bir Characters toplamı.",
+        "İki uzunluğu karşılaştırabilmeniz için her boşluk karakterini soyan bir Characters (no spaces) değeri.",
+        "Aynı görünümde Words, Sentences, Paragraphs, Lines, Reading time ve Unique words için ek kartlar.",
+        "Sonuçlar her tuş vuruşunda güncellenir; basılacak ayrı bir hesaplama düğmesi yoktur.",
+        "Bir Clear düğmesi metni boşaltır ve tüm sayaçları sonraki alan için sıfırlar."
+      ],
+      "steps": [
+        "Başlığınızı, paylaşımınızı ya da meta açıklamanızı Your text kutusuna yapıştırın.",
+        "Boşluklar ve noktalama dahil toplam için Characters kartını okuyun.",
+        "Bir alan veya müşteri yalnızca boşluk olmayan karakterlerle ilgileniyorsa Characters (no spaces) değerini kontrol edin.",
+        "İfadeyi veya noktalamayı kısaltın ve düzenlerken toplamların güncellenmesini izleyin.",
+        "Hedef platform bir kelime veya cümle sınırından da söz ediyorsa Words ve Sentences değerlerini kullanın.",
+        "Son metni düzenleyicinizden kopyalayın, ardından sonraki öğeyi kontrol etmeden önce Clear düğmesine basın."
+      ],
+      "tips": [
+        "Bir gülen yüz veya bayrak gibi bir emoji genellikle iki UTF-16 kod birimi olarak saklanır ve bazı birleşik emojiler daha fazlasını kullanır; bu yüzden Characters kartı gördüğünüz simge sayısından yüksek olabilir. Emoji söz konusu olduğunda sınırı hedef platformda doğrulayın.",
+        "Characters (no spaces) boşlukları, sekmeleri ve satır sonlarını aynı şekilde kaldırır. Tek satır sonu içeren iki satırlık bir biyografide o satır sonu ikinci rakamda kaybolur; satır sonları sınırı dolduruyorsa ilk kartı kullanın.",
+        "Yerleşik bir 280 karakterlik veya 160 karakterlik uyarı yoktur. Sayıyı doğrudan hedef sınırla karşılaştırın ve platform noktalamayı normalleştirir veya bir bağlantı önizlemesi eklerse diye birkaç karakter boş bırakın.",
+        "Karakter toplamı noktalama ve boşlukları sayar; bu yüzden bir ifadeyi kısaltmak genellikle tek bir kelimeyi silmekten daha etkilidir. Gözle tahmin etmek yerine düzenlerken Characters kartını izleyin."
+      ],
+      "example": "Bir pazarlamacı, 160 karakterlik görüntüleme sınırına yönelik bir arama meta açıklaması taslaklar ve kutuya yapıştırır. Characters kartı 164 gösterirken Characters (no spaces) 137 gösterir; bu da çalışılacak 27 boşluk olduğunu ortaya koyar. Gereksiz bir ifadeyi çıkarmak Characters değerini 156'ya indirir ve son cümle hâlâ doğal okunur. Sondaki tek bir emoji yer tutucusu sayımı bir yerine iki artırır; bu da platform önizlemesinin neden farklı sayıda görünür simge gösterebileceğini açıklar. Bitmiş metni kopyaladıktan sonra Clear düğmesine basmak aracı sonraki ürün sayfası için sıfırlar.",
+      "privacy": [
+        "Metin sayfada düz JavaScript ile sayılır ve tarayıcınızdan asla çıkmaz; hiçbir taslak, e-posta veya sosyal medya metni bir sunucuya gönderilmez.",
+        "Hiçbir şey saklanmadığı için sekmeyi yeniden yüklemek veya Clear düğmesine basmak metni araçtan kaldırır. Yalnızca bilerek başka bir yere yapıştırdığınız içerik kalıcı olabilir.",
+        "Sayaç, ilk ziyaretten sonra çevrimdışı çalışabilen statik bir sitenin parçasıdır; bu yüzden özel metinler bağlantısı kesilmiş bir makinede kontrol edilebilir."
+      ],
+      "faqs": [
+        [
+          "Neden bir emoji iki karakter sayılıyor?",
+          "JavaScript dizeleri UTF-16 kod birimleriyle ölçülür ve emojilerin çoğu Temel Çok Dilli Düzlem'in dışında yer alır, bu yüzden iki birimlik bir vekil çift kaplarlar. Birleşik emojiler ve bayraklar daha fazlasını kullanabilir. Kart bu kod birimi sayımını izlerken bir platform görünür grafem kümelerini sayabilir."
+        ],
+        [
+          "Characters (no spaces) satır sonlarını ve sekmeleri de kaldırıyor mu?",
+          "Evet. Kart, boşluk olarak eşleşen her karakteri kaldırır; buna sıradan boşluklar, sekmeler ve satır sonu karakterleri dahildir. Bu yüzden çok satırlı bir biyografide belirgin şekilde düşük çıkabilir. Satır sonları doldurduğunuz alanda yer kaplıyorsa düz Characters kartını kullanın."
+        ],
+        [
+          "280 karakterlik bir sınır belirleyip ne kadar kaldığını görebilir miyim?",
+          "Hayır. Araç kalan bütçeyi değil geçerli uzunluğu bildirir ve platform ön ayarı ya da ilerleme çubuğu yoktur. Metni yazın veya yapıştırın, Characters kartını okuyun ve hedef uzunlukla kendiniz karşılaştırın. Bu, sayfayı yalnızca tek bir hizmet için değil her sınır için kullanışlı tutar."
+        ],
+        [
+          "Yapıştırılan metin sayfayı kapattıktan sonra bir yerde tutuluyor mu?",
+          "Hayır. Metin alanı yalnızca açık sayfada bulunur ve sayım yükleme veya hesap olmadan yerel olarak yapılır. Sekmeyi yenilemek veya kapatmak taslağı atar, Clear düğmesi de hemen boşaltır. Ayrılmadan önce saklamak istediğiniz metni kendi belgenize kopyalayın."
+        ]
+      ]
+    },
+    "remove-duplicate-lines": {
+      "title": "Yinelenen Satırları Sil",
+      "desc": "Bir listeden tekrarlanan satırları, orijinal sırayı koruyarak silin.",
+      "intro": "Yinelenen Satırları Sil, her satırda bir öğe bulunan bir listeyi alır ve ilk görünümden sonraki her tekrarı silerken kalan satırları orijinal sıralarında bırakır. Listeyi Input kutusuna yapıştırın; Result alanı hemen dolar. Options bölümü tek bir Case sensitive onay kutusu içerir ve bu kutu işaretli başlar. Etkin olduğunda Apple ve apple farklı girişlerdir. İşareti kaldırdığınızda her satır küçük harfe çevrilip dış boşlukları kırpıldıktan sonra karşılaştırılır; böylece bu ikisi tek girişe çöker ve ilk sürüm korunur. Boş satırlar yinelenen sayılmak yerine dokunulmadan geçer ve sonuca normalleştirilmiş bir kopya değil orijinal satır metni yazılır. Process düğmesi karşılaştırmayı yeniden çalıştırır; Copy veya Download (lines.txt) temizlenmiş listeyi dışarı alır. E-posta listelerini, anahtar kelime dışa aktarımlarını, URL listelerini, stok kodlarını ve CSV sütunlarını içe aktarmadan ya da karşılaştırmadan önce yinelenenlerden arındırmanın basit bir yoludur.",
+      "bullets": [
+        "Her satırın ilk görünümünü korur ve orijinal liste sırasını muhafaza eder.",
+        "Varsayılan olarak işaretli bir Case sensitive onay kutusu, Apple ve apple'ın aynı giriş sayılıp sayılmayacağını denetler.",
+        "Case sensitive işaretini kaldırmak, baştaki ve sondaki boşluklar kırpıldıktan sonra satırları karşılaştırır; ilk satır ise yazıldığı gibi korunur.",
+        "Boş satırlar kaldırılmak veya birleştirilmek yerine göründükleri gibi korunur.",
+        "Sonuç kutusunda tek tıkla Copy ve lines.txt üreten bir Download düğmesi; Process isteğe bağlı olarak filtreyi yeniden çalıştırır."
+      ],
+      "steps": [
+        "Her satırda bir öğe bulunan bir listeyi Input kutusuna yapıştırın; böylece yer tutucu metnin üzerine yazılır.",
+        "Büyük ve küçük harfli girişler farklı anlamlar taşıyorsa — kodlar, yollar veya adlar gibi — Case sensitive seçeneğini işaretli bırakın.",
+        "Büyük/küçük harf farkının yanlışlıkla olduğu e-postalar, alan adları veya sıradan kelime listeleri için Case sensitive işaretini kaldırın; yinelenen denetimi o zaman harf büyüklüğünü ve çevredeki boşlukları yok sayar.",
+        "Her düzenlemeden sonra karşılaştırmayı yeniden çalıştırmak için Process düğmesine basın ya da yazarken gerçekleşen otomatik güncellemeye güvenin.",
+        "Her değerin ilk görünümünün tutmak istediğiniz görünüm olduğunu doğrulamak için Result kutusunu gözden geçirin.",
+        "Temizlenmiş satırları panoya koymak için Copy düğmesine, lines.txt olarak kaydetmek içinse Download düğmesine tıklayın."
+      ],
+      "tips": [
+        "Case sensitive işareti kaldırıldığında sıra önemlidir: karşılaşılan ilk yazım hayatta kalır. Bir dizin veya görüntüleme listesi için bu önemliyse tercih edilen büyük/küçük harf yazımını başa alacak şekilde sıralayın veya düzenleyin.",
+        "Boş satırlar yinelenen sayılmaz. Boş ayırıcılar olmadan kesintisiz bir blok gerekiyorsa temiz listeyi Remove Empty Lines aracından geçirin.",
+        "Harf büyüklüğüne duyarsız mod, karşılaştırmadan önce yalnızca dış kenarları kırpar. Ortasında iki boşluk bulunan New York ve New  York yine farklı girişlerdir; bu çeşitlilik varsa önce tekrarlanan iç boşlukları düzeltin.",
+        "Bulanık eşleştirme yoktur: noktalama, Unicode benzerleri ve yer değiştirmiş kelime sıraları farklı satırlar sayılır. Bir veritabanına veya posta platformuna aktarmadan önce sonucu neredeyse yinelenenler için gözden geçirin."
+      ],
+      "example": "Bir bağış toplayıcı, birkaç kişinin farklı büyük/küçük harflerle iki kez girildiği yapıştırılmış bir e-posta kayıt listesine sahiptir. Case sensitive açık bırakılan ilk geçiş, Priya@Example.org ve priya@example.org gibi yinelenenler üretir. Seçeneğin işaretini kaldırmak karşılaştırmayı küçük harfe çevirir ve dış boşlukları kırpar; böylece bunlar tek giriş olur ve ilk yazım çıktıda kalır. İki grup arasındaki boş satır Result kutusunda kalır; bu, liste sonradan bölümlere ayrılacaksa kullanışlıdır. Yalnızca ortadaki fazladan bir boşlukla ayrılan iki satır ayrı kalır çünkü karşılaştırma iç boşlukları birleştirmez.",
+      "privacy": [
+        "Liste tamamen tarayıcınızda, metin alanını satırlara bölüp bir Set ile filtreleyerek işlenir; hiçbir şey bir sunucuya aktarılmaz.",
+        "Download, bir Blob'dan yerel olarak lines.txt oluşturur; bu yüzden kaydedilen sonuç Result kutusunda görebildiğiniz içerikle eşleşir.",
+        "Metin yalnızca açık sayfada yaşar ve bir hesaba ya da veritabanına kaydedilmez; sekmeyi yeniden yüklemek onu atar."
+      ],
+      "faqs": [
+        [
+          "Yinelenenleri kaldırmak orijinal sırayı korur mu?",
+          "Evet. Filtre her satırın ilk görünümünü kaydeder ve sonraki eşleşmeleri atar. Bu yüzden çıktı, yalnızca tekrarlar çıkarılmış halde girdinin sırasını izler. Hiçbir şeyi sıralamaz veya karıştırmaz; bir satırın ilk görünümü orijinal konumunda kalır."
+        ],
+        [
+          "Case sensitive onay kutusu neyi değiştirir?",
+          "İşaretliyken satırlar tam olarak karşılaştırılır; bu yüzden Apple ve apple'ın ikisi de korunur. İşaretsizken karşılaştırma anahtarı küçük harfe çevrilir ve kırpılır; bu yüzden bu satırlar yinelenen sayılır ve yalnızca ilki tutulur. Çıktı yine ilk satırın orijinal yazımını kullanır."
+        ],
+        [
+          "Boş satırlar otomatik olarak kaldırılıyor mu?",
+          "Hayır. Tekrarlanan boş satırlar dahil her boş satır filtreden geçer ve asla yinelenen bir giriş sayılmaz. Onları da kaldırmak istiyorsanız yinelenenleri ayıkladıktan sonra ayrı Remove Empty Lines aracını kullanın ya da buraya yapıştırmadan önce listeden çıkarın."
+        ],
+        [
+          "Neredeyse aynı olan satırları yakalar mı?",
+          "Hayır. Benzerlik puanlaması veya bulanık eşleştirme yoktur. İki satır yalnızca tam olarak eşleştiğinde ya da Case sensitive kapalıyken harf büyüklüğü ve dış boşluk normalleştirmesinden sonra eşleştiğinde yinelenen sayılır. İç boşluk, noktalama veya kelime sırasındaki farklar onları ayrı tutar."
+        ]
+      ]
+    },
+    "text-diff": {
+      "title": "Metin Karşılaştırma",
+      "desc": "İki metin bloğunu karşılaştırın ve eklenen veya kaldırılan satırları vurgulayın.",
+      "intro": "Metin Karşılaştırma, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. İki metin bloğunu karşılaştırın ve eklenen veya kaldırılan satırları vurgulayın. Aynı zamanda text difference, diff checker, compare text olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Unicode, emoji ve sağdan sola metinler UTF-8 olarak işlenir.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu text difference, diff checker, compare text olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Unicode, emoji ve sağdan sola metinler UTF-8 olarak işlenir."
+      ],
+      "steps": [
+        "Metninizi sol kutuya yapıştırın veya yazın.",
+        "İhtiyacınız olan seçeneği veya dönüşümü seçin.",
+        "Sonucu sağ kutudan kopyalayın — tek tıkla almak için kopyalama düğmesine basabilirsiniz."
+      ],
+      "tips": [
+        "Çok büyük girdiler (100 binden fazla karakter) için önce metni kısaltmak sonucu doğrulamayı kolaylaştırır.",
+        "Temizlikten sonra hiçbir şeyin kaybolmadığını doğrulamak için karakter ve kelime sayaçlarını kullanın."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Metin Karşılaştırma gerçekten ücretsiz mi?",
+          "Evet. Metin Karşılaştırma kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Metin Karşılaştırma verilerimi yükler mi?",
+          "Hayır. Metin Karşılaştırma tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Metin Karşılaştırma'yı çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Metin Karşılaştırma ne için kullanılır?",
+          "İki metin bloğunu karşılaştırır ve eklenen veya kaldırılan satırları vurgular. Yazılım yüklemeden metni hızla temizlemek için kullanışlıdır."
+        ],
+        [
+          "Metin Karşılaştırma için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "json-formatter": {
+      "title": "JSON Biçimlendirici",
+      "desc": "JSON'u net hata mesajları ve girinti seçenekleriyle güzelleştirin, doğrulayın ve keşfedin.",
+      "intro": "Bir JSON belgesini JSON input kutusuna yapıştırın; bu biçimlendirici bir tuş vuruşu içinde sözdizimsel olarak geçerli olup olmadığını söyler, ardından aynı veriyi okunaklı girintiyle yazdırır. Tek bir iş yapar: tarayıcının JSON ayrıştırıcısı metninizi okur ve serileştiricisi onu seçtiğiniz boşluklarla geri yazar. Format düğmesinin yanındaki durum rozeti kararı verir — başarılı ayrıştırmadan sonra Valid JSON, bir şey bozulduğunda Invalid JSON ve ardından ayrıştırıcının kendi mesajı. Indentation menüsü 2 spaces, 4 spaces, Tab ve Compact sunar; böylece aynı sayfa hem girintili çıktıyı hem de hızlı sıkıştırmayı kapsar. Küçültülmüş API yanıtları, webhook yükleri, yapılandırma dosyaları ve paket bildirimleri tipik girdilerdir ve araç küçültme, CSV dönüştürme ve hash'leme için diğer geliştirici yardımcılarının yanında yer alır. İş JSON.parse ve JSON.stringify ile sekmede gerçekleşir; bu yüzden müşteri kayıtları veya ortam ayarları gibi iç yükler makineden asla çıkmaz.",
+      "bullets": [
+        "Canlı doğrulama: durum rozeti, metin değiştiği anda ayrıştırıcı mesajıyla birlikte Valid JSON ya da Invalid JSON'a döner.",
+        "Dört girinti seçeneği — 2 spaces, 4 spaces, Tab ve Compact — menüyü değiştirdiğinizde veya Format düğmesine bastığınızda uygulanır.",
+        "En üst düzeyde herhangi bir JSON değerini kabul eder: nesneler, diziler, dizeler, sayılar, booleanlar ve null dahil.",
+        "Output kutusundan tek tıkla Copy veya Download; application/json türüyle data.json olarak kaydedilir.",
+        "Anahtar sırası ayrıştırıcının okuduğu haliyle bırakılır; araç anahtarları sıralamaz ve alanları filtrelemez."
+      ],
+      "steps": [
+        "JSON'unuzu JSON input kutusuna yapıştırın veya yazın; yer tutucu olarak küçük bir örnek nesne gösterilir.",
+        "Format düğmesinin yanındaki durum rozetini kontrol edin — Valid JSON metnin ayrıştırıldığı, Invalid JSON ise ayrıştırıcı mesajını aktardığı anlamına gelir.",
+        "İstediğiniz düzeni Indentation menüsünden seçin: 2 spaces, 4 spaces, Tab veya Compact.",
+        "Elle yeniden çalıştırmak için Format düğmesine basın; Output kutusu da her düzenlemede ve girinti değiştiğinde yenilenir.",
+        "Sonucu Output kutusunda okuyun; yeniden serileştirilmiş JSON seçtiğiniz boşluklarla gösterilir.",
+        "Metni panoya kopyalayın veya data.json olarak indirin."
+      ],
+      "tips": [
+        "Sondaki virgüller ve yorumlar reddedilir çünkü JSON bir JavaScript nesne değişmezinden daha katıdır — biçimlendirmeden önce son özellikten sonraki virgülü silin.",
+        "Yeniden serileştirme sayıları normalleştirir; bu yüzden 1.0, 1 olur ve 1e3, 1000 olur; 9007199254740991 üzerindeki tam sayılar hassasiyet kaybedebilir, bu yüzden uzun tanımlayıcıları dize olarak saklayın.",
+        "Yinelenen anahtarlar hata değildir: metin ayrıştırıldığında sonuncusu kazanır ve yalnızca o değer geri yazılır.",
+        "Küçültülmüş çıktı istediğinizde Indentation menüsünden Compact'ı seçin; sıfır boşluklu aynı serileştiricidir, bu yüzden ayrı JSON Minifier isteğe bağlıdır."
+      ],
+      "example": "Bir geliştirici bir API'den altı kilobaytlık bir kargo teklifi çeker ve teklif tek kesintisiz satır olarak gelir. Bunu JSON input kutusuna yapıştırmak rozeti Valid JSON'a çevirir; 2 spaces seçiliyken Output kutusu teklifi, satır öğelerini ve iç içe bir adres bloğunu ayrı ayrı satırlarda gösterir. Indentation'ı Tab'a çevirmek aynı metni sekmeli bir proje için yeniden biçimlendirir; Compact seçmek ise bir isteğe veya yapılandırma değerine geri yapıştırmak için tek satırlık sürümü üretir. Son tekliften sonra bir virgül kalmış olsaydı rozet Invalid JSON'a döner ve beklenmeyen belirteci aktararak doğrudan düzeltilecek karakteri gösterirdi.",
+      "privacy": [
+        "JSON'unuz sekmede JavaScript ile ayrıştırılır ve serileştirilir; metin bir sunucuya gönderilmez, bu yüzden belirteçler, müşteri kayıtları ve veritabanı dışa aktarımları cihazınızda kalır.",
+        "Download, data.json dosyasını yerel olarak bir Blob'dan oluşturur; bu yüzden kaydedilen dosya Output kutusunda gördüğünüz metinle eşleşir.",
+        "İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır; böylece biçimlendirme ağ bağlantısı kesilmişken de çalışmaya devam eder."
+      ],
+      "faqs": [
+        [
+          "Nesnem kodda çalışırken neden Invalid JSON diyor?",
+          "JavaScript nesne değişmezleri sondaki virgüllere, yorumlara, tek tırnaklı anahtarlara ve tırnaksız özellik adlarına izin verir; JSON bunların hiçbirine izin vermez. Rozet tarayıcı ayrıştırıcısının mesajını aktarır; bu genellikle beklenmeyen bir belirteç veya beklenmeyen girdi sonu hakkında olur ve standardı bozan ilk karakteri gösterir. O noktayı düzeltin; metin burada da herhangi bir katı JSON okuyucuda da ayrıştırılır."
+        ],
+        [
+          "Biçimlendirme verimi değiştirir mi?",
+          "Yalnızca boşluklar ve serileştirme ayrıntıları değişir. Anahtarlar yazıldıkları sırayı korur, dize kaçışları kurallı bir biçimde yeniden yazılır ve sayılar normalleştirilir; böylece 1.0, 1 olur. Yinelenen anahtarlar son değere çöker ve yaklaşık 2 üzeri 53'ün üzerindeki tam sayılar hassasiyet kaybedebilir. Tam rakamlar önemliyse uzun kimlikleri tırnaklı dize olarak saklayın."
+        ],
+        [
+          "Bir JSON dizisini veya çıplak bir dizeyi biçimlendirebilir miyim?",
+          "Evet. Ayrıştırıcı en üst düzeyde yalnızca nesneleri değil her JSON değerini kabul eder: diziler, tırnaklı dizeler, sayılar, true, false ve null hepsi girintili veya kompakt biçimlerine girer. Kayıt dizisi en yaygın durumdur, ama tek bir dize veya sayı da çalışır ve Output kutusunda yalnızca boşlukları değişmiş olarak görünür."
+        ],
+        [
+          "Anahtarları sıralayabilir mi ya da bir şemaya göre doğrulayabilir mi?",
+          "Hayır. Bu sayfa metni ayrıştırır ve seçtiğiniz boşluklarla yeniden yazdırır. Anahtar sırası yazıldığı gibi korunur; alfabetik sıralama, sorgu kutusu ve şema doğrulaması yoktur. İçeriği yeniden şekillendirmeniz gerekiyorsa önce biçimlendirin ve alanları elle düzenleyin ya da aynı kategorideki JSON to CSV dönüştürücüsünü kullanın."
+        ]
+      ]
+    },
+    "base64-encoder": {
+      "title": "Base64 Kodlayıcı",
+      "desc": "Data URI'ler, başlıklar ve belirteçler için metni Base64'e (UTF-8 uyumlu) kodlayın.",
+      "intro": "Base64, herhangi bir bayt dizisini A–Z, a–z, 0–9, + ve / karakterlerinden oluşan bir dizeye çevirir; böylece yalnızca metin bekleyen kanallardan geçebilir: e-posta başlıkları, JSON alanları, data URI'ler, Basic kimlik doğrulama başlıkları ve API yükleri. Bu kodlayıcı metninizi tarayıcının TextEncoder'ı ile UTF-8 baytları olarak okur ve sekmede btoa çalıştırır; böylece aksanlı harfler, Kiril, Arapça ve emojiler, saf bir karakter kodu çağrısının kırılacağı gibi değil gerçek baytlarından kodlanır. Your text kutusuna yazın veya yapıştırın; Result kutusu hemen güncellenir; Copy veya Download çıktıyı output.txt olarak dışarı alır. Çıktı, = dolgulu standart Base64'tür, URL-güvenli sürüm değildir ve girdinizdeki satır sonları yok sayılmak yerine gerçek bayt olarak kodlanır. Eşlik eden Base64 Decoder geri dönüş için hem standart hem de URL-güvenli dizeleri kabul eder.",
+      "bullets": [
+        "UTF-8 farkındalığı: é, Japonca metin veya bir emoji gibi çok baytlı karakterler başarısız olmak yerine gerçek baytlarından kodlanır.",
+        "Çoğu API'nin, başlığın ve data URI'nin beklediğiyle eşleşen + / ve = dolgulu standart Base64 alfabesi.",
+        "Result kutusu Your text içine yazdıkça yenilenir; Run düğmesi aynı kodlamayı istek üzerine yeniden çalıştırır.",
+        "Result'ı tek tıkla kopyalayın veya output.txt olarak indirin.",
+        "Ters yön ve diğer girdiler, aynı kategorideki Base64 Decoder ve File to Base64 aracıyla kapsanır."
+      ],
+      "steps": [
+        "Kodlamak istediğiniz metni Your text kutusuna yapıştırın veya yazın.",
+        "Result kutusunu izleyin: her tuş vuruşunda girdinizin UTF-8 baytlarının Base64 dizesiyle güncellenir.",
+        "Büyük bir bloğu yapıştırdıktan sonra kodlayıcıyı yeniden çalıştırmak isterseniz Run düğmesine basın.",
+        "Çıktının tam olduğunu doğrulayın — standart bir Base64 dizesi, girdi uzunluğu üçün katı olmadığında = veya == ile biter.",
+        "Dizeyi panoya koymak için Copy düğmesini, output.txt olarak kaydetmek için Download düğmesini kullanın.",
+        "Geri dönüş için dizeyi yeniden yazmak yerine Base64 Decoder'a yapıştırın."
+      ],
+      "tips": [
+        "Satır kaydırma yoktur: uzun bir girdi tek kesintisiz bir Base64 dizesi üretir; JSON alanları ve data URI'ler için ideal ama MIME gövdeleri ve bazı e-posta başlıkları 76 karakterde kaydırılmış satırlar bekler.",
+        "Çıktı URL-güvenli - ve _ yerine + ve / kullanır; bu yüzden sonucu bir sorgu dizesine koymadan önce URL Encoder aracından geçirin.",
+        "Base64 veriyi kabaca üçte bir büyütür; bu yüzden depolama tasarrufu için değil taşıma ve gömme içindir.",
+        "Your text içindeki boşluklar ve satır sonları kırpılmadan veri olarak kodlanır; bu yüzden yapıştırılan bir bloktaki istenmeyen boş satırları önce temizleyin."
+      ],
+      "example": "Bir destek mühendisi, alice kullanıcı adı ve p@ssw0rd parolasıyla bir test isteği için Basic kimlik doğrulama başlığına ihtiyaç duyar. Your text kutusuna alice:p@ssw0rd yazmak Result kutusunda YWxpY2U6cEBzc3cwcmQ= üretir; bu, bir Authorization başlığında Basic'in ardına yapıştırıldığında API'nin tam olarak beklediği şeydir. Aynı yöntem bir data URI oluşturur: kodlamak istediğiniz metin veya biçimlendirmeyi kodlayın, ardından bir bağlantıya ya da style özniteliğine gömmek için başına data:text/plain;base64, ekleyin. Kodlayıcı önce UTF-8 baytlarından geçtiği için é veya başka bir ASCII dışı karakter içeren bir parola ya da mesaj yine temiz, geçerli bir dize üretir.",
+      "privacy": [
+        "Kodlama tamamen tarayıcı sekmesinde metninizin UTF-8 baytları üzerinde çalışır; bu yüzden yapıştırdığınız parolalar, belirteçler ve başlıklar bir sunucuya asla gönderilmez.",
+        "Base64 şifreleme değildir. Dizeye sahip olan herkes onu Base64 Decoder ile saniyeler içinde tam girdiye geri çözebilir; bu yüzden gizli bilgileri saklamak için kullanılmamalıdır.",
+        "Copy, pano API'sini kullanır ve Download, output.txt dosyasını yerel olarak yazar; site kodladığınız şeyin hiçbir kopyasını saklamaz."
+      ],
+      "faqs": [
+        [
+          "Sonuç neden eşit işaretleriyle bitiyor?",
+          "Base64 üç baytı dört karaktere sığdırır. Girdi uzunluğu üçün katı olmadığında son grup = karakterleriyle doldurulur ki dize yine temiz çözülsün: bir = son grupta iki bayt, iki = ise kalan tek bayt anlamına gelir. Dolgu geçerli bir Base64 dizesinin parçasıdır ve elle çıkarılmamalıdır."
+        ],
+        [
+          "Emoji ve İngilizce dışı metinleri işliyor mu?",
+          "Evet. Girdi kodlamadan önce UTF-8 baytlarına çevrilir; bu yüzden emoji, Arapça, Çince, aksanlar ve diğer çok baytlı karakterler gerçek baytlarının Base64'ünü üretir. Eşleşen Base64 Decoder bu adımı tersine çevirir ve baytları UTF-8'e geri çözer; böylece iki araçtan geçen bir gidiş-dönüş orijinal metni korur."
+        ],
+        [
+          "Çıktı URL-güvenli mi?",
+          "Varsayılan olarak değil. Kodlayıcı, 62. ve 63. karakterlerin + ve / olduğu ve dolgunun = kullanıldığı standart alfabeyi üretir. Bu, başlıklar, data URI'ler ve JSON alanları için doğrudur. Bir sorgu parametresi veya dosya adı için sonucu önce URL Encoder ile kodlayın; geri dönüşte Base64 Decoder hem - hem de _ kabul eder."
+        ],
+        [
+          "Burada bir dosya veya görsel kodlayabilir miyim?",
+          "Hayır, bu sayfada bir metin kutusu var; yazdığınızı veya yapıştırdığınızı kodlar. PNG, PDF veya ikili bir belge gibi gerçek bir dosya için aynı Geliştirici Araçları kategorisindeki File to Base64 aracını açın; dosyayı okur ve doğru MIME önekiyle bir data URI üretir."
+        ]
+      ]
+    }
+  }
+}
