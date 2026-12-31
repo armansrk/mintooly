@@ -270,15 +270,16 @@
       { id: 'on', label: 'Age at date (optional)', type: 'date', value: '' }
     ], (v) => {
       if (!v.birth) return null;
-      const birth = new Date(v.birth + 'T00:00:00');
-      const until = v.on ? new Date(v.on + 'T00:00:00') : new Date();
+      const now = new Date();
+      const birth = new Date(v.birth + 'T00:00:00Z');
+      const until = v.on ? new Date(v.on + 'T00:00:00Z') : new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
       if (isNaN(birth) || isNaN(until) || until < birth) return { main: '—', sub: 'Choose a date after the birth date' };
-      let y = until.getFullYear() - birth.getFullYear();
-      let mo = until.getMonth() - birth.getMonth();
-      let d = until.getDate() - birth.getDate();
-      if (d < 0) { mo--; d += new Date(until.getFullYear(), until.getMonth(), 0).getDate(); }
+      let y = until.getUTCFullYear() - birth.getUTCFullYear();
+      let mo = until.getUTCMonth() - birth.getUTCMonth();
+      let d = until.getUTCDate() - birth.getUTCDate();
+      if (d < 0) { mo--; d += new Date(Date.UTC(until.getUTCFullYear(), until.getUTCMonth(), 0)).getUTCDate(); }
       if (mo < 0) { y--; mo += 12; }
-      const days = Math.floor((until - birth) / 86400000);
+      const days = Math.round((until - birth) / 86400000);
       return { main: `${y} years, ${mo} months, ${d} days`, sub: 'Exact age', rows: [['Total days', days.toLocaleString()], ['Total weeks', Math.floor(days / 7).toLocaleString()], ['Total hours', (days * 24).toLocaleString()]] };
     }),
     dateDiff: (m) => calcForm(m, [

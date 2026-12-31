@@ -234,7 +234,7 @@ export default {
     await expectResult(page, {
       main: '30 years, 0 months, 5 days',
       sub: 'Exact age',
-      rows: { 'Total days': '10,962', 'Total weeks': '1,566', 'Total hours': '263,088' },
+      rows: { 'Total days': '10,963', 'Total weeks': '1,566', 'Total hours': '263,112' },
     });
   },
   'date-difference-calculator': async (page) => {

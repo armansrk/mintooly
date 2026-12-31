@@ -399,6 +399,11 @@ export default {
     await upload(page, 'split-200x100.png');
     const width = page.locator('#tool-mount label.tn-field:has-text("Width (px)") input');
     const height = page.locator('#tool-mount label.tn-field:has-text("Height (px)") input');
+    await page.waitForFunction(() => {
+      const label = [...document.querySelectorAll('#tool-mount label.tn-field')]
+        .find((l) => l.textContent.includes('Width (px)'));
+      return Boolean(label && label.querySelector('input')?.value);
+    }, null, { timeout: 45000 });
     assert.equal(await width.inputValue(), '200', 'width prefilled from the image');
     assert.equal(await height.inputValue(), '100', 'height prefilled from the image');
     await width.fill('100');
