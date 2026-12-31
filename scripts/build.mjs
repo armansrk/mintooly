@@ -5,6 +5,7 @@
 */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -17,6 +18,31 @@ const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+
+const assetVersions = new Map();
+function versionedAsset(relPath) {
+  if (!assetVersions.has(relPath)) {
+    const file = path.join(ROOT, relPath);
+    const hash = fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : '';
+    assetVersions.set(relPath, hash);
+  }
+  return `${relPath}?v=${assetVersions.get(relPath)}`;
+}
+const asset = (prefix, relPath) => `${prefix}${versionedAsset(relPath)}`;
+
+const ENGINE_BUNDLES = ['engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js'];
+const ENGINE_BY_NAME = {};
+for (const bundle of ENGINE_BUNDLES) {
+  const src = fs.readFileSync(path.join(ROOT, 'assets/js', bundle), 'utf8');
+  for (const m of src.matchAll(/registerEngine\('([^']+)'/g)) {
+    if (ENGINE_BY_NAME[m[1]]) throw new Error(`Engine ${m[1]} registered in both ${ENGINE_BY_NAME[m[1]]} and ${bundle}`);
+    ENGINE_BY_NAME[m[1]] = bundle;
+  }
+}
+for (const tool of tools) {
+  if (!ENGINE_BY_NAME[tool.engine]) throw new Error(`Tool ${tool.slug} uses unknown engine ${tool.engine}`);
+}
+const engineBundle = (tool) => ENGINE_BY_NAME[tool.engine];
 
 const CAT_SLUG = {
   pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
@@ -129,8 +155,8 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 <link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="${p}manifest.webmanifest">
 <link rel="alternate" type="text/markdown" href="/llms.txt">
-<link rel="stylesheet" href="${p}assets/styles.css">
-<link rel="stylesheet" href="${p}assets/theme-v2.css">
+<link rel="stylesheet" href="${asset(p, 'assets/styles.css')}">
+<link rel="stylesheet" href="${asset(p, 'assets/theme-v2.css')}">
 ${[siteGraph(), ...extraJsonLd].map(jsonLd).join('\n')}`;
 }
 
@@ -168,7 +194,7 @@ function footer(depth = 2) {
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
 </footer>
-<script src="${p}assets/js/consent.js" defer></script>`;
+<script src="${asset(p, 'assets/js/consent.js')}" defer></script>`;
 }
 
 const card = (tool) => {
@@ -303,15 +329,11 @@ ${header(2)}
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/engines-text.js"></script>
-<script src="../../assets/js/engines-dev.js"></script>
-<script src="../../assets/js/engines-calc.js"></script>
-<script src="../../assets/js/engines-file.js"></script>
-<script src="../../assets/js/engines-webgen.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="${asset('../../', 'assets/js/tools-data.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/core.js')}" defer></script>
+<script src="${asset('../../', `assets/js/${engineBundle(tool)}`)}" defer></script>
+<script src="${asset('../../', 'assets/js/config.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/app.js')}" defer></script>
 </body>
 </html>
 `;
@@ -387,10 +409,10 @@ ${header(2)}
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="${asset('../../', 'assets/js/tools-data.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/core.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/config.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/app.js')}" defer></script>
 </body>
 </html>
 `;
@@ -444,10 +466,10 @@ ${header(1)}
   ${letters.map((l) => `<section class="tn-panel" id="az-${l}"><h2>${l}</h2><ul class="tn-az-list">${groups[l].map((t) => `<li><a href="./${t.slug}/index.html">${esc(t.title)}</a><small>${esc(t.desc)}</small></li>`).join('')}</ul></section>`).join('\n  ')}
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="${asset('../', 'assets/js/tools-data.js')}" defer></script>
+<script src="${asset('../', 'assets/js/core.js')}" defer></script>
+<script src="${asset('../', 'assets/js/config.js')}" defer></script>
+<script src="${asset('../', 'assets/js/app.js')}" defer></script>
 </body>
 </html>
 `;
@@ -523,10 +545,10 @@ ${header(2)}
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="${asset('../../', 'assets/js/tools-data.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/core.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/config.js')}" defer></script>
+<script src="${asset('../../', 'assets/js/app.js')}" defer></script>
 </body>
 </html>
 `;
@@ -558,10 +580,10 @@ ${header(1)}
   </div>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="${asset('../', 'assets/js/tools-data.js')}" defer></script>
+<script src="${asset('../', 'assets/js/core.js')}" defer></script>
+<script src="${asset('../', 'assets/js/config.js')}" defer></script>
+<script src="${asset('../', 'assets/js/app.js')}" defer></script>
 </body>
 </html>
 `;
@@ -615,10 +637,10 @@ ${header(1)}
   <p>AI assistants and crawlers can use the <a href="/llms.txt">llms.txt</a> overview or the full <a href="/llms-full.txt">llms-full.txt</a> index of every tool, guide and FAQ answer.</p>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="${asset('../', 'assets/js/tools-data.js')}" defer></script>
+<script src="${asset('../', 'assets/js/core.js')}" defer></script>
+<script src="${asset('../', 'assets/js/config.js')}" defer></script>
+<script src="${asset('../', 'assets/js/app.js')}" defer></script>
 </body>
 </html>
 `;
@@ -747,6 +769,21 @@ for (const rel of ['index.html', 'manifest.webmanifest', '404.html', 'about/inde
   const src = fs.readFileSync(file, 'utf8');
   const next = src.replace(/\{\{TOOL_COUNT\}\}/g, String(tools.length));
   if (next !== src) fs.writeFileSync(file, next, 'utf8');
+}
+
+/* ============================ VERSIONED ASSETS IN index.html ============================ */
+{
+  const indexFile = path.join(ROOT, 'index.html');
+  const src = fs.readFileSync(indexFile, 'utf8');
+  const next = src.replace(/(<(?:script|link)\b[^>]*?(?:src|href)=")(assets\/(?:js\/[^"?]+\.js|[^"/?]+\.css))(?:\?v=[0-9a-f]+)?(")/g, (m, pre, rel, post) => `${pre}${versionedAsset(rel)}${post}`);
+  if (next !== src) fs.writeFileSync(indexFile, next, 'utf8');
+}
+/* ============================ VERSIONED ASSETS IN sw.js ============================ */
+{
+  const swFile = path.join(ROOT, 'sw.js');
+  const src = fs.readFileSync(swFile, 'utf8');
+  const next = src.replace(/'(\.\/assets\/(?:js\/[^'"?]+\.js|[^'"/?]+\.css))'/g, (m, rel) => `'./${versionedAsset(rel.slice(2))}'`);
+  if (next !== src) fs.writeFileSync(swFile, next, 'utf8');
 }
 const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
 const allUrls = [

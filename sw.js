@@ -1,5 +1,5 @@
-/* ToolkitSmith service worker — offline-ready app shell and tool pages */
-const VERSION = 'toolkitsmith-v10';
+/* ToolkitSmith service worker — offline-ready app shell with runtime caching */
+const VERSION = 'toolkitsmith-v11';
 const CORE = [
   './',
   './offline',
@@ -7,31 +7,21 @@ const CORE = [
   './assets/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/og-image.png',
-  './assets/img/privacy-art.svg',
-  './assets/styles.css',
-  './assets/theme-v2.css',
-  './assets/js/tools-data.js',
-  './assets/js/core.js',
-  './assets/js/engines-text.js',
-  './assets/js/engines-dev.js',
-  './assets/js/engines-calc.js',
-  './assets/js/engines-file.js',
-  './assets/js/engines-webgen.js',
-  './assets/js/config.js',
-  './assets/js/app.js',
-  './assets/js/consent.js',
-  './assets/js/contact.js',
-  './assets/js/home-motion.js',
-  './assets/vendor/gsap.min.js',
-  './assets/vendor/ScrollTrigger.min.js',
-  './assets/vendor/lenis.min.js',
-  './assets/vendor/qrcode.js',
+  './assets/styles.css?v=23e4ddf4',
+  './assets/theme-v2.css?v=bd958012',
+  './assets/js/tools-data.js?v=54cc1091',
+  './assets/js/core.js?v=342d771b',
+  './assets/js/config.js?v=76902b37',
+  './assets/js/app.js?v=103687b2',
+  './assets/js/consent.js?v=4684d3ca',
+  './assets/js/contact.js?v=a9f0d0c1',
   './about/',
   './contact/',
   './privacy/',
   './terms/'
 ];
+
+const cacheable = (response) => response && response.status === 200 && response.type === 'basic';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -59,9 +49,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (cacheable(response)) {
             const copy = response.clone();
-            caches.open(VERSION).then((cache) => cache.put(request, copy));
+            caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
           }
           return response;
         })
@@ -70,13 +60,15 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  if (request.headers.has('range')) return;
+
   event.respondWith(
     caches.match(request).then((cached) => {
       const network = fetch(request)
         .then((response) => {
-          if (response && response.ok) {
+          if (cacheable(response)) {
             const copy = response.clone();
-            caches.open(VERSION).then((cache) => cache.put(request, copy));
+            caches.open(VERSION).then((cache) => cache.put(request, copy)).catch(() => {});
           }
           return response;
         })

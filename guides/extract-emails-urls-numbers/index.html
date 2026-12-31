@@ -23,8 +23,8 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="alternate" type="text/markdown" href="/llms.txt">
-<link rel="stylesheet" href="../../assets/styles.css">
-<link rel="stylesheet" href="../../assets/theme-v2.css">
+<link rel="stylesheet" href="../../assets/styles.css?v=23e4ddf4">
+<link rel="stylesheet" href="../../assets/theme-v2.css?v=bd958012">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 180 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Extract Emails, URLs and Numbers from Text — Cleanly","description":"Pull email addresses, links and numbers out of messy text without uploading it: what each pattern matches, what it skips, and how to sort the result.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://toolkitsmith.com/guides/extract-emails-urls-numbers/"},"author":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/og-image.png"}},"image":"https://toolkitsmith.com/assets/og-image.png","articleSection":"Text Tools","wordCount":736}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why wasn’t the email address in my text found?","acceptedAnswer":{"@type":"Answer","text":"It was probably obfuscated or malformed — “name [at] example [dot] com”, a missing top-level domain, or a typo. Replace the bracketed parts with @ and . and run it again."}},{"@type":"Question","name":"Can I extract phone numbers with the number tool?","acceptedAnswer":{"@type":"Answer","text":"Not as one value. Spaces, plus signs and hyphens are not part of the number pattern, so a phone number is returned as several separate numbers."}},{"@type":"Question","name":"Why did a date turn into a negative number?","acceptedAnswer":{"@type":"Answer","text":"The hyphen between digits is read as a minus sign, so 2026-12-31 extracts as 2026, −12 and −31. Filter dates out of the number list by hand."}},{"@type":"Question","name":"Does an extractor remove duplicates?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each tool outputs unique matches in the order they first appeared and shows both the total found and the unique count."}}]}</script>
@@ -141,10 +141,10 @@
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
 </footer>
-<script src="../../assets/js/consent.js" defer></script>
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/consent.js?v=4684d3ca" defer></script>
+<script src="../../assets/js/tools-data.js?v=54cc1091" defer></script>
+<script src="../../assets/js/core.js?v=342d771b" defer></script>
+<script src="../../assets/js/config.js?v=76902b37" defer></script>
+<script src="../../assets/js/app.js?v=103687b2" defer></script>
 </body>
 </html>
