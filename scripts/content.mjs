@@ -117,12 +117,12 @@ export function toolCopy(tool, cat) {
   return { intro, bullets, steps, tips, faqs, catIntro: c.intro };
 }
 
-export function categoryFaqs(cat, count) {
+export function categoryFaqs(cat, count, total, catCount) {
   return [
     [`Are these ${cat.name.toLowerCase()} really free?`, `Yes — every tool in ${cat.name} is free, with no sign-up, no watermark and no limits.`],
     [`Do ${cat.name.toLowerCase()} upload my files?`, `No. Every tool runs inside your browser with JavaScript, so files and text never leave your device.`],
     [`Do these tools work offline?`, `Yes. Install ToolkitSmith as a PWA and the cached tools keep working without internet.`],
-    [`How many ${cat.name.toLowerCase()} are there?`, `There are ${count} tools in this category, and the whole ToolkitSmith collection has 150+ tools across 8 categories.`],
+    [`How many ${cat.name.toLowerCase()} are there?`, `There are ${count} tools in this category, and the whole ToolkitSmith collection has ${total} tools across ${catCount} categories.`],
     [`Which ${cat.name.replace(/s$/, '')} should I start with?`, `Pick the most popular tool at the top of the list — or use search to jump straight to the task you need.`]
   ];
 }

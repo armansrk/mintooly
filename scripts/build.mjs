@@ -1,6 +1,6 @@
 /* ToolkitSmith static site generator
    Usage: node scripts/build.mjs
-   Generates: tools/<slug>/index.html (150 tool pages), categories/<hub>/index.html (8 hubs), sitemap.xml
+   Generates: tools/<slug>/index.html (one page per tool), categories/<hub>/index.html, guides/<slug>/index.html, sitemap.xml
    Set SITE_URL env var to override https://toolkitsmith.com
 */
 import fs from 'node:fs';
@@ -115,7 +115,7 @@ function footer(depth = 2) {
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>ToolkitSmith</a>
-        <p>161+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+        <p>${tools.length}+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
@@ -132,6 +132,12 @@ const card = (tool) => {
   return `<a class="tn-card" href="../../tools/${tool.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(tool.title)}</strong><small>${esc(tool.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`;
 };
 
+const guideCard = (g) => `<a class="tn-card" href="../../guides/${g.slug}/index.html"><span class="tn-card-icon">${icon(catById[g.cat].icon)}</span><span class="tn-card-body"><strong>${esc(g.title)}</strong><small>${esc(g.description)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`;
+const guidesSection = (list) => list.length ? `<section class="tn-panel">
+        <h2>Guides</h2>
+        <div class="tn-grid">${list.map(guideCard).join('')}</div>
+      </section>` : '';
+
 /* ============================ TOOL PAGES ============================ */
 const toolPage = (tool) => {
   const cat = catById[tool.cat];
@@ -142,7 +148,8 @@ const toolPage = (tool) => {
   const copy = toolCopy(tool, cat);
   const faqs = copy.faqs;
   const steps = copy.steps;
-  const guide = GUIDES.find((g) => g.cat === cat.id);
+  const toolGuides = GUIDES.filter((g) => g.tools.includes(tool.slug));
+  const guide = toolGuides[0];
   const related = tools.filter((t) => t.cat === tool.cat && t.slug !== tool.slug).slice(0, 6);
   const ld = [
     {
@@ -232,6 +239,7 @@ ${header(2)}
         <h2>${esc(title)} — frequently asked questions</h2>
         ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
+      ${guidesSection(toolGuides)}
       <section class="tn-panel">
         <h2>Related ${esc(cat.name.toLowerCase())}</h2>
         <div class="tn-grid" id="related-tools">${related.map((t) => `<a class="tn-card" href="../${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('')}</div>
@@ -270,7 +278,8 @@ const categoryPage = (cat) => {
   const url = `${SITE}/categories/${slug}/`;
   const title = `${cat.name} — ${list.length} Free Online Tools | ToolkitSmith`;
   const desc = `${cat.blurb} ${list.length} free, browser-based ${cat.name.toLowerCase()} that work offline and never upload your files.`;
-  const faqs = categoryFaqs(cat, list.length);
+  const faqs = categoryFaqs(cat, list.length, tools.length, categories.length);
+  const catGuides = GUIDES.filter((g) => g.cat === cat.id);
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url,
@@ -321,7 +330,7 @@ ${header(2)}
         <h2>${esc(cat.name)} — frequently asked questions</h2>
         ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
-      ${GUIDES.filter((g) => g.cat === cat.id).map((g) => `<section class="tn-panel"><h2>Guide</h2><p><a href="../../guides/${g.slug}/index.html"><strong>${esc(g.title)}</strong></a> — ${esc(g.description)}</p></section>`).join('\n      ')}
+      ${guidesSection(catGuides)}
       <section class="tn-panel">
         <h2>Other categories</h2>
         <div class="tn-grid">
@@ -533,6 +542,15 @@ for (const g of GUIDES) {
 fs.mkdirSync(path.join(ROOT, 'guides'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), cleanLinks(guidesIndex()), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), cleanLinks(toolsIndex()), 'utf8');
+
+/* ============================ TOOL COUNT TOKENS ============================ */
+for (const rel of ['index.html', 'manifest.webmanifest', '404.html', 'about/index.html']) {
+  const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) continue;
+  const src = fs.readFileSync(file, 'utf8');
+  const next = src.replace(/\{\{TOOL_COUNT\}\}/g, String(tools.length));
+  if (next !== src) fs.writeFileSync(file, next, 'utf8');
+}
 
 const today = new Date().toISOString().slice(0, 10);
 const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
