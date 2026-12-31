@@ -1,0 +1,35 @@
+{
+  "slug": "simple-interest-calculator",
+  "title": "Simple Interest Calculator",
+  "description": "Calculate simple interest on a loan or savings amount.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/simple-interest-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Simple Interest Calculator really free?",
+      "answer": "Yes. Simple Interest Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Simple Interest Calculator upload my data?",
+      "answer": "No. Simple Interest Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Simple Interest Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Simple Interest Calculator used for?",
+      "answer": "Calculate simple interest on a loan or savings amount. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Simple Interest Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

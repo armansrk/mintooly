@@ -1,0 +1,35 @@
+{
+  "slug": "html-escape",
+  "title": "HTML Escape",
+  "description": "Escape HTML special characters so code displays safely as text.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/html-escape/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is HTML Escape really free?",
+      "answer": "Yes. HTML Escape is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does HTML Escape upload my data?",
+      "answer": "No. HTML Escape runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use HTML Escape offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is HTML Escape used for?",
+      "answer": "Escape HTML special characters so code displays safely as text. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on HTML Escape?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

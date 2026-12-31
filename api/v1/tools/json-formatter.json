@@ -1,0 +1,34 @@
+{
+  "slug": "json-formatter",
+  "title": "JSON Formatter",
+  "description": "Beautify, validate and explore JSON with clear error messages and indentation options.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/json-formatter/",
+  "howTo": [
+    "Paste or type your JSON into the JSON input box; a small sample object is shown as the placeholder.",
+    "Check the status badge next to the Format button — Valid JSON means the text parsed, and Invalid JSON quotes the parser message.",
+    "Pick the layout you want from the Indentation menu: 2 spaces, 4 spaces, Tab or Compact.",
+    "Press Format to re-run it manually; the Output box also refreshes on every edit and when the indentation changes.",
+    "Read the result in the Output box, where the re-serialized JSON is shown with the spacing you selected.",
+    "Copy the text to the clipboard or download it as data.json."
+  ],
+  "faq": [
+    {
+      "question": "Why does it say Invalid JSON when my object works in code?",
+      "answer": "JavaScript object literals permit trailing commas, comments, single-quoted keys and unquoted property names, and JSON allows none of them. The badge quotes the browser parser’s message, usually something about an unexpected token or unexpected end of input, which points to the first character that breaks the standard. Fix that spot and the text parses here and in any strict JSON reader."
+    },
+    {
+      "question": "Does formatting change my data?",
+      "answer": "Only whitespace and serialization details change. Keys keep the order they were written in, string escapes are rewritten in a canonical form, and numbers are normalized, so 1.0 becomes 1. Duplicate keys collapse to the last value, and integers above about 2 to the power of 53 can lose precision. Keep long IDs as quoted strings if exact digits matter."
+    },
+    {
+      "question": "Can I format a JSON array or a bare string?",
+      "answer": "Yes. The parser accepts every JSON value at the top level, not just objects: arrays, quoted strings, numbers, true, false and null all format into their indented or compact form. An array of records is the common case, but a single string or number works too and appears in the Output box with only the spacing changed."
+    },
+    {
+      "question": "Can it sort keys or validate against a schema?",
+      "answer": "No. This page parses the text and prints it again with the spacing you selected. Key order is preserved exactly as written, there is no alphabetical sort, no query box and no schema validation. If you need to reshape the content, format it first and edit the fields by hand, or use the JSON to CSV converter in the same category."
+    }
+  ]
+}

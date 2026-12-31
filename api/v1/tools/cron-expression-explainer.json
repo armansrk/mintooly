@@ -1,0 +1,35 @@
+{
+  "slug": "cron-expression-explainer",
+  "title": "Cron Expression Explainer",
+  "description": "Decode any 5-field cron expression into plain English and see the next 10 run times in your timezone.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/cron-expression-explainer/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is Cron Expression Explainer really free?",
+      "answer": "Yes. Cron Expression Explainer is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Cron Expression Explainer upload my data?",
+      "answer": "No. Cron Expression Explainer runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Cron Expression Explainer offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Cron Expression Explainer used for?",
+      "answer": "Decode any 5-field cron expression into plain English and see the next 10 run times in your timezone. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Cron Expression Explainer?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

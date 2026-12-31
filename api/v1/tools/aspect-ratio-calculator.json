@@ -1,0 +1,35 @@
+{
+  "slug": "aspect-ratio-calculator",
+  "title": "Aspect Ratio Calculator",
+  "description": "Find the missing width or height that keeps the same aspect ratio.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/aspect-ratio-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Aspect Ratio Calculator really free?",
+      "answer": "Yes. Aspect Ratio Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Aspect Ratio Calculator upload my data?",
+      "answer": "No. Aspect Ratio Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Aspect Ratio Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Aspect Ratio Calculator used for?",
+      "answer": "Find the missing width or height that keeps the same aspect ratio. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Aspect Ratio Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

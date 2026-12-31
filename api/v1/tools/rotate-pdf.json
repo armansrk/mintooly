@@ -1,0 +1,35 @@
+{
+  "slug": "rotate-pdf",
+  "title": "Rotate PDF",
+  "description": "Rotate all pages or only the ones you choose by 90, 180 or 270 degrees.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/rotate-pdf/",
+  "howTo": [
+    "Choose your file from your computer (or drag it into the box).",
+    "Pick the options you need — page ranges, order, rotation or quality.",
+    "Download the finished PDF. The original stays untouched on your device."
+  ],
+  "faq": [
+    {
+      "question": "Is Rotate PDF really free?",
+      "answer": "Yes. Rotate PDF is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Rotate PDF upload my file?",
+      "answer": "No. Rotate PDF runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Rotate PDF offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Rotate PDF used for?",
+      "answer": "Rotate all pages or only the ones you choose by 90, 180 or 270 degrees. It is handy for edit PDF files quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Rotate PDF?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

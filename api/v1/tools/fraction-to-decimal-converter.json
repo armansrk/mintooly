@@ -1,0 +1,35 @@
+{
+  "slug": "fraction-to-decimal-converter",
+  "title": "Fraction to Decimal Converter",
+  "description": "Convert a fraction into a decimal and a percentage.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/fraction-to-decimal-converter/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Fraction to Decimal Converter really free?",
+      "answer": "Yes. Fraction to Decimal Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Fraction to Decimal Converter upload my data?",
+      "answer": "No. Fraction to Decimal Converter runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Fraction to Decimal Converter offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Fraction to Decimal Converter used for?",
+      "answer": "Convert a fraction into a decimal and a percentage. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Fraction to Decimal Converter?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

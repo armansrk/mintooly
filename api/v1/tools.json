@@ -1,0 +1,1447 @@
+{
+  "site": "https://toolkitsmith.com",
+  "updated": "2026-12-31",
+  "count": 180,
+  "tools": [
+    {
+      "slug": "add-line-numbers",
+      "title": "Add Line Numbers",
+      "description": "Prefix every line with a number for code listings and references.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/add-line-numbers/"
+    },
+    {
+      "slug": "add-page-numbers-pdf",
+      "title": "Add Page Numbers to PDF",
+      "description": "Insert clean page numbers in any corner of your PDF with a custom position and starting number.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/add-page-numbers-pdf/"
+    },
+    {
+      "slug": "age-calculator",
+      "title": "Age Calculator",
+      "description": "Calculate your exact age in years, months and days from a birth date.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/age-calculator/"
+    },
+    {
+      "slug": "alternating-case-converter",
+      "title": "Alternating Case Converter",
+      "description": "Turn text into aLtErNaTiNg CaSe fun in one click.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/alternating-case-converter/"
+    },
+    {
+      "slug": "angle-converter",
+      "title": "Angle Converter",
+      "description": "Convert degrees, radians and gradians.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/angle-converter/"
+    },
+    {
+      "slug": "area-converter",
+      "title": "Area Converter",
+      "description": "Convert square meters, square feet, hectares, acres and more.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/area-converter/"
+    },
+    {
+      "slug": "aspect-ratio-calculator",
+      "title": "Aspect Ratio Calculator",
+      "description": "Find the missing width or height that keeps the same aspect ratio.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/aspect-ratio-calculator/"
+    },
+    {
+      "slug": "average-calculator",
+      "title": "Average Calculator",
+      "description": "Calculate average, median, mode, sum and count for a list of numbers.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/average-calculator/"
+    },
+    {
+      "slug": "base64-decoder",
+      "title": "Base64 Decoder",
+      "description": "Decode Base64 text back to readable UTF-8 text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/base64-decoder/"
+    },
+    {
+      "slug": "base64-encoder",
+      "title": "Base64 Encoder",
+      "description": "Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/base64-encoder/"
+    },
+    {
+      "slug": "base64-to-image",
+      "title": "Base64 to Image",
+      "description": "Paste a Base64 string or data URI and preview or download the decoded image.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/base64-to-image/"
+    },
+    {
+      "slug": "binary-decoder",
+      "title": "Binary Decoder",
+      "description": "Decode binary digits back into readable text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/binary-decoder/"
+    },
+    {
+      "slug": "binary-encoder",
+      "title": "Binary Encoder",
+      "description": "Convert text into binary (base 2) digits.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/binary-encoder/"
+    },
+    {
+      "slug": "blur-image",
+      "title": "Blur Image",
+      "description": "Apply a soft blur to hide sensitive details or create a background effect.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/blur-image/"
+    },
+    {
+      "slug": "bmi-calculator",
+      "title": "BMI Calculator",
+      "description": "Calculate your Body Mass Index in metric or imperial units.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/bmi-calculator/"
+    },
+    {
+      "slug": "caesar-cipher",
+      "title": "Caesar Cipher",
+      "description": "Encrypt or decrypt text with a Caesar shift of your choice.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/caesar-cipher/"
+    },
+    {
+      "slug": "calorie-calculator",
+      "title": "Calorie Calculator",
+      "description": "Estimate daily calories needed based on your age, height, weight and activity.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/calorie-calculator/"
+    },
+    {
+      "slug": "camel-case-converter",
+      "title": "camelCase Converter",
+      "description": "Convert phrases to camelCase for variables, keys and identifiers.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/camel-case-converter/"
+    },
+    {
+      "slug": "celsius-to-fahrenheit",
+      "title": "Celsius to Fahrenheit",
+      "description": "Convert temperatures from Celsius to Fahrenheit.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/celsius-to-fahrenheit/"
+    },
+    {
+      "slug": "character-counter",
+      "title": "Character Counter",
+      "description": "Count characters with and without spaces — perfect for social posts and meta descriptions.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/character-counter/"
+    },
+    {
+      "slug": "circle-crop-image",
+      "title": "Circle Crop Image",
+      "description": "Crop any photo into a perfect circle with a transparent background — ideal for avatars.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/circle-crop-image/"
+    },
+    {
+      "slug": "cm-to-inches",
+      "title": "cm to inches",
+      "description": "Convert centimeters to inches.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/cm-to-inches/"
+    },
+    {
+      "slug": "coin-flip",
+      "title": "Coin Flip",
+      "description": "Flip a virtual coin and get heads or tails instantly.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/coin-flip/"
+    },
+    {
+      "slug": "color-converter",
+      "title": "Color Converter",
+      "description": "Convert colors between HEX, RGB and HSL with a live preview.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/color-converter/"
+    },
+    {
+      "slug": "compound-interest-calculator",
+      "title": "Compound Interest Calculator",
+      "description": "See how an investment grows with compound interest and monthly contributions.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/compound-interest-calculator/"
+    },
+    {
+      "slug": "compress-image",
+      "title": "Compress Image",
+      "description": "Shrink JPG, PNG and WebP images to the size you want with a live before/after preview.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/compress-image/"
+    },
+    {
+      "slug": "compress-pdf",
+      "title": "Compress PDF",
+      "description": "Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/compress-pdf/"
+    },
+    {
+      "slug": "constant-case-converter",
+      "title": "CONSTANT_CASE Converter",
+      "description": "Convert text to CONSTANT_CASE for environment variables and constants.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/constant-case-converter/"
+    },
+    {
+      "slug": "contrast-checker",
+      "title": "Contrast Checker",
+      "description": "Check text and background contrast against WCAG accessibility levels.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/contrast-checker/"
+    },
+    {
+      "slug": "cron-expression-explainer",
+      "title": "Cron Expression Explainer",
+      "description": "Decode any 5-field cron expression into plain English and see the next 10 run times in your timezone.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/cron-expression-explainer/"
+    },
+    {
+      "slug": "crop-image",
+      "title": "Crop Image",
+      "description": "Crop an image by trimming pixels from any side or using percentage values.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/crop-image/"
+    },
+    {
+      "slug": "css-minifier",
+      "title": "CSS Minifier",
+      "description": "Compress CSS by stripping comments, whitespace and line breaks.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/css-minifier/"
+    },
+    {
+      "slug": "csv-to-json",
+      "title": "CSV to JSON",
+      "description": "Convert CSV data into a clean JSON array with automatic type detection.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/csv-to-json/"
+    },
+    {
+      "slug": "csv-to-markdown-table",
+      "title": "CSV to Markdown Table",
+      "description": "Turn CSV, TSV or pipe-separated rows into a clean GitHub-flavoured Markdown table with automatic column alignment.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/csv-to-markdown-table/"
+    },
+    {
+      "slug": "data-storage-converter",
+      "title": "Data Storage Converter",
+      "description": "Convert bytes, KB, MB, GB, TB and bits.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/data-storage-converter/"
+    },
+    {
+      "slug": "date-add-calculator",
+      "title": "Date Add Calculator",
+      "description": "Add or subtract days, months or years from a date.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/date-add-calculator/"
+    },
+    {
+      "slug": "date-difference-calculator",
+      "title": "Date Difference Calculator",
+      "description": "Find the number of days, weeks and months between two dates.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/date-difference-calculator/"
+    },
+    {
+      "slug": "delete-pdf-pages",
+      "title": "Delete PDF Pages",
+      "description": "Remove unwanted pages from a PDF and download the cleaned document instantly.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/delete-pdf-pages/"
+    },
+    {
+      "slug": "design-system-generator",
+      "title": "Design System Generator",
+      "description": "Turn one base colour into a full colour scale, type scale, spacing and radius — copy-paste CSS variables.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/design-system-generator/"
+    },
+    {
+      "slug": "dice-roller",
+      "title": "Dice Roller",
+      "description": "Roll one or more virtual dice with any number of sides.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/dice-roller/"
+    },
+    {
+      "slug": "discount-calculator",
+      "title": "Discount Calculator",
+      "description": "Work out the sale price and the amount you save.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/discount-calculator/"
+    },
+    {
+      "slug": "dmarc-record-generator",
+      "title": "DMARC Record Generator",
+      "description": "Build a valid DMARC record with policy, subdomain policy, reporting addresses and alignment tags — plus the exact DNS host for it.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/dmarc-record-generator/"
+    },
+    {
+      "slug": "electricity-cost-calculator",
+      "title": "Electricity Cost Calculator",
+      "description": "Estimate the running cost of an appliance from its wattage and usage hours.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/electricity-cost-calculator/"
+    },
+    {
+      "slug": "emoji-remover",
+      "title": "Emoji Remover",
+      "description": "Strip emoji from any text in one click and tidy up the leftover spaces.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/emoji-remover/"
+    },
+    {
+      "slug": "energy-converter",
+      "title": "Energy Converter",
+      "description": "Convert joules, calories, kilocalories, watt-hours and kilowatt-hours.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/energy-converter/"
+    },
+    {
+      "slug": "remove-exif-metadata",
+      "title": "EXIF Viewer & Metadata Remover",
+      "description": "See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/remove-exif-metadata/"
+    },
+    {
+      "slug": "extract-emails",
+      "title": "Extract Emails",
+      "description": "Pull every email address out of a text or pasted list.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/extract-emails/"
+    },
+    {
+      "slug": "extract-numbers",
+      "title": "Extract Numbers",
+      "description": "Pull every number out of a paragraph or dataset.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/extract-numbers/"
+    },
+    {
+      "slug": "extract-pdf-pages",
+      "title": "Extract PDF Pages",
+      "description": "Pick the pages you need from a PDF and save them as a new, smaller file.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/extract-pdf-pages/"
+    },
+    {
+      "slug": "extract-urls",
+      "title": "Extract URLs",
+      "description": "Extract all links from text and remove duplicates automatically.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/extract-urls/"
+    },
+    {
+      "slug": "fahrenheit-to-celsius",
+      "title": "Fahrenheit to Celsius",
+      "description": "Convert temperatures from Fahrenheit to Celsius.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/fahrenheit-to-celsius/"
+    },
+    {
+      "slug": "fancy-text-generator",
+      "title": "Fancy Text Generator",
+      "description": "Turn plain text into bold, italic, script and other Unicode fancy fonts you can copy anywhere.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/fancy-text-generator/"
+    },
+    {
+      "slug": "favicon-generator",
+      "title": "Favicon Generator",
+      "description": "Generate a complete favicon pack (16, 32, 180, 192 and 512 px PNGs) from one square image.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/favicon-generator/"
+    },
+    {
+      "slug": "file-to-base64",
+      "title": "File to Base64",
+      "description": "Encode any file into a Base64 data URI.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/file-to-base64/"
+    },
+    {
+      "slug": "find-and-replace",
+      "title": "Find and Replace Text",
+      "description": "Find and replace text with support for regular expressions and case sensitivity.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/find-and-replace/"
+    },
+    {
+      "slug": "flip-image",
+      "title": "Flip Image",
+      "description": "Mirror an image horizontally or vertically without losing quality.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/flip-image/"
+    },
+    {
+      "slug": "fraction-to-decimal-converter",
+      "title": "Fraction to Decimal Converter",
+      "description": "Convert a fraction into a decimal and a percentage.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/fraction-to-decimal-converter/"
+    },
+    {
+      "slug": "frequency-converter",
+      "title": "Frequency Converter",
+      "description": "Convert hertz, kilohertz, megahertz and gigahertz.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/frequency-converter/"
+    },
+    {
+      "slug": "fuel-cost-calculator",
+      "title": "Fuel Cost Calculator",
+      "description": "Estimate the fuel and cost needed for a trip.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/fuel-cost-calculator/"
+    },
+    {
+      "slug": "fuel-economy-converter",
+      "title": "Fuel Economy Converter",
+      "description": "Convert kilometers per liter, liters per 100 km and miles per gallon.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/fuel-economy-converter/"
+    },
+    {
+      "slug": "gpa-calculator",
+      "title": "GPA Calculator",
+      "description": "Calculate your GPA on a 4.0 scale from course credits and letter grades.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/gpa-calculator/"
+    },
+    {
+      "slug": "grayscale-image",
+      "title": "Grayscale Image",
+      "description": "Convert any photo to black and white with one click.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/grayscale-image/"
+    },
+    {
+      "slug": "hex-decoder",
+      "title": "Hex Decoder",
+      "description": "Decode a hexadecimal string back to readable text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/hex-decoder/"
+    },
+    {
+      "slug": "hex-encoder",
+      "title": "Hex Encoder",
+      "description": "Convert plain text to its hexadecimal byte representation.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/hex-encoder/"
+    },
+    {
+      "slug": "htaccess-redirect-generator",
+      "title": "Htaccess Redirect Generator",
+      "description": "Generate 301 or 302 redirect rules for Apache .htaccess files.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/htaccess-redirect-generator/"
+    },
+    {
+      "slug": "html-escape",
+      "title": "HTML Escape",
+      "description": "Escape HTML special characters so code displays safely as text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/html-escape/"
+    },
+    {
+      "slug": "html-minifier",
+      "title": "HTML Minifier",
+      "description": "Minify HTML by removing comments and unnecessary whitespace.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/html-minifier/"
+    },
+    {
+      "slug": "html-unescape",
+      "title": "HTML Unescape",
+      "description": "Turn HTML entities like &amp;amp; back into normal characters.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/html-unescape/"
+    },
+    {
+      "slug": "iban-validator",
+      "title": "IBAN Validator",
+      "description": "Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/iban-validator/"
+    },
+    {
+      "slug": "color-picker-image",
+      "title": "Image Color Picker",
+      "description": "Pick the exact HEX and RGB color of any pixel in an uploaded image.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/color-picker-image/"
+    },
+    {
+      "slug": "convert-image",
+      "title": "Image Converter",
+      "description": "Convert images between PNG, JPG and WebP in one click, right in your browser.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/convert-image/"
+    },
+    {
+      "slug": "image-palette-generator",
+      "title": "Image Palette Extractor",
+      "description": "Pull the dominant colours out of any image and copy them as hex codes or CSS variables.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/image-palette-generator/"
+    },
+    {
+      "slug": "image-to-base64",
+      "title": "Image to Base64",
+      "description": "Convert an image into a Base64 data URI for CSS, HTML or JSON.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/image-to-base64/"
+    },
+    {
+      "slug": "images-to-pdf",
+      "title": "Images to PDF",
+      "description": "Turn JPG, PNG and WebP images into a single PDF with a custom page size and margins.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/images-to-pdf/"
+    },
+    {
+      "slug": "inches-to-cm",
+      "title": "inches to cm",
+      "description": "Convert inches to centimeters.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/inches-to-cm/"
+    },
+    {
+      "slug": "inverse-case-converter",
+      "title": "Inverse Case Converter",
+      "description": "Swap uppercase and lowercase letters throughout your text.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/inverse-case-converter/"
+    },
+    {
+      "slug": "invoice-generator",
+      "title": "Invoice Generator",
+      "description": "Build a clean invoice with line items, tax and totals, then print it or save it as a PDF — nothing is uploaded.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/invoice-generator/"
+    },
+    {
+      "slug": "js-minifier",
+      "title": "JS Minifier",
+      "description": "Quickly shrink JavaScript with safe whitespace and comment removal.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/js-minifier/"
+    },
+    {
+      "slug": "json-formatter",
+      "title": "JSON Formatter",
+      "description": "Beautify, validate and explore JSON with clear error messages and indentation options.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/json-formatter/"
+    },
+    {
+      "slug": "json-minifier",
+      "title": "JSON Minifier",
+      "description": "Minify JSON by removing whitespace to reduce payload size.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/json-minifier/"
+    },
+    {
+      "slug": "json-to-csv",
+      "title": "JSON to CSV",
+      "description": "Convert a JSON array of objects into a CSV spreadsheet.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/json-to-csv/"
+    },
+    {
+      "slug": "json-to-typescript",
+      "title": "JSON to TypeScript",
+      "description": "Turn a JSON payload into clean nested TypeScript interfaces, merging arrays of objects into a single type.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/json-to-typescript/"
+    },
+    {
+      "slug": "json-to-yaml",
+      "title": "JSON to YAML",
+      "description": "Convert JSON into clean block-style YAML with readable nesting and safe quoting.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/json-to-yaml/"
+    },
+    {
+      "slug": "jwt-decoder",
+      "title": "JWT Decoder",
+      "description": "Decode a JSON Web Token and inspect its header, payload and expiration.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/jwt-decoder/"
+    },
+    {
+      "slug": "kebab-case-converter",
+      "title": "kebab-case Converter",
+      "description": "Convert text to kebab-case for URLs, CSS classes and file names.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/kebab-case-converter/"
+    },
+    {
+      "slug": "kg-to-lbs",
+      "title": "kg to lbs",
+      "description": "Quickly convert kilograms to pounds.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/kg-to-lbs/"
+    },
+    {
+      "slug": "km-to-miles",
+      "title": "km to miles",
+      "description": "Convert kilometers to miles.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/km-to-miles/"
+    },
+    {
+      "slug": "lbs-to-kg",
+      "title": "lbs to kg",
+      "description": "Quickly convert pounds to kilograms.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/lbs-to-kg/"
+    },
+    {
+      "slug": "length-converter",
+      "title": "Length Converter",
+      "description": "Convert between millimeters, meters, kilometers, inches, feet, yards and miles.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/length-converter/"
+    },
+    {
+      "slug": "loan-emi-calculator",
+      "title": "Loan EMI Calculator",
+      "description": "Calculate monthly loan payments, total interest and repayment cost.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/loan-emi-calculator/"
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "title": "Lorem Ipsum Generator",
+      "description": "Generate placeholder paragraphs for mockups and design drafts.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/lorem-ipsum-generator/"
+    },
+    {
+      "slug": "lowercase-converter",
+      "title": "Lowercase Converter",
+      "description": "Turn any text into lowercase letters instantly.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/lowercase-converter/"
+    },
+    {
+      "slug": "margin-calculator",
+      "title": "Margin Calculator",
+      "description": "Calculate profit margin and markup from cost and revenue.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/margin-calculator/"
+    },
+    {
+      "slug": "markdown-preview",
+      "title": "Markdown Preview",
+      "description": "Write Markdown and see a clean live HTML preview instantly.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/markdown-preview/"
+    },
+    {
+      "slug": "markup-calculator",
+      "title": "Markup Calculator",
+      "description": "Calculate selling price, profit and markup percentage from cost.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/markup-calculator/"
+    },
+    {
+      "slug": "md5-generator",
+      "title": "MD5 Hash Generator",
+      "description": "Generate an MD5 hash from any text, right in your browser.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/md5-generator/"
+    },
+    {
+      "slug": "merge-pdf",
+      "title": "Merge PDF",
+      "description": "Combine several PDF files into one tidy document. Everything runs in your browser, so nothing is uploaded.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/merge-pdf/"
+    },
+    {
+      "slug": "meta-tag-generator",
+      "title": "Meta Tag Generator",
+      "description": "Generate SEO-friendly title, description, canonical, robots and Open Graph tags.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/meta-tag-generator/"
+    },
+    {
+      "slug": "miles-to-km",
+      "title": "miles to km",
+      "description": "Convert miles to kilometers.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/miles-to-km/"
+    },
+    {
+      "slug": "morse-code-converter",
+      "title": "Morse Code Converter",
+      "description": "Translate text into Morse code and Morse code back into text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/morse-code-converter/"
+    },
+    {
+      "slug": "number-base-converter",
+      "title": "Number Base Converter",
+      "description": "Convert numbers between binary, octal, decimal and hexadecimal.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/number-base-converter/"
+    },
+    {
+      "slug": "numbers-to-words",
+      "title": "Numbers to Words Converter",
+      "description": "Write any number out in English words — handy for cheques, invoices and legal documents.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/numbers-to-words/"
+    },
+    {
+      "slug": "open-graph-generator",
+      "title": "Open Graph Generator",
+      "description": "Create Open Graph and Twitter Card tags so links look great when shared.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/open-graph-generator/"
+    },
+    {
+      "slug": "palindrome-checker",
+      "title": "Palindrome Checker",
+      "description": "Check whether a word or sentence reads the same forwards and backwards.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/palindrome-checker/"
+    },
+    {
+      "slug": "pascal-case-converter",
+      "title": "PascalCase Converter",
+      "description": "Convert text to PascalCase — ideal for class and component names.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/pascal-case-converter/"
+    },
+    {
+      "slug": "passport-photo-maker",
+      "title": "Passport Photo Maker",
+      "description": "Crop a photo to official passport or visa sizes (US 2×2 in, EU 35×45 mm and more) and get a printable 6×4 sheet.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/passport-photo-maker/"
+    },
+    {
+      "slug": "password-generator",
+      "title": "Password Generator",
+      "description": "Create strong, random passwords with adjustable length and character sets.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/password-generator/"
+    },
+    {
+      "slug": "password-strength-checker",
+      "title": "Password Strength Checker",
+      "description": "Test how strong a password is and see how long an offline attack would take.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/password-strength-checker/"
+    },
+    {
+      "slug": "pdf-info",
+      "title": "PDF Info",
+      "description": "Inspect a PDF file: page count, page sizes, title, author and creation date.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/pdf-info/"
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "title": "PDF to JPG",
+      "description": "Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/pdf-to-jpg/"
+    },
+    {
+      "slug": "pdf-to-text",
+      "title": "PDF to Text",
+      "description": "Extract selectable text from any PDF quickly, without sending the file to a server.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/pdf-to-text/"
+    },
+    {
+      "slug": "percentage-calculator",
+      "title": "Percentage Calculator",
+      "description": "Find a percentage of a number, or work out what percentage one number is of another.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/percentage-calculator/"
+    },
+    {
+      "slug": "percent-change-calculator",
+      "title": "Percentage Change Calculator",
+      "description": "Calculate the percentage increase or decrease between two values.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/percent-change-calculator/"
+    },
+    {
+      "slug": "jalali-date-converter",
+      "title": "Persian (Jalali) Date Converter",
+      "description": "Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/jalali-date-converter/"
+    },
+    {
+      "slug": "power-converter",
+      "title": "Power Converter",
+      "description": "Convert watts, kilowatts, horsepower and BTU per hour.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/power-converter/"
+    },
+    {
+      "slug": "pressure-converter",
+      "title": "Pressure Converter",
+      "description": "Convert pascals, bars, PSI, atmospheres and torr.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/pressure-converter/"
+    },
+    {
+      "slug": "qr-code-generator",
+      "title": "QR Code Generator",
+      "description": "Create a QR code for a link, text, phone number or Wi-Fi password and download it as PNG.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/qr-code-generator/"
+    },
+    {
+      "slug": "random-number-generator",
+      "title": "Random Number Generator",
+      "description": "Generate random numbers in any range, with or without duplicates.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/random-number-generator/"
+    },
+    {
+      "slug": "random-picker",
+      "title": "Random Picker",
+      "description": "Pick random winners or items from a list — great for giveaways.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/random-picker/"
+    },
+    {
+      "slug": "random-team-generator",
+      "title": "Random Team Generator",
+      "description": "Split a list of names into balanced random teams for games, classes or workshops.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/random-team-generator/"
+    },
+    {
+      "slug": "reading-time-calculator",
+      "title": "Reading Time Calculator",
+      "description": "Estimate how long an article takes to read or to speak aloud.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/reading-time-calculator/"
+    },
+    {
+      "slug": "redact-pdf",
+      "title": "Redact PDF",
+      "description": "Black out private text in a PDF and flatten the page, so the hidden content is truly removed instead of covered up.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/redact-pdf/"
+    },
+    {
+      "slug": "regex-tester",
+      "title": "Regex Tester",
+      "description": "Test regular expressions live, list all matches and preview replacements.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/regex-tester/"
+    },
+    {
+      "slug": "remove-duplicate-lines",
+      "title": "Remove Duplicate Lines",
+      "description": "Delete repeated lines from a list while keeping the original order.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/remove-duplicate-lines/"
+    },
+    {
+      "slug": "remove-empty-lines",
+      "title": "Remove Empty Lines",
+      "description": "Strip blank lines from any text or list.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/remove-empty-lines/"
+    },
+    {
+      "slug": "remove-extra-spaces",
+      "title": "Remove Extra Spaces",
+      "description": "Collapse repeated spaces and remove spacing around the text.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/remove-extra-spaces/"
+    },
+    {
+      "slug": "remove-line-breaks",
+      "title": "Remove Line Breaks",
+      "description": "Join multiple lines into one paragraph by removing line breaks.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/remove-line-breaks/"
+    },
+    {
+      "slug": "remove-punctuation",
+      "title": "Remove Punctuation",
+      "description": "Strip punctuation marks from text, leaving letters and numbers.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/remove-punctuation/"
+    },
+    {
+      "slug": "resize-image",
+      "title": "Resize Image",
+      "description": "Resize any picture to exact pixel dimensions while keeping the aspect ratio.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/resize-image/"
+    },
+    {
+      "slug": "resize-image-to-kb",
+      "title": "Resize Image to KB",
+      "description": "Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/resize-image-to-kb/"
+    },
+    {
+      "slug": "reverse-lines",
+      "title": "Reverse Lines",
+      "description": "Flip the order of lines in a list from last to first.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/reverse-lines/"
+    },
+    {
+      "slug": "reverse-text",
+      "title": "Reverse Text",
+      "description": "Reverse the characters of any text, backwards for fun or checks.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/reverse-text/"
+    },
+    {
+      "slug": "robots-txt-generator",
+      "title": "Robots.txt Generator",
+      "description": "Build a clean robots.txt with sitemap and crawl rules in seconds.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/robots-txt-generator/"
+    },
+    {
+      "slug": "roman-numeral-converter",
+      "title": "Roman Numeral Converter",
+      "description": "Convert numbers to Roman numerals and Roman numerals back to numbers.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/roman-numeral-converter/"
+    },
+    {
+      "slug": "rot13-converter",
+      "title": "ROT13 Converter",
+      "description": "Apply the classic ROT13 cipher to letters — encode and decode in one step.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/rot13-converter/"
+    },
+    {
+      "slug": "rotate-image",
+      "title": "Rotate Image",
+      "description": "Rotate a photo by 90, 180 or 270 degrees and download the result instantly.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/rotate-image/"
+    },
+    {
+      "slug": "rotate-pdf",
+      "title": "Rotate PDF",
+      "description": "Rotate all pages or only the ones you choose by 90, 180 or 270 degrees.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/rotate-pdf/"
+    },
+    {
+      "slug": "salary-to-hourly-calculator",
+      "title": "Salary to Hourly Calculator",
+      "description": "Convert a yearly, monthly or weekly salary into an hourly rate and back.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/salary-to-hourly-calculator/"
+    },
+    {
+      "slug": "sentence-case-converter",
+      "title": "Sentence Case Converter",
+      "description": "Make every sentence start with a capital letter while keeping the rest lowercase.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/sentence-case-converter/"
+    },
+    {
+      "slug": "sha1-generator",
+      "title": "SHA-1 Hash Generator",
+      "description": "Generate a SHA-1 digest for any string.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/sha1-generator/"
+    },
+    {
+      "slug": "sha256-generator",
+      "title": "SHA-256 Hash Generator",
+      "description": "Generate a secure SHA-256 hash from text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/sha256-generator/"
+    },
+    {
+      "slug": "sha512-generator",
+      "title": "SHA-512 Hash Generator",
+      "description": "Generate a long SHA-512 hash from any text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/sha512-generator/"
+    },
+    {
+      "slug": "shuffle-lines",
+      "title": "Shuffle Lines",
+      "description": "Randomly reorder lines for raffles, lists and brainstorming.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/shuffle-lines/"
+    },
+    {
+      "slug": "sign-pdf",
+      "title": "Sign PDF",
+      "description": "Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/sign-pdf/"
+    },
+    {
+      "slug": "simple-interest-calculator",
+      "title": "Simple Interest Calculator",
+      "description": "Calculate simple interest on a loan or savings amount.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/simple-interest-calculator/"
+    },
+    {
+      "slug": "slug-generator",
+      "title": "Slug Generator",
+      "description": "Turn any title into a clean URL slug with lowercase, dash-separated words.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/slug-generator/"
+    },
+    {
+      "slug": "snake-case-converter",
+      "title": "snake_case Converter",
+      "description": "Convert text to snake_case for Python, databases and slugs.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/snake-case-converter/"
+    },
+    {
+      "slug": "sort-lines",
+      "title": "Sort Lines",
+      "description": "Sort lines alphabetically, numerically, by length or in reverse order.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/sort-lines/"
+    },
+    {
+      "slug": "speed-converter",
+      "title": "Speed Converter",
+      "description": "Convert km/h, mph, m/s, knots and feet per second.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/speed-converter/"
+    },
+    {
+      "slug": "spf-validator",
+      "title": "SPF Record Validator",
+      "description": "Analyse an SPF record offline: check every mechanism, count DNS lookups against the limit of 10 and flag weak qualifiers.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/spf-validator/"
+    },
+    {
+      "slug": "split-pdf",
+      "title": "Split PDF",
+      "description": "Split a PDF into separate files by page ranges, or extract every page as its own document.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/split-pdf/"
+    },
+    {
+      "slug": "square-root-calculator",
+      "title": "Square Root Calculator",
+      "description": "Calculate square roots and cube roots of any number.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/square-root-calculator/"
+    },
+    {
+      "slug": "standard-deviation-calculator",
+      "title": "Standard Deviation Calculator",
+      "description": "Calculate sample and population standard deviation for a dataset.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/standard-deviation-calculator/"
+    },
+    {
+      "slug": "subtitle-converter",
+      "title": "Subtitle Converter (SRT ⇄ VTT)",
+      "description": "Convert SRT to WebVTT and back, shift every cue by a number of seconds and fix timing after a frame-rate change.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/subtitle-converter/"
+    },
+    {
+      "slug": "temperature-converter",
+      "title": "Temperature Converter",
+      "description": "Convert Celsius, Fahrenheit and Kelvin instantly.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/temperature-converter/"
+    },
+    {
+      "slug": "text-diff",
+      "title": "Text Diff Checker",
+      "description": "Compare two blocks of text and highlight the lines that were added or removed.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/text-diff/"
+    },
+    {
+      "slug": "time-converter",
+      "title": "Time Converter",
+      "description": "Convert seconds, minutes, hours, days, weeks, months and years.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/time-converter/"
+    },
+    {
+      "slug": "time-duration-calculator",
+      "title": "Time Duration Calculator",
+      "description": "Calculate how long an activity lasts between a start and end time.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/time-duration-calculator/"
+    },
+    {
+      "slug": "tip-calculator",
+      "title": "Tip Calculator",
+      "description": "Split a bill and calculate tips per person.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/tip-calculator/"
+    },
+    {
+      "slug": "title-case-converter",
+      "title": "Title Case Converter",
+      "description": "Capitalize the first letter of every word — perfect for headings and titles.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/title-case-converter/"
+    },
+    {
+      "slug": "totp-generator",
+      "title": "TOTP Generator (2FA Code)",
+      "description": "Generate 6- or 8-digit two-factor codes from any Base32 secret, with a live countdown. The key never leaves your browser.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/totp-generator/"
+    },
+    {
+      "slug": "unix-timestamp-converter",
+      "title": "Unix Timestamp Converter",
+      "description": "Convert Unix timestamps to human dates and back in local or UTC time.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/unix-timestamp-converter/"
+    },
+    {
+      "slug": "uppercase-converter",
+      "title": "Uppercase Converter",
+      "description": "Turn any text into ALL CAPS in one click.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/uppercase-converter/"
+    },
+    {
+      "slug": "url-decoder",
+      "title": "URL Decoder",
+      "description": "Decode percent-encoded URLs and query strings back to plain text.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/url-decoder/"
+    },
+    {
+      "slug": "url-encoder",
+      "title": "URL Encoder",
+      "description": "Encode text for safe use in URLs and query strings.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/url-encoder/"
+    },
+    {
+      "slug": "url-parser",
+      "title": "URL Parser",
+      "description": "Break a URL into protocol, host, path, query parameters and hash.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/url-parser/"
+    },
+    {
+      "slug": "utm-builder",
+      "title": "UTM Builder",
+      "description": "Add UTM parameters to any link so you can track campaigns in analytics.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/utm-builder/"
+    },
+    {
+      "slug": "uuid-generator",
+      "title": "UUID Generator",
+      "description": "Generate one or many RFC 4122 version 4 UUIDs instantly.",
+      "category": "Generators",
+      "categorySlug": "generators",
+      "url": "https://toolkitsmith.com/tools/uuid-generator/"
+    },
+    {
+      "slug": "vat-calculator",
+      "title": "VAT Calculator",
+      "description": "Add or remove VAT from an amount with any tax rate.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/vat-calculator/"
+    },
+    {
+      "slug": "vin-validator",
+      "title": "VIN Validator & Decoder",
+      "description": "Check a 17-character VIN, recompute its ISO 3779 check digit and read the manufacturer region, model year and plant code.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/vin-validator/"
+    },
+    {
+      "slug": "volume-converter",
+      "title": "Volume Converter",
+      "description": "Convert liters, milliliters, gallons, cups and cubic meters.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/volume-converter/"
+    },
+    {
+      "slug": "watermark-image",
+      "title": "Watermark Image",
+      "description": "Add a custom text watermark to your photos with adjustable position and opacity.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/watermark-image/"
+    },
+    {
+      "slug": "watermark-pdf",
+      "title": "Watermark PDF",
+      "description": "Stamp a text watermark across every page of a PDF to mark drafts or confidential files.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/watermark-pdf/"
+    },
+    {
+      "slug": "web-design-checklist",
+      "title": "Web Design Checklist",
+      "description": "Audit a page against 30+ web design and accessibility guidelines and get a live pass score.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/web-design-checklist/"
+    },
+    {
+      "slug": "weight-converter",
+      "title": "Weight Converter",
+      "description": "Convert kilograms, grams, milligrams, pounds, ounces and tons.",
+      "category": "Unit Converters",
+      "categorySlug": "unit-converters",
+      "url": "https://toolkitsmith.com/tools/weight-converter/"
+    },
+    {
+      "slug": "word-counter",
+      "title": "Word Counter",
+      "description": "Count words, characters, sentences and paragraphs while you type.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/word-counter/"
+    },
+    {
+      "slug": "word-frequency",
+      "title": "Word Frequency Counter",
+      "description": "Count how often each word appears and sort by frequency.",
+      "category": "Text Tools",
+      "categorySlug": "text-tools",
+      "url": "https://toolkitsmith.com/tools/word-frequency/"
+    },
+    {
+      "slug": "xml-formatter",
+      "title": "XML Formatter",
+      "description": "Pretty-print and validate XML with proper indentation.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/xml-formatter/"
+    },
+    {
+      "slug": "sitemap-generator",
+      "title": "XML Sitemap Generator",
+      "description": "Generate a valid XML sitemap from a list of URLs.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/sitemap-generator/"
+    },
+    {
+      "slug": "yaml-to-json",
+      "title": "YAML to JSON",
+      "description": "Convert YAML configuration into JSON with line-by-line error messages.",
+      "category": "Developer Tools",
+      "categorySlug": "developer-tools",
+      "url": "https://toolkitsmith.com/tools/yaml-to-json/"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "totp-generator",
+  "title": "TOTP Generator (2FA Code)",
+  "description": "Generate 6- or 8-digit two-factor codes from any Base32 secret, with a live countdown. The key never leaves your browser.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/totp-generator/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is TOTP Generator (2FA Code) really free?",
+      "answer": "Yes. TOTP Generator (2FA Code) is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does TOTP Generator (2FA Code) upload my data?",
+      "answer": "No. TOTP Generator (2FA Code) runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use TOTP Generator (2FA Code) offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is TOTP Generator (2FA Code) used for?",
+      "answer": "Generate 6- or 8-digit two-factor codes from any Base32 secret, with a live countdown. The key never leaves your browser. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on TOTP Generator (2FA Code)?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

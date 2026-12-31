@@ -1,0 +1,35 @@
+{
+  "slug": "watermark-pdf",
+  "title": "Watermark PDF",
+  "description": "Stamp a text watermark across every page of a PDF to mark drafts or confidential files.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/watermark-pdf/",
+  "howTo": [
+    "Choose your file from your computer (or drag it into the box).",
+    "Pick the options you need — page ranges, order, rotation or quality.",
+    "Download the finished PDF. The original stays untouched on your device."
+  ],
+  "faq": [
+    {
+      "question": "Is Watermark PDF really free?",
+      "answer": "Yes. Watermark PDF is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Watermark PDF upload my file?",
+      "answer": "No. Watermark PDF runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Watermark PDF offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Watermark PDF used for?",
+      "answer": "Stamp a text watermark across every page of a PDF to mark drafts or confidential files. It is handy for edit PDF files quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Watermark PDF?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

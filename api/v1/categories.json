@@ -1,0 +1,71 @@
+{
+  "site": "https://toolkitsmith.com",
+  "updated": "2026-12-31",
+  "count": 8,
+  "categories": [
+    {
+      "id": "pdf",
+      "name": "PDF Tools",
+      "slug": "pdf-tools",
+      "description": "Merge, split, rotate and convert PDF files right in your browser.",
+      "url": "https://toolkitsmith.com/categories/pdf-tools/",
+      "toolCount": 14
+    },
+    {
+      "id": "image",
+      "name": "Image Tools",
+      "slug": "image-tools",
+      "description": "Compress, resize, convert and edit images without uploading them.",
+      "url": "https://toolkitsmith.com/categories/image-tools/",
+      "toolCount": 18
+    },
+    {
+      "id": "text",
+      "name": "Text Tools",
+      "slug": "text-tools",
+      "description": "Count, transform, clean and analyze text instantly.",
+      "url": "https://toolkitsmith.com/categories/text-tools/",
+      "toolCount": 36
+    },
+    {
+      "id": "dev",
+      "name": "Developer Tools",
+      "slug": "developer-tools",
+      "description": "Format, encode, hash and debug with zero setup.",
+      "url": "https://toolkitsmith.com/categories/developer-tools/",
+      "toolCount": 40
+    },
+    {
+      "id": "convert",
+      "name": "Unit Converters",
+      "slug": "unit-converters",
+      "description": "Convert length, weight, temperature, data and much more.",
+      "url": "https://toolkitsmith.com/categories/unit-converters/",
+      "toolCount": 23
+    },
+    {
+      "id": "calc",
+      "name": "Calculators",
+      "slug": "calculators",
+      "description": "Finance, health, date and everyday math calculators.",
+      "url": "https://toolkitsmith.com/categories/calculators/",
+      "toolCount": 27
+    },
+    {
+      "id": "web",
+      "name": "Web & SEO",
+      "slug": "web-seo-tools",
+      "description": "Generate meta tags, robots.txt, slugs and campaign links.",
+      "url": "https://toolkitsmith.com/categories/web-seo-tools/",
+      "toolCount": 12
+    },
+    {
+      "id": "gen",
+      "name": "Generators",
+      "slug": "generators",
+      "description": "Passwords, QR codes, UUIDs, lorem ipsum and random data.",
+      "url": "https://toolkitsmith.com/categories/generators/",
+      "toolCount": 10
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "iban-validator",
+  "title": "IBAN Validator",
+  "description": "Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/iban-validator/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is IBAN Validator really free?",
+      "answer": "Yes. IBAN Validator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does IBAN Validator upload my data?",
+      "answer": "No. IBAN Validator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use IBAN Validator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is IBAN Validator used for?",
+      "answer": "Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on IBAN Validator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

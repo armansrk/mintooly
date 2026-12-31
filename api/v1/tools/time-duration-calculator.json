@@ -1,0 +1,35 @@
+{
+  "slug": "time-duration-calculator",
+  "title": "Time Duration Calculator",
+  "description": "Calculate how long an activity lasts between a start and end time.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/time-duration-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Time Duration Calculator really free?",
+      "answer": "Yes. Time Duration Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Time Duration Calculator upload my data?",
+      "answer": "No. Time Duration Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Time Duration Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Time Duration Calculator used for?",
+      "answer": "Calculate how long an activity lasts between a start and end time. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Time Duration Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

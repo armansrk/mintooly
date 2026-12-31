@@ -1,0 +1,35 @@
+{
+  "slug": "alternating-case-converter",
+  "title": "Alternating Case Converter",
+  "description": "Turn text into aLtErNaTiNg CaSe fun in one click.",
+  "category": "Text Tools",
+  "categorySlug": "text-tools",
+  "url": "https://toolkitsmith.com/tools/alternating-case-converter/",
+  "howTo": [
+    "Paste or type your text into the left box.",
+    "Choose the option or transformation you need.",
+    "Copy the result from the right box — you can press the copy button to grab it in one click."
+  ],
+  "faq": [
+    {
+      "question": "Is Alternating Case Converter really free?",
+      "answer": "Yes. Alternating Case Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Alternating Case Converter upload my data?",
+      "answer": "No. Alternating Case Converter runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Alternating Case Converter offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Alternating Case Converter used for?",
+      "answer": "Turn text into aLtErNaTiNg CaSe fun in one click. It is handy for clean up text quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Alternating Case Converter?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

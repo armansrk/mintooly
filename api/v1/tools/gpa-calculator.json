@@ -1,0 +1,35 @@
+{
+  "slug": "gpa-calculator",
+  "title": "GPA Calculator",
+  "description": "Calculate your GPA on a 4.0 scale from course credits and letter grades.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/gpa-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is GPA Calculator really free?",
+      "answer": "Yes. GPA Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does GPA Calculator upload my data?",
+      "answer": "No. GPA Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use GPA Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is GPA Calculator used for?",
+      "answer": "Calculate your GPA on a 4.0 scale from course credits and letter grades. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on GPA Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}
