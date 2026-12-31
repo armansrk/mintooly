@@ -260,6 +260,9 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 - [Celsius to Fahrenheit: The Formula, Mental Shortcuts and a Quick Reference](https://toolkitsmith.com/guides/celsius-to-fahrenheit-formula/): The exact °C to °F formula, two mental shortcuts that land within a couple of degrees, a quick reference table and the mistakes people make.
 - [kg to lbs and Back: Converting Weight Without a Calculator](https://toolkitsmith.com/guides/kg-to-lbs-conversion-guide/): The exact kilogram and pound factors, a mental shortcut accurate to about 1%, a quick table, and the cases where rounding costs you.
 - [KB vs KiB, MB vs MiB: Which Data-Storage Unit Is Which](https://toolkitsmith.com/guides/kb-kib-mb-mib-data-units/): Why a 1 TB disk shows up as 931 GB, what the i in KiB means, and how to tell decimal from binary storage units before comparing sizes.
+- [camelCase vs snake_case vs kebab-case: Which Naming Style Goes Where](https://toolkitsmith.com/guides/case-converters-explained/): What camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE mean, where each style is the standard, and how case converters split words.
+- [Text Diff 101: How to Compare Two Drafts and Spot Every Change](https://toolkitsmith.com/guides/text-diff-guide/): How a line-by-line text diff works, what it catches and misses, how to read the + and − lines, and how to clean two drafts before comparing them.
+- [How to Extract Emails, URLs and Numbers from Text — Cleanly](https://toolkitsmith.com/guides/extract-emails-urls-numbers/): Pull email addresses, links and numbers out of messy text without uploading it: what each pattern matches, what it skips, and how to sort the result.
 
 ## About
 

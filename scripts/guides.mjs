@@ -1947,5 +1947,176 @@ export const GUIDES = [
       ['What is a MiB compared to an MB?', '1 MiB is 1,048,576 bytes and 1 MB is 1,000,000 bytes, so 1 MiB is about 4.9% larger than 1 MB.'],
       ['Is a 100 Mbps internet connection 100 MB per second?', 'No. Mega bits, not mega bytes: divide by 8. 100 Mbps is 12.5 MB/s at best, and real-world throughput is slightly lower because of protocol overhead.']
     ]
+  },
+  {
+    slug: 'case-converters-explained',
+    title: 'camelCase vs snake_case vs kebab-case: Which Naming Style Goes Where',
+    description: 'What camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE mean, where each style is the standard, and how case converters split words.',
+    cat: 'text',
+    tools: ['camel-case-converter', 'pascal-case-converter', 'snake-case-converter', 'kebab-case-converter', 'constant-case-converter'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+<p>Sooner or later every developer and writer hits the same small decision: is it <code>userProfilePicture</code>, <code>UserProfilePicture</code>, <code>user_profile_picture</code> or <code>user-profile-picture</code>? There is no single right answer, but there are strong conventions — and knowing which style belongs where saves a lot of reformatting later.</p>
+<h2>Five styles on one example</h2>
+<ul>
+<li><strong>camelCase</strong> — <code>userProfilePicture</code>. First word lowercase, every following word capitalised, no separators.</li>
+<li><strong>PascalCase</strong> (also called UpperCamelCase) — <code>UserProfilePicture</code>. Every word capitalised, including the first.</li>
+<li><strong>snake_case</strong> — <code>user_profile_picture</code>. Lowercase words joined with underscores.</li>
+<li><strong>kebab-case</strong> — <code>user-profile-picture</code>. Lowercase words joined with hyphens.</li>
+<li><strong>CONSTANT_CASE</strong> — <code>USER_PROFILE_PICTURE</code>. Uppercase words joined with underscores.</li>
+</ul>
+<h2>Where each one is the standard</h2>
+<ul>
+<li><strong>camelCase</strong> — JavaScript and TypeScript variables and functions, Java methods, most JSON keys, React props.</li>
+<li><strong>PascalCase</strong> — class names in JavaScript and Python, types in C# and Java, React components.</li>
+<li><strong>snake_case</strong> — Python and Ruby variables, SQL table and column names, Rust functions, and many JSON APIs.</li>
+<li><strong>kebab-case</strong> — URLs, file names, CSS class names, npm package names and lowercase HTTP header names.</li>
+<li><strong>CONSTANT_CASE</strong> — environment variables, shell variables and constants that never change.</li>
+</ul>
+<p>Consistency within one project matters more than which style wins a style debate. A codebase where half the JSON keys are <code>firstName</code> and half are <code>first_name</code> forces every consumer to remember which is which.</p>
+<h2>How a converter decides where a word ends</h2>
+<p>Two signals split a phrase into words. Any separator — space, hyphen, underscore, slash, punctuation — always starts a new word. Inside a run of letters, a capital that follows a lowercase letter or a digit also starts a new word, which is how <code>userProfile</code> becomes <code>user-profile</code>. Digits stay attached to the word before them: <code>sha256Hash</code> converts to <code>sha256-hash</code>, not <code>sha-256-hash</code>.</p>
+<p>Acronyms are the weak spot. There is no visible boundary between consecutive capitals, so <code>HTMLParser</code> is treated as a single word and comes out as <code>htmlparser</code>. If you want the split, supply the boundary yourself — <code>HTML Parser</code> or <code>html_parser</code> — and convert from that. The same applies to version-like names such as <code>v2API</code>.</p>
+<p>The converters work on ASCII letters and digits; anything else counts as a separator and is dropped. <code>café</code> becomes <code>caf</code>, and <code>naïve</code> comes out as <code>na_ve</code>. Transliterate accented characters before converting when you need clean, ASCII-safe identifiers.</p>
+<h2>Converting a name in your browser</h2>
+<ol>
+<li>Open the style you need: <a href="/tools/camel-case-converter/">camelCase Converter</a>, <a href="/tools/pascal-case-converter/">PascalCase Converter</a>, <a href="/tools/snake-case-converter/">snake_case Converter</a>, <a href="/tools/kebab-case-converter/">kebab-case Converter</a> or <a href="/tools/constant-case-converter/">CONSTANT_CASE Converter</a>.</li>
+<li>Paste a heading, a database column name, a list of words or an existing identifier. The output updates as you type.</li>
+<li>Convert one identifier at a time. The whole text is treated as a single phrase, so several lines or a sentence become one long name rather than one per line.</li>
+<li>Re-read the result and fix acronyms and digits by hand before committing it.</li>
+</ol>
+<h2>Rules that prevent real bugs</h2>
+<ul>
+<li><strong>Never rename a live API field or database column just to change its case.</strong> It is a breaking change for every client. Add the new field, migrate, then remove the old one.</li>
+<li><strong>URLs are case-sensitive in practice.</strong> Most servers treat <code>/User-Guide</code> and <code>/user-guide</code> as different pages, and search engines index them separately. Keep paths lowercase and kebab-case, and add a redirect if you change one.</li>
+<li><strong>Case-insensitive file systems hide problems.</strong> Two files that differ only in case are the same file on Windows and macOS but collide on Linux — a classic deployment surprise.</li>
+<li><strong>Some names are not valid identifiers.</strong> <code>my-class</code> is a fine CSS class name but a syntax error as a JavaScript variable; <code>class</code> works as a class name but not as a variable.</li>
+<li><strong>Follow the language's own convention.</strong> Python's style guide prefers snake_case for functions and variables and PascalCase for classes; Java and JavaScript use camelCase for methods; CSS and URLs use kebab-case.</li>
+</ul>
+<h2>Choosing for a new project</h2>
+<p>Write down one rule per layer before the first commit: variables and functions in the language's own style, database tables in snake_case, JSON fields in camelCase or snake_case but never a mix, and everything user-visible in a URL in lowercase kebab-case. When two systems disagree — a camelCase API feeding a snake_case database — convert at the boundary in one place, so the mapping is easy to find later. A short written convention prevents the slow drift where every new file invents its own spelling.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Pick the style the language or platform expects — don't invent a new one.</li>
+<li>Be consistent across a whole project, including JSON and database names.</li>
+<li>Check acronyms and digits after converting.</li>
+<li>Lowercase kebab-case for anything that ends up in a URL.</li>
+</ul>`,
+    faqs: [
+      ['Is camelCase or snake_case better?', 'Neither is better in general; match the ecosystem. JavaScript, Java and most JSON uses camelCase, Python and SQL use snake_case, and URLs and CSS use kebab-case.'],
+      ['Why did my acronym get merged into one word?', 'A converter splits words at separators and at a capital that follows a lowercase letter or digit. Consecutive capitals form no boundary, so HTMLParser becomes htmlparser. Write HTML Parser first if you need a split.'],
+      ['Does changing the case of a URL affect SEO?', 'Yes. URLs are compared case-sensitively by servers and search engines, so /User-Guide and /user-guide are two pages. Choose lowercase kebab-case and add a redirect if you change an existing URL.'],
+      ['Are the converters safe for private text?', 'Yes. The conversion runs entirely in your browser tab; nothing is uploaded to a server.']
+    ]
+  },
+  {
+    slug: 'text-diff-guide',
+    title: 'Text Diff 101: How to Compare Two Drafts and Spot Every Change',
+    description: 'How a line-by-line text diff works, what it catches and misses, how to read the + and − lines, and how to clean two drafts before comparing them.',
+    cat: 'text',
+    tools: ['text-diff', 'remove-extra-spaces', 'remove-empty-lines', 'find-and-replace'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+<p>You have two versions of a document — an original and an edited one — and you need to know exactly what changed. Reading them side by side works for a paragraph; it fails for a ten-page contract. A diff tool does the comparison mechanically, line by line, and prints only the differences. This guide explains how to read that output and avoid the false alarms that make diffs confusing.</p>
+<h2>How a line-by-line diff works</h2>
+<p>The <a href="/tools/text-diff/">Text Diff Checker</a> treats each text as a list of lines and finds the longest common subsequence of identical lines. Lines that appear in both texts in the same order are kept as unchanged. Everything else is shown as either removed — marked with a minus sign and taken from the original — or added — marked with a plus sign and taken from the changed text. A badge above the result counts how many lines were removed and added, which gives you a quick sense of the scale of the edit.</p>
+<p>Lines that only moved are shown as a removal in one place and an addition in another, which is normal: the algorithm matches order, not intent. If a block of three paragraphs was reordered, expect three minus lines and three plus lines rather than a “moved” marker.</p>
+<h2>Read a diff in three passes</h2>
+<ol>
+<li><strong>Scan the changed pairs.</strong> A minus line followed by a plus line is usually one edit — a rewording, a corrected number, a fixed typo.</li>
+<li><strong>Check the counts.</strong> If you expected to change two sentences and the summary reports twenty removed lines, something else changed too.</li>
+<li><strong>Look for one-sided changes.</strong> A block of minus lines with no matching plus lines means content was deleted; a block of plus lines alone means content was inserted.</li>
+</ol>
+<h2>What a text diff will and will not catch</h2>
+<ul>
+<li><strong>Whole-line changes.</strong> The comparison is exact per line. Fixing one character in a paragraph marks the entire line as removed and re-added — that is how line diffs work, not a bug.</li>
+<li><strong>Invisible whitespace.</strong> A trailing space, a tab instead of spaces, or two spaces after a full stop all count as differences. A line that looks identical can appear changed for this reason.</li>
+<li><strong>Line endings.</strong> Windows (CRLF) and Unix (LF) line breaks are handled, so saving the same file on another system will not produce a fake diff.</li>
+<li><strong>Case.</strong> “The” and “the” are different lines. A case-only edit shows up like any other change.</li>
+<li><strong>Very large inputs.</strong> Only the first 3,000 lines of each side are compared and the display is capped at 1,500 rows. For multi-megabyte logs, split the file first.</li>
+</ul>
+<h2>Clean both copies before you compare</h2>
+<p>Most “why is everything different?” moments come from formatting noise. Before diffing, run both texts through <a href="/tools/remove-extra-spaces/">Remove Extra Spaces</a> to collapse double spaces and trim line edges, and use <a href="/tools/remove-empty-lines/">Remove Empty Lines</a> if one copy has stray blank lines from a copy-paste. Watch for curly versus straight quotes too: a word processor often substitutes typographic quotes, and the diff treats “word” and "word" as different lines. A pass with <a href="/tools/find-and-replace/">Find and Replace</a> can normalise one style to the other before you compare.</p>
+<h2>A repeatable workflow for two drafts</h2>
+<ol>
+<li>Save both versions as plain text so hidden formatting is not part of the comparison.</li>
+<li>Normalise whitespace on both sides.</li>
+<li>Open <a href="/tools/text-diff/">Text Diff Checker</a> and paste the original on the left, the changed draft on the right.</li>
+<li>Work down the output and fix anything that was not an intended change.</li>
+<li>If you need to record the review, copy the diff output into your notes or ticket.</li>
+</ol>
+<h2>When Find and Replace is the better tool</h2>
+<p>If you already know every change you want to make — a renamed product, a new price, a corrected date — <a href="/tools/find-and-replace/">Find and Replace</a> applies it consistently across the whole document, and a diff afterwards verifies that only that change happened. Find and Replace also accepts a regular expression, so tasks such as removing trailing spaces with <code>\\s+$</code> or deleting lines starting with a keyword are one operation. The diff tells you what changed; Find and Replace makes the change.</p>
+<h2>Privacy and offline use</h2>
+<p>Contracts, cover letters and unpublished drafts are exactly the texts you should not paste into an upload-based diff site. Both tools run locally in your browser: nothing is sent to a server, the comparison continues to work offline after the page loads, and closing the tab discards everything.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Normalise spaces and quotes before comparing.</li>
+<li>Expect whole lines to flip on a one-character edit.</li>
+<li>Reordered blocks appear as a removal plus an addition.</li>
+<li>Use a diff after any bulk find-and-replace to confirm the scope.</li>
+</ul>`,
+    faqs: [
+      ['Why does a whole paragraph show as removed and added when I fixed one typo?', 'The comparison is line-based and exact. One changed character makes that line different, so it appears once with a minus sign and once with a plus sign. Split long paragraphs into shorter lines if you want finer-grained output.'],
+      ['Does the diff ignore trailing spaces?', 'No. Whitespace, including trailing spaces and tabs, is part of the line and produces a difference. Run both copies through Remove Extra Spaces first.'],
+      ['Is there a size limit?', 'The tool compares the first 3,000 lines of each side and displays up to 1,500 rows. Larger files need to be split before comparing.'],
+      ['Is my text uploaded to compare it?', 'No. The diff runs in your browser, so private drafts never leave your device and the tool works offline.']
+    ]
+  },
+  {
+    slug: 'extract-emails-urls-numbers',
+    title: 'How to Extract Emails, URLs and Numbers from Text — Cleanly',
+    description: 'Pull email addresses, links and numbers out of messy text without uploading it: what each pattern matches, what it skips, and how to sort the result.',
+    cat: 'text',
+    tools: ['extract-emails', 'extract-urls', 'extract-numbers', 'remove-duplicate-lines', 'sort-lines'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+<p>Someone sends you a long email thread with a dozen contacts buried in it, or a spreadsheet export that mixes links and figures into one block of prose. Copying each item by hand is slow and easy to get wrong. An extractor reads the whole text and returns just the emails, the URLs or the numbers it contains — here is what each one actually catches and where the edge cases are.</p>
+<h2>What each extractor matches</h2>
+<ul>
+<li><strong>Emails</strong> — anything shaped like <code>name@domain.tld</code>: letters, digits, dots, underscores, percent signs and plus signs before the @, then a domain name and a top-level domain of at least two letters. Addresses such as <code>first.last+tag@mail.example.co.uk</code> are handled correctly.</li>
+<li><strong>URLs</strong> — only strings that begin with <code>http://</code>, <code>https://</code> or <code>www.</code>. A bare <code>example.com</code> is not treated as a URL; add <code>https://</code> in front of it first if you need one.</li>
+<li><strong>Numbers</strong> — integers and decimals, including a leading minus sign when there is one. Both <code>42</code> and <code>-3.5</code> are found.</li>
+</ul>
+<p>Each tool shows a count such as “14 found · 9 unique” and returns the unique values in the order they first appeared in the text.</p>
+<h2>What gets skipped, and how to deal with it</h2>
+<ul>
+<li><strong>Obfuscated emails.</strong> “name [at] example [dot] com” will not match, and neither will an address with a typo in the domain. Replace the bracketed words with <code>@</code> and <code>.</code> using <a href="/tools/find-and-replace/">Find and Replace</a> before extracting.</li>
+<li><strong>Phone numbers.</strong> “+98 912 345 6789” comes back as four separate numbers, because spaces and plus signs are not part of the number pattern. Keep phone numbers separate rather than reading them out of the number list.</li>
+<li><strong>Formatted figures.</strong> “1,200” yields two numbers, 1 and 200, because the comma is not recognised as a thousands separator. Remove thousands separators first with Find and Replace if the figures matter.</li>
+<li><strong>Dates and versions.</strong> “2026-12-31” returns 2026, −12 and −31: the hyphen is read as a minus sign. Version strings such as 3.14.2 split into 3.14 and 2. Expect negative fragments whenever hyphens sit between digits.</li>
+<li><strong>Trailing punctuation on links.</strong> A URL followed by a full stop — <code>https://example.com/page.</code> — keeps that full stop, because a period is a legal URL character. Closing brackets and quotes are excluded, so links wrapped in parentheses come out cleanly.</li>
+<li><strong>Non-ASCII addresses.</strong> Email matching covers A–Z, 0–9 and the common punctuation marks; an address whose local part uses accented letters is not matched.</li>
+</ul>
+<h2>Duplicates are removed automatically</h2>
+<p>A busy thread repeats the same address in every reply. The extractor already outputs each value once, so the result is a ready-to-use list rather than a pile of repeats. When you are cleaning a list you built from several sources, paste the combined list into <a href="/tools/remove-duplicate-lines/">Remove Duplicate Lines</a>, then alphabetise it with <a href="/tools/sort-lines/">Sort Lines</a> — both accept case-sensitive or case-insensitive matching, which matters for addresses that differ only in capitalisation.</p>
+<h2>Step by step</h2>
+<ol>
+<li>Copy the source text — an email thread, a chat export, a PDF you have already converted to text.</li>
+<li>Open the extractor you need: <a href="/tools/extract-emails/">Extract Emails</a>, <a href="/tools/extract-urls/">Extract URLs</a> or <a href="/tools/extract-numbers/">Extract Numbers</a>.</li>
+<li>Paste the text. The list of matches appears immediately along with the found and unique counts.</li>
+<li>Copy the list into a spreadsheet — one value per line pastes neatly into a single column.</li>
+<li>Clean the result: trim trailing punctuation from links, and check that dates and phone numbers did not slip into the numbers list.</li>
+</ol>
+<h2>Using the list responsibly</h2>
+<p>Extracting addresses from a message you received is fine for replying to those people. It is not consent to add them to a marketing list: most jurisdictions, including the EU under GDPR and the US under CAN-SPAM, require a lawful basis or an opt-in for bulk email. The same care applies to links — a URL list can contain tracking parameters with session identifiers, so strip anything after a <code>?</code> before sharing it widely.</p>
+<h2>Why local extraction matters</h2>
+<p>Customer threads, invoices and internal exports contain personal data. Running the pattern matching in the browser instead of on a third-party server means the original document never leaves your device, the tool still works offline once loaded, and there is no upload size cap to trip over.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Normalise obfuscated emails before extracting.</li>
+<li>Read number lists with dates and currencies in mind.</li>
+<li>Trim trailing periods from URLs.</li>
+<li>Dedupe and sort combined lists afterwards.</li>
+</ul>`,
+    faqs: [
+      ['Why wasn’t the email address in my text found?', 'It was probably obfuscated or malformed — “name [at] example [dot] com”, a missing top-level domain, or a typo. Replace the bracketed parts with @ and . and run it again.'],
+      ['Can I extract phone numbers with the number tool?', 'Not as one value. Spaces, plus signs and hyphens are not part of the number pattern, so a phone number is returned as several separate numbers.'],
+      ['Why did a date turn into a negative number?', 'The hyphen between digits is read as a minus sign, so 2026-12-31 extracts as 2026, −12 and −31. Filter dates out of the number list by hand.'],
+      ['Does an extractor remove duplicates?', 'Yes. Each tool outputs unique matches in the order they first appeared and shows both the total found and the unique count.']
+    ]
   }
 ];
