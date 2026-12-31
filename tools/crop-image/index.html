@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 161 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Crop Image","description":"Crop an image by trimming pixels from any side or using percentage values.","url":"https://toolkitsmith.com/tools/crop-image/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Crop Image","step":[{"@type":"HowToStep","position":1,"text":"Drop an image (PNG, JPG, WebP or GIF) into the tool."},{"@type":"HowToStep","position":2,"text":"Adjust the settings — quality, dimensions, rotation or format."},{"@type":"HowToStep","position":3,"text":"Download the result and preview it side-by-side with the original."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Crop Image really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Crop Image is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Crop Image upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. Crop Image runs entirely in your browser, so your files never leaves your device."}},{"@type":"Question","name":"Can I use Crop Image offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Crop Image used for?","acceptedAnswer":{"@type":"Answer","text":"Crop an image by trimming pixels from any side or using percentage values. It is handy for prepare images quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Crop Image?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Crop Image","step":[{"@type":"HowToStep","position":1,"text":"Drop an image into the Choose a file or drop it here box, or click the box to pick one from your computer."},{"@type":"HowToStep","position":2,"text":"Read the badge under the controls to confirm the original name, pixel dimensions and file size."},{"@type":"HowToStep","position":3,"text":"Enter how much to remove from the top and bottom in the Top (%) and Bottom (%) fields."},{"@type":"HowToStep","position":4,"text":"Enter the horizontal trims in the Left (%) and Right (%) fields; leave any edge at 0 to keep it intact."},{"@type":"HowToStep","position":5,"text":"Press Crop image to re-render the remaining area and inspect the updated preview."},{"@type":"HowToStep","position":6,"text":"Check the width × height shown on the result card, then click Download to save the file as your-name-cropped.png."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does the crop use percentages instead of pixels?","acceptedAnswer":{"@type":"Answer","text":"Percentages let the same four values describe a trim relative to any image size and avoid ambiguity about which edge is being measured. To translate a pixel measurement, divide it by the original width or height and multiply by 100. The exact result in pixels appears on the card after you press Crop image."}},{"@type":"Question","name":"What format is the cropped file?","acceptedAnswer":{"@type":"Answer","text":"Every crop is written as a PNG, regardless of whether the source was JPG, PNG or WebP. PNG keeps transparency and avoids a second lossy compression step, but photographic crops can be larger than the original JPG. If you need a JPG or WebP result, convert the PNG afterwards."}},{"@type":"Question","name":"Can I crop to an exact aspect ratio such as 1:1 or 16:9?","acceptedAnswer":{"@type":"Answer","text":"There is no aspect-ratio preset or drag handle. You get an exact ratio by choosing percentages whose remaining pixel dimensions match it. For example, trim the longer side until the reported width and height are equal for a square. A quick resize or a calculator makes the arithmetic easy."}},{"@type":"Question","name":"What happens if all four fields are zero?","acceptedAnswer":{"@type":"Answer","text":"With Top, Bottom, Left and Right at 0, the tool copies the full image into a new PNG and offers it for download. That is useful for changing the format without changing the framing, though the output may be larger than the source. If opposing trims approach 100 percent, the tool clamps the result to at least one pixel instead of showing an error."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Image Tools","item":"https://toolkitsmith.com/categories/image-tools/"},{"@type":"ListItem","position":3,"name":"Crop Image","item":"https://toolkitsmith.com/tools/crop-image/"}]}</script>
 </head>
 <body data-page="tool">
@@ -68,37 +68,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Crop Image?</h2>
-        <p>Crop Image is a free browser-based tool from ToolkitSmith. Crop an image by trimming pixels from any side or using percentage values. It is also searched for as crop image, crop photo, trim image. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. EXIF metadata (including GPS coordinates) is never uploaded anywhere.</p>
+        <p>Crop Image removes a percentage of the picture from the top, bottom, left and right edges and draws the remaining rectangle to a new canvas. You choose the four values in the Top (%), Bottom (%), Left (%) and Right (%) fields, press Crop image, and the tool shows a preview of the trimmed result plus a download card. Percentages are measured against the original width and height, so the same numbers work identically on a small avatar and a large scan. The source image is never modified: each press starts again from the full file, which means you can refine a trim as many times as you like. The result is always saved as a lossless PNG named with -cropped appended to the original file name, and the card reports the exact pixel dimensions. Photographers fixing a tilted margin, designers cutting browser chrome from a screenshot, and anyone preparing a banner or profile picture can use it without installing an editor.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as crop image, crop photo, trim image, so it covers the same job under different names.</li>
-          <li>EXIF metadata (including GPS coordinates) is never uploaded anywhere.</li>
+          <li>Independent edge trims: enter percentage values for Top (%), Bottom (%), Left (%) and Right (%) between 0 and 95.</li>
+          <li>The preview canvas updates to show the cropped rectangle after you press Crop image, alongside the new width and height in pixels.</li>
+          <li>Always starts from the original image, so repeated crops let you adjust the four percentages without degrading the picture.</li>
+          <li>Output is an opaque or transparent lossless PNG with the exact remaining pixels and a file name ending in -cropped.png.</li>
+          <li>One-click Download on the result card, with the original file left untouched on your disk.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Crop Image</h2>
         <ol>
-          <li>Drop an image (PNG, JPG, WebP or GIF) into the tool.</li>
-          <li>Adjust the settings — quality, dimensions, rotation or format.</li>
-          <li>Download the result and preview it side-by-side with the original.</li>
+          <li>Drop an image into the Choose a file or drop it here box, or click the box to pick one from your computer.</li>
+          <li>Read the badge under the controls to confirm the original name, pixel dimensions and file size.</li>
+          <li>Enter how much to remove from the top and bottom in the Top (%) and Bottom (%) fields.</li>
+          <li>Enter the horizontal trims in the Left (%) and Right (%) fields; leave any edge at 0 to keep it intact.</li>
+          <li>Press Crop image to re-render the remaining area and inspect the updated preview.</li>
+          <li>Check the width × height shown on the result card, then click Download to save the file as your-name-cropped.png.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Crop Image: a real-world example</h2>
+        <p>A support agent receives a 1600 by 900 screenshot that includes a 60-pixel browser toolbar across the top and a 280-pixel sidebar on the left. The clean content area is the only part needed for a help article. Dividing 60 by 900 gives 6.7 percent for Top (%), and dividing 280 by 1600 gives 17.5 percent for Left (%). Bottom (%) and Right (%) stay at 0. After pressing Crop image, the card reports 1320 × 840 px and offers the file as screenshot-cropped.png. If the second attempt should keep less of the right edge, entering a Right (%) value recalculates from the original 1600-pixel width rather than chaining another lossy edit.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Crop Image</h2>
         <ul>
-          <li>For the web, aim for a target file size instead of a fixed quality slider: most product images look great under 150 KB.</li>
-          <li>WebP usually beats PNG for photos by 25–40% at the same visual quality.</li>
+          <li>Convert a pixel trim into a percentage first: pixel amount divided by the original dimension, multiplied by 100. The original dimensions appear in the badge above the preview.</li>
+          <li>The four values are independent, not a locked aspect ratio. To reach a 16:9 frame, adjust Top and Bottom in small steps while watching the pixel dimensions on the result card.</li>
+          <li>Because every crop is encoded as PNG, a photo can become much heavier than a small JPG original. Run the cropped PNG through Convert Image or Compress Image when you need a lighter web file.</li>
+          <li>Do not push opposite edges close to 100 percent together. There is no validation warning, and the canvas clamps the remaining width or height to at least one pixel.</li>
         </ul>
         <p>Images are the heaviest part of most pages — and the easiest place to give away privacy or performance. These tools read the pixels directly in your browser with the Canvas API, so photos never have to leave your device.</p>
         <p><a class="tn-btn secondary" href="../../guides/compress-images-without-losing-quality/index.html">Read the guide: How to Compress Images Without Losing Quality (2026 Guide) →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Crop Image: privacy and security</h2>
+        <ul>
+          <li>The image is decoded and cropped on a local canvas in your browser; no pixel data is uploaded to ToolkitSmith or to any third party.</li>
+          <li>The downloaded PNG is built from a local Blob, so the file you save is the same image shown in the preview and the original stays on your device.</li>
+          <li>Re-encoding through a canvas drops the original file’s EXIF metadata, including camera details and GPS coordinates that may have been embedded in a photo.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Crop Image — frequently asked questions</h2>
-        <details><summary>Is Crop Image really free?</summary><p>Yes. Crop Image is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Crop Image upload my file?</summary><p>No. Crop Image runs entirely in your browser, so your files never leaves your device.</p></details>
-        <details><summary>Can I use Crop Image offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Crop Image used for?</summary><p>Crop an image by trimming pixels from any side or using percentage values. It is handy for prepare images quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Crop Image?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Why does the crop use percentages instead of pixels?</summary><p>Percentages let the same four values describe a trim relative to any image size and avoid ambiguity about which edge is being measured. To translate a pixel measurement, divide it by the original width or height and multiply by 100. The exact result in pixels appears on the card after you press Crop image.</p></details>
+        <details><summary>What format is the cropped file?</summary><p>Every crop is written as a PNG, regardless of whether the source was JPG, PNG or WebP. PNG keeps transparency and avoids a second lossy compression step, but photographic crops can be larger than the original JPG. If you need a JPG or WebP result, convert the PNG afterwards.</p></details>
+        <details><summary>Can I crop to an exact aspect ratio such as 1:1 or 16:9?</summary><p>There is no aspect-ratio preset or drag handle. You get an exact ratio by choosing percentages whose remaining pixel dimensions match it. For example, trim the longer side until the reported width and height are equal for a square. A quick resize or a calculator makes the arithmetic easy.</p></details>
+        <details><summary>What happens if all four fields are zero?</summary><p>With Top, Bottom, Left and Right at 0, the tool copies the full image into a new PNG and offers it for download. That is useful for changing the format without changing the framing, though the output may be larger than the source. If opposing trims approach 100 percent, the tool clamps the result to at least one pixel instead of showing an error.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related image tools</h2>

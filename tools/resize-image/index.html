@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 161 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Resize Image","description":"Resize any picture to exact pixel dimensions while keeping the aspect ratio.","url":"https://toolkitsmith.com/tools/resize-image/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Resize Image","step":[{"@type":"HowToStep","position":1,"text":"Drop an image (PNG, JPG, WebP or GIF) into the tool."},{"@type":"HowToStep","position":2,"text":"Adjust the settings — quality, dimensions, rotation or format."},{"@type":"HowToStep","position":3,"text":"Download the result and preview it side-by-side with the original."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Resize Image really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Resize Image is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Resize Image upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. Resize Image runs entirely in your browser, so your files never leaves your device."}},{"@type":"Question","name":"Can I use Resize Image offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Resize Image used for?","acceptedAnswer":{"@type":"Answer","text":"Resize any picture to exact pixel dimensions while keeping the aspect ratio. It is handy for prepare images quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Resize Image?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Resize Image","step":[{"@type":"HowToStep","position":1,"text":"Drop your picture into Choose a file or drop it here; the badge shows its name, original dimensions and file size, and both fields fill in with those numbers."},{"@type":"HowToStep","position":2,"text":"Type the target width into Width (px); with Keep aspect ratio ticked the height is matched to the original proportions."},{"@type":"HowToStep","position":3,"text":"If the exact shape matters, untick Keep aspect ratio and enter both Width (px) and Height (px) yourself."},{"@type":"HowToStep","position":4,"text":"Press Resize image — the button is the only trigger, so nothing changes while you type."},{"@type":"HowToStep","position":5,"text":"Check the result card, which lists the new size as 1200 × 800 px along with the PNG file size."},{"@type":"HowToStep","position":6,"text":"Click Download to save the PNG under its generated name; the source image is untouched."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does resizing reduce quality?","acceptedAnswer":{"@type":"Answer","text":"Shrinking an image loses some detail because fewer pixels survive, but the tool redraws at the new size in one step with the browser’s canvas scaler and saves losslessly as PNG, so the saved file adds no compression artefacts. Upscaling cannot invent detail: enlarging past roughly 1.5× the original starts to look soft or blocky."}},{"@type":"Question","name":"Why is the resized file larger than my original JPG?","acceptedAnswer":{"@type":"Answer","text":"Because the result is always written as PNG, a lossless format that stores every pixel exactly. A heavily compressed JPEG of a photograph can easily be a tenth the size of the same picture in PNG. If size matters, run the resized PNG through Compress Image and choose WebP or JPG."}},{"@type":"Question","name":"Can I crop while resizing?","acceptedAnswer":{"@type":"Answer","text":"No. With Keep aspect ratio off, the original picture is stretched or squeezed to the width and height you enter; nothing is cut away. To remove edges around the subject first, use the Crop Image tool and then resize the cropped result to the exact dimensions you need."}},{"@type":"Question","name":"What happens if I enter a width only?","acceptedAnswer":{"@type":"Answer","text":"With Keep aspect ratio ticked, the height is recalculated to match the original proportions, so typing 1600 gives a height of 1067 on a 3:2 photo. Untick the box and the height stays at whatever the field shows, which distorts the picture unless the proportions already match."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Image Tools","item":"https://toolkitsmith.com/categories/image-tools/"},{"@type":"ListItem","position":3,"name":"Resize Image","item":"https://toolkitsmith.com/tools/resize-image/"}]}</script>
 </head>
 <body data-page="tool">
@@ -68,37 +68,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Resize Image?</h2>
-        <p>Resize Image is a free browser-based tool from ToolkitSmith. Resize any picture to exact pixel dimensions while keeping the aspect ratio. It is also searched for as resize image, change image dimensions, scale photo. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. EXIF metadata (including GPS coordinates) is never uploaded anywhere.</p>
+        <p>Resize Image changes a picture’s pixel dimensions to an exact width and height you type. When the file loads, the Width (px) and Height (px) boxes are filled with the image’s real measurements and the Keep aspect ratio checkbox is on. If you edit one box and press Resize image, the tool compares the resulting proportion with the original and silently adjusts whichever side does not match, so a 4000 × 3000 photo stays 4:3. Untick the checkbox when you need a specific shape, such as a 1200 × 1200 marketplace thumbnail; the picture is then stretched into your numbers without cropping. The resampled result always comes out as PNG, named photo-1200x800.png after the dimensions used, so a resized JPEG trades its small file size for the format’s lossless bytes. Both upscaling and downscaling are allowed, and the whole canvas operation happens in the tab with no upload involved.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as resize image, change image dimensions, scale photo, so it covers the same job under different names.</li>
-          <li>EXIF metadata (including GPS coordinates) is never uploaded anywhere.</li>
+          <li>Width (px) and Height (px) fields start from the image’s original size and accept values from 1 upward.</li>
+          <li>Keep aspect ratio, checked by default, recalculates one side so the proportions stay as shot.</li>
+          <li>Untick it for an exact width and height; the picture is stretched to fill the new box rather than cropped.</li>
+          <li>Every result is encoded as PNG with the dimensions in the filename, for example photo-1200x800.png.</li>
+          <li>Nothing runs until you press the Resize image button, so you can set both fields before committing.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Resize Image</h2>
         <ol>
-          <li>Drop an image (PNG, JPG, WebP or GIF) into the tool.</li>
-          <li>Adjust the settings — quality, dimensions, rotation or format.</li>
-          <li>Download the result and preview it side-by-side with the original.</li>
+          <li>Drop your picture into Choose a file or drop it here; the badge shows its name, original dimensions and file size, and both fields fill in with those numbers.</li>
+          <li>Type the target width into Width (px); with Keep aspect ratio ticked the height is matched to the original proportions.</li>
+          <li>If the exact shape matters, untick Keep aspect ratio and enter both Width (px) and Height (px) yourself.</li>
+          <li>Press Resize image — the button is the only trigger, so nothing changes while you type.</li>
+          <li>Check the result card, which lists the new size as 1200 × 800 px along with the PNG file size.</li>
+          <li>Click Download to save the PNG under its generated name; the source image is untouched.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Resize Image: a real-world example</h2>
+        <p>A web developer needs a 1600-pixel-wide hero banner from a 6000 × 4000 camera photo. Dropping the JPEG in fills Width (px) with 6000 and Height (px) with 4000. Typing 1600 into the width box with Keep aspect ratio ticked makes the tool work out the height as 1067 px and output photo-1600x1067.png. Because the result is PNG it is much heavier than the original JPEG, so the developer passes it through Compress Image in WebP at 75% before uploading. A second run with the checkbox unticked produces the 1200 × 1200 square the marketplace listing asks for.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Resize Image</h2>
         <ul>
-          <li>For the web, aim for a target file size instead of a fixed quality slider: most product images look great under 150 KB.</li>
-          <li>WebP usually beats PNG for photos by 25–40% at the same visual quality.</li>
+          <li>Output is always PNG regardless of the input. A resized JPG often ends up several times larger, so follow up with Compress Image if the file has to travel by email.</li>
+          <li>Upscaling works but adds no real detail — enlarging a 400 × 300 picture to 1600 × 1200 just spreads the same pixels; about 1.5× is the limit before it looks soft.</li>
+          <li>With Keep aspect ratio on, the tool keeps the side that already matches the original proportion, so enlarging by editing only one box can snap back to the old value; change the other dimension too if that happens.</li>
+          <li>Entering 0 or clearing a field falls back to the original dimension for that side, so leave a box empty only when you genuinely want no change there.</li>
         </ul>
         <p>Images are the heaviest part of most pages — and the easiest place to give away privacy or performance. These tools read the pixels directly in your browser with the Canvas API, so photos never have to leave your device.</p>
         <p><a class="tn-btn secondary" href="../../guides/compress-images-without-losing-quality/index.html">Read the guide: How to Compress Images Without Losing Quality (2026 Guide) →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Resize Image: privacy and security</h2>
+        <ul>
+          <li>The photo is loaded from your own disk into a canvas and exported as a Blob inside the tab; no copy is uploaded anywhere.</li>
+          <li>Resizing discards the original camera metadata — EXIF fields such as GPS position are not written into the PNG.</li>
+          <li>The download link points at a temporary blob URL, so the result exists only in the browser’s memory until you save it.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Resize Image — frequently asked questions</h2>
-        <details><summary>Is Resize Image really free?</summary><p>Yes. Resize Image is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Resize Image upload my file?</summary><p>No. Resize Image runs entirely in your browser, so your files never leaves your device.</p></details>
-        <details><summary>Can I use Resize Image offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Resize Image used for?</summary><p>Resize any picture to exact pixel dimensions while keeping the aspect ratio. It is handy for prepare images quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Resize Image?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Does resizing reduce quality?</summary><p>Shrinking an image loses some detail because fewer pixels survive, but the tool redraws at the new size in one step with the browser’s canvas scaler and saves losslessly as PNG, so the saved file adds no compression artefacts. Upscaling cannot invent detail: enlarging past roughly 1.5× the original starts to look soft or blocky.</p></details>
+        <details><summary>Why is the resized file larger than my original JPG?</summary><p>Because the result is always written as PNG, a lossless format that stores every pixel exactly. A heavily compressed JPEG of a photograph can easily be a tenth the size of the same picture in PNG. If size matters, run the resized PNG through Compress Image and choose WebP or JPG.</p></details>
+        <details><summary>Can I crop while resizing?</summary><p>No. With Keep aspect ratio off, the original picture is stretched or squeezed to the width and height you enter; nothing is cut away. To remove edges around the subject first, use the Crop Image tool and then resize the cropped result to the exact dimensions you need.</p></details>
+        <details><summary>What happens if I enter a width only?</summary><p>With Keep aspect ratio ticked, the height is recalculated to match the original proportions, so typing 1600 gives a height of 1067 on a 3:2 photo. Untick the box and the height stays at whatever the field shows, which distorts the picture unless the proportions already match.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related image tools</h2>

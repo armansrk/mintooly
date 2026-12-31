@@ -232,7 +232,11 @@ ${header(2)}
         <ol>
           ${steps.map((s) => `<li>${esc(s)}</li>`).join('\n          ')}
         </ol>
-      </section>
+      </section>${copy.example ? `
+      <section class="tn-panel">
+        <h2>${esc(title)}: a real-world example</h2>
+        <p>${esc(copy.example)}</p>
+      </section>` : ''}
       <section class="tn-panel">
         <h2>Tips for ${esc(title)}</h2>
         <ul>
@@ -240,7 +244,13 @@ ${header(2)}
         </ul>
         <p>${esc(copy.catIntro)}</p>
         ${guide ? `<p><a class="tn-btn secondary" href="../../guides/${guide.slug}/index.html">Read the guide: ${esc(guide.title)} →</a></p>` : ''}
-      </section>
+      </section>${copy.privacy ? `
+      <section class="tn-panel">
+        <h2>${esc(title)}: privacy and security</h2>
+        <ul>
+          ${copy.privacy.map((t) => `<li>${esc(t)}</li>`).join('\n          ')}
+        </ul>
+      </section>` : ''}
       <section class="tn-panel tn-faq">
         <h2>${esc(title)} — frequently asked questions</h2>
         ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}

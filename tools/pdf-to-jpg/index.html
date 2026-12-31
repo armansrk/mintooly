@@ -26,8 +26,8 @@
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 161 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PDF to JPG","description":"Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP.","url":"https://toolkitsmith.com/tools/pdf-to-jpg/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use PDF to JPG","step":[{"@type":"HowToStep","position":1,"text":"Choose your file from your computer (or drag it into the box)."},{"@type":"HowToStep","position":2,"text":"Pick the options you need — page ranges, order, rotation or quality."},{"@type":"HowToStep","position":3,"text":"Download the finished PDF. The original stays untouched on your device."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is PDF to JPG really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. PDF to JPG is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does PDF to JPG upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. PDF to JPG runs entirely in your browser, so your files never leaves your device."}},{"@type":"Question","name":"Can I use PDF to JPG offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is PDF to JPG used for?","acceptedAnswer":{"@type":"Answer","text":"Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP. It is handy for edit PDF files quickly without installing software."}},{"@type":"Question","name":"Is there a limit on PDF to JPG?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use PDF to JPG","step":[{"@type":"HowToStep","position":1,"text":"Click Choose a file or drop it here and select the PDF you want as images."},{"@type":"HowToStep","position":2,"text":"Open the Image quality (scale) menu and choose Standard (1×) for screen use, or High (1.5×) and Very high (2×) for sharper output."},{"@type":"HowToStep","position":3,"text":"Press Process file; the status line counts each page as it renders, for example Rendering page 4 of 20…"},{"@type":"HowToStep","position":4,"text":"Wait for the message Converted N pages to PNG images."},{"@type":"HowToStep","position":5,"text":"Download page-001.png directly if the PDF had one page, or yourfile-images.zip when it had several."},{"@type":"HowToStep","position":6,"text":"Unzip the archive: the images are numbered in page order, so page-001.png is the first page of the document."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why are my images PNG when the tool is called PDF to JPG?","acceptedAnswer":{"@type":"Answer","text":"Because that is what the renderer produces. Each page is drawn to a canvas and encoded as image/png, so the files are named page-001.png and the archive is yourfile-images.zip. If you specifically need JPG, WebP or smaller files, convert the PNGs with the Image Converter tool, which offers those formats with a quality setting."}},{"@type":"Question","name":"What do the resolution options mean?","acceptedAnswer":{"@type":"Answer","text":"They are scale multipliers applied to the PDF page size: Standard (1×) renders at 72 pixels per inch, High (1.5×) at 108 and Very high (2×) at 144. Higher scale gives crisper small text and larger files, because every extra pixel is rendered and stored in the PNG."}},{"@type":"Question","name":"Can I convert only selected pages?","acceptedAnswer":{"@type":"Answer","text":"Not here. The tool renders the whole document and writes one image per page. To shorten the job or the archive, first run Extract PDF Pages or Delete PDF Pages to make a smaller PDF containing only the pages you want, then feed that file to the converter."}},{"@type":"Question","name":"Why did it fail on my password-protected PDF?","acceptedAnswer":{"@type":"Answer","text":"pdf.js is given the raw bytes of your file without a password, so an encrypted document cannot be opened and the status line shows an error instead of images. Unlock it in a PDF reader and save an unprotected copy, or print it to a new PDF, before converting."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"PDF Tools","item":"https://toolkitsmith.com/categories/pdf-tools/"},{"@type":"ListItem","position":3,"name":"PDF to JPG","item":"https://toolkitsmith.com/tools/pdf-to-jpg/"}]}</script>
 </head>
 <body data-page="tool">
@@ -68,37 +68,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is PDF to JPG?</h2>
-        <p>PDF to JPG is a free browser-based tool from ToolkitSmith. Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP. It is also searched for as pdf to jpg, pdf to png, pdf to image. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Up to hundreds of pages can be handled at once — the limit is your device’s memory, not a server quota.</p>
+        <p>PDF to JPG renders every page of a PDF as a bitmap image using the pdf.js engine, the same renderer that powers Firefox’s built-in PDF viewer. Pick a file, choose a resolution from the Image quality (scale) menu and press Process file; for each page a canvas is sized to the page dimensions multiplied by the selected scale, the page is painted onto it and the result is encoded as a PNG. The name of the page says JPG, but the files this tool writes are PNG: page-001.png, page-002.png and so on. A single-page PDF is offered directly as page-001.png, while anything longer arrives as yourfile-images.zip with the PNGs inside, zero-padded so they sort correctly in a file browser. Standard (1×) maps one PDF point to one pixel, High (1.5×) and Very high (2×) produce 108 and 144 pixel-per-inch equivalents for zooming or print. Because pdf.js rasterizes the page, the output shows exactly what the page looks like — fonts, stamps and transparency included — but the text layer is gone.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as pdf to jpg, pdf to png, pdf to image, so it covers the same job under different names.</li>
-          <li>Up to hundreds of pages can be handled at once — the limit is your device’s memory, not a server quota.</li>
+          <li>Every page becomes a PNG image named page-001.png, page-002.png and so on, padded to three digits so they sort in order.</li>
+          <li>The Image quality (scale) menu offers three resolutions: Standard (1×), High (1.5×) and Very high (2×).</li>
+          <li>A one-page PDF downloads straight as page-001.png; a longer document is packed into yourfile-images.zip.</li>
+          <li>Rendering is done page by page by the bundled pdf.js library, so stamps, annotations and transparency appear as they do in a PDF viewer.</li>
+          <li>Progress is shown in the status line as Rendering page 3 of 12…, and the final message reads Converted 12 pages to PNG images.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use PDF to JPG</h2>
         <ol>
-          <li>Choose your file from your computer (or drag it into the box).</li>
-          <li>Pick the options you need — page ranges, order, rotation or quality.</li>
-          <li>Download the finished PDF. The original stays untouched on your device.</li>
+          <li>Click Choose a file or drop it here and select the PDF you want as images.</li>
+          <li>Open the Image quality (scale) menu and choose Standard (1×) for screen use, or High (1.5×) and Very high (2×) for sharper output.</li>
+          <li>Press Process file; the status line counts each page as it renders, for example Rendering page 4 of 20…</li>
+          <li>Wait for the message Converted N pages to PNG images.</li>
+          <li>Download page-001.png directly if the PDF had one page, or yourfile-images.zip when it had several.</li>
+          <li>Unzip the archive: the images are numbered in page order, so page-001.png is the first page of the document.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>PDF to JPG: a real-world example</h2>
+        <p>A designer wants to show a six-page client proposal as pictures in a chat thread. Running the PDF through the converter at High (1.5×) yields proposal-images.zip with page-001.png to page-006.png, each 1.5 times the page’s point width and tall enough to read body text without zooming. The zip is unpacked on the phone and the six PNGs are dropped into the chat in sequence. If only the cover had been needed, extracting that page first or sticking to Standard (1×) would have kept each file to a few hundred kilobytes.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for PDF to JPG</h2>
         <ul>
-          <li>Very large PDFs (50 MB+) may take a few seconds on older phones — keep the tab open until the progress bar ends.</li>
-          <li>If a PDF is password protected, unlock it first, then run the other PDF tools on the unlocked copy.</li>
+          <li>The output format is PNG, not JPEG — if a service insists on .jpg uploads, pass the PNGs through Image Converter, which can also re-encode them to WebP or JPG at a chosen quality.</li>
+          <li>Scale multiplies PDF points: 1× is 72 pixels per inch, 2× is 144, so a US Letter page lands at 1224 × 1584 pixels at Very high. Doubling the scale quadruples the pixel count and file size.</li>
+          <li>There is no page-range picker on this tool. To convert only part of a long document, extract those pages first with Extract PDF Pages and convert the smaller PDF.</li>
+          <li>Very high (2×) suits small print or signatures you plan to zoom into; Standard (1×) is usually plenty for thumbnails and previews.</li>
         </ul>
         <p>PDF is the format contracts, invoices and resumes arrive in — and the one format that is hardest to change without paid software. ToolkitSmith’s PDF tools open the file in your browser tab instead of a server, so you can change it right where it already sits on your disk.</p>
         <p><a class="tn-btn secondary" href="../../guides/merge-pdf-files-free/index.html">Read the guide: How to Merge PDF Files for Free — Without Uploading Them →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>PDF to JPG: privacy and security</h2>
+        <ul>
+          <li>The PDF is read in the tab and rendered by pdf.js onto a local canvas; no page leaves the browser, so ID scans or medical letters stay on your device.</li>
+          <li>The zip archive is created in memory with the site’s own zip builder and downloaded straight from a Blob URL.</li>
+          <li>pdf.js and its worker are served from the site’s vendor folder; after the first load the converter is cached and keeps working offline.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>PDF to JPG — frequently asked questions</h2>
-        <details><summary>Is PDF to JPG really free?</summary><p>Yes. PDF to JPG is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does PDF to JPG upload my file?</summary><p>No. PDF to JPG runs entirely in your browser, so your files never leaves your device.</p></details>
-        <details><summary>Can I use PDF to JPG offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is PDF to JPG used for?</summary><p>Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP. It is handy for edit PDF files quickly without installing software.</p></details>
-        <details><summary>Is there a limit on PDF to JPG?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Why are my images PNG when the tool is called PDF to JPG?</summary><p>Because that is what the renderer produces. Each page is drawn to a canvas and encoded as image/png, so the files are named page-001.png and the archive is yourfile-images.zip. If you specifically need JPG, WebP or smaller files, convert the PNGs with the Image Converter tool, which offers those formats with a quality setting.</p></details>
+        <details><summary>What do the resolution options mean?</summary><p>They are scale multipliers applied to the PDF page size: Standard (1×) renders at 72 pixels per inch, High (1.5×) at 108 and Very high (2×) at 144. Higher scale gives crisper small text and larger files, because every extra pixel is rendered and stored in the PNG.</p></details>
+        <details><summary>Can I convert only selected pages?</summary><p>Not here. The tool renders the whole document and writes one image per page. To shorten the job or the archive, first run Extract PDF Pages or Delete PDF Pages to make a smaller PDF containing only the pages you want, then feed that file to the converter.</p></details>
+        <details><summary>Why did it fail on my password-protected PDF?</summary><p>pdf.js is given the raw bytes of your file without a password, so an encrypted document cannot be opened and the status line shows an error instead of images. Unlock it in a PDF reader and save an unprotected copy, or print it to a new PDF, before converting.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related pdf tools</h2>
