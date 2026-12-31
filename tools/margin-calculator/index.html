@@ -27,8 +27,8 @@
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 181 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Margin Calculator","description":"Calculate profit margin and markup from cost and revenue.","url":"https://toolkitsmith.com/tools/margin-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Margin Calculator","step":[{"@type":"HowToStep","position":1,"text":"Fill in the fields with your numbers."},{"@type":"HowToStep","position":2,"text":"The result updates as you type — the formula and a breakdown appear underneath."},{"@type":"HowToStep","position":3,"text":"Copy or note the result; adjust a field to explore scenarios."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Margin Calculator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Margin Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Margin Calculator upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. Margin Calculator runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use Margin Calculator offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Margin Calculator used for?","acceptedAnswer":{"@type":"Answer","text":"Calculate profit margin and markup from cost and revenue. It is handy for calculate calculations quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Margin Calculator?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Margin Calculator","step":[{"@type":"HowToStep","position":1,"text":"Open the Margin Calculator: Cost holds 60 and Revenue (price) holds 100, so the box already reads 40%."},{"@type":"HowToStep","position":2,"text":"Type your unit cost or purchase price into Cost."},{"@type":"HowToStep","position":3,"text":"Type what you sell it for, excluding any tax you collect, into Revenue (price)."},{"@type":"HowToStep","position":4,"text":"Read the large percentage — that is the Gross profit margin."},{"@type":"HowToStep","position":5,"text":"Look at the Profit row for the cash difference, and the Markup row for the same profit as a percentage of Cost."},{"@type":"HowToStep","position":6,"text":"Edit either figure to test a price; margin, profit and markup all refresh together."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I calculate gross profit margin from cost and revenue?","acceptedAnswer":{"@type":"Answer","text":"Subtract the cost from the revenue to get profit, then divide that profit by the revenue and multiply by 100. For a 60 cost and a 100 price the profit is 40 and the margin is 40%, which the Margin Calculator shows as the headline figure."}},{"@type":"Question","name":"Why is the Markup row higher than the margin?","acceptedAnswer":{"@type":"Answer","text":"Profit is measured against a smaller base in the markup calculation: cost instead of revenue. With a cost of 60 and a price of 100 the same 40 of profit is 40% of the price but 66.66666667% of the cost, so the two rows differ even though the profit amount is identical."}},{"@type":"Question","name":"What does a negative margin mean?","acceptedAnswer":{"@type":"Answer","text":"It means the revenue is lower than the cost, so every sale loses money. The Profit row shows a negative amount and the margin appears with a minus sign; the calculator does not block the calculation, because seeing the size of the loss is useful when testing a discount."}},{"@type":"Question","name":"Can I get a gross profit margin of 100%?","acceptedAnswer":{"@type":"Answer","text":"Only when the cost is zero, since the margin is profit divided by revenue. Entering a zero cost still calculates, but the Markup row then shows infinity because it divides by cost; for real products the margin always stays below 100%."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://toolkitsmith.com/categories/calculators/"},{"@type":"ListItem","position":3,"name":"Margin Calculator","item":"https://toolkitsmith.com/tools/margin-calculator/"}]}</script>
 </head>
 <body data-page="tool">
@@ -69,37 +69,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Margin Calculator?</h2>
-        <p>Margin Calculator is a free browser-based tool from ToolkitSmith. Calculate profit margin and markup from cost and revenue. It is also searched for as margin calculator, gross margin. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Formula and intermediate values are shown for every calculation.</p>
+        <p>Turn a cost and a selling price into a percentage. Put what you paid in Cost and what you charge in Revenue (price); the Margin Calculator subtracts cost from revenue for the gross profit, divides that profit by the revenue and prints the result as a percentage captioned Gross profit margin. The table below reports the Profit as money and the equivalent Markup, which measures the same profit against cost instead of revenue. The form opens on Cost 60 and Revenue (price) 100, giving 40%, and everything recalculates as you type. A revenue of zero is not evaluated — the result box simply asks you to fill in the fields — and a losing sale shows a negative percentage rather than being hidden.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as margin calculator, gross margin, so it covers the same job under different names.</li>
-          <li>Formula and intermediate values are shown for every calculation.</li>
+          <li>The headline is the Gross profit margin as a percentage, computed as (Revenue (price) − Cost) ÷ Revenue (price) × 100.</li>
+          <li>The Profit row converts the difference into money rounded to two decimals, so you see the percentage and the cash amount together.</li>
+          <li>The Markup row reports the same profit as a share of Cost, letting the two percentages sit side by side in one table.</li>
+          <li>A loss still computes: when Cost exceeds Revenue (price) the margin turns negative instead of showing an error.</li>
+          <li>Revenue (price) of 0 leaves the panel in its fill-in state, which avoids dividing by zero.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Margin Calculator</h2>
         <ol>
-          <li>Fill in the fields with your numbers.</li>
-          <li>The result updates as you type — the formula and a breakdown appear underneath.</li>
-          <li>Copy or note the result; adjust a field to explore scenarios.</li>
+          <li>Open the Margin Calculator: Cost holds 60 and Revenue (price) holds 100, so the box already reads 40%.</li>
+          <li>Type your unit cost or purchase price into Cost.</li>
+          <li>Type what you sell it for, excluding any tax you collect, into Revenue (price).</li>
+          <li>Read the large percentage — that is the Gross profit margin.</li>
+          <li>Look at the Profit row for the cash difference, and the Markup row for the same profit as a percentage of Cost.</li>
+          <li>Edit either figure to test a price; margin, profit and markup all refresh together.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Margin Calculator: a real-world example</h2>
+        <p>A café runs its own retail shelf. A bag of coffee beans costs 9 to land in the shop and sells for 15, so the owner enters 9 in Cost and 15 in Revenue (price). The large figure reads 40%, the Profit row shows 6.00 and the Markup row reports 66.66666667%, the same profit measured against the 9 cost. She then checks a cake whose ingredients cost 4.80 and that sells for 6.00: the margin drops to 20% with 1.20 of profit, and the Markup row shows 25%. Trying a discount price of 5.40 for that cake, the margin falls to 11.11111111% while profit stays positive at 0.60, which shows how quickly the percentage on a low-cost item moves.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Margin Calculator</h2>
         <ul>
-          <li>For loans, check whether the rate is yearly and whether the term is in months or years.</li>
-          <li>Percentage changes are not reversible: +20% followed by −20% leaves you at 96% of where you started.</li>
+          <li>Tax belongs outside this number: enter Revenue (price) net of VAT so the margin reflects what the business keeps rather than tax collected for someone else.</li>
+          <li>The margin only reaches 100% when Cost is 0, and at a zero cost the Markup row divides by zero and prints infinity, so treat free stock as a special case.</li>
+          <li>Use this calculator when the price already exists and you want to judge it; use the Markup Calculator when you know the cost and want to set a price.</li>
+          <li>Answers are rounded to at most eight decimals, which is why a two-thirds ratio prints as 66.66666667% — round to one or two decimals when quoting it.</li>
         </ul>
         <p>Everyday maths — loans, percentages, tips, dates, BMI — is where people make the most expensive mistakes. A calculator that transparently shows the formula and each step lets you check the result rather than hope for it.</p>
         <p><a class="tn-btn secondary" href="../../guides/markup-vs-margin/">Read the guide: Markup vs Margin: What&#39;s the Difference and How to Set Prices →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Margin Calculator: privacy and security</h2>
+        <ul>
+          <li>Cost and Revenue (price) are processed by the page script itself; nothing is submitted, logged or shared with any server.</li>
+          <li>The calculator keeps no storage: reloading the page puts 60 and 100 back and forgets everything you entered.</li>
+          <li>Offline, the cached copy of the page runs the same formula, so the margin result is identical with or without a connection.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Margin Calculator — frequently asked questions</h2>
-        <details><summary>Is Margin Calculator really free?</summary><p>Yes. Margin Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Margin Calculator upload my data?</summary><p>No. Margin Calculator runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use Margin Calculator offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Margin Calculator used for?</summary><p>Calculate profit margin and markup from cost and revenue. It is handy for calculate calculations quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Margin Calculator?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>How do I calculate gross profit margin from cost and revenue?</summary><p>Subtract the cost from the revenue to get profit, then divide that profit by the revenue and multiply by 100. For a 60 cost and a 100 price the profit is 40 and the margin is 40%, which the Margin Calculator shows as the headline figure.</p></details>
+        <details><summary>Why is the Markup row higher than the margin?</summary><p>Profit is measured against a smaller base in the markup calculation: cost instead of revenue. With a cost of 60 and a price of 100 the same 40 of profit is 40% of the price but 66.66666667% of the cost, so the two rows differ even though the profit amount is identical.</p></details>
+        <details><summary>What does a negative margin mean?</summary><p>It means the revenue is lower than the cost, so every sale loses money. The Profit row shows a negative amount and the margin appears with a minus sign; the calculator does not block the calculation, because seeing the size of the loss is useful when testing a discount.</p></details>
+        <details><summary>Can I get a gross profit margin of 100%?</summary><p>Only when the cost is zero, since the margin is profit divided by revenue. Entering a zero cost still calculates, but the Markup row then shows infinity because it divides by cost; for real products the margin always stays below 100%.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Guides</h2>

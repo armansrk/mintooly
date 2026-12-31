@@ -27,8 +27,8 @@
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 181 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"VAT Calculator","description":"Add or remove VAT from an amount with any tax rate.","url":"https://toolkitsmith.com/tools/vat-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use VAT Calculator","step":[{"@type":"HowToStep","position":1,"text":"Fill in the fields with your numbers."},{"@type":"HowToStep","position":2,"text":"The result updates as you type — the formula and a breakdown appear underneath."},{"@type":"HowToStep","position":3,"text":"Copy or note the result; adjust a field to explore scenarios."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is VAT Calculator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. VAT Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does VAT Calculator upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. VAT Calculator runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use VAT Calculator offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is VAT Calculator used for?","acceptedAnswer":{"@type":"Answer","text":"Add or remove VAT from an amount with any tax rate. It is handy for calculate calculations quickly without installing software."}},{"@type":"Question","name":"Is there a limit on VAT Calculator?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use VAT Calculator","step":[{"@type":"HowToStep","position":1,"text":"Open the VAT Calculator: Amount starts at 100, VAT rate (%) at 10 and Mode on Add VAT (exclusive → inclusive)."},{"@type":"HowToStep","position":2,"text":"Type the price you know into Amount — a net price when you are adding VAT, or a VAT-inclusive total when you are removing it."},{"@type":"HowToStep","position":3,"text":"Set VAT rate (%) to the rate that applies, for example 20 for 20%."},{"@type":"HowToStep","position":4,"text":"Choose the Mode that matches your starting figure: Add VAT (exclusive → inclusive) or Remove VAT (inclusive → exclusive)."},{"@type":"HowToStep","position":5,"text":"Read the large figure and its caption, then confirm the split in the Net (excl. VAT), VAT amount and Gross (incl. VAT) rows."},{"@type":"HowToStep","position":6,"text":"Switch Mode back and forth to see both prices without retyping the amount."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add VAT to a price that excludes tax?","acceptedAnswer":{"@type":"Answer","text":"Set Mode to Add VAT (exclusive → inclusive), put the net price in Amount and the rate in VAT rate (%). The headline shows the gross price — 240 at 20% reads 288.00 — and the rows list the net, the VAT amount and the gross separately."}},{"@type":"Question","name":"How do I take VAT out of a VAT-inclusive total?","acceptedAnswer":{"@type":"Answer","text":"Choose Remove VAT (inclusive → exclusive) and enter the total in Amount. The calculator divides by 1 + rate ÷ 100, so 1,200.00 at 20% breaks down to a 1,000.00 net and a 200.00 VAT amount in the table, while the headline stays at the gross figure you typed."}},{"@type":"Question","name":"Why is removing 20% VAT not the same as subtracting 20%?","acceptedAnswer":{"@type":"Answer","text":"Subtracting 20% from a VAT-inclusive figure takes the percentage off the wrong base. Tax was charged on the net, so the inclusive price is 120% of the net; the Remove VAT mode therefore divides by 1.2, turning 120 into 100 rather than 96."}},{"@type":"Question","name":"Can I use this calculator for sales tax or GST?","acceptedAnswer":{"@type":"Answer","text":"Yes, the arithmetic is the same: enter the rate your tax uses in VAT rate (%) and pick the mode that matches the figure you hold. The tool has no country presets and adds no currency symbol, so the numbers mean whatever currency you are working in."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://toolkitsmith.com/categories/calculators/"},{"@type":"ListItem","position":3,"name":"VAT Calculator","item":"https://toolkitsmith.com/tools/vat-calculator/"}]}</script>
 </head>
 <body data-page="tool">
@@ -69,37 +69,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is VAT Calculator?</h2>
-        <p>VAT Calculator is a free browser-based tool from ToolkitSmith. Add or remove VAT from an amount with any tax rate. It is also searched for as vat calculator, tax calculator. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Works offline.</p>
+        <p>VAT sits either on top of a price or inside it, and this calculator handles both directions from one form. Enter a figure in Amount and the tax rate in VAT rate (%), then pick a Mode: Add VAT (exclusive → inclusive) multiplies the amount by 1 + rate ÷ 100 to give the gross price, while Remove VAT (inclusive → exclusive) divides the amount by that factor to strip the tax back out. The headline number is the gross amount, captioned Price including VAT or Price excluding VAT according to the mode, and the table underneath breaks the figure into Net (excl. VAT), VAT amount and Gross (incl. VAT). Results recalculate on every keystroke, a blank field empties the result box, and the rate is simply whatever you type — no country presets and no currency symbol.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as vat calculator, tax calculator, so it covers the same job under different names.</li>
-          <li>Works offline.</li>
+          <li>Both directions in one form: the Mode select offers Add VAT (exclusive → inclusive) and Remove VAT (inclusive → exclusive).</li>
+          <li>Every answer is split into three labelled rows — Net (excl. VAT), VAT amount and Gross (incl. VAT) — so the tax portion is never hidden.</li>
+          <li>The caption under the headline changes with the mode: Price including VAT when adding, Price excluding VAT when removing.</li>
+          <li>Any rate works: type 5, 18, 20 or 27 in VAT rate (%) and the figure is used exactly as entered, with no country presets.</li>
+          <li>Updates as you type; clearing Amount or VAT rate blanks the result panel instead of leaving a stale figure on screen.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use VAT Calculator</h2>
         <ol>
-          <li>Fill in the fields with your numbers.</li>
-          <li>The result updates as you type — the formula and a breakdown appear underneath.</li>
-          <li>Copy or note the result; adjust a field to explore scenarios.</li>
+          <li>Open the VAT Calculator: Amount starts at 100, VAT rate (%) at 10 and Mode on Add VAT (exclusive → inclusive).</li>
+          <li>Type the price you know into Amount — a net price when you are adding VAT, or a VAT-inclusive total when you are removing it.</li>
+          <li>Set VAT rate (%) to the rate that applies, for example 20 for 20%.</li>
+          <li>Choose the Mode that matches your starting figure: Add VAT (exclusive → inclusive) or Remove VAT (inclusive → exclusive).</li>
+          <li>Read the large figure and its caption, then confirm the split in the Net (excl. VAT), VAT amount and Gross (incl. VAT) rows.</li>
+          <li>Switch Mode back and forth to see both prices without retyping the amount.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>VAT Calculator: a real-world example</h2>
+        <p>A market trader pricing a coffee machine knows her wholesale cost of 240 excludes VAT. She leaves Mode on Add VAT (exclusive → inclusive), types 240 in Amount and 20 in VAT rate (%), and reads 288.00 with the caption Price including VAT; the rows confirm Net (excl. VAT) 240.00, VAT amount 48.00 and Gross (incl. VAT) 288.00. Later a customer hands her a receipt showing 1,200.00 with tax already inside and asks how much of it is tax. Switching to Remove VAT (inclusive → exclusive) and entering 1,200 leaves the headline at 1,200.00, captioned Price excluding VAT, while the table shows a net of 1,000.00 and a VAT amount of 200.00 — the familiar one-sixth share at a 20% rate.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for VAT Calculator</h2>
         <ul>
-          <li>Use realistic rounding in money calculations but keep the unrounded value for later steps.</li>
-          <li>For loans, check whether the rate is yearly and whether the term is in months or years.</li>
+          <li>Removing VAT is division, not subtraction: taking 20% off a 120 inclusive total gives 96, which is wrong, while the Remove VAT mode divides by 1.2 and returns the correct net of 100.</li>
+          <li>The rate field is free text, so confirm which rate applies to the product or region before quoting a total — the page holds no country list or reduced-rate presets.</li>
+          <li>In Remove VAT mode the figure you typed is the gross, so ignore the headline and read the net you want from the Net (excl. VAT) row.</li>
+          <li>To build a selling price from a cost first, use the Markup Calculator; for reductions off a list price, the Discount Calculator is the better fit.</li>
         </ul>
         <p>Everyday maths — loans, percentages, tips, dates, BMI — is where people make the most expensive mistakes. A calculator that transparently shows the formula and each step lets you check the result rather than hope for it.</p>
         
       </section>
+      <section class="tn-panel">
+        <h2>VAT Calculator: privacy and security</h2>
+        <ul>
+          <li>The amount, rate and mode are read and combined inside the page tab; no request carries your prices anywhere, so the VAT split is computed locally.</li>
+          <li>Nothing is stored between visits — there is no history or saved list, and a reload returns the form to 100, 10 and Add VAT (exclusive → inclusive).</li>
+          <li>After the first visit the page is cached for offline use, so the same arithmetic keeps working with no connection.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>VAT Calculator — frequently asked questions</h2>
-        <details><summary>Is VAT Calculator really free?</summary><p>Yes. VAT Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does VAT Calculator upload my data?</summary><p>No. VAT Calculator runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use VAT Calculator offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is VAT Calculator used for?</summary><p>Add or remove VAT from an amount with any tax rate. It is handy for calculate calculations quickly without installing software.</p></details>
-        <details><summary>Is there a limit on VAT Calculator?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>How do I add VAT to a price that excludes tax?</summary><p>Set Mode to Add VAT (exclusive → inclusive), put the net price in Amount and the rate in VAT rate (%). The headline shows the gross price — 240 at 20% reads 288.00 — and the rows list the net, the VAT amount and the gross separately.</p></details>
+        <details><summary>How do I take VAT out of a VAT-inclusive total?</summary><p>Choose Remove VAT (inclusive → exclusive) and enter the total in Amount. The calculator divides by 1 + rate ÷ 100, so 1,200.00 at 20% breaks down to a 1,000.00 net and a 200.00 VAT amount in the table, while the headline stays at the gross figure you typed.</p></details>
+        <details><summary>Why is removing 20% VAT not the same as subtracting 20%?</summary><p>Subtracting 20% from a VAT-inclusive figure takes the percentage off the wrong base. Tax was charged on the net, so the inclusive price is 120% of the net; the Remove VAT mode therefore divides by 1.2, turning 120 into 100 rather than 96.</p></details>
+        <details><summary>Can I use this calculator for sales tax or GST?</summary><p>Yes, the arithmetic is the same: enter the rate your tax uses in VAT rate (%) and pick the mode that matches the figure you hold. The tool has no country presets and adds no currency symbol, so the numbers mean whatever currency you are working in.</p></details>
       </section>
       
       <section class="tn-panel">
