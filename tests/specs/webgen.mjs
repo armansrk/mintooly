@@ -681,4 +681,107 @@ export default {
     assert.equal((await sub.textContent()).trim(), '0 of 36 checks passed');
     assert.equal(await page.locator('#tool-mount .tn-audit input[type=checkbox]:checked').count(), 0);
   },
+
+  /* ================================ EMAIL AUTH ================================ */
+
+  'spf-validator': async (page) => {
+    const input = page.locator('#tool-mount textarea').first();
+    const terms = () => page.locator('#tool-mount table.tn-table tbody tr').evaluateAll((trs) => trs.map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.textContent)));
+    const findings = () => page.locator('#tool-mount ul.tn-list li').allTextContents();
+    const hint = () => page.locator('#tool-mount p.tn-hint').first().textContent();
+
+    await input.fill('v=spf1 ip4:203.0.113.0/24 include:_spf.google.com ~all');
+    assert.equal((await hint()).trim(), 'DNS-lookup terms: 1 of 10 allowed · 3 terms parsed');
+    assert.deepEqual(await terms(), [
+      ['ip4:203.0.113.0/24', 'no lookup cost', 'pass'],
+      ['include:_spf.google.com', 'counts as 1 DNS lookup', 'pass'],
+      ['all', 'qualifier ~', 'softfail'],
+    ]);
+    let list = await findings();
+    assert.equal(list.length, 1);
+    assert.ok(list[0].includes('INFO') && list[0].includes('"~all" (softfail) is the common safe default'));
+
+    await input.fill('v=spf1 +all');
+    list = await findings();
+    assert.ok(list[0].includes('CRITICAL') && list[0].includes('"all" with the + qualifier allows every server on the internet'));
+
+    await input.fill('v=spf1 foo:bar ~all');
+    assert.ok((await findings()).some((f) => f.includes('Unrecognised term "foo:bar"')));
+
+    await input.fill('v=spf1 ip4:999.1.1.1 ~all');
+    assert.ok((await findings()).some((f) => f.includes('ip4:999.1.1.1 is not a valid IPv4 address or CIDR range.')));
+
+    await input.fill('v=spf1 ip4:203.0.113.0/24 all include:x.com');
+    assert.ok((await findings()).some((f) => f.includes('appears after the "all" mechanism')));
+
+    const many = 'v=spf1 ' + Array.from({ length: 11 }, (_, i) => `include:s${i}.example.com`).join(' ') + ' ~all';
+    await input.fill(many);
+    assert.ok((await hint()).trim().startsWith('DNS-lookup terms: 11 of 10 allowed'));
+    assert.ok((await findings()).some((f) => f.includes('SPF allows at most 10 per check')));
+  },
+
+  'dmarc-record-generator': async (page) => {
+    const out = () => output(page);
+    const host = () => page.locator('#tool-mount div.tn-hint').first().textContent();
+
+    let rec = 'v=DMARC1; p=none; rua=mailto:dmarc@example.com; fo=1';
+    assert.equal(await out(), rec);
+    assert.ok((await host()).includes('Publish this TXT record at the host _dmarc.example.com'));
+    assert.ok((await host()).includes(`record length ${rec.length} characters`));
+    assert.ok((await page.locator('#tool-mount div.tn-hint').last().textContent()).startsWith('Start with p=none'));
+
+    await F(page, 'Policy (p)').selectOption('reject');
+    await F(page, 'Subdomain policy (sp)').selectOption('reject');
+    await F(page, 'Sampling (pct)').selectOption('50');
+    await F(page, 'Forensic reports (ruf)').fill('forensic@example.com');
+    await F(page, 'DKIM alignment (adkim)').selectOption('s');
+    await F(page, 'SPF alignment (aspf)').selectOption('s');
+    await F(page, 'Failure reporting (fo)').selectOption('d');
+    await F(page, 'Report interval (ri)').selectOption('3600');
+    assert.equal(
+      await out(),
+      'v=DMARC1; p=reject; sp=reject; pct=50; rua=mailto:dmarc@example.com; ruf=mailto:forensic@example.com; fo=d; adkim=s; aspf=s; ri=3600'
+    );
+    assert.ok((await page.locator('#tool-mount div.tn-hint').last().textContent()).startsWith('With p=reject'));
+
+    await F(page, 'Aggregate reports (rua)').fill('');
+    await F(page, 'Domain').fill('not a domain');
+    assert.ok(!(await out()).includes('rua='));
+    assert.equal((await host()).trim(), 'Enter your domain (for example example.com) to see the exact DNS host name.');
+  },
+
+  'invoice-generator': async (page) => {
+    const preview = () => page.locator('#tool-mount .tn-invoice-preview');
+    const total = () => page.locator('#tool-mount p.tn-hint', { hasText: 'Total:' }).textContent();
+    const item = page.locator('#tool-mount .tn-invoice-items input');
+
+    assert.equal((await total()).trim(), 'Total: $0.00');
+    await item.nth(0).fill('Logo design');
+    await item.nth(1).fill('2');
+    await item.nth(2).fill('150');
+    assert.equal((await total()).trim(), 'Total: $300.00');
+    const text = await preview().innerText();
+    assert.ok(text.includes('Logo design') && text.includes('$150.00') && text.includes('$300.00'));
+
+    await F(page, 'Tax %').fill('10');
+    assert.equal((await total()).trim(), 'Total: $330.00');
+    assert.ok((await preview().innerText()).includes('Tax (10%)'));
+    assert.ok((await preview().innerText()).includes('$30.00'));
+
+    await F(page, 'Currency').selectOption('EUR');
+    assert.equal((await total()).trim(), 'Total: €330.00');
+
+    await F(page, 'Client name').fill('Globex');
+    await page.locator('#tool-mount button:has-text("Add line item")').click();
+    const rows = page.locator('#tool-mount .tn-invoice-items input');
+    await rows.nth(3).fill('Hosting');
+    await rows.nth(4).fill('1');
+    await rows.nth(5).fill('20');
+    assert.equal((await total()).trim(), 'Total: €352.00');
+    assert.ok((await preview().innerText()).includes('Globex'));
+
+    const { download, text: html } = await downloadOutput(page, 'Download HTML');
+    assert.equal(download.suggestedFilename(), 'INV-0001.html');
+    assert.ok(html.startsWith('<!doctype html>') && html.includes('Logo design') && html.includes('€352.00'));
+  },
 };

@@ -1,20 +1,20 @@
 # ToolkitSmith — Full Index for AI Assistants
 
-> A free collection of 180 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
+> A free collection of 181 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
 
 Generated: 2026-12-31 (UTC). Canonical site: https://toolkitsmith.com/
 
 ## About ToolkitSmith
 
-ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 180 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 181 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
 
 ## FAQ
 
 **What is ToolkitSmith?**
-ToolkitSmith is a free collection of 180 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
+ToolkitSmith is a free collection of 181 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
 
 **What tools does ToolkitSmith have?**
-ToolkitSmith has 180 tools in 8 categories: PDF Tools (14 tools), Image Tools (18 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
+ToolkitSmith has 181 tools in 8 categories: PDF Tools (14 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
 
 **Is ToolkitSmith free?**
 Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.
@@ -58,7 +58,7 @@ Merge, split, rotate and convert PDF files right in your browser.
 - [Compress PDF](https://toolkitsmith.com/tools/compress-pdf/) — Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.
 - [Sign PDF](https://toolkitsmith.com/tools/sign-pdf/) — Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.
 
-### Image Tools (18 tools)
+### Image Tools (19 tools)
 
 Compress, resize, convert and edit images without uploading them.
 
@@ -72,6 +72,7 @@ Compress, resize, convert and edit images without uploading them.
 - [Watermark Image](https://toolkitsmith.com/tools/watermark-image/) — Add a custom text watermark to your photos with adjustable position and opacity.
 - [Crop Image](https://toolkitsmith.com/tools/crop-image/) — Crop an image by trimming pixels from any side or using percentage values.
 - [Favicon Generator](https://toolkitsmith.com/tools/favicon-generator/) — Generate a complete favicon pack (16, 32, 180, 192 and 512 px PNGs) from one square image.
+- [PNG to ICO](https://toolkitsmith.com/tools/png-to-ico/) — Convert a PNG or JPG image into a Windows .ico favicon with 16, 32, 48, 64 and 256 px frames, packed in your browser.
 - [Circle Crop Image](https://toolkitsmith.com/tools/circle-crop-image/) — Crop any photo into a perfect circle with a transparent background — ideal for avatars.
 - [Image Color Picker](https://toolkitsmith.com/tools/color-picker-image/) — Pick the exact HEX and RGB color of any pixel in an uploaded image.
 - [Image to Base64](https://toolkitsmith.com/tools/image-to-base64/) — Convert an image into a Base64 data URI for CSS, HTML or JSON.

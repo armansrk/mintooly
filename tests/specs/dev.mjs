@@ -1,5 +1,26 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import crypto from 'node:crypto';
+
+const B32_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function base32Decode(secret) {
+  let bits = 0, value = 0;
+  const out = [];
+  for (const ch of secret.toUpperCase().replace(/[^A-Z2-7]/g, '')) {
+    value = (value << 5) | B32_ALPHABET.indexOf(ch);
+    bits += 5;
+    if (bits >= 8) { out.push((value >>> (bits - 8)) & 255); bits -= 8; }
+  }
+  return Buffer.from(out);
+}
+function totp(secret, count, digits = 6, algo = 'sha1') {
+  const buf = Buffer.alloc(8);
+  buf.writeBigUInt64BE(BigInt(count));
+  const mac = crypto.createHmac(algo, base32Decode(secret)).update(buf).digest();
+  const off = mac[mac.length - 1] & 0x0f;
+  const bin = ((mac[off] & 0x7f) << 24) | (mac[off + 1] << 16) | (mac[off + 2] << 8) | mac[off + 3];
+  return String(bin % 10 ** digits).padStart(digits, '0');
+}
 
 const IN = '#tool-mount textarea.tn-input:not(.tn-output)';
 const OUT = '#tool-mount textarea.tn-output';
@@ -637,5 +658,162 @@ export default {
       (await page.locator('#tool-mount .tn-empty').textContent()).trim(),
       'Enter a full URL including https:// to parse it.'
     );
+  },
+
+  /* ---------------- totp ---------------- */
+  'totp-generator': async (page) => {
+    const codeEl = page.locator('#tool-mount .tn-panel div').first();
+    const meta = page.locator('#tool-mount .tn-hint').first();
+    const secret = page.locator('#tool-mount input.tn-input').first();
+    const selects = page.locator('#tool-mount select.tn-select');
+
+    await page.waitForFunction(() => /^\d{3} \d{3}$/.test(document.querySelector('#tool-mount .tn-panel div').textContent.trim()), null, { timeout: 6000 });
+    const readCode = async () => (await codeEl.textContent()).trim().replace(/\s+/g, '');
+    const matchesNow = (secretKey, digits, algo, step) => {
+      const shown = Number(step);
+      const count = Math.floor(Date.now() / 1000 / shown);
+      const allowed = [count - 1, count, count + 1].map((c) => totp(secretKey, c, digits, algo));
+      return allowed;
+    };
+
+    let allowed = matchesNow('JBSWY3DPEHPK3PXP', 6, 'sha1', 30);
+    assert.ok(allowed.includes(await readCode()), `code matches RFC 6238 HMAC for the current 30s step (got ${await readCode()})`);
+    assert.ok((await meta.textContent()).includes('SHA-1 · 30s period · 6 digits'));
+
+    await selects.nth(1).selectOption('8');
+    await page.waitForFunction(() => /^\d{4} \d{4}$/.test(document.querySelector('#tool-mount .tn-panel div').textContent.trim()), null, { timeout: 6000 });
+    allowed = matchesNow('JBSWY3DPEHPK3PXP', 8, 'sha1', 30);
+    assert.ok(allowed.includes(await readCode()), '8-digit code matches');
+
+    await selects.nth(0).selectOption('SHA-256');
+    await selects.nth(2).selectOption('60');
+    await page.waitForTimeout(150);
+    allowed = matchesNow('JBSWY3DPEHPK3PXP', 8, 'sha256', 60);
+    assert.ok(allowed.includes(await readCode()), 'SHA-256 / 60s code matches');
+    assert.ok((await meta.textContent()).includes('SHA-256 · 60s period · 8 digits'));
+
+    await secret.fill('ABC');
+    assert.equal((await codeEl.textContent()).trim(), '••• •••');
+    assert.ok((await meta.textContent()).includes('Enter a Base32 secret'));
+
+    await secret.fill('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ');
+    await page.waitForFunction(() => /^\d{4} \d{4}$/.test(document.querySelector('#tool-mount .tn-panel div').textContent.trim()), null, { timeout: 6000 });
+    allowed = matchesNow('GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', 8, 'sha256', 60);
+    assert.ok(allowed.includes(await readCode()), 'new secret code matches');
+  },
+
+  /* ---------------- cronExplain ---------------- */
+  'cron-expression-explainer': async (page) => {
+    const input = page.locator('#tool-mount input.tn-input').first();
+    const text = async () => output(page);
+
+    let t = await text();
+    assert.ok(t.startsWith('EXPRESSION: */15 * * * *\n'), 'echoes the expression');
+    assert.ok(t.includes('Minute      : 00, 15, 30, 45'));
+    assert.ok(t.includes('Hour        : 00 … 23 (24 values)'));
+    assert.ok(t.includes('Day of month: every day'));
+    assert.ok(t.includes('Day of week : every weekday'));
+    assert.ok(t.includes('SUMMARY: Runs at minutes 00, 15, 30, 45 of every hour.'));
+    assert.ok(t.includes('NEXT RUNS (in this device\'s timezone):'));
+    assert.ok(/^\s+\d+\. \w{3} \d{4}-\d{2}-\d{2} \d{2}:\d{2}$/m.test(t), 'lists next run datetimes');
+
+    await input.fill('30 8 * * 1-5');
+    t = await text();
+    assert.ok(t.includes('Minute      : 30'));
+    assert.ok(t.includes('Hour        : 08'));
+    assert.ok(t.includes('Day of week : Monday, Tuesday, Wednesday, Thursday, Friday'));
+    assert.ok(t.includes('SUMMARY: Runs at minute 30 during hour 08. on Monday, Tuesday, Wednesday, Thursday, Friday.'));
+
+    await input.fill('0 0 1 JAN *');
+    t = await text();
+    assert.ok(t.includes('Day of month: 1'));
+    assert.ok(t.includes('Month       : Jan'));
+    assert.ok(t.includes('Only in Jan.'));
+
+    await input.fill('60 * * * *');
+    assert.equal(await text(), 'Invalid cron expression: "60" is outside 0–59');
+
+    await input.fill('1 2 3');
+    assert.ok((await text()).startsWith('Cron expressions need exactly 5 fields'));
+  },
+
+  /* ---------------- iban ---------------- */
+  'iban-validator': async (page) => {
+    const input = page.locator('#tool-mount textarea');
+    const rows = () => tableRows(page);
+    await input.fill('GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 00\nGB82 WEST 1234 5698 7654 31\nXX00 1234');
+    assert.deepEqual(await rows(), [
+      ['GB82 WEST 1234 5698 7654 32', '✅ Valid', 'GB · 22 characters'],
+      ['DE89 3704 0044 0532 0130 00', '✅ Valid', 'DE · 22 characters'],
+      ['GB82 WEST 1234 5698 7654 31', '❌ Invalid', 'Checksum failed (mod 97 ≠ 1)'],
+      ['XX00 1234', '❌ Invalid', 'Country XX is not in the ISO 13616 IBAN registry'],
+    ]);
+    assert.equal((await page.locator('#tool-mount .tn-hint').first().textContent()).trim(), '2 of 4 valid');
+
+    await input.fill('GB82 WEST 1234 5698');
+    assert.equal((await rows())[0][2], 'GB IBANs have 22 characters, this one has 16');
+
+    await input.fill('');
+    assert.equal((await page.locator('#tool-mount .tn-empty').textContent()).trim(), 'Paste one IBAN per line.');
+  },
+
+  /* ---------------- vin ---------------- */
+  'vin-validator': async (page) => {
+    const input = page.locator('#tool-mount input.tn-input').first();
+    const table = async () => Object.fromEntries(await page.locator('#tool-mount table.tn-table tbody tr').evaluateAll((trs) => trs.map((tr) => [tr.querySelector('th').textContent, tr.querySelector('td').textContent])));
+    const notes = () => page.locator('#tool-mount ul.tn-hint li').allTextContents();
+
+    let map = await table();
+    assert.equal(map.VIN, '1HGCM82633A004352');
+    assert.equal(map.Status, '✅ Valid');
+    assert.equal(map['World manufacturer'], '1HG');
+    assert.equal(map.Region, 'United States');
+    assert.equal(map['Plant code'], 'A');
+    assert.equal(map['Serial number'], '004352');
+    assert.equal((await notes())[0], 'Check digit 3 is correct (ISO 3779, mod 11).');
+
+    await input.fill('1HGCM82643A004352');
+    map = await table();
+    assert.ok(map.Status.startsWith('⚠️'), 'mismatched check digit is flagged');
+    assert.ok((await notes())[0].includes('the 9th character should be 3, not 4'));
+
+    await input.fill('1M8GDM9AXKP042788');
+    assert.equal((await table()).Status, '✅ Valid');
+
+    await input.fill('1HGCM82633A00435O');
+    assert.ok((await notes())[0].includes('never contain the letters I, O or Q'));
+
+    await input.fill('123');
+    assert.ok((await notes())[0].includes('must be exactly 17 characters — this one has 3'));
+  },
+
+  /* ---------------- jsonToTs ---------------- */
+  'json-to-typescript': async (page) => {
+    const input = page.locator('#tool-mount textarea.tn-input').first();
+    await input.fill('{"id":42,"name":"Ada","tags":["math"],"address":{"city":"London"}}');
+    assert.equal(
+      await output(page),
+      'export interface Root {\n  id: number;\n  name: string;\n  tags: string[];\n  address: Address;\n}\n\n' +
+        'export interface Address {\n  city: string;\n}\n'
+    );
+
+    await input.fill('[{"a":1},{"a":2,"b":"x"}]');
+    assert.equal(
+      await output(page),
+      'export interface Root {\n  a: number;\n  b: string;\n}\n\nexport type RootList = Root[];\n'
+    );
+
+    await input.fill('{"items":[{"id":1},{"id":2}],"mixed":[1,"two"],"empty":[]}');
+    const out = await output(page);
+    assert.ok(out.includes('  items: ItemsItem[];'), `nested arrays of objects merge into one interface (got ${out})`);
+    assert.ok(out.includes('  mixed: (number | string)[];'));
+    assert.ok(out.includes('  empty: unknown[];'));
+    assert.equal((out.match(/export interface ItemsItem /g) || []).length, 1, 'no duplicated interfaces');
+    assert.ok(out.includes('export interface ItemsItem {\n  id: number;\n}'));
+
+    await input.fill('{bad json');
+    assert.ok((await output(page)).startsWith('Invalid JSON: '));
+    await input.fill('');
+    assert.equal(await output(page), 'Paste a JSON object or array to generate TypeScript interfaces.');
   },
 };
