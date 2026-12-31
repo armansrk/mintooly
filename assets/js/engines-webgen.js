@@ -8,10 +8,10 @@
     const sep = ui.select([['-', 'Hyphen ( - )'], ['_', 'Underscore ( _ )'], ['', 'No separator']]);
     const out = ui.resultText('URL slug', 'slug.txt', { rows: 2 });
     const make = () => {
+      const d = sep.value;
       const s = input.value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-        .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, sep.value || '-')
-        .replace(new RegExp('^[' + (sep.value || '-') + ']+|[' + (sep.value || '-') + ']+$', 'g'), '');
-      out.set(s);
+        .replace(/['’]/g, '').replace(/[^a-z0-9]+/g, d);
+      out.set(d ? s.replace(new RegExp('^' + d + '+|' + d + '+$', 'g'), '') : s);
     };
     [input, sep].forEach((el) => el.addEventListener('input', make));
     sep.addEventListener('change', make);
@@ -468,7 +468,8 @@
     };
     const base = ui.input({ type: 'color', value: '#0e9f6e' });
     const radius = ui.input({ type: 'number', value: 12, min: 0, max: 32, step: 2 });
-    const ratio = ui.select([['1.2', '1.200 — compact'], ['1.25', '1.250 — default'], ['1.333', '1.333 — editorial']], { value: '1.25' });
+    const ratio = ui.select([['1.2', '1.200 — compact'], ['1.25', '1.250 — default'], ['1.333', '1.333 — editorial']]);
+    ratio.value = '1.25';
     const out = h('div', { class: 'tn-tokens' });
     const cssOut = ui.resultText('CSS custom properties', 'design-tokens.css', { rows: 16 });
 

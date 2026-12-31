@@ -1,6 +1,9 @@
 node_modules/
 dist/
 dist.zip
+test-results/
+playwright-report/
+tests/report.json
 *.log
 .DS_Store
 Thumbs.db

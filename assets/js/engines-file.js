@@ -584,6 +584,7 @@
       state.files = files;
       setStatus(`${files.length} file${files.length === 1 ? '' : 's'} ready.`);
       result.innerHTML = '';
+      if (op === 'info' || op === 'toText') process();
     });
 
     const controls = h('div', { class: 'tn-controls' });

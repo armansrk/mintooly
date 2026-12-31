@@ -270,15 +270,16 @@
       { id: 'on', label: 'Age at date (optional)', type: 'date', value: '' }
     ], (v) => {
       if (!v.birth) return null;
-      const birth = new Date(v.birth + 'T00:00:00');
-      const until = v.on ? new Date(v.on + 'T00:00:00') : new Date();
+      const now = new Date();
+      const birth = new Date(v.birth + 'T00:00:00Z');
+      const until = v.on ? new Date(v.on + 'T00:00:00Z') : new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
       if (isNaN(birth) || isNaN(until) || until < birth) return { main: '—', sub: 'Choose a date after the birth date' };
-      let y = until.getFullYear() - birth.getFullYear();
-      let mo = until.getMonth() - birth.getMonth();
-      let d = until.getDate() - birth.getDate();
-      if (d < 0) { mo--; d += new Date(until.getFullYear(), until.getMonth(), 0).getDate(); }
+      let y = until.getUTCFullYear() - birth.getUTCFullYear();
+      let mo = until.getUTCMonth() - birth.getUTCMonth();
+      let d = until.getUTCDate() - birth.getUTCDate();
+      if (d < 0) { mo--; d += new Date(Date.UTC(until.getUTCFullYear(), until.getUTCMonth(), 0)).getUTCDate(); }
       if (mo < 0) { y--; mo += 12; }
-      const days = Math.floor((until - birth) / 86400000);
+      const days = Math.round((until - birth) / 86400000);
       return { main: `${y} years, ${mo} months, ${d} days`, sub: 'Exact age', rows: [['Total days', days.toLocaleString()], ['Total weeks', Math.floor(days / 7).toLocaleString()], ['Total hours', (days * 24).toLocaleString()]] };
     }),
     dateDiff: (m) => calcForm(m, [
@@ -301,7 +302,8 @@
       d.setDate(d.getDate() + Math.round(v.days));
       d.setMonth(d.getMonth() + Math.round(v.months));
       d.setFullYear(d.getFullYear() + Math.round(v.years));
-      return { main: d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }), sub: 'Resulting date', rows: [['ISO date', d.toISOString().slice(0, 10)]] };
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return { main: d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }), sub: 'Resulting date', rows: [['ISO date', iso]] };
     }),
     timeDuration: (m) => calcForm(m, [
       { id: 'start', label: 'Start time', type: 'time', value: '09:00' },
@@ -365,7 +367,7 @@
       const raw = v.value.trim().toUpperCase();
       if (!raw) return null;
       if (/^\d+$/.test(raw)) {
-        const n = parseInt(raw, 10);
+        let n = parseInt(raw, 10);
         if (n < 1 || n > 3999) return { main: '—', sub: 'Enter a number between 1 and 3999' };
         const map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
         let out = '';
