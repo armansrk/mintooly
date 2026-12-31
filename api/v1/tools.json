@@ -1,7 +1,7 @@
 {
   "site": "https://toolkitsmith.com",
   "updated": "2026-12-31",
-  "count": 182,
+  "count": 183,
   "tools": [
     {
       "slug": "add-line-numbers",
@@ -1250,6 +1250,14 @@
       "category": "Text Tools",
       "categorySlug": "text-tools",
       "url": "https://toolkitsmith.com/tools/subtitle-converter/"
+    },
+    {
+      "slug": "technical-analysis-chart",
+      "title": "Technical Analysis Chart",
+      "description": "Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.",
+      "category": "Calculators",
+      "categorySlug": "calculators",
+      "url": "https://toolkitsmith.com/tools/technical-analysis-chart/"
     },
     {
       "slug": "temperature-converter",

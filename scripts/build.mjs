@@ -179,10 +179,11 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
         <div class="tn-grid">${list.map(guideCard).join('')}</div>
       </section>` : '';
 
-function engineScripts(depth = 2) {
+function engineScripts(depth = 2, tool = null) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
-  return ['tools-data.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js', 'config.js', 'app.js']
-    .map((f) => `<script src="${p}assets/js/${f}"></script>`).join('\n');
+  const chart = tool && tool.engine === 'chart' ? `\n<link rel="stylesheet" href="${p}assets/chart.css"><script src="${p}assets/js/engines-chart.js"></script>` : '';
+  return ['tools-data.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js']
+    .map((f) => `<script src="${p}assets/js/${f}"></script>`).join('\n') + chart + `\n<script src="${p}assets/js/config.js"></script>\n<script src="${p}assets/js/app.js"></script>`;
 }
 
 /* ============================ EMBED PAGES ============================ */
@@ -212,7 +213,7 @@ ${embedHead(`${title} — Free Tool | ToolkitSmith`)}
   <a href="${toolUrl}" target="_blank" rel="noopener">Powered by ToolkitSmith</a>
   <a href="${toolUrl}" target="_blank" rel="noopener">${esc(title)}</a>
 </footer>
-${engineScripts(2)}
+${engineScripts(2, tool)}
 </body>
 </html>
 `;
@@ -385,7 +386,7 @@ ${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
   </div>
 </main>
 ${footer(2)}
-${engineScripts(2)}
+${engineScripts(2, tool)}
 </body>
 </html>
 `;
