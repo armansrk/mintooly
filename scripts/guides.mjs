@@ -2118,5 +2118,208 @@ export const GUIDES = [
       ['Why did a date turn into a negative number?', 'The hyphen between digits is read as a minus sign, so 2026-12-31 extracts as 2026, −12 and −31. Filter dates out of the number list by hand.'],
       ['Does an extractor remove duplicates?', 'Yes. Each tool outputs unique matches in the order they first appeared and shows both the total found and the unique count.']
     ]
+  },
+  {
+    slug: 'utm-parameters-campaign-tracking-guide',
+    title: 'UTM Parameters: How to Tag Campaign Links So Analytics Works',
+    description: 'What the five UTM parameters do, how to name campaigns consistently, and how to build tagged links without breaking your attribution.',
+    cat: 'web',
+    tools: ['utm-builder', 'slug-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+<p>You post the same link in a newsletter, on X and on a partner’s blog. Without tags, analytics sees one undifferentiated pile of “referral” or “direct” traffic and cannot tell you which placement earned the click. UTM parameters fix that: five query-string values you append to a URL so Google Analytics 4 and most other analytics tools know exactly where a visit came from.</p>
+<h2>The five parameters</h2>
+<ul>
+<li><strong>utm_source</strong> — where the click happened: <code>newsletter</code>, <code>google</code>, <code>x</code>, <code>partner-blog</code>.</li>
+<li><strong>utm_medium</strong> — the channel or method: <code>email</code>, <code>cpc</code>, <code>social</code>, <code>referral</code>.</li>
+<li><strong>utm_campaign</strong> — the name of the promotion or launch: <code>spring-sale</code>, <code>launch-2027</code>.</li>
+<li><strong>utm_term</strong> — optional; the paid keyword on search ads.</li>
+<li><strong>utm_content</strong> — optional; which link or creative was clicked, such as <code>hero-button</code> or <code>sidebar</code>.</li>
+</ul>
+<p>GA4’s default channel grouping classifies traffic from source and medium, so those two decide whether a visit lands under Email, Paid Search, Social or Referral. Campaign is what you group by later. Term and content only matter when you are comparing variants within the same campaign.</p>
+<h2>Naming rules that keep reports readable</h2>
+<p>Analytics treats every distinct string as its own row. <code>Newsletter</code>, <code>newsletter</code> and <code>news-letter</code> become three sources, and your totals split three ways. Pick one convention and write it down before anyone else on the team builds a link:</p>
+<ul>
+<li><strong>All lowercase.</strong> Upper-case letters are counted separately, and some tools normalise them and others do not.</li>
+<li><strong>Hyphens, never spaces.</strong> A space becomes <code>%20</code> or <code>+</code> depending on the encoder, which is easy to get wrong when copying by hand.</li>
+<li><strong>Fixed medium vocabulary.</strong> Decide that email is always <code>email</code> — not <code>mail</code>, <code>newsletter</code> or <code>e-mail</code> — and that organic social is always <code>social</code>.</li>
+<li><strong>Campaign names descriptive enough to sort.</strong> <code>spring-sale-2027</code> beats <code>promo1</code> six months later.</li>
+</ul>
+<p>Treat <code>utm_source</code> as the specific publication or platform and <code>utm_medium</code> as the class of traffic. On a partner’s blog, source is <code>partner-blog</code> and medium is <code>referral</code>; the same link in your own newsletter is source <code>newsletter</code>, medium <code>email</code>.</p>
+<h2>Build a tagged link in one pass</h2>
+<ol>
+<li>Open the <a href="/tools/utm-builder/">UTM Builder</a> and paste the full destination URL, including <code>https://</code>.</li>
+<li>Fill in source, medium and campaign. Leave term and content blank unless you are tracking ads or variants.</li>
+<li>Copy the generated Campaign URL. It updates the existing query string rather than adding a second <code>?</code>.</li>
+<li>Test the link once in a private window before it goes into the campaign.</li>
+</ol>
+<p>If the landing page path itself is messy — capitals, spaces, underscores — clean it first with the <a href="/tools/slug-generator/">Slug Generator</a>. Short lowercase paths are easier to paste into ad platforms and less likely to get truncated by chat apps.</p>
+<h2>Where UTM tagging goes wrong</h2>
+<ul>
+<li><strong>Internal links.</strong> Never add UTMs to links inside your own site. Clicking one starts a fresh session and overwrites the original attribution.</li>
+<li><strong>Redirects that drop the query.</strong> A redirect on the destination path can strip or mangle the parameters. Tag the final URL, not the one that forwards.</li>
+<li><strong>Fragments.</strong> A URL like <code>/docs/#install</code> puts UTMs before the <code>#</code>; anything after the hash is never sent to the server.</li>
+<li><strong>Ad clicks that already carry a click ID.</strong> If a platform uses auto-tagging, GA4 gives its click ID priority over manual tags, so adding UTMs on the same ad URL can be redundant or confusing.</li>
+<li><strong>Link shorteners and QR codes.</strong> Both work as long as the shortener forwards the query string; check one click before printing anything.</li>
+</ul>
+<h2>Keep a campaign register</h2>
+<p>One spreadsheet row per campaign link — destination, source, medium, campaign, the person who built it, and the date it went live — pays for itself the first time two people tag the same promotion differently. When a report shows two sources for one newsletter, the register tells you which row is wrong and which link to fix. <a href="/tools/utm-builder/">UTM Builder</a> generates the URL from those exact fields, so the row and the link can never drift apart.</p>
+<h2>Confirm the data actually arrives</h2>
+<p>Open the link in a private window, then check the real-time report in your analytics tool within a minute. If the visit shows up as <code>direct / none</code>, the parameters were stripped along the way — usually by a redirect or a link handler. Export the campaign report a week later and compare sources to see which placement converted.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Lowercase source, medium and campaign; hyphens instead of spaces.</li>
+<li>Source is the platform, medium is the channel — from one fixed vocabulary.</li>
+<li>Term and content only when comparing ads or variants.</li>
+<li>No UTMs on internal links.</li>
+<li>One real click verified before the campaign goes live.</li>
+</ul>`,
+    faqs: [
+      ['What is the difference between utm_source and utm_medium?', 'Source is the specific place or publication the click came from (newsletter, x, partner-blog); medium is the class of channel (email, social, cpc, referral). GA4 uses the pair to assign a default channel.'],
+      ['Should I use underscores or hyphens in UTM values?', 'Hyphens are the safer habit. Underscores are allowed, but hyphens read more naturally in reports and match URL slugs. What matters most is picking one and using it every time.'],
+      ['Do UTM parameters hurt SEO?', 'No. Search engines ignore them for ranking, but they do create duplicate URLs if linked internally. Use a canonical tag on tagged pages and never tag links within your own site.'],
+      ['Why does my tagged traffic show as direct?', 'Usually because a redirect stripped the query string, or a link shortener did not forward it. Tag the final destination URL and test one click in a private window.']
+    ]
+  },
+  {
+    slug: 'htaccess-301-redirects-guide',
+    title: '301 Redirects with .htaccess: Rules That Work and How to Test Them',
+    description: 'How to write 301 and 302 redirects in Apache .htaccess: the two syntaxes, where to place the rules, and the curl check that proves each one works.',
+    cat: 'web',
+    tools: ['htaccess-redirect-generator', 'slug-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+<p>When a page moves, mail goes out with the old link, or a product is retired, you need the old URL to send visitors and search engines to the new one. On Apache hosting that job belongs in a file called <code>.htaccess</code> at the site root. It is a small text file, but the syntax is unforgiving: one stray slash turns a clean 301 into a redirect loop.</p>
+<h2>301 or 302?</h2>
+<ul>
+<li><strong>301 — moved permanently.</strong> Search engines transfer link signals to the new URL and browsers cache it aggressively. Use it when the old address will never come back.</li>
+<li><strong>302 — found / temporary.</strong> Use it for A/B tests, maintenance pages and seasonal promotions where the original URL will return.</li>
+<li><strong>307 and 308</strong> are the modern equivalents that preserve the request method. A 308 is a permanent redirect that keeps a POST as a POST; 301 and 302 historically allowed browsers to change it.</li>
+</ul>
+<p>Pick the code deliberately. A 302 on a permanent move tells Google the old page is still the real one, so the new URL can take months to rank in its place.</p>
+<h2>Two ways to write the rule</h2>
+<p>Apache reads <code>.htaccess</code> from the directory it sits in and below. Both of these send <code>/old-page</code> to a new URL:</p>
+<ul>
+<li><code>Redirect 301 /old-page https://example.com/new-page</code></li>
+<li><code>RewriteEngine On</code> followed by <code>RewriteRule ^old-page/?$ https://example.com/new-page [R=301,L]</code></li>
+</ul>
+<p>The first is <code>mod_alias</code>, the simpler module, and works well for one-off page moves. The second is <code>mod_rewrite</code>, which handles patterns — an entire folder, a trailing slash, a missing www. In a <code>.htaccess</code> file the pattern never starts with a slash, which is the most common mistake when copying a rule from a server config.</p>
+<h2>Generate the rules instead of typing them</h2>
+<ol>
+<li>Open the <a href="/tools/htaccess-redirect-generator/">.htaccess Redirect Generator</a>.</li>
+<li>Paste old paths one per line — <code>/old-page</code>, <code>/old-folder/</code>.</li>
+<li>Enter the target URL, including <code>https://</code>.</li>
+<li>Choose 301 or 302, then copy the generated block. Each path gets a <code>Redirect</code> line plus an equivalent commented <code>RewriteRule</code>, so you can use either approach.</li>
+</ol>
+<h2>Common rules you will need</h2>
+<ul>
+<li><strong>Whole folder moved:</strong> <code>Redirect 301 /blog https://example.com/articles</code> catches everything below <code>/blog</code>.</li>
+<li><strong>Force HTTPS:</strong> a <code>RewriteCond %{HTTPS} off</code> line followed by a <code>RewriteRule</code> to <code>https://%{HTTP_HOST}%{REQUEST_URI}</code> with <code>[R=301,L]</code>.</li>
+<li><strong>Pick one hostname:</strong> redirect <code>example.com</code> to <code>www.example.com</code> or the reverse — never both, or you build a loop.</li>
+<li><strong>Remove a trailing slash:</strong> a matching pattern ending in <code>/?$</code> handles both forms with one rule.</li>
+</ul>
+<h2>Where the block goes</h2>
+<p>Order matters. On WordPress sites, the redirect block must sit <em>above</em> the <code># BEGIN WordPress</code> block; below it, the front controller rewrites every URL before your rule is ever seen. Keep <code>RewriteEngine On</code> once at the top, and avoid mixing <code>Redirect</code> and <code>RewriteRule</code> for the same path unless you have tested the result.</p>
+<h2>Test each rule before you walk away</h2>
+<p>Browsers cache 301s, so a mistake can look fixed on the server and still fire in your tab. Check with curl:</p>
+<ul>
+<li><code>curl -sI https://example.com/old-page | head -5</code></li>
+<li>Look for <code>HTTP/2 301</code> and a <code>location:</code> header with the exact new URL.</li>
+<li>Follow it with <code>curl -sIL</code> and count how many redirects appear — a chain should be one hop, not three.</li>
+</ul>
+<p>Then open the old URL in a private window, confirm the new page loads, and update internal links and your <code>sitemap.xml</code> so search engines find the new address directly. In Search Console, watch the 404 report for the first weeks after a move.</p>
+<h2>Query strings and edge cases</h2>
+<p>Both syntaxes keep a query string that was on the old URL and append it to the target, which is usually what you want for links that carry tracking parameters. If the target itself contains a query string, test it: the two can collide. On Apache 2.4 you can add the <code>QSD</code> flag to a <code>RewriteRule</code> to discard the old query deliberately. Watch for case sensitivity too — <code>/Old-Page</code> and <code>/old-page</code> are different paths on Linux servers, so lower-case URLs from a <a href="/tools/slug-generator/">slug generator</a> save you from writing a rule for each spelling.</p>
+<h2>When .htaccess is ignored</h2>
+<p>Nginx does not read <code>.htaccess</code> at all. Static hosts such as Cloudflare Pages and Netlify use a <code>_redirects</code> file, and GitHub Pages has no server-side redirects — it relies on HTML meta-refresh or a static host redirect rule. If a rule that looks right does nothing, confirm which web server is actually serving the site before rewriting the syntax.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>301 for permanent moves, 302 for temporary.</li>
+<li>Full <code>https://</code> URL as the target.</li>
+<li>Rules above any front-controller block.</li>
+<li>One hop, no loop — verified with curl and a private window.</li>
+<li>Internal links and sitemap updated to the new URL.</li>
+</ul>`,
+    faqs: [
+      ['What is the difference between 301 and 302 redirects?', 'A 301 says the page has moved permanently and passes link signals to the new URL; a 302 says the move is temporary and keeps the old URL as the canonical one. Use 301 for permanent moves.'],
+      ['Why is my .htaccess redirect not working?', 'The most common causes are a leading slash in a RewriteRule pattern, a rule placed below the WordPress front controller, a missing RewriteEngine On line, or a server — such as Nginx — that does not read .htaccess files at all.'],
+      ['Do I need Redirect or RewriteRule?', 'Redirect (mod_alias) is the simplest for moving individual paths; RewriteRule (mod_rewrite) is needed for patterns such as folders, HTTPS or trailing slashes. The generator outputs both so you can choose.'],
+      ['How do I test a 301 redirect?', 'Run curl -sI on the old URL and check for a 301 status plus the location header. Follow the chain with curl -sIL to confirm it resolves in one hop, then test again in a private window.']
+    ]
+  },
+  {
+    slug: 'web-design-launch-checklist',
+    title: 'A Web Design Checklist Before You Launch a Site',
+    description: 'The accessibility, contrast, motion and performance checks that matter before launch, and how one brand colour becomes a consistent design system.',
+    cat: 'web',
+    tools: ['web-design-checklist', 'design-system-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+<p>Most sites do not fail because the design is boring. They fail on details nobody checked: a button that cannot be reached with the keyboard, grey text that is unreadable in sunlight, an image with no dimensions that shoves the whole page down as it loads. A design audit catches those in a single pass before real visitors do.</p>
+<h2>Start with the design system, not the page</h2>
+<p>Inconsistent colour, type and spacing cause most visual bugs and most contrast problems. Instead of picking a dozen hex codes by eye, derive them from one base colour with the <a href="/tools/design-system-generator/">Design System Generator</a>:</p>
+<ul>
+<li><strong>Colour scale</strong> — one base colour becomes ten steps from 50 to 900, ready as CSS custom properties such as <code>--brand-600</code>.</li>
+<li><strong>Type scale</strong> — choose a ratio (1.200 compact, 1.250 default, 1.333 editorial) and get six text sizes from <code>--text-sm</code> to <code>--text-3xl</code>.</li>
+<li><strong>Spacing</strong> — eight steps on a 4 px base, from 4 px to 48 px.</li>
+<li><strong>Radius</strong> — a base corner radius plus a smaller variant so cards, inputs and buttons match.</li>
+</ul>
+<p>Paste the generated <code>:root</code> block into your stylesheet and use the variables everywhere. When the brand colour changes later, you change one line rather than hunting through every component.</p>
+<h2>Audit the page before launch</h2>
+<p>The <a href="/tools/web-design-checklist/">Web Design Checklist</a> walks through 36 checks in eight groups and turns them into a live pass score. Tick each item as you verify it; the verdict at the bottom reads <em>Excellent — ship it</em> at 90% or higher, <em>Good — polish the remaining items</em> from 70%, and <em>Needs work</em> below that. The groups, and why each one matters:</p>
+<h3>Accessibility and keyboard</h3>
+<ul>
+<li>Icon-only buttons need an <code>aria-label</code>; every input needs a visible label or one too.</li>
+<li>Headings run in order — one <code>h1</code>, then <code>h2</code>, then <code>h3</code> — and a “Skip to content” link exists for keyboard users.</li>
+<li>Every interactive element is reachable by Tab, and focus rings stay visible. Never write <code>outline: none</code> without a replacement.</li>
+<li>Buttons are <code>&lt;button&gt;</code>; navigation is <code>&lt;a href&gt;</code>. A clickable <code>div</code> is invisible to a screen reader.</li>
+</ul>
+<h3>Forms</h3>
+<ul>
+<li>Use the right input type — <code>email</code>, <code>url</code>, <code>number</code>, <code>search</code> — so mobile keyboards adapt.</li>
+<li>Placeholders end with an ellipsis and show a real example; they are a hint, not a label.</li>
+<li>Show errors next to the field and say how to fix them. Never block paste.</li>
+</ul>
+<h3>Colour and contrast</h3>
+<ul>
+<li>Body text needs at least 4.5:1 against its background; large text 3:1. Faint secondary text is the usual offender.</li>
+<li>Never rely on colour alone to show state — pair it with an icon or text.</li>
+<li>Check dark mode too: <code>&lt;meta name="theme-color"&gt;</code> should match the page background.</li>
+</ul>
+<h3>Layout, motion and performance</h3>
+<ul>
+<li>No horizontal scrolling at 360 px width; long words and URLs must wrap.</li>
+<li><code>prefers-reduced-motion</code> turns off parallax, marquees and loops for visitors who ask for it.</li>
+<li>Animate only <code>transform</code> and <code>opacity</code>, and avoid <code>transition: all</code> — it animates properties you never meant to animate.</li>
+<li>Every <code>&lt;img&gt;</code> needs explicit <code>width</code> and <code>height</code> to prevent layout shift; images below the fold get <code>loading="lazy"</code>.</li>
+<li>Tap targets are at least 44 × 44 px, and destructive actions ask for confirmation or offer undo.</li>
+</ul>
+<h2>Finish the head and the launch basics</h2>
+<p>A clean design still needs the technical basics in place before the domain is announced:</p>
+<ul>
+<li><strong>Title and meta description</strong> — follow the <a href="/guides/seo-meta-tags-checklist/">meta tags checklist</a> and the <a href="/guides/open-graph-cards-that-get-clicks/">Open Graph guide</a> so shared links preview correctly.</li>
+<li><strong>Favicon</strong> — every tab and home screen, as covered in <a href="/guides/how-to-add-a-favicon/">the favicon guide</a>.</li>
+<li><strong>Redirects</strong> — old URLs point at the new ones with a 301; anything that moved gets a rule in <a href="/guides/htaccess-301-redirects-guide/">.htaccess</a>.</li>
+<li><strong>Sitemap and robots.txt</strong> — submit the sitemap and confirm nothing important is blocked.</li>
+</ul>
+<h2>After launch</h2>
+<p>Re-run the checklist whenever a new component ships, and open the site once on a real phone. A green score is useful, but the final test is still a person tapping through the page on a small screen with one hand.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Tokens generated from one base colour and used everywhere.</li>
+<li>All 36 audit items ticked, with accessibility first.</li>
+<li>Contrast verified for body text and faint secondary text.</li>
+<li>Meta tags, social card and favicon in place.</li>
+<li>Redirects and sitemap ready before the announcement.</li>
+</ul>`,
+    faqs: [
+      ['How many checks does the Web Design Checklist have?', '36, grouped into eight areas: accessibility, keyboard and focus, forms, colour and contrast, typography, layout and motion, images and performance, and touch and interaction. The score updates live as you tick items.'],
+      ['What contrast ratio should body text have?', 'At least 4.5:1 against its background for normal text, and 3:1 for large text. Secondary or faint text is still normal text and needs the same 4.5:1.'],
+      ['What should a design system generator produce?', 'A colour scale from 50 to 900 derived from one base colour, a type scale from a chosen ratio, spacing steps on a 4 px base, and radius values — all as CSS custom properties you can paste into :root.'],
+      ['Is the checklist an automated scan of my page?', 'No. It is a guided manual audit you tick off against your site, with a live pass score. It covers issues automated tools often miss, such as hover-only features and tap target size.']
+    ]
   }
 ];

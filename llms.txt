@@ -263,6 +263,9 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 - [camelCase vs snake_case vs kebab-case: Which Naming Style Goes Where](https://toolkitsmith.com/guides/case-converters-explained/): What camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE mean, where each style is the standard, and how case converters split words.
 - [Text Diff 101: How to Compare Two Drafts and Spot Every Change](https://toolkitsmith.com/guides/text-diff-guide/): How a line-by-line text diff works, what it catches and misses, how to read the + and − lines, and how to clean two drafts before comparing them.
 - [How to Extract Emails, URLs and Numbers from Text — Cleanly](https://toolkitsmith.com/guides/extract-emails-urls-numbers/): Pull email addresses, links and numbers out of messy text without uploading it: what each pattern matches, what it skips, and how to sort the result.
+- [UTM Parameters: How to Tag Campaign Links So Analytics Works](https://toolkitsmith.com/guides/utm-parameters-campaign-tracking-guide/): What the five UTM parameters do, how to name campaigns consistently, and how to build tagged links without breaking your attribution.
+- [301 Redirects with .htaccess: Rules That Work and How to Test Them](https://toolkitsmith.com/guides/htaccess-301-redirects-guide/): How to write 301 and 302 redirects in Apache .htaccess: the two syntaxes, where to place the rules, and the curl check that proves each one works.
+- [A Web Design Checklist Before You Launch a Site](https://toolkitsmith.com/guides/web-design-launch-checklist/): The accessibility, contrast, motion and performance checks that matter before launch, and how one brand colour becomes a consistent design system.
 
 ## About
 
