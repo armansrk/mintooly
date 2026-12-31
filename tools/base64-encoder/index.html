@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Base64 Encoder","description":"Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens.","url":"https://toolkitsmith.com/tools/base64-encoder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Base64 Encoder","step":[{"@type":"HowToStep","position":1,"text":"Paste your input — JSON, text, a URL, a token or a hash target."},{"@type":"HowToStep","position":2,"text":"Pick the format or option you need (indent size, encoding, algorithm)."},{"@type":"HowToStep","position":3,"text":"Copy the result or download it as a file."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Base64 Encoder really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Base64 Encoder is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Base64 Encoder upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. Base64 Encoder runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use Base64 Encoder offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Base64 Encoder used for?","acceptedAnswer":{"@type":"Answer","text":"Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens. It is handy for inspect developer tasks quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Base64 Encoder?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Base64 Encoder","step":[{"@type":"HowToStep","position":1,"text":"Paste or type the text you want to encode into the Your text box."},{"@type":"HowToStep","position":2,"text":"Watch the Result box: it updates on every keystroke with the Base64 string for the UTF-8 bytes of your input."},{"@type":"HowToStep","position":3,"text":"Press Run if you want to re-run the encoder after pasting a large block."},{"@type":"HowToStep","position":4,"text":"Confirm the output is complete — a standard Base64 string ends in = or == when the input length is not a multiple of three."},{"@type":"HowToStep","position":5,"text":"Use Copy to put the string on the clipboard, or Download to save it as output.txt."},{"@type":"HowToStep","position":6,"text":"For the trip back, paste the string into the Base64 Decoder rather than retyping it."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does the result end with equals signs?","acceptedAnswer":{"@type":"Answer","text":"Base64 packs three bytes into four characters. When the input length is not a multiple of three, the final group is padded with = characters so the string still decodes cleanly: one = means two bytes in the last group, two = mean one remaining byte. The padding is part of a valid Base64 string and should not be stripped by hand."}},{"@type":"Question","name":"Does it handle emoji and non-English text?","acceptedAnswer":{"@type":"Answer","text":"Yes. The input is converted to UTF-8 bytes before encoding, so emoji, Arabic, Chinese, accents and other multi-byte characters produce the Base64 of their real bytes. The matching Base64 Decoder reverses that step and decodes the bytes back to UTF-8, so a round trip through both tools preserves the original text."}},{"@type":"Question","name":"Is the output URL-safe?","acceptedAnswer":{"@type":"Answer","text":"Not by default. The encoder emits the standard alphabet, where the 62nd and 63rd characters are + and /, and padding uses =. That is correct for headers, data URIs and JSON fields. For a query parameter or a filename, encode the result with the URL Encoder first; on the way back, the Base64 Decoder accepts both - and _."}},{"@type":"Question","name":"Can I encode a file or an image here?","acceptedAnswer":{"@type":"Answer","text":"No, this page has a text box, so it encodes what you type or paste. For a real file such as a PNG, PDF or binary document, open the File to Base64 tool in the same Developer Tools category, which reads the file and produces a data URI with the right MIME prefix."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Developer Tools","item":"https://toolkitsmith.com/categories/developer-tools/"},{"@type":"ListItem","position":3,"name":"Base64 Encoder","item":"https://toolkitsmith.com/tools/base64-encoder/"}]}</script>
 </head>
 <body data-page="tool">
@@ -66,37 +66,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Base64 Encoder?</h2>
-        <p>Base64 Encoder is a free browser-based tool from ToolkitSmith. Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens. It is also searched for as base64 encode, base64 encoder. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Zero dependencies to install — the page is the tool.</p>
+        <p>Base64 turns any byte sequence into a string of A–Z, a–z, 0–9, + and / so it can travel through channels that only expect text: email headers, JSON fields, data URIs, Basic authentication headers and API payloads. This encoder reads your text as UTF-8 bytes with the browser’s TextEncoder and runs btoa in the tab, so accented letters, Cyrillic, Arabic and emoji encode from their real bytes rather than breaking as a naïve character-code call would. Type or paste into the Your text box and the Result box updates immediately; Copy or Download takes the output away as output.txt. The output is standard Base64 with = padding, not the URL-safe variant, and line breaks in your input are encoded as real bytes rather than ignored. Its companion Base64 Decoder accepts both standard and URL-safe strings for the trip back.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as base64 encode, base64 encoder, so it covers the same job under different names.</li>
-          <li>Zero dependencies to install — the page is the tool.</li>
+          <li>UTF-8 aware: multi-byte characters such as é, Japanese text or an emoji encode from their real bytes instead of failing.</li>
+          <li>Standard Base64 alphabet with + / and = padding, matching what most APIs, headers and data URIs expect.</li>
+          <li>The Result box refreshes as you type in Your text, and the Run button re-runs the same encoding on demand.</li>
+          <li>Copy the Result in one click or download it as output.txt.</li>
+          <li>Reverse direction and other inputs are covered by the Base64 Decoder and the File to Base64 tool in the same category.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Base64 Encoder</h2>
         <ol>
-          <li>Paste your input — JSON, text, a URL, a token or a hash target.</li>
-          <li>Pick the format or option you need (indent size, encoding, algorithm).</li>
-          <li>Copy the result or download it as a file.</li>
+          <li>Paste or type the text you want to encode into the Your text box.</li>
+          <li>Watch the Result box: it updates on every keystroke with the Base64 string for the UTF-8 bytes of your input.</li>
+          <li>Press Run if you want to re-run the encoder after pasting a large block.</li>
+          <li>Confirm the output is complete — a standard Base64 string ends in = or == when the input length is not a multiple of three.</li>
+          <li>Use Copy to put the string on the clipboard, or Download to save it as output.txt.</li>
+          <li>For the trip back, paste the string into the Base64 Decoder rather than retyping it.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Base64 Encoder: a real-world example</h2>
+        <p>A support engineer needs a Basic authentication header for a test request with the username alice and the password p@ssw0rd. Typing alice:p@ssw0rd into the Your text box produces YWxpY2U6cEBzc3cwcmQ= in the Result box, which pasted after Basic in an Authorization header is exactly what the API expects. The same method builds a data URI: encode the text or markup you want, then prefix it with data:text/plain;base64, to embed it in a link or a style attribute. Because the encoder goes through UTF-8 bytes first, a password or message containing é or another non-ASCII character still produces a clean, valid string.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Base64 Encoder</h2>
         <ul>
-          <li>Keep a test vector handy when debugging — the same input should always give the same output offline.</li>
-          <li>Double-check the input before hashing: a single whitespace change produces a completely different digest.</li>
+          <li>There is no line wrapping: a long input produces one continuous Base64 string, ideal for JSON fields and data URIs, but MIME bodies and some email headers expect lines wrapped at 76 characters.</li>
+          <li>The output uses + and / rather than the URL-safe - and _, so run the result through the URL Encoder before putting it in a query string.</li>
+          <li>Base64 makes the data roughly a third larger, which is why it is for transport and embedding rather than storage saving.</li>
+          <li>Spaces and newlines in Your text are encoded as data, not trimmed, so clear stray blank lines from a pasted block first.</li>
         </ul>
         <p>Small developer chores should not require installing a CLI or uploading a payload to a stranger’s server. These utilities run the same algorithms a library would — JSON parsing, hashing, encoding, regex — right in the tab, so they also work on an air-gapped machine.</p>
         <p><a class="tn-btn secondary" href="../../guides/json-formatting-guide/index.html">Read the guide: JSON Formatting, Validation and Minification: A Practical Guide →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Base64 Encoder: privacy and security</h2>
+        <ul>
+          <li>Encoding runs entirely in the browser tab over the UTF-8 bytes of your text, so passwords, tokens and headers you paste are never sent to a server.</li>
+          <li>Base64 is not encryption. Anyone holding the string can decode it back to the exact input with the Base64 Decoder in seconds, so it should not be used to hide secrets.</li>
+          <li>Copy uses the clipboard API and Download writes output.txt locally; the site stores no copy of what you encoded.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Base64 Encoder — frequently asked questions</h2>
-        <details><summary>Is Base64 Encoder really free?</summary><p>Yes. Base64 Encoder is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Base64 Encoder upload my data?</summary><p>No. Base64 Encoder runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use Base64 Encoder offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Base64 Encoder used for?</summary><p>Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens. It is handy for inspect developer tasks quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Base64 Encoder?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Why does the result end with equals signs?</summary><p>Base64 packs three bytes into four characters. When the input length is not a multiple of three, the final group is padded with = characters so the string still decodes cleanly: one = means two bytes in the last group, two = mean one remaining byte. The padding is part of a valid Base64 string and should not be stripped by hand.</p></details>
+        <details><summary>Does it handle emoji and non-English text?</summary><p>Yes. The input is converted to UTF-8 bytes before encoding, so emoji, Arabic, Chinese, accents and other multi-byte characters produce the Base64 of their real bytes. The matching Base64 Decoder reverses that step and decodes the bytes back to UTF-8, so a round trip through both tools preserves the original text.</p></details>
+        <details><summary>Is the output URL-safe?</summary><p>Not by default. The encoder emits the standard alphabet, where the 62nd and 63rd characters are + and /, and padding uses =. That is correct for headers, data URIs and JSON fields. For a query parameter or a filename, encode the result with the URL Encoder first; on the way back, the Base64 Decoder accepts both - and _.</p></details>
+        <details><summary>Can I encode a file or an image here?</summary><p>No, this page has a text box, so it encodes what you type or paste. For a real file such as a PNG, PDF or binary document, open the File to Base64 tool in the same Developer Tools category, which reads the file and produces a data URI with the right MIME prefix.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related developer tools</h2>

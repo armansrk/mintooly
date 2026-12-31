@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BMI Calculator","description":"Calculate your Body Mass Index in metric or imperial units.","url":"https://toolkitsmith.com/tools/bmi-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use BMI Calculator","step":[{"@type":"HowToStep","position":1,"text":"Fill in the fields with your numbers."},{"@type":"HowToStep","position":2,"text":"The result updates as you type — the formula and a breakdown appear underneath."},{"@type":"HowToStep","position":3,"text":"Copy or note the result; adjust a field to explore scenarios."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is BMI Calculator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. BMI Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does BMI Calculator upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. BMI Calculator runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use BMI Calculator offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is BMI Calculator used for?","acceptedAnswer":{"@type":"Answer","text":"Calculate your Body Mass Index in metric or imperial units. It is handy for calculate calculations quickly without installing software."}},{"@type":"Question","name":"Is there a limit on BMI Calculator?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use BMI Calculator","step":[{"@type":"HowToStep","position":1,"text":"Type your weight in kilograms into Weight (kg)."},{"@type":"HowToStep","position":2,"text":"Type your height in centimetres into Height (cm) — not metres and not feet."},{"@type":"HowToStep","position":3,"text":"Read the BMI number above the table; its one-decimal value and category appear in the rows underneath."},{"@type":"HowToStep","position":4,"text":"Use the category label as the quick interpretation: Underweight, Normal weight, Overweight or Obesity."},{"@type":"HowToStep","position":5,"text":"Check the units first: if your scale reads pounds or your tape reads feet, convert to kg and cm with the companion converters."},{"@type":"HowToStep","position":6,"text":"Change one field to see how a different weight moves the band; nothing is stored when you close the page."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use pounds and feet?","acceptedAnswer":{"@type":"Answer","text":"Not on this page. The fields only accept kilograms and centimetres, despite the general description mentioning imperial units. Convert your weight with the lbs to kg tool and your height with inches to cm — a five foot ten height becomes about 178 cm — then type both figures here."}},{"@type":"Question","name":"Why does the BMI differ from my doctor's figure?","acceptedAnswer":{"@type":"Answer","text":"Clinicians may use the same formula but round to a different number of decimals, measure height with a stadiometer, or apply age-specific charts. The result here is weight divided by height in metres squared, so any difference should be less than a tenth of a point unless the measurements themselves differ."}},{"@type":"Question","name":"Is obesity a single category here?","acceptedAnswer":{"@type":"Answer","text":"Yes. Once the BMI reaches 30 the label reads Obesity, with no split into class one, two or three. The tool is deliberately simple: four bands, one number and no advice attached — use the band as a rough signal to discuss specifics with a health professional."}},{"@type":"Question","name":"Does it account for muscle mass?","acceptedAnswer":{"@type":"Answer","text":"No. BMI cannot distinguish muscle from fat, so a muscular person can read as overweight while someone carrying little muscle can look normal. The calculator applies the standard weight-over-height-squared formula only; treat it as a screening starting point, not a body composition analysis."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://toolkitsmith.com/categories/calculators/"},{"@type":"ListItem","position":3,"name":"BMI Calculator","item":"https://toolkitsmith.com/tools/bmi-calculator/"}]}</script>
 </head>
 <body data-page="tool">
@@ -66,37 +66,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is BMI Calculator?</h2>
-        <p>BMI Calculator is a free browser-based tool from ToolkitSmith. Calculate your Body Mass Index in metric or imperial units. It is also searched for as bmi calculator, body mass index. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Nothing is stored — refreshing clears the inputs.</p>
+        <p>Enter weight in kilograms and height in centimetres and this page divides the weight by the square of the height in metres, returning the Body Mass Index that clinics and fitness apps use as a rough screening number. The result panel shows the raw quotient, a one-decimal version in the table, and the band it falls into: Underweight below 18.5, Normal weight below 25, Overweight below 30, and Obesity at 30 or above. It reads metric figures only, so pounds and feet have to be converted first — the site&#39;s lbs-to-kg and inches-to-cm pages do that. The formula is the same one used in population screening, with no adjustment for age, sex, muscle mass or body composition, which is why the output is best treated as a conversation starter rather than a diagnosis.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as bmi calculator, body mass index, so it covers the same job under different names.</li>
-          <li>Nothing is stored — refreshing clears the inputs.</li>
+          <li>Metric-only inputs labelled Weight (kg) and Height (cm), with defaults of 70 and 175 so a working example is on screen at load.</li>
+          <li>Returns the unrounded BMI (for example 22.85714286) alongside a one-decimal value and a plain-English category.</li>
+          <li>Category thresholds match the standard adult cut-offs: 18.5 for underweight, 25 for normal weight and 30 for obesity.</li>
+          <li>Live recalculation on each keystroke; leaving a field empty shows the fill-in prompt rather than guessing a value.</li>
+          <li>Height is converted to metres inside the formula, so there is no need to divide by 100 before typing it.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use BMI Calculator</h2>
         <ol>
-          <li>Fill in the fields with your numbers.</li>
-          <li>The result updates as you type — the formula and a breakdown appear underneath.</li>
-          <li>Copy or note the result; adjust a field to explore scenarios.</li>
+          <li>Type your weight in kilograms into Weight (kg).</li>
+          <li>Type your height in centimetres into Height (cm) — not metres and not feet.</li>
+          <li>Read the BMI number above the table; its one-decimal value and category appear in the rows underneath.</li>
+          <li>Use the category label as the quick interpretation: Underweight, Normal weight, Overweight or Obesity.</li>
+          <li>Check the units first: if your scale reads pounds or your tape reads feet, convert to kg and cm with the companion converters.</li>
+          <li>Change one field to see how a different weight moves the band; nothing is stored when you close the page.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>BMI Calculator: a real-world example</h2>
+        <p>Suppose someone weighs 82 kg and stands 178 cm tall. Entering 82 and 178 gives a BMI of 25.88057064, listed as 25.9 in the table with the category Overweight — just above the 25 line that separates normal weight from overweight. Dropping about three kilograms, to 79 kg at the same height, brings the figure to 24.9 and the label back to Normal weight. Because height is squared in the denominator, a small change in height moves the number more than the same change in weight: adding 5 cm at the same 82 kg pulls the BMI down to about 24.5.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for BMI Calculator</h2>
         <ul>
-          <li>Percentage changes are not reversible: +20% followed by −20% leaves you at 96% of where you started.</li>
-          <li>Use realistic rounding in money calculations but keep the unrounded value for later steps.</li>
+          <li>Convert imperial measurements before you start: there are no feet and inches fields, and typing 5 and 10 would be read as 5 kg and 10 cm.</li>
+          <li>The large number runs to ten significant digits, which makes small differences visible, but the one-decimal row is the figure a clinic would record.</li>
+          <li>Children, athletes and pregnant people need different assessments; this page applies the adult cut-offs only.</li>
+          <li>Waist circumference or body-fat percentage tells you more about health than BMI alone, especially where muscle mass is high.</li>
         </ul>
         <p>Everyday maths — loans, percentages, tips, dates, BMI — is where people make the most expensive mistakes. A calculator that transparently shows the formula and each step lets you check the result rather than hope for it.</p>
         <p><a class="tn-btn secondary" href="../../guides/loan-emi-and-interest-explained/index.html">Read the guide: Loan EMI, Interest and Percentages Explained with Examples →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>BMI Calculator: privacy and security</h2>
+        <ul>
+          <li>Weight and height are typed into the tab and used only for the arithmetic; no request sends them anywhere.</li>
+          <li>The inputs live in memory and reset to 70 kg and 175 cm on reload — there is no saved profile, history or account.</li>
+          <li>Once loaded, the page is cached by the service worker and works offline, so a piece of health data never touches the network.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>BMI Calculator — frequently asked questions</h2>
-        <details><summary>Is BMI Calculator really free?</summary><p>Yes. BMI Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does BMI Calculator upload my data?</summary><p>No. BMI Calculator runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use BMI Calculator offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is BMI Calculator used for?</summary><p>Calculate your Body Mass Index in metric or imperial units. It is handy for calculate calculations quickly without installing software.</p></details>
-        <details><summary>Is there a limit on BMI Calculator?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Can I use pounds and feet?</summary><p>Not on this page. The fields only accept kilograms and centimetres, despite the general description mentioning imperial units. Convert your weight with the lbs to kg tool and your height with inches to cm — a five foot ten height becomes about 178 cm — then type both figures here.</p></details>
+        <details><summary>Why does the BMI differ from my doctor&#39;s figure?</summary><p>Clinicians may use the same formula but round to a different number of decimals, measure height with a stadiometer, or apply age-specific charts. The result here is weight divided by height in metres squared, so any difference should be less than a tenth of a point unless the measurements themselves differ.</p></details>
+        <details><summary>Is obesity a single category here?</summary><p>Yes. Once the BMI reaches 30 the label reads Obesity, with no split into class one, two or three. The tool is deliberately simple: four bands, one number and no advice attached — use the band as a rough signal to discuss specifics with a health professional.</p></details>
+        <details><summary>Does it account for muscle mass?</summary><p>No. BMI cannot distinguish muscle from fat, so a muscular person can read as overweight while someone carrying little muscle can look normal. The calculator applies the standard weight-over-height-squared formula only; treat it as a screening starting point, not a body composition analysis.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related calculators</h2>
