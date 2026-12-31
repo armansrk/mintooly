@@ -100,7 +100,8 @@ function footer(depth = 2) {
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
-</footer>`;
+</footer>
+<script src="${p}assets/js/consent.js" defer></script>`;
 }
 
 const card = (tool) => {

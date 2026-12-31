@@ -100,3 +100,11 @@ Static hosting also works as-is on GitHub Pages, Netlify, Vercel or any shared h
 
 See **MONETIZATION.md** for step-by-step Google AdSense setup and how to plug in
 app-install / CPA offers (paid per click or install).
+
+### Analytics, consent and IndexNow
+
+- Analytics is optional and consent-gated: set `cloudflareAnalyticsToken` in
+  `assets/js/config.js` (Cloudflare dashboard → Web Analytics → JS snippet token). The
+  beacon is injected only after the visitor accepts in the cookie banner (`assets/js/consent.js`).
+- IndexNow runs automatically after each production deploy (`scripts/indexnow.mjs`); the key
+  file `a89768af6358be384bef135c655b5328.txt` is served from the site root.

@@ -18,6 +18,7 @@ const CORE = [
   './assets/js/engines-webgen.js',
   './assets/js/config.js',
   './assets/js/app.js',
+  './assets/js/consent.js',
   './assets/js/home-motion.js',
   './assets/vendor/gsap.min.js',
   './assets/vendor/ScrollTrigger.min.js',
