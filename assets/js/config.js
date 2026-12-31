@@ -26,7 +26,7 @@ window.TOOLKITSMITH_CONFIG = {
 
   // Cloudflare Web Analytics token (Cloudflare dashboard → Web Analytics → JS snippet).
   // Loaded only after the visitor accepts analytics in the consent banner.
-  cloudflareAnalyticsToken: '',
+  cloudflareAnalyticsToken: '659c6f2b244e4c83aa459e808401b07b',
 
   adsense: {
     client: '', // 'ca-pub-________________'
