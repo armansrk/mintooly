@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Word Counter","description":"Count words, characters, sentences and paragraphs while you type.","url":"https://toolkitsmith.com/tools/word-counter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Word Counter","step":[{"@type":"HowToStep","position":1,"text":"Paste or type your text into the left box."},{"@type":"HowToStep","position":2,"text":"Choose the option or transformation you need."},{"@type":"HowToStep","position":3,"text":"Copy the result from the right box — you can press the copy button to grab it in one click."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Word Counter really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Word Counter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Word Counter upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. Word Counter runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use Word Counter offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Word Counter used for?","acceptedAnswer":{"@type":"Answer","text":"Count words, characters, sentences and paragraphs while you type. It is handy for clean up text quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Word Counter?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Word Counter","step":[{"@type":"HowToStep","position":1,"text":"Paste a draft into the Your text box, or begin typing; the statistics appear immediately under the eight labels."},{"@type":"HowToStep","position":2,"text":"Compare the Words and Characters cards to see the approximate length of the piece."},{"@type":"HowToStep","position":3,"text":"Check Sentences and Paragraphs to judge how the text is structured before sending it to an editor."},{"@type":"HowToStep","position":4,"text":"Look at Unique words when you want a rough signal of repetition, especially in short marketing copy."},{"@type":"HowToStep","position":5,"text":"Use Reading time as a spoken or reading-length guide; it assumes 200 words per minute."},{"@type":"HowToStep","position":6,"text":"Press Clear when you want to start a fresh count, then paste the next version into the empty box."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does the word counter decide what counts as a word?","acceptedAnswer":{"@type":"Answer","text":"It trims the text and splits on any run of whitespace. That means a word is anything between spaces, tabs or line breaks, so long dashes and slashes without surrounding spaces do not create new words. Hyphenated compounds such as state-of-the-art count as one, while a space-separated phrase counts as two."}},{"@type":"Question","name":"Why does 500 words show a reading time of 3 minutes?","acceptedAnswer":{"@type":"Answer","text":"Reading time divides the word count by 200 words per minute and rounds to the nearest whole minute. Five hundred divided by 200 is 2.5, which rounds to 3. It is only an estimate for silent reading; a slow read, a script spoken aloud or a page with many technical terms will take longer."}},{"@type":"Question","name":"Do single line breaks count as new paragraphs?","acceptedAnswer":{"@type":"Answer","text":"No. The Paragraphs card splits the trimmed text on a blank line, meaning a newline followed by optional whitespace and another newline. A single Enter key inside one block does not create a paragraph, though it does increase the Lines card. Use one empty line between paragraphs for an accurate paragraph count."}},{"@type":"Question","name":"Is my draft saved or sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The text is only held by the textarea on the page, and the counters are recalculated in your browser on each input. There is no upload, no account and no save step. Refreshing the page clears the draft, so copy anything you need before closing the tab."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Text Tools","item":"https://toolkitsmith.com/categories/text-tools/"},{"@type":"ListItem","position":3,"name":"Word Counter","item":"https://toolkitsmith.com/tools/word-counter/"}]}</script>
 </head>
 <body data-page="tool">
@@ -66,37 +66,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Word Counter?</h2>
-        <p>Word Counter is a free browser-based tool from ToolkitSmith. Count words, characters, sentences and paragraphs while you type. It is also searched for as word counter, count words. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Nothing is sent over the network — you can disconnect from the internet after the page loads.</p>
+        <p>Word Counter measures a piece of writing as you type or paste it, updating eight statistics on every input event. The cards report Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time and Unique words. Words are split on whitespace, so a hyphenated compound stays one item and an em dash without spaces does not start a new one. Sentences are counted by their . ! ? terminators, paragraphs by blank lines, and reading time at 200 words per minute. Unique words are lowercased and cleaned of punctuation, apart from apostrophes and hyphens, so The and the count once. There is no Run button to forget: results refresh live, and a Clear button empties the box for the next draft. This suits essay drafts, article briefs, student assignments, speaker scripts and product copy where the editor asks for a rough length before the piece is ready. All counting runs locally in the page and nothing is uploaded.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as word counter, count words, so it covers the same job under different names.</li>
-          <li>Nothing is sent over the network — you can disconnect from the internet after the page loads.</li>
+          <li>Eight live cards: Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time and Unique words.</li>
+          <li>Word count treats any run of spaces, tabs or newlines as a divider, including words joined by hyphens or slashes.</li>
+          <li>Reading time is estimated at 200 words per minute and rounded to whole minutes, with a less-than-one-minute label for short text.</li>
+          <li>Paragraph count uses blank lines, while Lines follows every single line break in the box.</li>
+          <li>A Clear button resets the textarea and all eight counters without reloading the page.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Word Counter</h2>
         <ol>
-          <li>Paste or type your text into the left box.</li>
-          <li>Choose the option or transformation you need.</li>
-          <li>Copy the result from the right box — you can press the copy button to grab it in one click.</li>
+          <li>Paste a draft into the Your text box, or begin typing; the statistics appear immediately under the eight labels.</li>
+          <li>Compare the Words and Characters cards to see the approximate length of the piece.</li>
+          <li>Check Sentences and Paragraphs to judge how the text is structured before sending it to an editor.</li>
+          <li>Look at Unique words when you want a rough signal of repetition, especially in short marketing copy.</li>
+          <li>Use Reading time as a spoken or reading-length guide; it assumes 200 words per minute.</li>
+          <li>Press Clear when you want to start a fresh count, then paste the next version into the empty box.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Word Counter: a real-world example</h2>
+        <p>A content writer pastes a 500-word blog introduction into the Your text box. The Words card reads 500, Characters shows about 3,000 including spaces, and Reading time reports 3 min because 500 divided by 200 is 2.5 and the display rounds to the nearest minute. The paragraph card separates the opening, three body paragraphs and a closing only where blank lines were left; single line breaks inside a paragraph do not increase that count. If the writer removes a repeated phrase and rewrites the conclusion, every card updates on the next keystroke. Pressing Clear starts a new section without touching any saved file on the computer.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Word Counter</h2>
         <ul>
-          <li>Work on a copy: keep the original text in a notes app until the output looks right.</li>
-          <li>For very large inputs (100k+ characters), trimming the text first makes the result easier to verify.</li>
+          <li>The word split is whitespace-based, so state-of-the-art is one word and New York is two. If a client counts differently, compare this figure with the counter in their publishing system rather than assuming both agree.</li>
+          <li>A blank line creates a new paragraph; a single newline does not. Format your draft with a full empty line between paragraphs if you want the Paragraphs card to match the visual structure.</li>
+          <li>Reading time rounds to whole minutes. A 100-word passage lands on 1 min, while 99 words displays less than 1 min because 0.495 rounds to zero and the label switches.</li>
+          <li>Unique words ignores capitalization and most punctuation, so Apple, apple and apple, all collapse to one entry. That makes the card useful for spotting repeated words, but not for case-sensitive vocabulary work.</li>
         </ul>
         <p>Text work is repetitive: counting, de-duplicating, changing case, pulling out numbers. Doing it in a one-off tool beats writing a throwaway script — and because the text is processed locally, passwords, drafts and private notes stay private.</p>
         <p><a class="tn-btn secondary" href="../../guides/word-count-and-readability-guide/index.html">Read the guide: Word Count, Character Count and Readability: A Practical Guide →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Word Counter: privacy and security</h2>
+        <ul>
+          <li>Everything you type stays in the textarea and in JavaScript variables; the text is not posted to a server or stored in a database.</li>
+          <li>Reloading or closing the tab removes the draft from the counter, so nothing remains in the tool after the session ends.</li>
+          <li>The page is a static site cached by the service worker, which means counting continues to work with the network turned off.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Word Counter — frequently asked questions</h2>
-        <details><summary>Is Word Counter really free?</summary><p>Yes. Word Counter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Word Counter upload my data?</summary><p>No. Word Counter runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use Word Counter offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Word Counter used for?</summary><p>Count words, characters, sentences and paragraphs while you type. It is handy for clean up text quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Word Counter?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>How does the word counter decide what counts as a word?</summary><p>It trims the text and splits on any run of whitespace. That means a word is anything between spaces, tabs or line breaks, so long dashes and slashes without surrounding spaces do not create new words. Hyphenated compounds such as state-of-the-art count as one, while a space-separated phrase counts as two.</p></details>
+        <details><summary>Why does 500 words show a reading time of 3 minutes?</summary><p>Reading time divides the word count by 200 words per minute and rounds to the nearest whole minute. Five hundred divided by 200 is 2.5, which rounds to 3. It is only an estimate for silent reading; a slow read, a script spoken aloud or a page with many technical terms will take longer.</p></details>
+        <details><summary>Do single line breaks count as new paragraphs?</summary><p>No. The Paragraphs card splits the trimmed text on a blank line, meaning a newline followed by optional whitespace and another newline. A single Enter key inside one block does not create a paragraph, though it does increase the Lines card. Use one empty line between paragraphs for an accurate paragraph count.</p></details>
+        <details><summary>Is my draft saved or sent anywhere?</summary><p>No. The text is only held by the textarea on the page, and the counters are recalculated in your browser on each input. There is no upload, no account and no save step. Refreshing the page clears the draft, so copy anything you need before closing the tab.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related text tools</h2>

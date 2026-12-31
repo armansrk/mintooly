@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JWT Decoder","description":"Decode a JSON Web Token and inspect its header, payload and expiration.","url":"https://toolkitsmith.com/tools/jwt-decoder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use JWT Decoder","step":[{"@type":"HowToStep","position":1,"text":"Paste your input — JSON, text, a URL, a token or a hash target."},{"@type":"HowToStep","position":2,"text":"Pick the format or option you need (indent size, encoding, algorithm)."},{"@type":"HowToStep","position":3,"text":"Copy the result or download it as a file."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JWT Decoder really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. JWT Decoder is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does JWT Decoder upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. JWT Decoder runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use JWT Decoder offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is JWT Decoder used for?","acceptedAnswer":{"@type":"Answer","text":"Decode a JSON Web Token and inspect its header, payload and expiration. It is handy for inspect developer tasks quickly without installing software."}},{"@type":"Question","name":"Is there a limit on JWT Decoder?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use JWT Decoder","step":[{"@type":"HowToStep","position":1,"text":"Copy the whole token, the three dot-separated parts, and paste it into the JWT token box."},{"@type":"HowToStep","position":2,"text":"The Header and Payload blocks appear as you type; press Decode to re-run the inspection after an edit."},{"@type":"HowToStep","position":3,"text":"Read the alg value in the Header to see what algorithm the issuer claims the token was signed with."},{"@type":"HowToStep","position":4,"text":"Scan the Payload for claims such as sub, iss, aud, roles or scopes — the facts the token asserts."},{"@type":"HowToStep","position":5,"text":"Look under the blocks when exp is present: the notice gives the expiry in your local time and says expired or still valid."},{"@type":"HowToStep","position":6,"text":"Copy either block with its Copy button, or clear the box and paste a second token for comparison."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this tool verify the JWT signature?","acceptedAnswer":{"@type":"Answer","text":"No. The decoder only Base64Url-decodes the header and payload and shows them; the third part, the signature, is never checked or displayed. A token that decodes here can still be forged, expired or signed with a key you do not trust. Your server should verify the signature and claims before acting on any token."}},{"@type":"Question","name":"Why do I get Could not decode this token?","acceptedAnswer":{"@type":"Answer","text":"The usual reasons are a truncated paste, a line break inserted mid-token, or a string that is not a JWT at all. The tool needs at least two dot-separated Base64Url segments, and both must decode to JSON. A Bearer prefix in front of the token also breaks the split, so paste only the token itself."}},{"@type":"Question","name":"Is the expiry notice reliable?","acceptedAnswer":{"@type":"Answer","text":"It reads only the exp claim from the payload, compares it with your device clock and shows it in your local timezone; tokens without exp get no notice. Because nothing is verified, an expired label is a hint rather than proof. A server can reject a token for many unrelated reasons, including audience or issuer checks."}},{"@type":"Question","name":"How is this different from the Base64 Decoder?","acceptedAnswer":{"@type":"Answer","text":"The Base64 Decoder returns raw characters, while a JWT is three Base64Url parts joined by dots whose header and payload are JSON. This tool splits those parts, applies the URL-safe alphabet, parses and formats both JSON objects, and adds the expiry notice. The Base64 Decoder is still useful for the signature segment or for a token wrapped in another encoding."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Developer Tools","item":"https://toolkitsmith.com/categories/developer-tools/"},{"@type":"ListItem","position":3,"name":"JWT Decoder","item":"https://toolkitsmith.com/tools/jwt-decoder/"}]}</script>
 </head>
 <body data-page="tool">
@@ -66,37 +66,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is JWT Decoder?</h2>
-        <p>JWT Decoder is a free browser-based tool from ToolkitSmith. Decode a JSON Web Token and inspect its header, payload and expiration. It is also searched for as jwt decoder, decode jwt. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Zero dependencies to install — the page is the tool.</p>
+        <p>Paste a JSON Web Token into the JWT token box and this decoder splits it at the dots, Base64Url-decodes the first two segments and prints the Header and Payload as indented JSON. You can read the algorithm the token claims in the header and the claims it carries in the payload — sub, iss, aud, scopes and anything else the issuer put there. When the payload has an exp claim, a notice below the blocks converts it from Unix seconds into your local date and tells you whether the token has expired or is still valid. The signature segment is neither decoded nor checked and no key is used anywhere, so treat the output as an inspection of what the token says, not proof that it is genuine. It lives beside the Base64 Decoder, which is the tool to reach for when a token is wrapped in another encoding.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as jwt decoder, decode jwt, so it covers the same job under different names.</li>
-          <li>Zero dependencies to install — the page is the tool.</li>
+          <li>Splits the token and decodes its header and payload from Base64Url, accepting the - and _ characters, into formatted JSON.</li>
+          <li>Shows each block with its own Copy button, copying the indented JSON rather than the raw segment.</li>
+          <li>Reads the exp claim when present and displays a local-time notice saying whether the token has expired or is still valid.</li>
+          <li>Malformed input produces a readable Could not decode this token message instead of an empty panel.</li>
+          <li>Never verifies the signature or any other claim — the signature part is ignored entirely.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use JWT Decoder</h2>
         <ol>
-          <li>Paste your input — JSON, text, a URL, a token or a hash target.</li>
-          <li>Pick the format or option you need (indent size, encoding, algorithm).</li>
-          <li>Copy the result or download it as a file.</li>
+          <li>Copy the whole token, the three dot-separated parts, and paste it into the JWT token box.</li>
+          <li>The Header and Payload blocks appear as you type; press Decode to re-run the inspection after an edit.</li>
+          <li>Read the alg value in the Header to see what algorithm the issuer claims the token was signed with.</li>
+          <li>Scan the Payload for claims such as sub, iss, aud, roles or scopes — the facts the token asserts.</li>
+          <li>Look under the blocks when exp is present: the notice gives the expiry in your local time and says expired or still valid.</li>
+          <li>Copy either block with its Copy button, or clear the box and paste a second token for comparison.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>JWT Decoder: a real-world example</h2>
+        <p>A frontend developer gets a 401 response and copies the bearer token into the JWT token box. The Header block reports an alg of HS256 and the Payload shows sub 1024, role admin and an exp value that the notice converts to a time earlier today, with the label this token has expired. That answers the question immediately: the session needs a refresh rather than a code change. Had the notice said still valid, the search would move on to scopes, audience or the server clock. Either way the signature is untouched, so the tool is confirming what the token claims, not that the API should trust it.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for JWT Decoder</h2>
         <ul>
-          <li>Keep a test vector handy when debugging — the same input should always give the same output offline.</li>
-          <li>Double-check the input before hashing: a single whitespace change produces a completely different digest.</li>
+          <li>Decoding is not verification: anyone can rewrite the payload and re-encode it, so the alg and claims are trustworthy only after your server has validated the signature.</li>
+          <li>A token starting with eyJ is just Base64Url for a JSON object; the decoder accepts the URL-safe - and _ characters and ignores whitespace.</li>
+          <li>If you get Could not decode this token, check for a line wrap inserted by an email or chat client, and remove any Bearer prefix — the box expects only the bare token.</li>
+          <li>exp counts seconds since the Unix epoch; the notice multiplies it by 1000 and formats it with your system locale, so check your clock before blaming the server.</li>
         </ul>
         <p>Small developer chores should not require installing a CLI or uploading a payload to a stranger’s server. These utilities run the same algorithms a library would — JSON parsing, hashing, encoding, regex — right in the tab, so they also work on an air-gapped machine.</p>
         <p><a class="tn-btn secondary" href="../../guides/json-formatting-guide/index.html">Read the guide: JSON Formatting, Validation and Minification: A Practical Guide →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>JWT Decoder: privacy and security</h2>
+        <ul>
+          <li>The token is decoded in the tab with atob and JSON.parse and is not sent to a server, so real session tokens can be inspected without handing them to a third-party site.</li>
+          <li>A JWT is Base64Url, not encryption — anyone who sees the string can read its payload, so do not paste tokens whose contents you would not share.</li>
+          <li>A copied token remains a live credential until it expires; avoid pasting one into a shared screen or leaving the decoded payload in a session you do not control.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>JWT Decoder — frequently asked questions</h2>
-        <details><summary>Is JWT Decoder really free?</summary><p>Yes. JWT Decoder is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does JWT Decoder upload my data?</summary><p>No. JWT Decoder runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use JWT Decoder offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is JWT Decoder used for?</summary><p>Decode a JSON Web Token and inspect its header, payload and expiration. It is handy for inspect developer tasks quickly without installing software.</p></details>
-        <details><summary>Is there a limit on JWT Decoder?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Does this tool verify the JWT signature?</summary><p>No. The decoder only Base64Url-decodes the header and payload and shows them; the third part, the signature, is never checked or displayed. A token that decodes here can still be forged, expired or signed with a key you do not trust. Your server should verify the signature and claims before acting on any token.</p></details>
+        <details><summary>Why do I get Could not decode this token?</summary><p>The usual reasons are a truncated paste, a line break inserted mid-token, or a string that is not a JWT at all. The tool needs at least two dot-separated Base64Url segments, and both must decode to JSON. A Bearer prefix in front of the token also breaks the split, so paste only the token itself.</p></details>
+        <details><summary>Is the expiry notice reliable?</summary><p>It reads only the exp claim from the payload, compares it with your device clock and shows it in your local timezone; tokens without exp get no notice. Because nothing is verified, an expired label is a hint rather than proof. A server can reject a token for many unrelated reasons, including audience or issuer checks.</p></details>
+        <details><summary>How is this different from the Base64 Decoder?</summary><p>The Base64 Decoder returns raw characters, while a JWT is three Base64Url parts joined by dots whose header and payload are JSON. This tool splits those parts, applies the URL-safe alphabet, parses and formats both JSON objects, and adds the expiry notice. The Base64 Decoder is still useful for the signature segment or for a token wrapped in another encoding.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related developer tools</h2>

@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Loan EMI Calculator","description":"Calculate monthly loan payments, total interest and repayment cost.","url":"https://toolkitsmith.com/tools/loan-emi-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Loan EMI Calculator","step":[{"@type":"HowToStep","position":1,"text":"Fill in the fields with your numbers."},{"@type":"HowToStep","position":2,"text":"The result updates as you type — the formula and a breakdown appear underneath."},{"@type":"HowToStep","position":3,"text":"Copy or note the result; adjust a field to explore scenarios."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loan EMI Calculator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loan EMI Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Loan EMI Calculator upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. Loan EMI Calculator runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use Loan EMI Calculator offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Loan EMI Calculator used for?","acceptedAnswer":{"@type":"Answer","text":"Calculate monthly loan payments, total interest and repayment cost. It is handy for calculate calculations quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Loan EMI Calculator?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Loan EMI Calculator","step":[{"@type":"HowToStep","position":1,"text":"Type the principal into Loan amount; the default is 200000."},{"@type":"HowToStep","position":2,"text":"Enter the yearly rate in Annual interest rate (%), for example 6 for six percent — do not divide by twelve yourself."},{"@type":"HowToStep","position":3,"text":"Set the length in Term (years); decimals are allowed and are converted to whole months."},{"@type":"HowToStep","position":4,"text":"Read the large figure above the table: that is the Monthly payment for every month of the term."},{"@type":"HowToStep","position":5,"text":"Check the rows below for Total paid, Total interest and Number of payments."},{"@type":"HowToStep","position":6,"text":"Adjust the rate or term to compare offers; the panel updates as soon as a digit changes, and nothing needs to be saved or copied."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this include fees, taxes or insurance?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator only knows principal, annual rate and term. Arrangement fees, mortgage insurance, property tax and payment protection sit outside the formula; add them to the amount you borrow or compute them separately to see their real effect on the monthly cost."}},{"@type":"Question","name":"Why is my bank's quote a few cents different?","acceptedAnswer":{"@type":"Answer","text":"Lenders round the interest rate, the instalment or both at different stages and may use actual days in each month rather than a fixed monthly rate. The formula here divides the annual rate by twelve and rounds the term to whole months, so differences of a few cents are expected."}},{"@type":"Question","name":"Can I enter a term in months?","acceptedAnswer":{"@type":"Answer","text":"Not directly. The field is labeled Term (years), and the code multiplies it by twelve and rounds to the nearest whole month. A 30-month loan is 2.5 years, which produces 30 payments; an 18-month loan is 1.5 years. Fractions are accepted, so there is no rounding by hand."}},{"@type":"Question","name":"What happens with a 0% interest loan?","acceptedAnswer":{"@type":"Answer","text":"It still works. When the rate is zero the code skips the annuity formula and divides the loan amount by the number of payments, so 12000 over 2 years returns a monthly payment of 500, a total paid equal to the amount borrowed and zero interest."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Calculators","item":"https://toolkitsmith.com/categories/calculators/"},{"@type":"ListItem","position":3,"name":"Loan EMI Calculator","item":"https://toolkitsmith.com/tools/loan-emi-calculator/"}]}</script>
 </head>
 <body data-page="tool">
@@ -66,37 +66,56 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Loan EMI Calculator?</h2>
-        <p>Loan EMI Calculator is a free browser-based tool from ToolkitSmith. Calculate monthly loan payments, total interest and repayment cost. It is also searched for as emi calculator, loan calculator, mortgage calculator. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Nothing is stored — refreshing clears the inputs.</p>
+        <p>This page takes three numbers — the amount borrowed, the yearly interest rate and the length of the loan in years — and returns the fixed monthly instalment an amortising loan needs, using the standard annuity formula at a monthly rate of one twelfth of the annual figure. The result panel leads with the monthly payment, then lists the total paid over the full term, the total interest and the number of monthly payments. Everything recalculates while you type, and because the same formula covers mortgages, car finance and personal loans, the answer is only as good as the rate and term you feed it. There is no currency selector: outputs are plain numbers grouped with commas and two decimals, so they work in dollars, euros or any other unit. The calculator stops at the summary and does not build an amortisation schedule or add fees.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as emi calculator, loan calculator, mortgage calculator, so it covers the same job under different names.</li>
-          <li>Nothing is stored — refreshing clears the inputs.</li>
+          <li>Monthly payment, total paid, total interest and number of payments are shown together, so you see the cost of the loan, not just the instalment.</li>
+          <li>Accepts fractional years: the term is multiplied by twelve and rounded to the nearest month, so 1.5 years becomes 18 payments.</li>
+          <li>Handles a 0% rate without dividing by zero by splitting the loan evenly across the payments.</li>
+          <li>Recalculates on every keystroke; blank or non-numeric fields show the fill-in prompt instead of an error or a stale figure.</li>
+          <li>No currency symbol, account or stored history — the three fields are the only inputs and the summary table is the only output.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Loan EMI Calculator</h2>
         <ol>
-          <li>Fill in the fields with your numbers.</li>
-          <li>The result updates as you type — the formula and a breakdown appear underneath.</li>
-          <li>Copy or note the result; adjust a field to explore scenarios.</li>
+          <li>Type the principal into Loan amount; the default is 200000.</li>
+          <li>Enter the yearly rate in Annual interest rate (%), for example 6 for six percent — do not divide by twelve yourself.</li>
+          <li>Set the length in Term (years); decimals are allowed and are converted to whole months.</li>
+          <li>Read the large figure above the table: that is the Monthly payment for every month of the term.</li>
+          <li>Check the rows below for Total paid, Total interest and Number of payments.</li>
+          <li>Adjust the rate or term to compare offers; the panel updates as soon as a digit changes, and nothing needs to be saved or copied.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Loan EMI Calculator: a real-world example</h2>
+        <p>Someone comparing a 250,000 home loan at 6% over 30 years with an 18,000 car loan at 7% over five years types 250000, 6 and 30 first. The panel returns 1,498.88 as the monthly payment, with 539,595.47 paid in total and 289,595.47 of that being interest across 360 payments — a reminder that the rate and term matter more than the sticker price. Typing 18000, 7 and 5 then shows an instalment of 356.42, total paid of 21,385.29 and 3,385.29 in interest over 60 payments. Shortening the mortgage term raises its instalment while cutting the total interest, which the Total paid row makes easy to check.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Loan EMI Calculator</h2>
         <ul>
-          <li>Percentage changes are not reversible: +20% followed by −20% leaves you at 96% of where you started.</li>
-          <li>Use realistic rounding in money calculations but keep the unrounded value for later steps.</li>
+          <li>The rate is annual and the term is years, so a 24-month offer must be entered as 2 — typing 24 would calculate a 24-year loan.</li>
+          <li>The formula assumes one fixed rate for the whole term, so a variable-rate offer is only an estimate; try two or three rates to see the range of outcomes.</li>
+          <li>The loan amount is unit-agnostic: the tool never adds a currency symbol or converts between currencies, so label the figures yourself before pasting them into a document.</li>
+          <li>A longer term always lowers the payment and raises total interest; compare the Total paid row, not just the monthly figure, when judging two offers.</li>
         </ul>
         <p>Everyday maths — loans, percentages, tips, dates, BMI — is where people make the most expensive mistakes. A calculator that transparently shows the formula and each step lets you check the result rather than hope for it.</p>
         <p><a class="tn-btn secondary" href="../../guides/loan-emi-and-interest-explained/index.html">Read the guide: Loan EMI, Interest and Percentages Explained with Examples →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Loan EMI Calculator: privacy and security</h2>
+        <ul>
+          <li>The three numbers stay in the page: the calculation is plain JavaScript in the tab, so no request carries your loan amount or rate to a server.</li>
+          <li>No input is saved between visits; reloading clears the fields back to 200000, 5.5 and 20.</li>
+          <li>Once loaded, the page is cached by the service worker and keeps calculating with the network disconnected.</li>
+          <li>The output is a maths result, not financial advice; fees, insurance and early-repayment rules vary by lender and sit outside this formula.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Loan EMI Calculator — frequently asked questions</h2>
-        <details><summary>Is Loan EMI Calculator really free?</summary><p>Yes. Loan EMI Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Loan EMI Calculator upload my data?</summary><p>No. Loan EMI Calculator runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use Loan EMI Calculator offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Loan EMI Calculator used for?</summary><p>Calculate monthly loan payments, total interest and repayment cost. It is handy for calculate calculations quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Loan EMI Calculator?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Does this include fees, taxes or insurance?</summary><p>No. The calculator only knows principal, annual rate and term. Arrangement fees, mortgage insurance, property tax and payment protection sit outside the formula; add them to the amount you borrow or compute them separately to see their real effect on the monthly cost.</p></details>
+        <details><summary>Why is my bank&#39;s quote a few cents different?</summary><p>Lenders round the interest rate, the instalment or both at different stages and may use actual days in each month rather than a fixed monthly rate. The formula here divides the annual rate by twelve and rounds the term to whole months, so differences of a few cents are expected.</p></details>
+        <details><summary>Can I enter a term in months?</summary><p>Not directly. The field is labeled Term (years), and the code multiplies it by twelve and rounds to the nearest whole month. A 30-month loan is 2.5 years, which produces 30 payments; an 18-month loan is 1.5 years. Fractions are accepted, so there is no rounding by hand.</p></details>
+        <details><summary>What happens with a 0% interest loan?</summary><p>It still works. When the rate is zero the code skips the annuity formula and divides the loan amount by the number of payments, so 12000 over 2 years returns a monthly payment of 500, a total paid equal to the amount borrowed and zero interest.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related calculators</h2>

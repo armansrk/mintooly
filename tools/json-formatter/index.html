@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JSON Formatter","description":"Beautify, validate and explore JSON with clear error messages and indentation options.","url":"https://toolkitsmith.com/tools/json-formatter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use JSON Formatter","step":[{"@type":"HowToStep","position":1,"text":"Paste your input — JSON, text, a URL, a token or a hash target."},{"@type":"HowToStep","position":2,"text":"Pick the format or option you need (indent size, encoding, algorithm)."},{"@type":"HowToStep","position":3,"text":"Copy the result or download it as a file."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JSON Formatter really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. JSON Formatter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does JSON Formatter upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. JSON Formatter runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use JSON Formatter offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is JSON Formatter used for?","acceptedAnswer":{"@type":"Answer","text":"Beautify, validate and explore JSON with clear error messages and indentation options. It is handy for inspect developer tasks quickly without installing software."}},{"@type":"Question","name":"Is there a limit on JSON Formatter?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use JSON Formatter","step":[{"@type":"HowToStep","position":1,"text":"Paste or type your JSON into the JSON input box; a small sample object is shown as the placeholder."},{"@type":"HowToStep","position":2,"text":"Check the status badge next to the Format button — Valid JSON means the text parsed, and Invalid JSON quotes the parser message."},{"@type":"HowToStep","position":3,"text":"Pick the layout you want from the Indentation menu: 2 spaces, 4 spaces, Tab or Compact."},{"@type":"HowToStep","position":4,"text":"Press Format to re-run it manually; the Output box also refreshes on every edit and when the indentation changes."},{"@type":"HowToStep","position":5,"text":"Read the result in the Output box, where the re-serialized JSON is shown with the spacing you selected."},{"@type":"HowToStep","position":6,"text":"Copy the text to the clipboard or download it as data.json."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does it say Invalid JSON when my object works in code?","acceptedAnswer":{"@type":"Answer","text":"JavaScript object literals permit trailing commas, comments, single-quoted keys and unquoted property names, and JSON allows none of them. The badge quotes the browser parser’s message, usually something about an unexpected token or unexpected end of input, which points to the first character that breaks the standard. Fix that spot and the text parses here and in any strict JSON reader."}},{"@type":"Question","name":"Does formatting change my data?","acceptedAnswer":{"@type":"Answer","text":"Only whitespace and serialization details change. Keys keep the order they were written in, string escapes are rewritten in a canonical form, and numbers are normalized, so 1.0 becomes 1. Duplicate keys collapse to the last value, and integers above about 2 to the power of 53 can lose precision. Keep long IDs as quoted strings if exact digits matter."}},{"@type":"Question","name":"Can I format a JSON array or a bare string?","acceptedAnswer":{"@type":"Answer","text":"Yes. The parser accepts every JSON value at the top level, not just objects: arrays, quoted strings, numbers, true, false and null all format into their indented or compact form. An array of records is the common case, but a single string or number works too and appears in the Output box with only the spacing changed."}},{"@type":"Question","name":"Can it sort keys or validate against a schema?","acceptedAnswer":{"@type":"Answer","text":"No. This page parses the text and prints it again with the spacing you selected. Key order is preserved exactly as written, there is no alphabetical sort, no query box and no schema validation. If you need to reshape the content, format it first and edit the fields by hand, or use the JSON to CSV converter in the same category."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Developer Tools","item":"https://toolkitsmith.com/categories/developer-tools/"},{"@type":"ListItem","position":3,"name":"JSON Formatter","item":"https://toolkitsmith.com/tools/json-formatter/"}]}</script>
 </head>
 <body data-page="tool">
@@ -66,37 +66,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is JSON Formatter?</h2>
-        <p>JSON Formatter is a free browser-based tool from ToolkitSmith. Beautify, validate and explore JSON with clear error messages and indentation options. It is also searched for as json formatter, json beautifier, validate json. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Runs client-side, so secrets never leave your machine.</p>
+        <p>Paste a JSON document into the JSON input box and this formatter tells you within a keystroke whether it is syntactically valid, then prints the same data with readable indentation. It does one job: the browser’s JSON parser reads your text and its serializer writes it back using the spacing you chose. The status badge beside the Format button gives the verdict — Valid JSON after a successful parse, or Invalid JSON followed by the parser’s own message when something breaks. The Indentation menu offers 2 spaces, 4 spaces, Tab and Compact, so the same page covers indented output and quick compacting. Minified API responses, webhook payloads, configuration files and package manifests are the typical inputs, and it sits among the other developer utilities for minifying, CSV conversion and hashing. The work happens in the tab with JSON.parse and JSON.stringify, so internal payloads such as customer records or environment settings never leave the machine.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as json formatter, json beautifier, validate json, so it covers the same job under different names.</li>
-          <li>Runs client-side, so secrets never leave your machine.</li>
+          <li>Live validation: the status badge switches to Valid JSON or Invalid JSON with the parser message as soon as the text changes.</li>
+          <li>Four indentation choices — 2 spaces, 4 spaces, Tab and Compact — applied when you change the menu or press Format.</li>
+          <li>Accepts any JSON value at the top level, including objects, arrays, strings, numbers, booleans and null.</li>
+          <li>One-click Copy or Download from the Output box, saved as data.json with the application/json type.</li>
+          <li>Key order is left exactly as the parser read it; the tool does not sort keys and does not filter fields.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use JSON Formatter</h2>
         <ol>
-          <li>Paste your input — JSON, text, a URL, a token or a hash target.</li>
-          <li>Pick the format or option you need (indent size, encoding, algorithm).</li>
-          <li>Copy the result or download it as a file.</li>
+          <li>Paste or type your JSON into the JSON input box; a small sample object is shown as the placeholder.</li>
+          <li>Check the status badge next to the Format button — Valid JSON means the text parsed, and Invalid JSON quotes the parser message.</li>
+          <li>Pick the layout you want from the Indentation menu: 2 spaces, 4 spaces, Tab or Compact.</li>
+          <li>Press Format to re-run it manually; the Output box also refreshes on every edit and when the indentation changes.</li>
+          <li>Read the result in the Output box, where the re-serialized JSON is shown with the spacing you selected.</li>
+          <li>Copy the text to the clipboard or download it as data.json.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>JSON Formatter: a real-world example</h2>
+        <p>A developer pulls a six-kilobyte shipping quote from an API and it arrives as one unbroken line. Pasting it into the JSON input box turns the badge to Valid JSON, and with 2 spaces selected the Output box shows the quote, its line items and a nested address block each on its own line. Switching Indentation to Tab reformats the same text for a project that uses tabs, and choosing Compact produces the single-line version to paste back into a request or a config value. If a trailing comma had been left after the last quote, the badge would switch to Invalid JSON and quote the unexpected token, which points straight at the character to fix.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for JSON Formatter</h2>
         <ul>
-          <li>Double-check the input before hashing: a single whitespace change produces a completely different digest.</li>
-          <li>Use the byte/character counts shown next to the output to confirm nothing was truncated.</li>
+          <li>Trailing commas and comments are rejected because JSON is stricter than a JavaScript object literal — delete the comma after the last property before formatting.</li>
+          <li>Re-serialization normalizes numbers, so 1.0 becomes 1 and 1e3 becomes 1000; integers above 9007199254740991 can lose precision, so keep long identifiers as strings.</li>
+          <li>Duplicate keys are not an error: the last one wins when the text is parsed, and only that value is written back.</li>
+          <li>Reach for Compact on the Indentation menu when you want minified output; it is the same serializer with zero spacing, so the separate JSON Minifier is optional.</li>
         </ul>
         <p>Small developer chores should not require installing a CLI or uploading a payload to a stranger’s server. These utilities run the same algorithms a library would — JSON parsing, hashing, encoding, regex — right in the tab, so they also work on an air-gapped machine.</p>
         <p><a class="tn-btn secondary" href="../../guides/json-formatting-guide/index.html">Read the guide: JSON Formatting, Validation and Minification: A Practical Guide →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>JSON Formatter: privacy and security</h2>
+        <ul>
+          <li>Your JSON is parsed and serialized by JavaScript in the tab; the text is not posted to a server, so tokens, customer records and database exports stay on your device.</li>
+          <li>Download builds data.json locally from a Blob, so the saved file matches the text you saw in the Output box.</li>
+          <li>After the first load the page is cached by the service worker, so formatting keeps working with the network disconnected.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>JSON Formatter — frequently asked questions</h2>
-        <details><summary>Is JSON Formatter really free?</summary><p>Yes. JSON Formatter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does JSON Formatter upload my data?</summary><p>No. JSON Formatter runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use JSON Formatter offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is JSON Formatter used for?</summary><p>Beautify, validate and explore JSON with clear error messages and indentation options. It is handy for inspect developer tasks quickly without installing software.</p></details>
-        <details><summary>Is there a limit on JSON Formatter?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Why does it say Invalid JSON when my object works in code?</summary><p>JavaScript object literals permit trailing commas, comments, single-quoted keys and unquoted property names, and JSON allows none of them. The badge quotes the browser parser’s message, usually something about an unexpected token or unexpected end of input, which points to the first character that breaks the standard. Fix that spot and the text parses here and in any strict JSON reader.</p></details>
+        <details><summary>Does formatting change my data?</summary><p>Only whitespace and serialization details change. Keys keep the order they were written in, string escapes are rewritten in a canonical form, and numbers are normalized, so 1.0 becomes 1. Duplicate keys collapse to the last value, and integers above about 2 to the power of 53 can lose precision. Keep long IDs as quoted strings if exact digits matter.</p></details>
+        <details><summary>Can I format a JSON array or a bare string?</summary><p>Yes. The parser accepts every JSON value at the top level, not just objects: arrays, quoted strings, numbers, true, false and null all format into their indented or compact form. An array of records is the common case, but a single string or number works too and appears in the Output box with only the spacing changed.</p></details>
+        <details><summary>Can it sort keys or validate against a schema?</summary><p>No. This page parses the text and prints it again with the spacing you selected. Key order is preserved exactly as written, there is no alphabetical sort, no query box and no schema validation. If you need to reshape the content, format it first and edit the fields by hand, or use the JSON to CSV converter in the same category.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related developer tools</h2>
