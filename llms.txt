@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 181 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 182 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -217,6 +217,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 - [Password Generator](https://toolkitsmith.com/tools/password-generator/): Create strong, random passwords with adjustable length and character sets.
 - [UUID Generator](https://toolkitsmith.com/tools/uuid-generator/): Generate one or many RFC 4122 version 4 UUIDs instantly.
 - [QR Code Generator](https://toolkitsmith.com/tools/qr-code-generator/): Create a QR code for a link, text, phone number or Wi-Fi password and download it as PNG.
+- [Barcode Generator](https://toolkitsmith.com/tools/barcode-generator/): Generate a Code 128 barcode from text or numbers and download it as SVG or PNG.
 - [Lorem Ipsum Generator](https://toolkitsmith.com/tools/lorem-ipsum-generator/): Generate placeholder paragraphs for mockups and design drafts.
 - [Random Number Generator](https://toolkitsmith.com/tools/random-number-generator/): Generate random numbers in any range, with or without duplicates.
 - [Coin Flip](https://toolkitsmith.com/tools/coin-flip/): Flip a virtual coin and get heads or tails instantly.
@@ -273,7 +274,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 ## About
 
 - [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
-- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 181 tools.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 182 tools.
 - [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
 - [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
 - [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.
