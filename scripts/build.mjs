@@ -184,6 +184,88 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
         <div class="tn-grid">${list.map(guideCard).join('')}</div>
       </section>` : '';
 
+function engineScripts(depth = 2) {
+  const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
+  return ['tools-data.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js', 'config.js', 'app.js']
+    .map((f) => `<script src="${p}assets/js/${f}"></script>`).join('\n');
+}
+
+/* ============================ EMBED PAGES ============================ */
+const embedHead = (title) => `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/theme-v2.css">`;
+
+const embedPage = (tool) => {
+  const title = tool.title;
+  const toolUrl = `${SITE}/tools/${tool.slug}/`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+${embedHead(`${title} — Free Tool | ToolkitSmith`)}
+</head>
+<body data-page="tool" class="tn-embed">
+<main id="main">
+  <section class="tn-tool-card" aria-label="${esc(title)}">
+    <div id="tool-mount" data-tool="${tool.slug}"></div>
+  </section>
+</main>
+<footer class="tn-embed-foot">
+  <a href="${toolUrl}" target="_blank" rel="noopener">Powered by ToolkitSmith</a>
+  <a href="${toolUrl}" target="_blank" rel="noopener">${esc(title)}</a>
+</footer>
+${engineScripts(2)}
+</body>
+</html>
+`;
+};
+
+const embedIndex = () => {
+  const url = `${SITE}/embed/`;
+  const desc = 'Add any ToolkitSmith tool to your own site with a single iframe. Open a tool below or copy its embed snippet from the tool page.';
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Embed ToolkitSmith Tools</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/theme-v2.css">
+</head>
+<body data-page="sub">
+${header(1)}
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Embed</span></nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Embed</span>
+    <h1>Embed ToolkitSmith tools</h1>
+    <p class="tn-lead">Add any ToolkitSmith tool to your own site with a single iframe — every tool runs in the visitor’s browser and nothing is uploaded. Copy the snippet from any tool page or open an embed URL below.</p>
+  </header>
+  <div class="tn-content" style="grid-template-columns:1fr;max-width:960px">
+    <div class="tn-main">
+      ${categories.map((c) => `<section class="tn-panel">
+        <h2>${esc(c.name)}</h2>
+        <ul class="tn-embed-list">${tools.filter((t) => t.cat === c.id).map((t) => `<li><a href="/embed/${t.slug}/">${esc(t.title)}</a></li>`).join('')}</ul>
+      </section>`).join('\n      ')}
+    </div>
+  </div>
+</main>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
 /* ============================ TOOL PAGES ============================ */
 const toolPage = (tool) => {
   const cat = catById[tool.cat];
@@ -301,19 +383,12 @@ ${header(2)}
         ${['merge-pdf', 'compress-image', 'word-counter', 'qr-code-generator', 'password-generator', 'json-formatter'].map((s) => { const t = tools.find((x) => x.slug === s); return t ? `<a href="../${t.slug}/index.html">${esc(t.title)}</a>` : ''; }).join('')}
       </div>
       ${shareBox(url, `${title} — free online tool on ToolkitSmith`)}
+      ${embedBox(tool)}
     </aside>
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/engines-text.js"></script>
-<script src="../../assets/js/engines-dev.js"></script>
-<script src="../../assets/js/engines-calc.js"></script>
-<script src="../../assets/js/engines-file.js"></script>
-<script src="../../assets/js/engines-webgen.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+${engineScripts(2)}
 </body>
 </html>
 `;
@@ -411,6 +486,22 @@ const shareBox = (url, text) => {
           <a href="https://www.facebook.com/sharer/sharer.php?u=${u}" target="_blank" rel="noopener nofollow" aria-label="Share on Facebook">Facebook</a>
         </div>
       </div>`;
+};
+
+/* ============================ EMBED BOX ============================ */
+const embedBox = (tool) => {
+  const title = tool.title;
+  const snippet = `<iframe src="${SITE}/embed/${tool.slug}/" width="100%" height="560" loading="lazy" title="${esc(title)} — free tool by ToolkitSmith" style="border:1px solid #dde3da;border-radius:12px"></iframe>`;
+  const id = `embed-code-${tool.slug}`;
+  return `<details class="tn-side-links tn-embed-box">
+        <summary>Embed this tool</summary>
+        <div class="tn-embed-body">
+          <label for="${id}">Iframe code</label>
+          <textarea id="${id}" class="tn-textarea" readonly rows="4" spellcheck="false">${esc(snippet)}</textarea>
+          <button class="tn-btn secondary" type="button" data-embed-copy>Copy code</button>
+          <p class="tn-embed-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>`;
 };
 
 /* ============================ ALL TOOLS A–Z INDEX ============================ */
@@ -1101,6 +1192,13 @@ for (const tool of tools) {
   fs.writeFileSync(path.join(dir, 'index.html'), cleanLinks(toolPage(tool)), 'utf8');
   count++;
 }
+for (const tool of tools) {
+  const dir = path.join(ROOT, 'embed', tool.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), cleanLinks(embedPage(tool)), 'utf8');
+}
+fs.mkdirSync(path.join(ROOT, 'embed'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'embed', 'index.html'), cleanLinks(embedIndex()), 'utf8');
 for (const cat of categories) {
   const dir = path.join(ROOT, 'categories', CAT_SLUG[cat.id]);
   fs.mkdirSync(dir, { recursive: true });
@@ -1166,5 +1264,5 @@ ${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><chan
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-console.log(`Built ${count} tool pages, ${categories.length} category hubs, ${COMPARISONS.length} comparison pages + hub, about page, api pages, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`Built ${count} tool pages, ${count} embed pages, ${categories.length} category hubs, ${COMPARISONS.length} comparison pages + hub, about page, api pages, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
 console.log('SITE =', SITE);

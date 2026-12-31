@@ -50,6 +50,7 @@
 
   /* ---------------- Ads ---------------- */
   function renderAds() {
+    if (document.body.classList.contains('tn-embed')) return;
     const ads = config.adsense || {};
     const slots = ads.slots || {};
     const custom = config.customAds || {};
@@ -180,6 +181,33 @@
       }).join('');
     }
   }
+
+  /* ---------------- Embed copy ---------------- */
+  document.querySelectorAll('[data-embed-copy]').forEach((btn) => {
+    const box = btn.closest('.tn-embed-box');
+    const ta = box?.querySelector('textarea');
+    const status = box?.querySelector('.tn-embed-status');
+    let timer;
+    const announce = (msg) => {
+      if (!status) return;
+      status.textContent = msg;
+      clearTimeout(timer);
+      timer = setTimeout(() => { status.textContent = ''; }, 2000);
+    };
+    btn.addEventListener('click', async () => {
+      const text = ta?.value || '';
+      let ok = false;
+      try {
+        if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); ok = true; }
+      } catch (err) { ok = false; }
+      if (!ok) {
+        ta?.focus();
+        ta?.select();
+        try { ok = Boolean(document.execCommand && document.execCommand('copy')); } catch (err) { ok = false; }
+      }
+      announce(ok ? 'Copied' : 'Selected — press Ctrl+C to copy');
+    });
+  });
 
   /* ---------------- PWA ---------------- */
   const installBtn = document.querySelector('[data-install]');
