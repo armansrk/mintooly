@@ -1,0 +1,72 @@
+{
+  "name": "toolkitsmith-windows",
+  "productName": "ToolkitSmith",
+  "version": "1.0.0",
+  "description": "ToolkitSmith desktop app for Windows",
+  "main": "main.js",
+  "author": {
+    "name": "ToolkitSmith",
+    "url": "https://toolkitsmith.com"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/make-icons.mjs",
+    "pack:win": "electron-builder --win --x64 --dir",
+    "dist:win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.6"
+  },
+  "build": {
+    "appId": "com.toolkitsmith.app",
+    "productName": "ToolkitSmith",
+    "copyright": "Copyright © 2026 ToolkitSmith",
+    "asar": true,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "fallback.html",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "artifactName": "ToolkitSmith-Setup-${version}.${ext}",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "ToolkitSmith"
+    },
+    "portable": {
+      "artifactName": "ToolkitSmith-${version}-portable.${ext}"
+    }
+  }
+}

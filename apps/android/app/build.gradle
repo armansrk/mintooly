@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.toolkitsmith.app'
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        applicationId "com.toolkitsmith.app"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        manifestPlaceholders = [hostName: "toolkitsmith.com"]
+    }
+
+    signingConfigs {
+        release {
+            storeFile rootProject.file("keystore/toolkitsmith-release.jks")
+            storePassword project.findProperty("TOOLKITSMITH_STORE_PASSWORD") ?: "toolkitsmith2026"
+            keyAlias project.findProperty("TOOLKITSMITH_KEY_ALIAS") ?: "toolkitsmith"
+            keyPassword project.findProperty("TOOLKITSMITH_KEY_PASSWORD") ?: "toolkitsmith2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+}

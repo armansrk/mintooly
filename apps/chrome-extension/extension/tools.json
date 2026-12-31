@@ -1,0 +1,1506 @@
+{
+  "generatedFrom": "assets/js/tools-data.js",
+  "site": "https://toolkitsmith.com",
+  "count": 161,
+  "categories": [
+    {
+      "id": "pdf",
+      "name": "PDF Tools",
+      "icon": "pdf",
+      "blurb": "Merge, split, rotate and convert PDF files right in your browser."
+    },
+    {
+      "id": "image",
+      "name": "Image Tools",
+      "icon": "image",
+      "blurb": "Compress, resize, convert and edit images without uploading them."
+    },
+    {
+      "id": "text",
+      "name": "Text Tools",
+      "icon": "text",
+      "blurb": "Count, transform, clean and analyze text instantly."
+    },
+    {
+      "id": "dev",
+      "name": "Developer Tools",
+      "icon": "dev",
+      "blurb": "Format, encode, hash and debug with zero setup."
+    },
+    {
+      "id": "convert",
+      "name": "Unit Converters",
+      "icon": "convert",
+      "blurb": "Convert length, weight, temperature, data and much more."
+    },
+    {
+      "id": "calc",
+      "name": "Calculators",
+      "icon": "calc",
+      "blurb": "Finance, health, date and everyday math calculators."
+    },
+    {
+      "id": "web",
+      "name": "Web & SEO",
+      "icon": "web",
+      "blurb": "Generate meta tags, robots.txt, slugs and campaign links."
+    },
+    {
+      "id": "gen",
+      "name": "Generators",
+      "icon": "gen",
+      "blurb": "Passwords, QR codes, UUIDs, lorem ipsum and random data."
+    }
+  ],
+  "tools": [
+    {
+      "slug": "merge-pdf",
+      "title": "Merge PDF",
+      "description": "Combine several PDF files into one tidy document. Everything runs in your browser, so nothing is uploaded.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "merge pdf, combine pdf, join pdf"
+    },
+    {
+      "slug": "split-pdf",
+      "title": "Split PDF",
+      "description": "Split a PDF into separate files by page ranges, or extract every page as its own document.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "split pdf, separate pdf pages, pdf splitter"
+    },
+    {
+      "slug": "extract-pdf-pages",
+      "title": "Extract PDF Pages",
+      "description": "Pick the pages you need from a PDF and save them as a new, smaller file.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "extract pdf pages, select pdf pages"
+    },
+    {
+      "slug": "delete-pdf-pages",
+      "title": "Delete PDF Pages",
+      "description": "Remove unwanted pages from a PDF and download the cleaned document instantly.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "delete pdf pages, remove pdf pages"
+    },
+    {
+      "slug": "rotate-pdf",
+      "title": "Rotate PDF",
+      "description": "Rotate all pages or only the ones you choose by 90, 180 or 270 degrees.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "rotate pdf, turn pdf pages, fix pdf orientation"
+    },
+    {
+      "slug": "images-to-pdf",
+      "title": "Images to PDF",
+      "description": "Turn JPG, PNG and WebP images into a single PDF with a custom page size and margins.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "images to pdf, jpg to pdf, png to pdf"
+    },
+    {
+      "slug": "pdf-to-jpg",
+      "title": "PDF to JPG",
+      "description": "Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "pdf to jpg, pdf to png, pdf to image"
+    },
+    {
+      "slug": "pdf-to-text",
+      "title": "PDF to Text",
+      "description": "Extract selectable text from any PDF quickly, without sending the file to a server.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "pdf to text, extract text from pdf"
+    },
+    {
+      "slug": "add-page-numbers-pdf",
+      "title": "Add Page Numbers to PDF",
+      "description": "Insert clean page numbers in any corner of your PDF with a custom position and starting number.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "add page numbers pdf, number pdf pages"
+    },
+    {
+      "slug": "watermark-pdf",
+      "title": "Watermark PDF",
+      "description": "Stamp a text watermark across every page of a PDF to mark drafts or confidential files.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "watermark pdf, stamp pdf, pdf watermark"
+    },
+    {
+      "slug": "pdf-info",
+      "title": "PDF Info",
+      "description": "Inspect a PDF file: page count, page sizes, title, author and creation date.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "pdf",
+      "keywords": "pdf info, pdf metadata viewer, pdf page count"
+    },
+    {
+      "slug": "compress-image",
+      "title": "Compress Image",
+      "description": "Shrink JPG, PNG and WebP images to the size you want with a live before/after preview.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "compress image, reduce image size, optimize photo"
+    },
+    {
+      "slug": "resize-image",
+      "title": "Resize Image",
+      "description": "Resize any picture to exact pixel dimensions while keeping the aspect ratio.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "resize image, change image dimensions, scale photo"
+    },
+    {
+      "slug": "convert-image",
+      "title": "Image Converter",
+      "description": "Convert images between PNG, JPG and WebP in one click, right in your browser.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "convert image, png to jpg, jpg to png, webp converter"
+    },
+    {
+      "slug": "rotate-image",
+      "title": "Rotate Image",
+      "description": "Rotate a photo by 90, 180 or 270 degrees and download the result instantly.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "rotate image, turn photo, rotate jpg"
+    },
+    {
+      "slug": "flip-image",
+      "title": "Flip Image",
+      "description": "Mirror an image horizontally or vertically without losing quality.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "flip image, mirror image, mirror photo"
+    },
+    {
+      "slug": "grayscale-image",
+      "title": "Grayscale Image",
+      "description": "Convert any photo to black and white with one click.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "grayscale image, black and white photo, desaturate"
+    },
+    {
+      "slug": "blur-image",
+      "title": "Blur Image",
+      "description": "Apply a soft blur to hide sensitive details or create a background effect.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "blur image, censor photo, blur background"
+    },
+    {
+      "slug": "watermark-image",
+      "title": "Watermark Image",
+      "description": "Add a custom text watermark to your photos with adjustable position and opacity.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "watermark image, add text to photo, photo watermark"
+    },
+    {
+      "slug": "crop-image",
+      "title": "Crop Image",
+      "description": "Crop an image by trimming pixels from any side or using percentage values.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "crop image, crop photo, trim image"
+    },
+    {
+      "slug": "favicon-generator",
+      "title": "Favicon Generator",
+      "description": "Generate a complete favicon pack (16, 32, 180, 192 and 512 px PNGs) from one square image.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "favicon generator, favicon ico, site icon"
+    },
+    {
+      "slug": "circle-crop-image",
+      "title": "Circle Crop Image",
+      "description": "Crop any photo into a perfect circle with a transparent background — ideal for avatars.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "circle crop, round image, avatar maker"
+    },
+    {
+      "slug": "color-picker-image",
+      "title": "Image Color Picker",
+      "description": "Pick the exact HEX and RGB color of any pixel in an uploaded image.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "color picker, pick color from image, eyedropper online"
+    },
+    {
+      "slug": "image-to-base64",
+      "title": "Image to Base64",
+      "description": "Convert an image into a Base64 data URI for CSS, HTML or JSON.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "image to base64, base64 image converter"
+    },
+    {
+      "slug": "base64-to-image",
+      "title": "Base64 to Image",
+      "description": "Paste a Base64 string or data URI and preview or download the decoded image.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "base64Image",
+      "keywords": "base64 to image, decode base64 image"
+    },
+    {
+      "slug": "uppercase-converter",
+      "title": "Uppercase Converter",
+      "description": "Turn any text into ALL CAPS in one click.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "uppercase, capitalize text"
+    },
+    {
+      "slug": "lowercase-converter",
+      "title": "Lowercase Converter",
+      "description": "Turn any text into lowercase letters instantly.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "lowercase converter, small letters"
+    },
+    {
+      "slug": "title-case-converter",
+      "title": "Title Case Converter",
+      "description": "Capitalize the first letter of every word — perfect for headings and titles.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "title case, capitalize words"
+    },
+    {
+      "slug": "sentence-case-converter",
+      "title": "Sentence Case Converter",
+      "description": "Make every sentence start with a capital letter while keeping the rest lowercase.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "sentence case converter"
+    },
+    {
+      "slug": "camel-case-converter",
+      "title": "camelCase Converter",
+      "description": "Convert phrases to camelCase for variables, keys and identifiers.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "camel case converter"
+    },
+    {
+      "slug": "pascal-case-converter",
+      "title": "PascalCase Converter",
+      "description": "Convert text to PascalCase — ideal for class and component names.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "pascal case converter"
+    },
+    {
+      "slug": "snake-case-converter",
+      "title": "snake_case Converter",
+      "description": "Convert text to snake_case for Python, databases and slugs.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "snake case converter"
+    },
+    {
+      "slug": "kebab-case-converter",
+      "title": "kebab-case Converter",
+      "description": "Convert text to kebab-case for URLs, CSS classes and file names.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "kebab case converter"
+    },
+    {
+      "slug": "constant-case-converter",
+      "title": "CONSTANT_CASE Converter",
+      "description": "Convert text to CONSTANT_CASE for environment variables and constants.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "constant case converter"
+    },
+    {
+      "slug": "alternating-case-converter",
+      "title": "Alternating Case Converter",
+      "description": "Turn text into aLtErNaTiNg CaSe fun in one click.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "alternating case, meme text"
+    },
+    {
+      "slug": "inverse-case-converter",
+      "title": "Inverse Case Converter",
+      "description": "Swap uppercase and lowercase letters throughout your text.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "inverse case, swap case"
+    },
+    {
+      "slug": "reverse-text",
+      "title": "Reverse Text",
+      "description": "Reverse the characters of any text, backwards for fun or checks.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textTransform",
+      "keywords": "reverse text, backwards text"
+    },
+    {
+      "slug": "word-counter",
+      "title": "Word Counter",
+      "description": "Count words, characters, sentences and paragraphs while you type.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textStats",
+      "keywords": "word counter, count words"
+    },
+    {
+      "slug": "character-counter",
+      "title": "Character Counter",
+      "description": "Count characters with and without spaces — perfect for social posts and meta descriptions.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textStats",
+      "keywords": "character counter, count characters"
+    },
+    {
+      "slug": "remove-duplicate-lines",
+      "title": "Remove Duplicate Lines",
+      "description": "Delete repeated lines from a list while keeping the original order.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "remove duplicate lines, unique lines"
+    },
+    {
+      "slug": "sort-lines",
+      "title": "Sort Lines",
+      "description": "Sort lines alphabetically, numerically, by length or in reverse order.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "sort lines alphabetically, line sorter"
+    },
+    {
+      "slug": "remove-empty-lines",
+      "title": "Remove Empty Lines",
+      "description": "Strip blank lines from any text or list.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "remove empty lines, delete blank lines"
+    },
+    {
+      "slug": "reverse-lines",
+      "title": "Reverse Lines",
+      "description": "Flip the order of lines in a list from last to first.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "reverse lines, flip list"
+    },
+    {
+      "slug": "shuffle-lines",
+      "title": "Shuffle Lines",
+      "description": "Randomly reorder lines for raffles, lists and brainstorming.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "shuffle lines, random order, randomize list"
+    },
+    {
+      "slug": "add-line-numbers",
+      "title": "Add Line Numbers",
+      "description": "Prefix every line with a number for code listings and references.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "add line numbers, number lines"
+    },
+    {
+      "slug": "remove-line-breaks",
+      "title": "Remove Line Breaks",
+      "description": "Join multiple lines into one paragraph by removing line breaks.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "remove line breaks, join lines"
+    },
+    {
+      "slug": "remove-extra-spaces",
+      "title": "Remove Extra Spaces",
+      "description": "Collapse repeated spaces and remove spacing around the text.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "remove extra spaces, trim spaces"
+    },
+    {
+      "slug": "remove-punctuation",
+      "title": "Remove Punctuation",
+      "description": "Strip punctuation marks from text, leaving letters and numbers.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textLines",
+      "keywords": "remove punctuation, strip punctuation"
+    },
+    {
+      "slug": "find-and-replace",
+      "title": "Find and Replace Text",
+      "description": "Find and replace text with support for regular expressions and case sensitivity.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textReplace",
+      "keywords": "find and replace, text replace"
+    },
+    {
+      "slug": "extract-emails",
+      "title": "Extract Emails",
+      "description": "Pull every email address out of a text or pasted list.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textExtract",
+      "keywords": "extract emails, email extractor"
+    },
+    {
+      "slug": "extract-urls",
+      "title": "Extract URLs",
+      "description": "Extract all links from text and remove duplicates automatically.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textExtract",
+      "keywords": "extract urls, link extractor"
+    },
+    {
+      "slug": "extract-numbers",
+      "title": "Extract Numbers",
+      "description": "Pull every number out of a paragraph or dataset.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "textExtract",
+      "keywords": "extract numbers, number extractor"
+    },
+    {
+      "slug": "word-frequency",
+      "title": "Word Frequency Counter",
+      "description": "Count how often each word appears and sort by frequency.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "wordFrequency",
+      "keywords": "word frequency, keyword density"
+    },
+    {
+      "slug": "text-diff",
+      "title": "Text Diff Checker",
+      "description": "Compare two blocks of text and highlight the lines that were added or removed.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "diff",
+      "keywords": "text difference, diff checker, compare text"
+    },
+    {
+      "slug": "palindrome-checker",
+      "title": "Palindrome Checker",
+      "description": "Check whether a word or sentence reads the same forwards and backwards.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "palindrome",
+      "keywords": "palindrome checker"
+    },
+    {
+      "slug": "json-formatter",
+      "title": "JSON Formatter",
+      "description": "Beautify, validate and explore JSON with clear error messages and indentation options.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "jsonTool",
+      "keywords": "json formatter, json beautifier, validate json"
+    },
+    {
+      "slug": "json-minifier",
+      "title": "JSON Minifier",
+      "description": "Minify JSON by removing whitespace to reduce payload size.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "jsonTool",
+      "keywords": "json minifier, compact json"
+    },
+    {
+      "slug": "json-to-csv",
+      "title": "JSON to CSV",
+      "description": "Convert a JSON array of objects into a CSV spreadsheet.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "jsonTool",
+      "keywords": "json to csv, convert json to excel"
+    },
+    {
+      "slug": "csv-to-json",
+      "title": "CSV to JSON",
+      "description": "Convert CSV data into a clean JSON array with automatic type detection.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "csvToJson",
+      "keywords": "csv to json, convert csv"
+    },
+    {
+      "slug": "xml-formatter",
+      "title": "XML Formatter",
+      "description": "Pretty-print and validate XML with proper indentation.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "xmlFormat",
+      "keywords": "xml formatter, xml pretty print"
+    },
+    {
+      "slug": "html-minifier",
+      "title": "HTML Minifier",
+      "description": "Minify HTML by removing comments and unnecessary whitespace.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "minify",
+      "keywords": "html minifier, minify html"
+    },
+    {
+      "slug": "css-minifier",
+      "title": "CSS Minifier",
+      "description": "Compress CSS by stripping comments, whitespace and line breaks.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "minify",
+      "keywords": "css minifier, minify css"
+    },
+    {
+      "slug": "js-minifier",
+      "title": "JS Minifier",
+      "description": "Quickly shrink JavaScript with safe whitespace and comment removal.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "minify",
+      "keywords": "js minifier, minify javascript"
+    },
+    {
+      "slug": "base64-encoder",
+      "title": "Base64 Encoder",
+      "description": "Encode text to Base64 (UTF-8 safe) for data URIs, headers and tokens.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "base64 encode, base64 encoder"
+    },
+    {
+      "slug": "base64-decoder",
+      "title": "Base64 Decoder",
+      "description": "Decode Base64 text back to readable UTF-8 text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "base64 decode, base64 decoder"
+    },
+    {
+      "slug": "url-encoder",
+      "title": "URL Encoder",
+      "description": "Encode text for safe use in URLs and query strings.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "url encode, percent encoding"
+    },
+    {
+      "slug": "url-decoder",
+      "title": "URL Decoder",
+      "description": "Decode percent-encoded URLs and query strings back to plain text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "url decode, percent decoding"
+    },
+    {
+      "slug": "html-escape",
+      "title": "HTML Escape",
+      "description": "Escape HTML special characters so code displays safely as text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "html escape, html entities"
+    },
+    {
+      "slug": "html-unescape",
+      "title": "HTML Unescape",
+      "description": "Turn HTML entities like &amp;amp; back into normal characters.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "html unescape, decode entities"
+    },
+    {
+      "slug": "hex-encoder",
+      "title": "Hex Encoder",
+      "description": "Convert plain text to its hexadecimal byte representation.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "hex encode, text to hex"
+    },
+    {
+      "slug": "hex-decoder",
+      "title": "Hex Decoder",
+      "description": "Decode a hexadecimal string back to readable text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "hex decode, hex to text"
+    },
+    {
+      "slug": "binary-encoder",
+      "title": "Binary Encoder",
+      "description": "Convert text into binary (base 2) digits.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "binary encoder, text to binary"
+    },
+    {
+      "slug": "binary-decoder",
+      "title": "Binary Decoder",
+      "description": "Decode binary digits back into readable text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "binary decoder, binary to text"
+    },
+    {
+      "slug": "rot13-converter",
+      "title": "ROT13 Converter",
+      "description": "Apply the classic ROT13 cipher to letters — encode and decode in one step.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "rot13 converter, caesar 13"
+    },
+    {
+      "slug": "caesar-cipher",
+      "title": "Caesar Cipher",
+      "description": "Encrypt or decrypt text with a Caesar shift of your choice.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "caesar cipher, shift cipher"
+    },
+    {
+      "slug": "morse-code-converter",
+      "title": "Morse Code Converter",
+      "description": "Translate text into Morse code and Morse code back into text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "encode",
+      "keywords": "morse code translator, morse encoder"
+    },
+    {
+      "slug": "md5-generator",
+      "title": "MD5 Hash Generator",
+      "description": "Generate an MD5 hash from any text, right in your browser.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "hash",
+      "keywords": "md5 hash generator, md5 online"
+    },
+    {
+      "slug": "sha1-generator",
+      "title": "SHA-1 Hash Generator",
+      "description": "Generate a SHA-1 digest for any string.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "hash",
+      "keywords": "sha1 generator, sha1 hash"
+    },
+    {
+      "slug": "sha256-generator",
+      "title": "SHA-256 Hash Generator",
+      "description": "Generate a secure SHA-256 hash from text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "hash",
+      "keywords": "sha256 generator, sha256 hash"
+    },
+    {
+      "slug": "sha512-generator",
+      "title": "SHA-512 Hash Generator",
+      "description": "Generate a long SHA-512 hash from any text.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "hash",
+      "keywords": "sha512 generator, sha512 hash"
+    },
+    {
+      "slug": "regex-tester",
+      "title": "Regex Tester",
+      "description": "Test regular expressions live, list all matches and preview replacements.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "regexTest",
+      "keywords": "regex tester, regular expression tester"
+    },
+    {
+      "slug": "jwt-decoder",
+      "title": "JWT Decoder",
+      "description": "Decode a JSON Web Token and inspect its header, payload and expiration.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "jwtDecode",
+      "keywords": "jwt decoder, decode jwt"
+    },
+    {
+      "slug": "unix-timestamp-converter",
+      "title": "Unix Timestamp Converter",
+      "description": "Convert Unix timestamps to human dates and back in local or UTC time.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "timestamp",
+      "keywords": "unix timestamp converter, epoch converter"
+    },
+    {
+      "slug": "color-converter",
+      "title": "Color Converter",
+      "description": "Convert colors between HEX, RGB and HSL with a live preview.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "colorConvert",
+      "keywords": "hex to rgb, rgb to hex, color converter"
+    },
+    {
+      "slug": "contrast-checker",
+      "title": "Contrast Checker",
+      "description": "Check text and background contrast against WCAG accessibility levels.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "contrast",
+      "keywords": "contrast checker, wcag contrast ratio"
+    },
+    {
+      "slug": "markdown-preview",
+      "title": "Markdown Preview",
+      "description": "Write Markdown and see a clean live HTML preview instantly.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "markdown",
+      "keywords": "markdown preview, markdown to html"
+    },
+    {
+      "slug": "file-to-base64",
+      "title": "File to Base64",
+      "description": "Encode any file into a Base64 data URI.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "fileToBase64",
+      "keywords": "file to base64, base64 encoder file"
+    },
+    {
+      "slug": "url-parser",
+      "title": "URL Parser",
+      "description": "Break a URL into protocol, host, path, query parameters and hash.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "urlParse",
+      "keywords": "url parser, url components"
+    },
+    {
+      "slug": "length-converter",
+      "title": "Length Converter",
+      "description": "Convert between millimeters, meters, kilometers, inches, feet, yards and miles.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "length converter, cm to inches, m to feet"
+    },
+    {
+      "slug": "weight-converter",
+      "title": "Weight Converter",
+      "description": "Convert kilograms, grams, milligrams, pounds, ounces and tons.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "weight converter, kg to lbs"
+    },
+    {
+      "slug": "temperature-converter",
+      "title": "Temperature Converter",
+      "description": "Convert Celsius, Fahrenheit and Kelvin instantly.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "temperature converter, celsius to fahrenheit"
+    },
+    {
+      "slug": "area-converter",
+      "title": "Area Converter",
+      "description": "Convert square meters, square feet, hectares, acres and more.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "area converter, sq ft to sq m"
+    },
+    {
+      "slug": "volume-converter",
+      "title": "Volume Converter",
+      "description": "Convert liters, milliliters, gallons, cups and cubic meters.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "volume converter, liters to gallons"
+    },
+    {
+      "slug": "speed-converter",
+      "title": "Speed Converter",
+      "description": "Convert km/h, mph, m/s, knots and feet per second.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "speed converter, kmh to mph"
+    },
+    {
+      "slug": "time-converter",
+      "title": "Time Converter",
+      "description": "Convert seconds, minutes, hours, days, weeks, months and years.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "time converter, hours to minutes"
+    },
+    {
+      "slug": "data-storage-converter",
+      "title": "Data Storage Converter",
+      "description": "Convert bytes, KB, MB, GB, TB and bits.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "data converter, gb to mb, bytes converter"
+    },
+    {
+      "slug": "pressure-converter",
+      "title": "Pressure Converter",
+      "description": "Convert pascals, bars, PSI, atmospheres and torr.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "pressure converter, psi to bar"
+    },
+    {
+      "slug": "energy-converter",
+      "title": "Energy Converter",
+      "description": "Convert joules, calories, kilocalories, watt-hours and kilowatt-hours.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "energy converter, kcal to kj"
+    },
+    {
+      "slug": "power-converter",
+      "title": "Power Converter",
+      "description": "Convert watts, kilowatts, horsepower and BTU per hour.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "power converter, kw to hp"
+    },
+    {
+      "slug": "angle-converter",
+      "title": "Angle Converter",
+      "description": "Convert degrees, radians and gradians.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "angle converter, degrees to radians"
+    },
+    {
+      "slug": "frequency-converter",
+      "title": "Frequency Converter",
+      "description": "Convert hertz, kilohertz, megahertz and gigahertz.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "frequency converter, hz to khz"
+    },
+    {
+      "slug": "fuel-economy-converter",
+      "title": "Fuel Economy Converter",
+      "description": "Convert kilometers per liter, liters per 100 km and miles per gallon.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "fuel converter, mpg to l/100km"
+    },
+    {
+      "slug": "number-base-converter",
+      "title": "Number Base Converter",
+      "description": "Convert numbers between binary, octal, decimal and hexadecimal.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unit",
+      "keywords": "binary converter, hex to decimal, base converter"
+    },
+    {
+      "slug": "kg-to-lbs",
+      "title": "kg to lbs",
+      "description": "Quickly convert kilograms to pounds.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "kg to lbs, kilograms to pounds"
+    },
+    {
+      "slug": "lbs-to-kg",
+      "title": "lbs to kg",
+      "description": "Quickly convert pounds to kilograms.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "lbs to kg, pounds to kilograms"
+    },
+    {
+      "slug": "cm-to-inches",
+      "title": "cm to inches",
+      "description": "Convert centimeters to inches.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "cm to inches, centimeters to inches"
+    },
+    {
+      "slug": "inches-to-cm",
+      "title": "inches to cm",
+      "description": "Convert inches to centimeters.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "inches to cm"
+    },
+    {
+      "slug": "km-to-miles",
+      "title": "km to miles",
+      "description": "Convert kilometers to miles.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "km to miles, kilometers to miles"
+    },
+    {
+      "slug": "miles-to-km",
+      "title": "miles to km",
+      "description": "Convert miles to kilometers.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "miles to km, miles to kilometers"
+    },
+    {
+      "slug": "celsius-to-fahrenheit",
+      "title": "Celsius to Fahrenheit",
+      "description": "Convert temperatures from Celsius to Fahrenheit.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "celsius to fahrenheit"
+    },
+    {
+      "slug": "fahrenheit-to-celsius",
+      "title": "Fahrenheit to Celsius",
+      "description": "Convert temperatures from Fahrenheit to Celsius.",
+      "category": "convert",
+      "categoryName": "Unit Converters",
+      "engine": "unitPair",
+      "keywords": "fahrenheit to celsius"
+    },
+    {
+      "slug": "percentage-calculator",
+      "title": "Percentage Calculator",
+      "description": "Find a percentage of a number, or work out what percentage one number is of another.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "percentage calculator, percent of a number"
+    },
+    {
+      "slug": "percent-change-calculator",
+      "title": "Percentage Change Calculator",
+      "description": "Calculate the percentage increase or decrease between two values.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "percent change calculator, increase decrease"
+    },
+    {
+      "slug": "discount-calculator",
+      "title": "Discount Calculator",
+      "description": "Work out the sale price and the amount you save.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "discount calculator, sale price"
+    },
+    {
+      "slug": "tip-calculator",
+      "title": "Tip Calculator",
+      "description": "Split a bill and calculate tips per person.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "tip calculator, split bill"
+    },
+    {
+      "slug": "vat-calculator",
+      "title": "VAT Calculator",
+      "description": "Add or remove VAT from an amount with any tax rate.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "vat calculator, tax calculator"
+    },
+    {
+      "slug": "markup-calculator",
+      "title": "Markup Calculator",
+      "description": "Calculate selling price, profit and markup percentage from cost.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "markup calculator, profit calculator"
+    },
+    {
+      "slug": "margin-calculator",
+      "title": "Margin Calculator",
+      "description": "Calculate profit margin and markup from cost and revenue.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "margin calculator, gross margin"
+    },
+    {
+      "slug": "simple-interest-calculator",
+      "title": "Simple Interest Calculator",
+      "description": "Calculate simple interest on a loan or savings amount.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "simple interest calculator"
+    },
+    {
+      "slug": "compound-interest-calculator",
+      "title": "Compound Interest Calculator",
+      "description": "See how an investment grows with compound interest and monthly contributions.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "compound interest calculator, investment growth"
+    },
+    {
+      "slug": "loan-emi-calculator",
+      "title": "Loan EMI Calculator",
+      "description": "Calculate monthly loan payments, total interest and repayment cost.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "emi calculator, loan calculator, mortgage calculator"
+    },
+    {
+      "slug": "bmi-calculator",
+      "title": "BMI Calculator",
+      "description": "Calculate your Body Mass Index in metric or imperial units.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "bmi calculator, body mass index"
+    },
+    {
+      "slug": "calorie-calculator",
+      "title": "Calorie Calculator",
+      "description": "Estimate daily calories needed based on your age, height, weight and activity.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "calorie calculator, tdee calculator"
+    },
+    {
+      "slug": "age-calculator",
+      "title": "Age Calculator",
+      "description": "Calculate your exact age in years, months and days from a birth date.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "age calculator, date of birth calculator"
+    },
+    {
+      "slug": "date-difference-calculator",
+      "title": "Date Difference Calculator",
+      "description": "Find the number of days, weeks and months between two dates.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "date difference, days between dates"
+    },
+    {
+      "slug": "date-add-calculator",
+      "title": "Date Add Calculator",
+      "description": "Add or subtract days, months or years from a date.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "add days to date, date calculator"
+    },
+    {
+      "slug": "time-duration-calculator",
+      "title": "Time Duration Calculator",
+      "description": "Calculate how long an activity lasts between a start and end time.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "time duration calculator, hours between times"
+    },
+    {
+      "slug": "aspect-ratio-calculator",
+      "title": "Aspect Ratio Calculator",
+      "description": "Find the missing width or height that keeps the same aspect ratio.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "aspect ratio calculator, resize ratio"
+    },
+    {
+      "slug": "average-calculator",
+      "title": "Average Calculator",
+      "description": "Calculate average, median, mode, sum and count for a list of numbers.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "average calculator, mean median mode"
+    },
+    {
+      "slug": "standard-deviation-calculator",
+      "title": "Standard Deviation Calculator",
+      "description": "Calculate sample and population standard deviation for a dataset.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "standard deviation calculator"
+    },
+    {
+      "slug": "fraction-to-decimal-converter",
+      "title": "Fraction to Decimal Converter",
+      "description": "Convert a fraction into a decimal and a percentage.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "fraction to decimal converter"
+    },
+    {
+      "slug": "roman-numeral-converter",
+      "title": "Roman Numeral Converter",
+      "description": "Convert numbers to Roman numerals and Roman numerals back to numbers.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "roman numeral converter"
+    },
+    {
+      "slug": "electricity-cost-calculator",
+      "title": "Electricity Cost Calculator",
+      "description": "Estimate the running cost of an appliance from its wattage and usage hours.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "electricity cost calculator, power cost"
+    },
+    {
+      "slug": "fuel-cost-calculator",
+      "title": "Fuel Cost Calculator",
+      "description": "Estimate the fuel and cost needed for a trip.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "fuel cost calculator, trip cost"
+    },
+    {
+      "slug": "square-root-calculator",
+      "title": "Square Root Calculator",
+      "description": "Calculate square roots and cube roots of any number.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "square root calculator, cube root"
+    },
+    {
+      "slug": "slug-generator",
+      "title": "Slug Generator",
+      "description": "Turn any title into a clean URL slug with lowercase, dash-separated words.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "slug",
+      "keywords": "slug generator, url slug, permalink generator"
+    },
+    {
+      "slug": "meta-tag-generator",
+      "title": "Meta Tag Generator",
+      "description": "Generate SEO-friendly title, description, canonical, robots and Open Graph tags.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "metaTags",
+      "keywords": "meta tag generator, seo tags generator"
+    },
+    {
+      "slug": "open-graph-generator",
+      "title": "Open Graph Generator",
+      "description": "Create Open Graph and Twitter Card tags so links look great when shared.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "openGraph",
+      "keywords": "open graph generator, og tags generator"
+    },
+    {
+      "slug": "robots-txt-generator",
+      "title": "Robots.txt Generator",
+      "description": "Build a clean robots.txt with sitemap and crawl rules in seconds.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "robotsTxt",
+      "keywords": "robots txt generator"
+    },
+    {
+      "slug": "sitemap-generator",
+      "title": "XML Sitemap Generator",
+      "description": "Generate a valid XML sitemap from a list of URLs.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "sitemapXml",
+      "keywords": "sitemap generator, xml sitemap"
+    },
+    {
+      "slug": "utm-builder",
+      "title": "UTM Builder",
+      "description": "Add UTM parameters to any link so you can track campaigns in analytics.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "utm",
+      "keywords": "utm builder, campaign url builder, utm generator"
+    },
+    {
+      "slug": "htaccess-redirect-generator",
+      "title": "Htaccess Redirect Generator",
+      "description": "Generate 301 or 302 redirect rules for Apache .htaccess files.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "htaccess",
+      "keywords": "htaccess redirect generator, 301 redirect"
+    },
+    {
+      "slug": "password-generator",
+      "title": "Password Generator",
+      "description": "Create strong, random passwords with adjustable length and character sets.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "password",
+      "keywords": "password generator, strong password"
+    },
+    {
+      "slug": "uuid-generator",
+      "title": "UUID Generator",
+      "description": "Generate one or many RFC 4122 version 4 UUIDs instantly.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "uuid",
+      "keywords": "uuid generator, guid generator"
+    },
+    {
+      "slug": "qr-code-generator",
+      "title": "QR Code Generator",
+      "description": "Create a QR code for a link, text, phone number or Wi-Fi password and download it as PNG.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "qr",
+      "keywords": "qr code generator, make qr code, qr png"
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "title": "Lorem Ipsum Generator",
+      "description": "Generate placeholder paragraphs for mockups and design drafts.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "lorem",
+      "keywords": "lorem ipsum generator, placeholder text"
+    },
+    {
+      "slug": "random-number-generator",
+      "title": "Random Number Generator",
+      "description": "Generate random numbers in any range, with or without duplicates.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "randomNumber",
+      "keywords": "random number generator, number picker"
+    },
+    {
+      "slug": "coin-flip",
+      "title": "Coin Flip",
+      "description": "Flip a virtual coin and get heads or tails instantly.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "randomPick",
+      "keywords": "coin flip, heads or tails"
+    },
+    {
+      "slug": "dice-roller",
+      "title": "Dice Roller",
+      "description": "Roll one or more virtual dice with any number of sides.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "randomPick",
+      "keywords": "dice roller, roll dice online"
+    },
+    {
+      "slug": "random-picker",
+      "title": "Random Picker",
+      "description": "Pick random winners or items from a list — great for giveaways.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "randomPick",
+      "keywords": "random picker, choose random, winner picker"
+    },
+    {
+      "slug": "fancy-text-generator",
+      "title": "Fancy Text Generator",
+      "description": "Turn plain text into bold, italic, script and other Unicode fancy fonts you can copy anywhere.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "fancyText",
+      "keywords": "fancy text generator, stylish text, bold text generator"
+    },
+    {
+      "slug": "emoji-remover",
+      "title": "Emoji Remover",
+      "description": "Strip emoji from any text in one click and tidy up the leftover spaces.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "emojiRemover",
+      "keywords": "emoji remover, remove emoji from text"
+    },
+    {
+      "slug": "reading-time-calculator",
+      "title": "Reading Time Calculator",
+      "description": "Estimate how long an article takes to read or to speak aloud.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "readingTime",
+      "keywords": "reading time calculator, reading speed, speaking time"
+    },
+    {
+      "slug": "numbers-to-words",
+      "title": "Numbers to Words Converter",
+      "description": "Write any number out in English words — handy for cheques, invoices and legal documents.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "numberToWords",
+      "keywords": "number to words, numbers in words converter"
+    },
+    {
+      "slug": "random-team-generator",
+      "title": "Random Team Generator",
+      "description": "Split a list of names into balanced random teams for games, classes or workshops.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "teamGen",
+      "keywords": "random team generator, team maker, group generator"
+    },
+    {
+      "slug": "password-strength-checker",
+      "title": "Password Strength Checker",
+      "description": "Test how strong a password is and see how long an offline attack would take.",
+      "category": "gen",
+      "categoryName": "Generators",
+      "engine": "pwStrength",
+      "keywords": "password strength checker, how strong is my password, entropy"
+    },
+    {
+      "slug": "gpa-calculator",
+      "title": "GPA Calculator",
+      "description": "Calculate your GPA on a 4.0 scale from course credits and letter grades.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "gpa",
+      "keywords": "gpa calculator, grade point average, college gpa"
+    },
+    {
+      "slug": "salary-to-hourly-calculator",
+      "title": "Salary to Hourly Calculator",
+      "description": "Convert a yearly, monthly or weekly salary into an hourly rate and back.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "calc",
+      "keywords": "salary to hourly, hourly wage calculator, yearly salary calculator"
+    },
+    {
+      "slug": "design-system-generator",
+      "title": "Design System Generator",
+      "description": "Turn one base colour into a full colour scale, type scale, spacing and radius — copy-paste CSS variables.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "designTokens",
+      "keywords": "design system generator, css variables generator, color scale, type scale"
+    },
+    {
+      "slug": "web-design-checklist",
+      "title": "Web Design Checklist",
+      "description": "Audit a page against 30+ web design and accessibility guidelines and get a live pass score.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "designAudit",
+      "keywords": "web design checklist, accessibility checklist, ui audit"
+    },
+    {
+      "slug": "image-palette-generator",
+      "title": "Image Palette Extractor",
+      "description": "Pull the dominant colours out of any image and copy them as hex codes or CSS variables.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "imagePalette",
+      "keywords": "image palette, extract colors from image, color palette generator"
+    }
+  ]
+}

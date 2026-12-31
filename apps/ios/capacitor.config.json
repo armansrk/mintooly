@@ -1,0 +1,18 @@
+{
+  "appId": "com.toolkitsmith.app",
+  "appName": "ToolkitSmith",
+  "webDir": "www",
+  "server": {
+    "url": "https://toolkitsmith.com",
+    "cleartext": false,
+    "allowNavigation": [
+      "toolkitsmith.com",
+      "*.toolkitsmith.com"
+    ]
+  },
+  "ios": {
+    "backgroundColor": "#ECEFE8",
+    "contentInset": "automatic",
+    "webContentsDebuggingEnabled": false
+  }
+}
