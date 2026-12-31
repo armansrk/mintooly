@@ -46,7 +46,7 @@ jobs:
         timeout-minutes: 5
 
       - name: Run E2E suite
-        run: npm run test:e2e
+        run: node tests/run.mjs --concurrency 4 --timeout 45000
         env:
           E2E_CHANNEL: chromium
         timeout-minutes: 15
