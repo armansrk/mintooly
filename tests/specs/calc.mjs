@@ -373,4 +373,52 @@ export default {
     await setInput(page, 'Hours worked per week', 40);
     await expectResult(page, { main: '25.00', rows: { 'Per week': '1,000.00', 'Per month': '4,333.33', 'Per year': '52,000.00' } });
   },
+
+  /* ---------------- jalali ---------------- */
+  'jalali-date-converter': async (page) => {
+    const rows = async () => Object.fromEntries(await page.locator('#tool-mount table.tn-table tbody tr').evaluateAll((trs) => trs.map((tr) => [tr.querySelector('th').textContent, tr.querySelector('td').textContent])));
+    const g = field(page, 'Gregorian date').locator('input');
+    const jy = field(page, 'Jalali year').locator('input');
+    const jm = field(page, 'Month').locator('select');
+    const jd = field(page, 'Day').locator('select');
+
+    await g.fill('2000-01-01');
+    let r = await rows();
+    assert.equal(r.Gregorian, 'Saturday, 1 January 2000');
+    assert.equal(r['Jalali (Solar Hijri)'], 'Saturday, 11 Dey 1378');
+    assert.equal(r.ISO, '2000-01-01');
+    assert.equal(await jy.inputValue(), '1378');
+    assert.equal(await jm.inputValue(), '10');
+    assert.equal(await jd.inputValue(), '11');
+
+    await g.fill('2024-03-20');
+    r = await rows();
+    assert.equal(r['Jalali (Solar Hijri)'], 'Wednesday, 1 Farvardin 1403');
+    assert.equal(r['Jalali year length'], 'Leap year (366 days) — Esfand has 30 days');
+    assert.equal(r['Next Nowruz'], '2025-03-21 — 366 days away');
+
+    await jy.fill('1402');
+    await jm.selectOption('12');
+    await jd.selectOption('30');
+    r = await rows();
+    assert.equal(await jd.inputValue(), '29', 'Esfand 30 clamps to 29 in a common year');
+    assert.equal(r.ISO, '2024-03-19');
+    assert.equal(r['Jalali (Solar Hijri)'], 'Tuesday, 29 Esfand 1402');
+    assert.equal(r['Jalali year length'], 'Common year (365 days) — Esfand has 29 days');
+    assert.equal(r['Next Nowruz'], '2024-03-20 — 1 day away');
+
+    await jy.fill('1403');
+    await jm.selectOption('12');
+    await jd.selectOption('30');
+    r = await rows();
+    assert.equal(r.ISO, '2025-03-20');
+    assert.equal(r['Jalali (Solar Hijri)'], 'Thursday, 30 Esfand 1403');
+
+    await g.fill('2026-12-31');
+    r = await rows();
+    assert.equal(r['Jalali (Solar Hijri)'], 'Thursday, 10 Dey 1405');
+
+    await jy.fill('3200');
+    assert.ok((await page.locator('#tool-mount .tn-empty').textContent()).includes('Year out of supported range'));
+  },
 };

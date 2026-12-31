@@ -312,4 +312,59 @@ export default {
     assert.equal(text, 'one million');
     assert.equal(download.suggestedFilename(), 'number-in-words.txt');
   },
+
+  /* ---------------- csvToMd ---------------- */
+  'csv-to-markdown-table': async (page) => {
+    await fillText(page, 'name,role,score\nAda,engineer,99\nLinus,maintainer,95');
+    assert.equal(
+      await output(page),
+      '| name | role | score |\n| --- | --- | ---: |\n| Ada | engineer | 99 |\n| Linus | maintainer | 95 |'
+    );
+
+    await fillText(page, 'a,b\nx|y,"line1\nline2"');
+    assert.equal(await output(page), '| a | b |\n| --- | --- |\n| x\\|y | line1<br>line2 |');
+
+    await fillText(page, 'a;b\n1;2');
+    assert.equal(await output(page), '| a | b |\n| ---: | ---: |\n| 1 | 2 |');
+
+    await page.locator('#tool-mount select.tn-select').selectOption('\t');
+    await fillText(page, 'a\tb\nhello\tworld');
+    assert.equal(await output(page), '| a | b |\n| --- | --- |\n| hello | world |');
+
+    const { download, text } = await downloadOutput(page);
+    assert.equal(download.suggestedFilename(), 'table.md');
+    assert.equal(text, '| a | b |\n| --- | --- |\n| hello | world |');
+  },
+
+  /* ---------------- subtitle ---------------- */
+  'subtitle-converter': async (page) => {
+    const srt = '1\n00:00:01,000 --> 00:00:04,000\nHello, world!\n\n2\n00:00:05,500 --> 00:00:08,000\nSubtitles shift cleanly.';
+    const select = page.locator('#tool-mount select.tn-select');
+    const shift = page.locator('#tool-mount input[type=number]');
+    const status = page.locator('#tool-mount .tn-hint').last();
+    await fillText(page, srt);
+    assert.equal(await output(page), srt + '\n');
+    assert.equal(await status.textContent(), '2 cues converted to SubRip.');
+
+    await select.first().selectOption('vtt');
+    assert.equal(
+      await output(page),
+      'WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nHello, world!\n\n00:00:05.500 --> 00:00:08.000\nSubtitles shift cleanly.\n'
+    );
+
+    await select.first().selectOption('srt');
+    await shift.fill('1.5');
+    assert.equal(
+      await output(page),
+      '1\n00:00:02,500 --> 00:00:05,500\nHello, world!\n\n2\n00:00:07,000 --> 00:00:09,500\nSubtitles shift cleanly.\n'
+    );
+    assert.equal(await status.textContent(), '2 cues converted to SubRip, shifted by +1.5s.');
+
+    await shift.fill('0');
+    await fillText(page, 'WEBVTT\n\n00:00:02.000 --> 00:00:03.250\nHi there');
+    assert.equal(await output(page), '1\n00:00:02,000 --> 00:00:03,250\nHi there\n');
+
+    await fillText(page, 'no timestamps here');
+    assert.ok((await status.textContent()).startsWith('No cues found'));
+  },
 };

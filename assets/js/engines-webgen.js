@@ -600,7 +600,7 @@
 /* ---------------- SPF record analyzer ---------------- */
   registerEngine('spfCheck', (mount) => {
     const esc = Nivra.escapeHtml;
-    const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+    const DOMAIN_RE = /^(?=.{1,253}$)([a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9_])?\.)+[a-z]{2,63}$/i;
     const IPV4_CIDR = /^(25[0-5]|2[0-4]\d|1?\d?\d)(\.(25[0-5]|2[0-4]\d|1?\d?\d)){3}(\/(3[0-2]|[12]?\d))?$/;
     const IPV6_CIDR = /^[0-9a-f:]+(\/(12[0-8]|1[01]\d|\d?\d))?$/i;
     const QUAL = { '+': 'pass', '-': 'fail', '~': 'softfail', '?': 'neutral' };

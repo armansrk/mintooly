@@ -873,6 +873,11 @@
         if (value === null) return 'null';
         if (Array.isArray(value)) {
           if (!value.length) return 'unknown[]';
+          if (value.every((v) => v && typeof v === 'object' && !Array.isArray(v))) {
+            const merged = {};
+            for (const k of new Set(value.flatMap((o) => Object.keys(o)))) merged[k] = value.map((o) => o[k]).find((v) => v !== undefined);
+            return typeOf(merged, hint + 'Item') + '[]';
+          }
           const parts = [...new Set(value.map((v) => typeOf(v, hint + 'Item')))];
           const t = parts.length === 1 ? parts[0] : '(' + parts.join(' | ') + ')';
           return /[|&]/.test(t) && !t.startsWith('(') ? '(' + t + ')[]' : t.length > 60 ? 'Array<unknown>' : t + '[]';

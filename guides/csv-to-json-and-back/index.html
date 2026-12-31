@@ -23,8 +23,8 @@
 <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="alternate" type="text/markdown" href="/llms.txt">
-<link rel="stylesheet" href="../../assets/styles.css">
-<link rel="stylesheet" href="../../assets/theme-v2.css">
+<link rel="stylesheet" href="../../assets/styles.css?v=38f7f397">
+<link rel="stylesheet" href="../../assets/theme-v2.css?v=bd958012">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 181 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert CSV to JSON (and JSON Back to CSV)","description":"Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://toolkitsmith.com/guides/csv-to-json-and-back/"},"author":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/og-image.png"}},"image":"https://toolkitsmith.com/assets/og-image.png","articleSection":"Developer Tools","wordCount":1170}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does CSV to JSON convert numbers automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cells that look like plain integers or decimals become JSON numbers, lowercase true and false become booleans, and every other value stays a string with its original text."}},{"@type":"Question","name":"Why did my ZIP codes lose their leading zeros?","acceptedAnswer":{"@type":"Answer","text":"A value such as 02134 matches the number pattern, so it is converted to 2134. Adding quotes in the CSV does not stop it; use a prefix like C-02134, or edit the value back to a string after converting."}},{"@type":"Question","name":"Can I convert JSON with nested objects to CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a caveat. Nested arrays and objects are written as JSON text inside a single cell, so flatten them first if each value needs its own column."}},{"@type":"Question","name":"Can I turn off the header row option?","acceptedAnswer":{"@type":"Answer","text":"Yes. Untick First row contains column names and every row is treated as data, with keys named col1, col2 and so on."}},{"@type":"Question","name":"Is my CSV uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, conversion, formatting and minifying all run in your browser tab, so the file never leaves your device."}},{"@type":"Question","name":"Is there a row limit?","acceptedAnswer":{"@type":"Answer","text":"No fixed limit. The practical ceiling is your device’s memory, which comfortably handles files of tens of thousands of rows."}}]}</script>
@@ -169,10 +169,10 @@
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
 </footer>
-<script src="../../assets/js/consent.js" defer></script>
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/consent.js?v=4684d3ca" defer></script>
+<script src="../../assets/js/tools-data.js?v=49cdbf5d" defer></script>
+<script src="../../assets/js/core.js?v=dd349a95" defer></script>
+<script src="../../assets/js/config.js?v=76902b37" defer></script>
+<script src="../../assets/js/app.js?v=103687b2" defer></script>
 </body>
 </html>
