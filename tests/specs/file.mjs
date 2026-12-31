@@ -602,7 +602,11 @@ export default {
 
     await page.locator('#tool-mount label.tn-check:has-text("64×64") input').check();
     await page.locator('#tool-mount label.tn-check:has-text("256×256") input').uncheck();
-    await page.waitForFunction(() => document.querySelectorAll('#tool-mount .tn-ico-frame').length === 4, null, { timeout: 20000 });
+    await page.waitForFunction(() => {
+      const labels = [...document.querySelectorAll('#tool-mount .tn-ico-frame')].map((n) => n.textContent.trim());
+      return labels.length === 4 && labels.includes('64×64') && !labels.includes('256×256');
+    }, null, { timeout: 20000 });
+    await page.locator('#tool-mount .tn-file-meta small', { hasText: '4 sizes · 16, 32, 48, 64 px' }).waitFor({ timeout: 20000 });
     const { buf: custom } = await downloadCard(page, 'favicon.ico');
     checkIco(custom, [16, 32, 48, 64]);
   },
