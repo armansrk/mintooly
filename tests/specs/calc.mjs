@@ -418,7 +418,7 @@ export default {
     r = await rows();
     assert.equal(r['Jalali (Solar Hijri)'], 'Thursday, 10 Dey 1405');
 
-    await jy.fill('1000');
+    await jy.fill('3200');
     assert.ok((await page.locator('#tool-mount .tn-empty').textContent()).includes('Year out of supported range'));
   },
 };

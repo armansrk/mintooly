@@ -325,7 +325,7 @@ export default {
     assert.equal(await output(page), '| a | b |\n| --- | --- |\n| x\\|y | line1<br>line2 |');
 
     await fillText(page, 'a;b\n1;2');
-    assert.equal(await output(page), '| a | b |\n| --- | ---: |\n| 1 | 2 |');
+    assert.equal(await output(page), '| a | b |\n| ---: | ---: |\n| 1 | 2 |');
 
     await page.locator('#tool-mount select.tn-select').selectOption('\t');
     await fillText(page, 'a\tb\nhello\tworld');

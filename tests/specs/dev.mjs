@@ -663,7 +663,7 @@ export default {
   /* ---------------- totp ---------------- */
   'totp-generator': async (page) => {
     const codeEl = page.locator('#tool-mount .tn-panel div').first();
-    const meta = page.locator('#tool-mount .tn-hint').first();
+    const meta = page.locator('#tool-mount .tn-panel .tn-hint').nth(1);
     const secret = page.locator('#tool-mount input.tn-input').first();
     const selects = page.locator('#tool-mount select.tn-select');
 
@@ -748,7 +748,7 @@ export default {
       ['GB82 WEST 1234 5698 7654 31', '❌ Invalid', 'Checksum failed (mod 97 ≠ 1)'],
       ['XX00 1234', '❌ Invalid', 'Country XX is not in the ISO 13616 IBAN registry'],
     ]);
-    assert.equal((await page.locator('#tool-mount .tn-hint').first().textContent()).trim(), '2 of 4 valid');
+    assert.equal((await page.locator('#tool-mount div.tn-table-wrap > p.tn-hint').textContent()).trim(), '2 of 4 valid');
 
     await input.fill('GB82 WEST 1234 5698');
     assert.equal((await rows())[0][2], 'GB IBANs have 22 characters, this one has 16');

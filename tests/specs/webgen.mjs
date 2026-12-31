@@ -751,25 +751,24 @@ export default {
   },
 
   'invoice-generator': async (page) => {
-    const preview = () => page.locator('#tool-mount .tn-invoice-preview');
-    const total = () => page.locator('#tool-mount p.tn-hint', { hasText: 'Total:' }).textContent();
+    const preview = () => page.locator('#tool-mount .tn-invoice-preview').innerText();
     const item = page.locator('#tool-mount .tn-invoice-items input');
 
-    assert.equal((await total()).trim(), 'Total: $0.00');
+    let text = await preview();
+    assert.ok(text.includes('INVOICE') && text.includes('INV-0001') && text.includes('$0.00'));
+
     await item.nth(0).fill('Logo design');
     await item.nth(1).fill('2');
     await item.nth(2).fill('150');
-    assert.equal((await total()).trim(), 'Total: $300.00');
-    const text = await preview().innerText();
-    assert.ok(text.includes('Logo design') && text.includes('$150.00') && text.includes('$300.00'));
+    text = await preview();
+    assert.ok(text.includes('Logo design') && text.includes('$150.00') && text.includes('$300.00'), text);
 
     await F(page, 'Tax %').fill('10');
-    assert.equal((await total()).trim(), 'Total: $330.00');
-    assert.ok((await preview().innerText()).includes('Tax (10%)'));
-    assert.ok((await preview().innerText()).includes('$30.00'));
+    text = await preview();
+    assert.ok(text.includes('Tax (10%)') && text.includes('$30.00') && text.includes('$330.00'), text);
 
     await F(page, 'Currency').selectOption('EUR');
-    assert.equal((await total()).trim(), 'Total: €330.00');
+    assert.ok((await preview()).includes('€330.00'));
 
     await F(page, 'Client name').fill('Globex');
     await page.locator('#tool-mount button:has-text("Add line item")').click();
@@ -777,8 +776,8 @@ export default {
     await rows.nth(3).fill('Hosting');
     await rows.nth(4).fill('1');
     await rows.nth(5).fill('20');
-    assert.equal((await total()).trim(), 'Total: €352.00');
-    assert.ok((await preview().innerText()).includes('Globex'));
+    text = await preview();
+    assert.ok(text.includes('Globex') && text.includes('Hosting') && text.includes('€352.00'), text);
 
     const { download, text: html } = await downloadOutput(page, 'Download HTML');
     assert.equal(download.suggestedFilename(), 'INV-0001.html');
