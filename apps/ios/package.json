@@ -1,0 +1,18 @@
+{
+  "name": "toolkitsmith-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ToolkitSmith iOS app shell built with Capacitor 7",
+  "license": "UNLICENSED",
+  "scripts": {
+    "sync": "cap sync ios",
+    "open": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "7.6.11",
+    "@capacitor/ios": "7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.11"
+  }
+}

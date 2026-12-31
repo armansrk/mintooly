@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ECEFE8">
+  <title>ToolkitSmith — Offline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #ECEFE8;
+      --ink: #12151C;
+      --muted: #5B6472;
+      --card: #FFFFFF;
+      --grad: linear-gradient(135deg, #4f46e5 0%, #6d5efc 60%, #0d9488 100%);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border-radius: 24px;
+      padding: 36px 28px 32px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(18, 21, 28, 0.08), 0 2px 6px rgba(18, 21, 28, 0.04);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; }
+    .brand img { width: 40px; height: 40px; border-radius: 11px; display: block; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 26px auto 14px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #d97706; }
+    h1 { margin: 0 0 10px; font-size: 25px; line-height: 1.2; letter-spacing: -0.02em; }
+    p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    button {
+      margin-top: 26px;
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 14px 20px;
+      background: var(--grad);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    button:active { transform: scale(0.98); opacity: 0.92; }
+    button[disabled] { opacity: 0.55; cursor: default; }
+    .hint { margin-top: 14px; font-size: 13px; color: var(--muted); }
+    .retrying { margin-top: 12px; font-size: 13px; color: var(--muted); min-height: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="assets/icon.png" alt="" width="40" height="40">
+      <span>ToolkitSmith</span>
+    </div>
+    <div class="badge"><span class="dot" aria-hidden="true"></span>No connection</div>
+    <h1>You are offline</h1>
+    <p>ToolkitSmith needs an internet connection the first time it opens. Check Wi-Fi or mobile data, then try again.</p>
+    <button id="retry" type="button">Retry</button>
+    <div class="retrying" id="status" role="status" aria-live="polite"></div>
+    <p class="hint">161 free browser tools &middot; 10 languages &middot; nothing leaves your device</p>
+  </main>
+  <script>
+    (function () {
+      var btn = document.getElementById('retry');
+      var status = document.getElementById('status');
+      var target = 'https://toolkitsmith.com/';
+      btn.addEventListener('click', function () {
+        btn.disabled = true;
+        status.textContent = 'Checking connection\u2026';
+        var probe = new Image();
+        var done = false;
+        function finish(ok) {
+          if (done) return;
+          done = true;
+          if (ok) {
+            status.textContent = 'Connected. Opening ToolkitSmith\u2026';
+            window.location.replace(target);
+          } else {
+            btn.disabled = false;
+            status.textContent = 'Still offline. Try again in a moment.';
+          }
+        }
+        probe.onload = function () { finish(true); };
+        probe.onerror = function () { finish(false); };
+        probe.src = target + 'assets/icon.svg?t=' + Date.now();
+        setTimeout(function () { finish(false); }, 8000);
+        if (navigator.onLine) { setTimeout(function () { finish(true); }, 1200); }
+      });
+      window.addEventListener('online', function () {
+        status.textContent = 'Back online. Tap Retry.';
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ToolkitSmith</string>
+    <string name="asset_statements" translatable="false">[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.toolkitsmith.app","sha256_cert_fingerprints":["F5:6A:61:45:8D:E8:6B:8E:E4:C8:61:BE:46:EA:6F:E0:8A:3E:AD:E8:2F:D9:62:87:CA:A6:D3:0E:39:93:39:40"]}}]</string>
+</resources>

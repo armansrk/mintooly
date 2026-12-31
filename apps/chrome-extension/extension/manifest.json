@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "ToolkitSmith — 161 Free Tools",
+  "short_name": "ToolkitSmith",
+  "version": "1.0.0",
+  "description": "Search and open 161 free ToolkitSmith tools: PDF, image, text, dev, converters and calculators.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ToolkitSmith — 161 Free Tools",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "homepage_url": "https://toolkitsmith.com",
+  "permissions": ["storage"]
+}

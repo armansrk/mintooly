@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ToolkitSmith</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <img class="header__logo" src="icons/icon48.png" alt="ToolkitSmith logo" width="36" height="36">
+    <div class="header__text">
+      <h1 class="header__title">ToolkitSmith</h1>
+      <p class="header__subtitle">161 free browser tools, no uploads</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="search">
+      <label class="search__label" for="search">Search tools</label>
+      <input id="search" class="search__input" type="search" placeholder="Search by name, slug or category…" autocomplete="off" spellcheck="false" autofocus>
+    </div>
+
+    <div id="chips" class="chips" role="group" aria-label="Filter by category"></div>
+
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <p id="empty" class="empty" hidden>No tool matches your search.</p>
+
+    <ul id="list" class="list" aria-label="Tools"></ul>
+  </main>
+
+  <footer class="footer">
+    <button id="open-site" class="footer__button" type="button">Open ToolkitSmith</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

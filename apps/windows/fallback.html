@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Offline · ToolkitSmith</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px;
+      background: #ECEFE8;
+      color: #1f2937;
+    }
+    main {
+      width: min(480px, 100%);
+      padding: 40px 36px;
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(31, 41, 55, 0.12);
+      text-align: center;
+    }
+    .icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 24px;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(79, 70, 229, 0.22));
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 8px;
+      line-height: 1.6;
+      color: #4b5563;
+    }
+    #detail {
+      min-height: 20px;
+      margin: 12px 0 24px;
+      font-size: 13px;
+      color: #6b7280;
+      overflow-wrap: anywhere;
+    }
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 28px;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5 0%, #6d5efc 55%, #0d9488 100%);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 10px 24px rgba(79, 70, 229, 0.28);
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(79, 70, 229, 0.34); }
+    button:active { transform: translateY(0); }
+    button:focus-visible { outline: 3px solid rgba(13, 148, 136, 0.45); outline-offset: 3px; }
+    button:disabled { opacity: 0.65; cursor: default; transform: none; }
+    .hint {
+      margin: 20px 0 0;
+      font-size: 13px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#4f46e5"/>
+          <stop offset="0.6" stop-color="#6d5efc"/>
+          <stop offset="1" stop-color="#0d9488"/>
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="17" fill="url(#g)"/>
+      <path d="M39.2 15.1a10.6 10.6 0 0 0-14.4 14.3L11.6 42.6V52h9.4l13.2-13.2a10.6 10.6 0 0 0 14.3-14.4l-6.1 6.1-6.6-6.6 6.1-6.1-2.7-2.7Z" fill="#fff"/>
+    </svg>
+    <h1>You're offline</h1>
+    <p>ToolkitSmith couldn't reach toolkitsmith.com. Check your internet connection, then try again.</p>
+    <p id="detail" role="status" aria-live="polite"></p>
+    <button id="retry" type="button">Try again</button>
+    <p class="hint">Tools you already loaded can keep working offline through the app's cache.</p>
+  </main>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const reason = params.get('reason');
+    const code = params.get('code');
+    const detail = document.getElementById('detail');
+    const retry = document.getElementById('retry');
+
+    if (reason || code) {
+      detail.textContent = [reason, code ? '(' + code + ')' : ''].filter(Boolean).join(' ');
+    }
+
+    retry.addEventListener('click', function () {
+      retry.disabled = true;
+      retry.textContent = 'Reconnecting…';
+      detail.textContent = 'Trying to reach toolkitsmith.com…';
+      if (window.toolkitsmith && typeof window.toolkitsmith.retry === 'function') {
+        window.toolkitsmith.retry();
+      } else {
+        window.location.reload();
+      }
+      window.setTimeout(function () {
+        retry.disabled = false;
+        retry.textContent = 'Try again';
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
