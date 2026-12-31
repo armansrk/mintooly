@@ -1,0 +1,156 @@
+{
+  "ui": {
+    "skipToContent": "コンテンツへスキップ",
+    "brand": "ToolkitSmith",
+    "navAria": "カテゴリー",
+    "nav": {
+      "pdf": "PDF",
+      "image": "画像",
+      "text": "テキスト",
+      "dev": "開発者向け",
+      "calc": "計算ツール",
+      "guides": "ガイド"
+    },
+    "allTools": "すべてのツール",
+    "toggleTheme": "テーマを切り替え",
+    "themeDark": "ダークテーマに切り替え",
+    "themeLight": "ライトテーマに切り替え",
+    "installApp": "アプリをインストール",
+    "orgDescription": "ToolkitSmith は、すべてブラウザ上で動作する {n} 種類の無料ツール集です。アップロードも登録も不要で、ずっと無料。",
+    "trust": [
+      "完全無料",
+      "登録不要",
+      "オフライン対応",
+      "ファイルは端末から出ません"
+    ],
+    "footerTagline": "PDF、画像、テキストなどに使える {n} 種類以上の無料オンラインツール。プライバシー重視の設計で、すべてブラウザ内で動作し、オフラインでも使えます。",
+    "footerPopular": "人気のツール",
+    "footerCategories": "カテゴリー",
+    "footerSite": "サイト",
+    "footerGuides": "ガイド",
+    "footerAllTools": "すべてのツール A–Z",
+    "footerAbout": "運営について",
+    "footerContact": "お問い合わせ",
+    "footerPrivacy": "プライバシー",
+    "footerTerms": "利用規約",
+    "footerBottom": "アップロード不要・登録不要・ずっと無料",
+    "home": "ホーム",
+    "breadcrumbAria": "パンくずリスト",
+    "language": "言語",
+    "guidesHeading": "ガイド",
+    "otherCategories": "その他のカテゴリー",
+    "faqHeading": "{title} に関するよくある質問",
+    "categoryFaqHeading": "{name} に関するよくある質問",
+    "whatIs": "{title}とは？",
+    "howToUse": "{title}の使い方",
+    "exampleHeading": "{title}の実際の使用例",
+    "tipsHeading": "{title}の便利なヒント",
+    "privacyHeading": "{title}のプライバシーと安全性",
+    "relatedCategory": "関連カテゴリー：{category}",
+    "browseAllCategory": "{category}をすべて見る",
+    "readGuide": "ガイドを読む：{title}",
+    "popularTools": "人気のツール",
+    "freeToolsPill": "無料ツール {n} 種類",
+    "categoryLead": "{blurb} すべてのツールはブラウザ内で動作し、アップロードも登録も不要、ずっと無料です。",
+    "categoryBannerAlt": "ToolkitSmith の{name}",
+    "toolTitle": "{title} — 無料オンラインツール | ToolkitSmith",
+    "categoryTitle": "{name} — {n} 種類の無料オンラインツール | ToolkitSmith",
+    "categoryMetaDesc": "{blurb} オフラインでも使え、ファイルをアップロードしない無料の{nameLower}ツール {n} 種類。",
+    "shareHeading": "このツールをシェア",
+    "shareText": "{title} — ToolkitSmith の無料オンラインツール",
+    "shareOn": {
+      "x": "Xでシェア",
+      "whatsapp": "WhatsAppでシェア",
+      "telegram": "Telegramでシェア",
+      "linkedin": "LinkedInでシェア",
+      "facebook": "Facebookでシェア"
+    }
+  },
+  "home": {
+    "title": "ToolkitSmith — {n} 種類の無料オンラインツール",
+    "description": "PDFの編集や画像の加工、テキスト処理、開発者向けツール、単位変換、計算機まで、日常のあらゆる作業に役立つ無料オンラインツールを {n} 種類そろえました。ファイルは端末の外に出ず、登録も不要。どのツールもオフラインで使え、プライバシーも守られます。",
+    "ogTitle": "ToolkitSmith — {n} 種類の無料オンラインツール｜プライバシー重視・オフライン対応",
+    "ogDescription": "PDFの結合、画像の圧縮、単位変換、QRコード作成など、便利なツールを多数用意。ずっと無料、プライバシー重視の設計で、オフラインでも使えます。",
+    "imageAlt": "ToolkitSmith — ブラウザで動く {n} 種類の無料オンラインツール",
+    "footerTagline": "PDF、画像、テキストなどに使える {n} 種類の無料オンラインツール。プライバシー重視の設計で、すべてブラウザ内で動作し、オフラインでも使えます。",
+    "kicker": "{n} 種類のツール・アップロード 0 件・ずっと無料",
+    "headline": [
+      "必要なツールは、",
+      "すべてブラウザの中で",
+      "すぐに使える。"
+    ],
+    "subtitle": "PDFの結合、画像の圧縮、単位変換、コード整形など、日々の作業に役立つツールを豊富に用意。無料で、プライバシー重視の設計。インターネットがなくても使えます。",
+    "searchPlaceholder": "{n} 種類のツールを検索 — 「pdf」「圧縮」「json」など",
+    "searchAria": "ツールを検索",
+    "chips": {
+      "pdf": "PDF",
+      "image": "画像",
+      "text": "テキスト",
+      "dev": "開発者向け",
+      "convert": "変換",
+      "calc": "計算",
+      "gen": "生成"
+    },
+    "stats": [
+      "ツール",
+      "アップロード",
+      "無料"
+    ],
+    "heroTags": [
+      "PDFの結合",
+      "画像の圧縮",
+      "JSONフォーマッター",
+      "QRコード"
+    ],
+    "categoriesPill": "カテゴリーから探す",
+    "categoriesHeading": [
+      "8つのカテゴリー。",
+      "ひとつの作業スペース。"
+    ],
+    "categoriesSub": "どのカテゴリーにもガイドと検索できるツール一覧があり、数秒で作業を終えられるツールをそろえています。",
+    "categoryTiles": {
+      "pdf": "結合、分割、回転、透かし、変換",
+      "image": "圧縮、サイズ変更、切り抜き、変換、色の抽出",
+      "text": "文字数カウント、変換、整理、比較、抽出",
+      "dev": "整形、エンコード、ハッシュ、デコード、正規表現テスト",
+      "convert": "長さ、重さ、温度、データ量、速度",
+      "calc": "金融、健康、日付、計算、GPA",
+      "web": "メタタグ、robots.txt、サイトマップ、UTM",
+      "gen": "パスワード、QRコード、UUID、ランダムデータ"
+    },
+    "categoryCount": "{n} 種類のツール",
+    "privacyPill": "アップロード一切なし",
+    "privacyHeading": [
+      "あなたの端末で",
+      "そのまま動く。"
+    ],
+    "privacyBody": "ファイルはサーバーではなく、ブラウザ内で処理されます。だから ToolkitSmith は速く、プライベートで、インターネットがつながらなくても使えるのです。",
+    "privacyPoints": [
+      "アップロード",
+      "オフラインツール",
+      "アカウント"
+    ],
+    "privacyArtAlt": "ファイルは端末から出ません — アップロードは 0 バイト",
+    "catalogPill": "すべてのツール",
+    "catalogHeading": "使いたいツールを探す",
+    "catalogCountAll": "{c} カテゴリー・{n} 種類のツール",
+    "catalogCountMatch": "{total} 種類中 {shown} 件が「{q}」に一致",
+    "catalogNoResults": "検索に一致するツールがありません。「pdf」「画像」「json」など別のキーワードでお試しください。",
+    "guidesPill": "ガイド",
+    "guidesHeading": "使い方とその理由を知る",
+    "guidesCta": "ガイド {n} 本をすべて見る →",
+    "ctaPill": "今すぐ始める",
+    "ctaHeading": "作業を済ませる準備はできましたか？",
+    "ctaBody": "{n} 種類のツール。アップロードはゼロ。アカウントも不要です。ツールを選んで、数秒で作業を終えましょう。",
+    "ctaButton": "すべてのツールを見る"
+  },
+  "toolsIndex": {
+    "title": "無料オンラインツール {n} 種類 A–Z | ToolkitSmith",
+    "description": "ToolkitSmith のすべてのツールをアルファベット順で一覧。PDF、画像、テキスト、開発者向けツール、単位変換、計算機、生成ツールなど、ブラウザで動く無料ツール {n} 種類を紹介します。すべて登録不要で、ファイルがアップロードされることもありません。",
+    "h1": "すべてのツール A–Z",
+    "lead": "ToolkitSmith の全ツールをアルファベット順で紹介。すべて無料で、ファイルのアップロードも不要。一度読み込めばオフラインでも使えます。",
+    "pill": "{n} 種類のツール",
+    "home": "ホーム",
+    "allTools": "すべてのツール"
+  }
+}

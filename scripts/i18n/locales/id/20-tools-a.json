@@ -1,0 +1,490 @@
+{
+  "tools": {
+    "merge-pdf": {
+      "title": "Gabung PDF",
+      "desc": "Gabungkan beberapa file PDF menjadi satu dokumen rapi. Semuanya berjalan di browser Anda, jadi tidak ada yang diunggah.",
+      "intro": "Gabung PDF mengambil dua file PDF atau lebih dari komputer Anda dan menulisnya menjadi satu dokumen baru bernama merged.pdf. Di balik halaman ini, library pdf-lib memuat setiap file yang Anda pilih dan menyalin halaman-halamannya, sesuai urutan file di daftar pilihan, ke PDF baru. Tidak ada server yang terlibat: file dibaca sebagai array byte di dalam tab browser, jadi kontrak bertanda tangan, rekam medis, atau laporan internal tidak pernah meninggalkan mesin Anda. Karena alat ini menyalin halaman alih-alih merender ulang, teks tetap bisa dipilih dan grafik vektor serta font tersemat tetap bertahan setelah penggabungan. Namun penggabungannya murni struktural: ukuran halaman bisa berbeda antar file sumber dan dibiarkan apa adanya, dan dokumen baru dimulai tanpa judul, penulis, atau tanggal pembuatan dari file asalnya. Alat ini cocok saat lelang meminta satu file, saat lembar sampul hasil pindai harus diletakkan di depan faktur, atau saat laporan bulanan sebaiknya menjadi satu bundel. Jika PDF sumber terenkripsi, penggabungan berhenti dengan error dan Anda perlu salinan yang sudah tidak terkunci lebih dulu.",
+      "bullets": [
+        "Menggabungkan berapa pun jumlah PDF menjadi satu dokumen; setiap halaman disalin utuh, sehingga teks yang bisa dipilih, garis vektor, dan font tersemat tetap terjaga.",
+        "Halaman muncul sesuai urutan file dipilih — urutkan atau ganti nama file lebih dulu, karena antarmukanya tidak punya panah naik atau turun.",
+        "Hasilnya selalu ditawarkan sebagai merged.pdf, tanpa judul, penulis, atau tanggal pembuatan baru yang ditambahkan alat ini sendiri.",
+        "Ukuran halaman campuran diperbolehkan: kop surat A4 bisa diikuti lampiran US Letter tanpa skala ulang.",
+        "Minimal dua file diperlukan; menekan Process file dengan satu PDF akan menampilkan pesan Add at least two PDF files to merge."
+      ],
+      "steps": [
+        "Klik kotak Choose files or drop them here lalu pilih dua PDF atau lebih — Anda juga bisa menyeret sekelompok file ke atasnya.",
+        "Periksa urutan nama file yang sekarang terdaftar di kotak itu: urutan tersebut menjadi urutan halaman di dokumen akhir.",
+        "Tekan tombol Process file; baris status menampilkan Working on your file selama halaman disalin.",
+        "Tunggu konfirmasi Merged N files into one PDF. di atas kartu hasil.",
+        "Periksa kartu merged.pdf: di situ terlihat ukuran file akhir dan tombol Download untuk dokumen baru tersebut.",
+        "Jika ada file ditolak, baris error diawali Could not process this file — hapus PDF yang bermasalah lalu pilih ulang kumpulan file."
+      ],
+      "tips": [
+        "PDF terenkripsi tidak dibuka di jalan masuk: pdf-lib menolak memuatnya, jadi buka file di pembaca yang tahu kata sandinya dan simpan salinan yang tidak terkunci sebelum menggabungkan.",
+        "Detail tingkat dokumen seperti judul, penulis, dan kreator dari file pertama tidak terbawa ke merged.pdf; isi halaman disalin, metadata dokumen tidak.",
+        "Menggabungkan nyaris tidak menambah overhead, tetapi hasilnya tetap memuat semua halaman sumber, jadi paket pindaian 40 MB tetap sekitar 40 MB — perkecil pindaian satu per satu lebih dulu jika penerima memberlakukan batas ukuran.",
+        "Urutan terkunci saat pemilihan. Untuk memindahkan bab ke depan, kosongkan pilihan dan pilih ulang file sesuai urutan yang diinginkan, bukan mencari kontrol untuk mengurutkan ulang."
+      ],
+      "example": "Seorang freelancer harus mengumpulkan satu berkas untuk lamaran hibah: surat pengantar satu halaman, proposal sepuluh halaman hasil ekspor pengolah kata, dan dua sertifikat hasil pindai dengan ukuran halaman berbeda. Memilih ketiga file dalam urutan itu dan menekan Process file menghasilkan merged.pdf dengan empat belas halaman, lembar sampul paling depan, dan tanpa pengambilan sampel ulang pada pindaian. Baris status mengonfirmasi bahwa tiga file telah digabung, kartu menampilkan ukuran file hasilnya, dan Download menyimpannya di sebelah folder asal. Karena halaman disalin, bukan diratakan, panitia hibah tetap bisa mencari teks proposal.",
+      "privacy": [
+        "Membaca, menyalin halaman, dan menulis semuanya terjadi di tab browser; PDF tidak pernah diunggah, hal yang penting untuk kontrak, slip gaji, dan dokumen identitas.",
+        "Unduhannya adalah Blob yang dibuat secara lokal oleh pdf-lib, jadi merged.pdf yang Anda simpan identik dengan byte yang dihasilkan di memori.",
+        "pdf-lib dimuat dari folder vendor situs ini sendiri dan di-cache oleh service worker, jadi setelah kunjungan pertama, penggabungan berfungsi dengan jaringan terputus."
+      ],
+      "faqs": [
+        [
+          "Apakah PDF saya diunggah ke server untuk digabung?",
+          "Tidak. File dibaca dengan File API browser dan diproses oleh pdf-lib di dalam tab; tidak ada yang dikirim. Anda bisa memutus koneksi internet setelah halaman dimuat dan tetap menggabungkan dokumen. Satu-satunya pemakaian jaringan adalah unduhan awal halaman alat dan skrip pdf-lib yang dibundel."
+        ],
+        [
+          "Bisakah saya menggabungkan PDF yang dilindungi kata sandi?",
+          "Tidak secara langsung. Alat ini memuat setiap file dengan pemuat standar pdf-lib, yang melempar error pada dokumen terenkripsi, lalu baris status menampilkan Could not process this file beserta pesan library-nya. Buka PDF yang dilindungi di pembaca PDF, masukkan kata sandi, lalu simpan atau cetak sebagai salinan tanpa enkripsi lebih dulu, kemudian gabungkan salinan itu."
+        ],
+        [
+          "Kenapa muncul pesan Add at least two PDF files to merge?",
+          "Karena penggabungan butuh sesuatu untuk disatukan. Memilih satu file saja akan menampilkan error itu saat Anda menekan Process file. Jika yang Anda inginkan adalah mengubah satu dokumen, gunakan Extract PDF Pages, Delete PDF Pages, atau Split PDF — alat-alat itu menerima satu file dan menulis dokumen baru darinya."
+        ],
+        [
+          "Apakah penggabungan menurunkan kualitas atau mengompres PDF?",
+          "Tidak. Halaman disalin sebagai objek, bukan dirender ulang, jadi teks tetap tajam dan bisa dicari, gambar mempertahankan resolusi aslinya, dan tidak ada yang dikompres ulang. Konsekuensinya, file hasil gabungan kurang lebih berukuran total inputnya; perkecil pindaian atau gambar lebih dulu jika ukuran akhir penting."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "title": "Pisah PDF",
+      "desc": "Pisahkan PDF menjadi file terpisah berdasarkan rentang halaman, atau ekstrak setiap halaman sebagai dokumen sendiri.",
+      "intro": "Pisah PDF memotong satu PDF menjadi beberapa dokumen lebih kecil hanya dengan nomor halaman. Anda memilih file, opsional mengetik daftar rentang di kotak Ranges, lalu menekan Process file. Setiap grup yang dipisahkan titik koma di kotak itu menjadi PDF tersendiri: 1-3; 4-6; 7 menghasilkan tiga file, sedangkan satu grup seperti 2, 4-5 menghasilkan satu file saja. Jika kolomnya dibiarkan kosong, alat ini bermain aman dan menulis setiap halaman sebagai PDF satu halaman tersendiri — berguna untuk mengubah pindaian massal menjadi formulir terpisah. Halaman di dalam satu grup diurutkan dan dihapus duplikatnya, jadi 3, 1, 1 keluar sebagai halaman 1 dan 3. Bila bagian yang dihasilkan lebih dari satu, semuanya dikemas dalam arsip zip yang dinamai sesuai file Anda (report-split.zip) dengan anggota part-1.pdf, part-2.pdf, dan seterusnya; satu bagian saja langsung diunduh sebagai part-1.pdf. Penyalinan dengan pdf-lib mempertahankan lapisan teks asli, grafik vektor, dan font tersemat.",
+      "bullets": [
+        "Kotak Ranges menerima nomor halaman yang dipisah koma dan rentang bertanda hubung di dalam tiap grup, dengan titik koma memisahkan satu file keluaran dari berikutnya.",
+        "Membiarkan Ranges kosong menyimpan setiap halaman dokumen sebagai PDF satu halaman tersendiri.",
+        "Satu grup menghasilkan unduhan langsung part-1.pdf; dua grup atau lebih dikemas sebagai zip bernama yourfile-split.zip berisi part-1.pdf, part-2.pdf, dan seterusnya.",
+        "Nomor halaman di dalam grup dirapikan otomatis: duplikat dibuang dan urutannya naik, dan nomor di luar jumlah halaman dokumen diabaikan.",
+        "Pemisahan menyalin halaman tanpa merender ulang, jadi tiap hasil mempertahankan ukuran halaman sumber, resolusi gambar, dan lapisan teks."
+      ],
+      "steps": [
+        "Klik Choose a file or drop it here lalu pilih satu PDF yang ingin Anda bagi.",
+        "Ketik grup Anda di kotak Ranges, misalnya 1-3; 4-6; 7 untuk tiga file, atau biarkan kosong untuk menaruh setiap halaman di PDF sendiri.",
+        "Tekan Process file; baris status menampilkan Working on your file selama halaman sumber disalin.",
+        "Untuk satu grup, kartu hasil menampilkan part-1.pdf dengan tulisan Split complete. di atasnya, siap untuk Download.",
+        "Untuk beberapa grup, unduh yourfile-split.zip lalu ekstrak untuk menemukan part-1.pdf sampai part-N.pdf sesuai urutan grup.",
+        "Ulangi dengan daftar rentang lain jika perlu potongan berbeda — file asli di disk tidak pernah diubah."
+      ],
+      "tips": [
+        "Titik koma, bukan koma, yang membuat file baru: 1-3, 5 adalah satu PDF berisi halaman 1, 2, 3, dan 5, sedangkan 1-3; 5 menghasilkan dua file terpisah.",
+        "Rentang menghitung halaman fisik mulai dari 1 sesuai urutan file — nomor halaman yang tercetak, angka Romawi di halaman awal, atau label logis diabaikan.",
+        "Butuh seluruh dokumen kecuali beberapa halaman? Gunakan Delete PDF Pages; Split selalu berangkat dari daftar rentang halaman yang ingin dipertahankan.",
+        "Membiarkan Ranges kosong pada pindaian 300 halaman menghasilkan 300 PDF satu halaman dalam satu zip; cocok untuk berkas pemindai, tetapi merepotkan untuk laporan biasa."
+      ],
+      "example": "Sebuah buku panduan karyawan 40 halaman harus dibagikan ke tiga departemen dengan bab yang berbeda. Mengetik 1-8; 9-26; 27-40 di kotak Ranges lalu menekan Process file menghasilkan satu handbook-split.zip yang diekstrak menjadi part-1.pdf, part-2.pdf, dan part-3.pdf, persis sesuai ketiga bagian itu. Karena grup dipisahkan titik koma, sintaks koma di dalam grup (misalnya 9-14, 17-26) bisa melewati halaman pemisah yang tidak masuk ke mana pun. Arsipnya dirakit di browser dari file lokal, jadi buku panduan itu tidak pernah sampai ke layanan pemisah.",
+      "privacy": [
+        "PDF dibuka dengan pembaca file browser dan dipisah oleh pdf-lib di tab; tidak ada halaman, nama file, atau rentang yang diketik di formulir yang dikirim ke server.",
+        "Arsip zip dirakit di memori dari byte lokal yang sama, jadi PDF yang lebih kecil sama privatnya dengan dokumen aslinya.",
+        "Setelah halaman dan skrip pdf-lib di-cache, pemisahan tetap berfungsi tanpa koneksi jaringan."
+      ],
+      "faqs": [
+        [
+          "Sintaks apa yang diterima kotak Ranges?",
+          "Gunakan nomor halaman biasa, rentang bertanda hubung, dan koma di dalam satu grup, serta titik koma di antara grup. Misalnya 1-3, 5; 7; 10-12 membuat tiga file: halaman 1, 2, 3, dan 5 di yang pertama, halaman 7 di yang kedua, dan halaman 10 sampai 12 di yang ketiga. Spasi diabaikan dan nomor di luar dokumen dilewati."
+        ],
+        [
+          "Kenapa saya mendapat file zip, bukan PDF?",
+          "Saat daftar rentang Anda menghasilkan lebih dari satu bagian, PDF terpisah dikemas dalam zip yang dinamai sesuai sumber (report-split.zip) berisi part-1.pdf, part-2.pdf, dan seterusnya. Dengan satu grup saja tidak ada yang perlu di-zip, jadi part-1.pdf langsung ditawarkan. Kotak Ranges yang kosong selalu menghasilkan banyak bagian dan karenanya berupa zip."
+        ],
+        [
+          "Bisakah saya memisah PDF yang dilindungi kata sandi?",
+          "Tidak. Pemuat yang dipakai di sini tidak bisa membuka PDF terenkripsi dan baris status melaporkan error. Hapus kata sandi di pembaca PDF lebih dulu, simpan salinan tanpa kunci, lalu jalankan Pisah PDF pada file itu. Bagian hasil pemisahan disalin tanpa enkripsi ulang, jadi simpan salinan tanpa kunci itu dengan hati-hati."
+        ],
+        [
+          "Apakah pemisahan mengubah urutan atau mengubah file asli saya?",
+          "Tidak keduanya. Pisah PDF hanya membaca sumber dan menulis dokumen baru di browser; file aslinya tetap persis seperti semula. Di dalam satu grup, nomor diurutkan naik dan duplikat dibuang, jadi 5, 2, 2 menghasilkan halaman 2 dan 5. Isi halaman sendiri disalin tanpa perubahan."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "title": "Kompres PDF",
+      "desc": "Perkecil ukuran PDF menuju target tertentu dengan merender ulang halaman pada resolusi pilihan Anda — semuanya di browser.",
+      "intro": "Kompres PDF adalah alat gratis berbasis browser dari ToolkitSmith. Perkecil ukuran PDF menuju target tertentu dengan merender ulang halaman pada resolusi pilihan Anda — semuanya di browser. Alat ini juga dicari sebagai compress pdf, reduce pdf size, pdf compressor. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Berfungsi offline setelah dimuat: mode pesawat tidak akan menghentikan Anda.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai compress pdf, reduce pdf size, pdf compressor, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Berfungsi offline setelah dimuat: mode pesawat tidak akan menghentikan Anda."
+      ],
+      "steps": [
+        "Pilih file dari komputer Anda (atau seret ke kotaknya).",
+        "Pilih opsi yang Anda butuhkan — rentang halaman, urutan, rotasi, atau kualitas.",
+        "Unduh PDF hasilnya. File aslinya tetap utuh di perangkat Anda."
+      ],
+      "tips": [
+        "Jika PDF dilindungi kata sandi, kunci dulu, lalu jalankan alat PDF lain pada salinan yang sudah tidak terkunci.",
+        "Simpan cadangan file asli sebelum mengedit PDF. Penghapusan dan pengurutan ulang halaman tidak bisa dibatalkan."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Kompres PDF benar-benar gratis?",
+          "Ya. Kompres PDF gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Kompres PDF mengunggah file saya?",
+          "Tidak. Kompres PDF berjalan sepenuhnya di browser Anda, jadi file Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Kompres PDF secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Kompres PDF?",
+          "Perkecil ukuran PDF menuju target tertentu dengan merender ulang halaman pada resolusi pilihan Anda — semuanya di browser. Berguna untuk mengedit file PDF dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Kompres PDF?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "PDF ke JPG",
+      "desc": "Konversi setiap halaman PDF menjadi gambar JPG atau PNG berkualitas tinggi dan unduh semuanya dalam ZIP.",
+      "intro": "PDF ke JPG merender setiap halaman PDF sebagai gambar bitmap memakai mesin pdf.js, perender yang sama yang menggerakkan penampil PDF bawaan Firefox. Pilih file, pilih resolusi dari menu Image quality (scale), lalu tekan Process file; untuk setiap halaman, sebuah canvas disesuaikan dengan dimensi halaman dikalikan skala terpilih, halamannya digambar ke sana, dan hasilnya di-encode sebagai PNG. Nama halamannya mengatakan JPG, tetapi file yang ditulis alat ini adalah PNG: page-001.png, page-002.png, dan seterusnya. PDF satu halaman langsung ditawarkan sebagai page-001.png, sedangkan yang lebih panjang datang sebagai yourfile-images.zip berisi PNG, dengan nol di depan agar urutannya benar di pengelola file. Standard (1×) memetakan satu poin PDF ke satu piksel, High (1.5×) dan Very high (2×) menghasilkan padanan 108 dan 144 piksel per inci untuk zoom atau cetak. Karena pdf.js merasterisasi halaman, hasilnya menampilkan persis seperti halaman itu — termasuk font, stempel, dan transparansi — tetapi lapisan teksnya hilang.",
+      "bullets": [
+        "Setiap halaman menjadi gambar PNG bernama page-001.png, page-002.png, dan seterusnya, dengan tiga digit agar urutannya benar.",
+        "Menu Image quality (scale) menawarkan tiga resolusi: Standard (1×), High (1.5×), dan Very high (2×).",
+        "PDF satu halaman langsung terunduh sebagai page-001.png; dokumen yang lebih panjang dikemas dalam yourfile-images.zip.",
+        "Rendering dilakukan halaman demi halaman oleh library pdf.js yang dibundel, jadi stempel, anotasi, dan transparansi tampil seperti di penampil PDF.",
+        "Progres ditampilkan di baris status sebagai Rendering page 3 of 12…, dan pesan akhirnya berbunyi Converted 12 pages to PNG images."
+      ],
+      "steps": [
+        "Klik Choose a file or drop it here lalu pilih PDF yang ingin Anda jadikan gambar.",
+        "Buka menu Image quality (scale) dan pilih Standard (1×) untuk keperluan layar, atau High (1.5×) dan Very high (2×) untuk hasil yang lebih tajam.",
+        "Tekan Process file; baris status menghitung setiap halaman saat dirender, misalnya Rendering page 4 of 20…",
+        "Tunggu pesan Converted N pages to PNG images.",
+        "Unduh page-001.png langsung jika PDF-nya satu halaman, atau yourfile-images.zip jika lebih dari satu.",
+        "Ekstrak arsipnya: gambarnya bernomor sesuai urutan halaman, jadi page-001.png adalah halaman pertama dokumen."
+      ],
+      "tips": [
+        "Format keluarannya PNG, bukan JPEG — jika sebuah layanan bersikeras hanya menerima .jpg, lewatkan PNG lewat Image Converter, yang juga bisa meng-encode ulang ke WebP atau JPG dengan kualitas pilihan.",
+        "Skala mengalikan poin PDF: 1× sama dengan 72 piksel per inci, 2× sama dengan 144, jadi halaman US Letter menjadi 1224 × 1584 piksel pada Very high. Menggandakan skala melipatgandakan jumlah piksel dan ukuran file.",
+        "Alat ini tidak punya pemilih rentang halaman. Untuk mengonversi sebagian dokumen panjang, ekstrak halaman tersebut lebih dulu dengan Extract PDF Pages lalu konversi PDF yang lebih kecil.",
+        "Very high (2×) cocok untuk cetakan kecil atau tanda tangan yang akan di-zoom; Standard (1×) biasanya cukup untuk thumbnail dan pratinjau."
+      ],
+      "example": "Seorang desainer ingin menampilkan proposal klien enam halaman sebagai gambar di utas obrolan. Menjalankan PDF lewat konverter pada High (1.5×) menghasilkan proposal-images.zip berisi page-001.png sampai page-006.png, masing-masing 1,5 kali lebar poin halaman dan cukup tinggi untuk membaca teks isi tanpa zoom. Zip-nya diekstrak di ponsel dan keenam PNG dimasukkan ke obrolan secara berurutan. Jika hanya sampul yang dibutuhkan, mengekstrak halaman itu dulu atau memakai Standard (1×) akan menjaga tiap file di kisaran beberapa ratus kilobita.",
+      "privacy": [
+        "PDF dibaca di tab dan dirender oleh pdf.js ke canvas lokal; tidak ada halaman yang meninggalkan browser, jadi pindaian KTP atau surat medis tetap di perangkat Anda.",
+        "Arsip zip dibuat di memori dengan pembuat zip milik situs ini sendiri dan diunduh langsung dari URL Blob.",
+        "pdf.js dan worker-nya dilayani dari folder vendor situs; setelah pemuatan pertama, konverter di-cache dan tetap berfungsi offline."
+      ],
+      "faqs": [
+        [
+          "Kenapa gambar saya PNG padahal alatnya bernama PDF ke JPG?",
+          "Karena itulah yang dihasilkan perendernya. Setiap halaman digambar ke canvas dan di-encode sebagai image/png, jadi filenya bernama page-001.png dan arsipnya yourfile-images.zip. Jika Anda benar-benar butuh JPG, WebP, atau file lebih kecil, konversi PNG tersebut dengan alat Image Converter, yang menawarkan format-format itu dengan pengaturan kualitas."
+        ],
+        [
+          "Apa arti opsi resolusi?",
+          "Opsi itu adalah pengali skala yang diterapkan pada ukuran halaman PDF: Standard (1×) merender pada 72 piksel per inci, High (1.5×) pada 108, dan Very high (2×) pada 144. Skala yang lebih tinggi memberi teks kecil yang lebih tajam dan file yang lebih besar, karena setiap piksel tambahan dirender dan disimpan di PNG."
+        ],
+        [
+          "Bisakah saya mengonversi hanya halaman tertentu?",
+          "Tidak di sini. Alat ini merender seluruh dokumen dan menulis satu gambar per halaman. Untuk mempersingkat proses atau arsipnya, jalankan dulu Extract PDF Pages atau Delete PDF Pages untuk membuat PDF lebih kecil berisi halaman yang Anda inginkan, lalu masukkan file itu ke konverter."
+        ],
+        [
+          "Kenapa gagal pada PDF yang dilindungi kata sandi?",
+          "pdf.js diberi byte mentah file Anda tanpa kata sandi, jadi dokumen terenkripsi tidak bisa dibuka dan baris status menampilkan error alih-alih gambar. Kunci di pembaca PDF lalu simpan salinan tanpa perlindungan, atau cetak ke PDF baru, sebelum mengonversi."
+        ]
+      ]
+    },
+    "images-to-pdf": {
+      "title": "Gambar ke PDF",
+      "desc": "Ubah gambar JPG, PNG, dan WebP menjadi satu PDF dengan ukuran halaman dan margin kustom.",
+      "intro": "Gambar ke PDF adalah alat gratis berbasis browser dari ToolkitSmith. Ubah gambar JPG, PNG, dan WebP menjadi satu PDF dengan ukuran halaman dan margin kustom. Alat ini juga dicari sebagai images to pdf, jpg to pdf, png to pdf. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Hingga ratusan halaman bisa ditangani sekaligus — batasnya adalah memori perangkat Anda, bukan kuota server.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai images to pdf, jpg to pdf, png to pdf, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Hingga ratusan halaman bisa ditangani sekaligus — batasnya adalah memori perangkat Anda, bukan kuota server."
+      ],
+      "steps": [
+        "Pilih file dari komputer Anda (atau seret ke kotaknya).",
+        "Pilih opsi yang Anda butuhkan — rentang halaman, urutan, rotasi, atau kualitas.",
+        "Unduh PDF hasilnya. File aslinya tetap utuh di perangkat Anda."
+      ],
+      "tips": [
+        "PDF yang sangat besar (50 MB+) mungkin butuh beberapa detik di ponsel lama — biarkan tab tetap terbuka sampai bilah progres selesai.",
+        "Jika PDF dilindungi kata sandi, kunci dulu, lalu jalankan alat PDF lain pada salinan yang sudah tidak terkunci."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Gambar ke PDF benar-benar gratis?",
+          "Ya. Gambar ke PDF gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Gambar ke PDF mengunggah file saya?",
+          "Tidak. Gambar ke PDF berjalan sepenuhnya di browser Anda, jadi file Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Gambar ke PDF secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Gambar ke PDF?",
+          "Ubah gambar JPG, PNG, dan WebP menjadi satu PDF dengan ukuran halaman dan margin kustom. Berguna untuk mengedit file PDF dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Gambar ke PDF?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    },
+    "compress-image": {
+      "title": "Kompres Gambar",
+      "desc": "Perkecil gambar JPG, PNG, dan WebP ke ukuran yang Anda inginkan dengan pratinjau sebelum/sesudah langsung.",
+      "intro": "Kompres Gambar meng-encode ulang satu gambar JPG, PNG, atau WebP pada pengaturan kualitas lebih rendah tanpa menyentuh dimensi pikselnya. Begitu file dimuat, browser menggambarnya ke canvas pada lebar dan tinggi aslinya lalu meng-encode canvas itu kembali menjadi Blob dengan format yang dipilih di menu Output format: JPG, WebP, atau PNG (lossless). Penggeser Quality berkisar dari 10 sampai 95 dan mulai di 80, serta mengisi parameter kualitas encoder browser untuk JPG dan WebP; memilih PNG membuatnya tidak relevan karena PNG lossless. Setiap perubahan penggeser atau format langsung menjalankan ulang kompresi, dan kartu hasil melaporkan ukuran sebelum dan sesudah beserta persentase penghematan, misalnya 2,4 MB → 310 KB (87% lebih kecil). Orang yang mendokumentasikan sewa, developer yang mengejar skor Core Web Vitals, dan siapa pun yang mengirim pindaian ke kotak masuk berbatas ukuran mencapai hasil yang sama dalam hitungan detik. Warna putih dilukis di belakang area transparan saat output-nya JPG, sedangkan WebP dan PNG mempertahankan kanal alfa.",
+      "bullets": [
+        "Penggeser Quality dari 10 sampai 95, bawaan 80, diterapkan langsung saat Anda menggeser; lencana di sebelahnya menunjukkan persentase saat ini.",
+        "Tiga format keluaran: JPG, WebP, atau PNG (lossless). Lebar dan tinggi tidak pernah berubah, hanya encoding-nya.",
+        "Piksel transparan dipertahankan untuk WebP dan PNG, dan diratakan ke putih untuk JPG.",
+        "Kartu hasil menampilkan ukuran lama, ukuran baru, dan penghematannya, atau mengatakan sedikit lebih besar ketika encoding ulang menambah byte.",
+        "File tersimpan dinamai originalname-compressed.jpg, -compressed.webp, atau -compressed.png sesuai format yang dipilih."
+      ],
+      "steps": [
+        "Seret JPG, PNG, atau WebP ke Choose a file or drop it here; proses pertama pada JPG 80% berjalan otomatis.",
+        "Perhatikan pratinjau dan kartu hasil: keduanya menampilkan ukuran file sebelum dan sesudah serta persentase penghematannya.",
+        "Geser penggeser Quality ke mana pun antara 10 dan 95 sampai penghematannya sesuai kebutuhan; setiap gerakan meng-encode ulang gambar.",
+        "Ganti Output format ke WebP untuk foto yang harus benar-benar kecil, atau ke PNG (lossless) saat gambar punya teks tajam, warna rata, atau transparansi yang perlu dijaga.",
+        "Pastikan angkanya positif — jika kartu mengatakan sedikit lebih besar, turunkan kualitas atau coba format lain.",
+        "Klik Download pada kartu nama file untuk menyimpan salinan terkompresi; file asli di disk tetap utuh."
+      ],
+      "tips": [
+        "Dimensi piksel tidak pernah dikurangi; jika foto masih terlalu berat pada kualitas terendah, ubah ukurannya dulu lalu kompres gambar yang lebih kecil — mengubah ukuran jauh lebih berpengaruh pada ukuran file daripada penggeser.",
+        "PNG (lossless) mengabaikan penggeser Quality: canvas di-encode ulang tanpa kehilangan data, yang bisa memperkecil tangkapan layar yang membengkak atau membuat foto berjuta warna jauh lebih berat daripada JPEG asalnya.",
+        "JPG tidak punya transparansi, jadi piksel transparan diisi putih sebelum encoding; gunakan PNG atau WebP untuk logo dan gambar potongan.",
+        "Simpan dengan nama -compressed yang dihasilkan agar file asli yang tajam tetap tersedia untuk cetak atau proses berikutnya."
+      ],
+      "example": "Sebuah toko online kecil mengunggah foto ponsel keramik mug berukuran 3,8 MB untuk kisi produknya, tempat tema membatasi gambar 300 KB. Menyeret JPEG ke alat ini menjalankannya lewat encoder pada bawaan 80% dan menghasilkan JPG sekitar 420 KB. Menurunkan Quality ke 62% membawanya ke 260 KB, dilaporkan 93% lebih kecil, dan pratinjaunya masih menunjukkan tepi yang tajam pada pegangannya. Mengganti format ke WebP pada kualitas yang sama menurunkannya lagi ke sekitar 140 KB. Gambarnya tetap 4032 × 3024 piksel sepanjang proses, jadi zoom di halaman produk tetap detail.",
+      "privacy": [
+        "Gambar didekode, digambar ulang, dan di-encode sepenuhnya di tab browser dengan Canvas API; bahkan nama filenya tidak meninggalkan perangkat Anda.",
+        "Metadata aslinya ikut dibuang: model kamera, koordinat GPS, dan tag EXIF lain tidak disalin ke salinan terkompresi.",
+        "Karena tidak ada upload, mengompres foto dokumen, kartu identitas, atau anak-anak tidak menambah risiko apa pun selain membuka file secara lokal."
+      ],
+      "faqs": [
+        [
+          "Apakah kompresi mengubah dimensi gambar saya?",
+          "Tidak. Canvas dibuat dengan lebar dan tinggi alami gambar asli, jadi keluarannya mempertahankan dimensi piksel yang persis sama. Hanya encoding-nya yang berubah: JPG dan WebP kehilangan sebagian detail sesuai nilai kualitas, PNG lossless. Untuk mengurangi dimensi piksel, gunakan Resize Image dulu lalu kompres hasil yang lebih kecil."
+        ],
+        [
+          "Nilai kualitas berapa yang sebaiknya saya pakai?",
+          "Penggeser mulai di 80, kompromi yang bagus untuk foto. Tangkapan layar, teks, dan seni garis biasanya butuh 85 sampai 95 agar tetap bersih, sementara foto besar sering bisa turun ke 60 atau 70 sebelum perbedaannya terlihat pada ukuran normal. Kartu hasil menghitung ulang persentase penghematan setiap kali digeser, jadi nilailah dari angka itu dan pratinjaunya."
+        ],
+        [
+          "Kenapa PNG membuat file saya lebih besar?",
+          "PNG adalah format lossless, jadi penggesernya tidak berpengaruh dan setiap warna disimpan persis. Foto dengan jutaan nuansa halus sulit dikompresi sebagai PNG, sedangkan tangkapan layar dengan warna rata bisa mengecil. Jika ukuran penting untuk gambar fotografis, pilih JPG atau WebP; pertahankan PNG saat transparansi atau teks tajam lebih penting."
+        ],
+        [
+          "Apakah gambar saya diunggah saat dikompres?",
+          "Tidak. File dibaca dengan File API browser, digambar ke canvas, dan di-encode ulang oleh encoder browser itu sendiri; Blob hasilnya menjadi tautan unduhan lokal. Tidak ada yang dikirim melalui jaringan, dan setelah pemuatan pertama halaman berfungsi offline."
+        ]
+      ]
+    },
+    "resize-image": {
+      "title": "Ubah Ukuran Gambar",
+      "desc": "Ubah ukuran gambar apa pun ke dimensi piksel yang tepat sambil menjaga rasio aspeknya.",
+      "intro": "Ubah Ukuran Gambar mengubah dimensi piksel sebuah gambar ke lebar dan tinggi persis seperti yang Anda ketik. Saat file dimuat, kotak Width (px) dan Height (px) terisi dengan ukuran asli gambar dan kotak centang Keep aspect ratio dalam keadaan aktif. Jika Anda mengubah satu kotak lalu menekan Resize image, alat ini membandingkan proporsi hasilnya dengan aslinya dan secara diam-diam menyesuaikan sisi yang tidak cocok, jadi foto 4000 × 3000 tetap 4:3. Hilangkan centang saat Anda butuh bentuk tertentu, misalnya thumbnail marketplace 1200 × 1200; gambarnya lalu diregangkan sesuai angka Anda tanpa dipotong. Hasil yang di-resample selalu keluar sebagai PNG, dinamai photo-1200x800.png sesuai dimensi yang dipakai, jadi JPEG yang diubah ukurannya menukar ukuran file kecilnya dengan byte lossless format itu. Pembesaran dan pengecilan sama-sama diperbolehkan, dan seluruh operasi canvas berjalan di tab tanpa upload.",
+      "bullets": [
+        "Kolom Width (px) dan Height (px) mulai dari ukuran asli gambar dan menerima nilai mulai dari 1.",
+        "Keep aspect ratio, aktif secara bawaan, menghitung ulang satu sisi agar proporsinya tetap seperti saat diambil.",
+        "Hilangkan centangnya untuk lebar dan tinggi persis; gambarnya diregangkan mengisi kotak baru, bukan dipotong.",
+        "Setiap hasil di-encode sebagai PNG dengan dimensi di nama filenya, misalnya photo-1200x800.png.",
+        "Tidak ada yang berjalan sampai Anda menekan tombol Resize image, jadi Anda bisa mengisi kedua kolom sebelum memutuskan."
+      ],
+      "steps": [
+        "Seret gambar ke Choose a file or drop it here; lencananya menunjukkan nama, dimensi asli, dan ukuran file, dan kedua kolom terisi angka-angka itu.",
+        "Ketik lebar target di Width (px); dengan Keep aspect ratio tercentang, tingginya disesuaikan dengan proporsi asli.",
+        "Jika bentuk persisnya penting, hilangkan centang Keep aspect ratio dan masukkan Width (px) dan Height (px) sendiri.",
+        "Tekan Resize image — tombol itu satu-satunya pemicu, jadi tidak ada yang berubah saat Anda mengetik.",
+        "Periksa kartu hasil, yang mencantumkan ukuran baru sebagai 1200 × 800 px beserta ukuran file PNG-nya.",
+        "Klik Download untuk menyimpan PNG dengan nama yang dihasilkan; gambar sumbernya tetap utuh."
+      ],
+      "tips": [
+        "Keluarannya selalu PNG apa pun inputnya. JPG yang diubah ukurannya sering menjadi beberapa kali lebih besar, jadi lanjutkan dengan Compress Image jika file harus dikirim lewat email.",
+        "Pembesaran berfungsi tetapi tidak menambah detail nyata — memperbesar gambar 400 × 300 ke 1600 × 1200 hanya menyebarkan piksel yang sama; sekitar 1,5× adalah batasnya sebelum terlihat lembut.",
+        "Dengan Keep aspect ratio aktif, alat ini mempertahankan sisi yang sudah cocok dengan proporsi asli, jadi memperbesar dengan mengedit satu kotak saja bisa kembali ke nilai lama; ubah dimensi lainnya juga jika itu terjadi.",
+        "Memasukkan 0 atau mengosongkan kolom mengembalikan dimensi asli untuk sisi itu, jadi biarkan kolom kosong hanya jika Anda memang tidak ingin ada perubahan di sana."
+      ],
+      "example": "Seorang web developer butuh banner hero selebar 1600 piksel dari foto kamera 6000 × 4000. Menyeret JPEG ke alat ini mengisi Width (px) dengan 6000 dan Height (px) dengan 4000. Mengetik 1600 di kolom lebar dengan Keep aspect ratio tercentang membuat alat menghitung tingginya sebagai 1067 px dan menghasilkan photo-1600x1067.png. Karena hasilnya PNG, ukurannya jauh lebih berat daripada JPEG aslinya, jadi developer melewatkannya lewat Compress Image dalam WebP 75% sebelum diunggah. Jalannya kedua dengan centang dilepas menghasilkan kotak 1200 × 1200 yang diminta daftar marketplace.",
+      "privacy": [
+        "Foto dimuat dari disk Anda sendiri ke canvas dan diekspor sebagai Blob di dalam tab; tidak ada salinan yang diunggah ke mana pun.",
+        "Mengubah ukuran membuang metadata kamera asli — kolom EXIF seperti posisi GPS tidak ditulis ke PNG.",
+        "Tautan unduhannya menunjuk ke URL blob sementara, jadi hasilnya hanya ada di memori browser sampai Anda menyimpannya."
+      ],
+      "faqs": [
+        [
+          "Apakah mengubah ukuran menurunkan kualitas?",
+          "Memperkecil gambar kehilangan sebagian detail karena lebih sedikit piksel yang tersisa, tetapi alat ini menggambar ulang pada ukuran baru dalam satu langkah dengan pengubah skala canvas browser dan menyimpannya lossless sebagai PNG, jadi file tersimpan tidak menambah artefak kompresi. Pembesaran tidak bisa menciptakan detail: memperbesar melewati kira-kira 1,5× ukuran asli mulai terlihat lembut atau berkotak."
+        ],
+        [
+          "Kenapa file hasil ubah ukuran lebih besar dari JPG asli saya?",
+          "Karena hasilnya selalu ditulis sebagai PNG, format lossless yang menyimpan setiap piksel persis. JPEG foto yang dikompresi berat bisa dengan mudah sepersepuluh ukuran gambar yang sama dalam PNG. Jika ukuran penting, lewatkan PNG hasil ubah ukuran ke Compress Image lalu pilih WebP atau JPG."
+        ],
+        [
+          "Bisakah saya memotong sambil mengubah ukuran?",
+          "Tidak. Dengan Keep aspect ratio mati, gambar asli diregangkan atau diperas ke lebar dan tinggi yang Anda masukkan; tidak ada yang dipotong. Untuk membuang tepi di sekitar subjek lebih dulu, gunakan alat Crop Image lalu ubah ukuran hasil potongannya ke dimensi tepat yang Anda butuhkan."
+        ],
+        [
+          "Apa yang terjadi jika saya hanya memasukkan lebar?",
+          "Dengan Keep aspect ratio tercentang, tingginya dihitung ulang agar cocok dengan proporsi asli, jadi mengetik 1600 memberi tinggi 1067 pada foto 3:2. Hilangkan centang kotaknya dan tingginya tetap seperti yang tampil di kolom, yang mendistorsi gambar kecuali proporsinya memang sudah cocok."
+        ]
+      ]
+    },
+    "convert-image": {
+      "title": "Konverter Gambar",
+      "desc": "Konversi gambar antara PNG, JPG, dan WebP dalam satu klik, langsung di browser Anda.",
+      "intro": "Konverter Gambar menulis ulang sebuah gambar dalam format PNG, JPG, atau WebP sambil mempertahankan dimensi pikselnya. Pilih target di menu Convert to, atur Quality (JPG / WebP), dan alat ini langsung menggambar gambar ke canvas, meng-encode-nya dengan format browser yang dipilih, lalu menampilkan pratinjau dan kartu unduhan. Penggesernya berkisar dari 10 sampai 100 dan mulai di 90; penggeser ini mengubah encoder JPG dan WebP, sedangkan PNG tetap lossless. Memilih JPG mengisi latar putih lebih dulu karena format itu tidak punya kanal transparansi, sedangkan PNG dan WebP mempertahankan alfa. Nama file mempertahankan batang namanya dan mengambil ekstensi baru, jadi hero-final.png menjadi hero-final.webp. Halaman ini adalah tujuan saat portal mitra menolak WebP, formulir unggah bersikeras JPG, atau tangkapan layar perlu menjadi PNG murni. Tidak ada server unggah atau pemasangan yang terlibat, dan mengubah format atau kualitas langsung menjalankan ulang konversi.",
+      "bullets": [
+        "Tiga format keluaran di menu Convert to: PNG, JPG, dan WebP, dengan lebar dan tinggi asli dipertahankan.",
+        "Penggeser Quality (JPG / WebP) dari 10 sampai 100, mulai di 90, yang meng-encode ulang gambar saat digeser.",
+        "Transparansi bertahan di PNG dan WebP; keluaran JPG dikomposisikan ke putih sebelum encoding.",
+        "Mengubah menu format langsung menjalankan ulang konversi, tanpa langkah kirim terpisah.",
+        "Kartu hasil menampilkan nama file baru, ukuran hasil encoding, dan formatnya, dengan Download sekali klik."
+      ],
+      "steps": [
+        "Seret gambar ke area Choose a file or drop it here, atau klik area itu untuk menelusuri file PNG, JPG, atau WebP.",
+        "Pastikan dimensi dan ukuran sumber di lencana di atas pratinjau.",
+        "Pilih target dari menu Convert to: PNG, JPG, atau WebP.",
+        "Sesuaikan Quality (JPG / WebP) jika Anda ingin JPG atau WebP yang lebih kecil atau lebih setia; PNG mengabaikan pengaturan ini.",
+        "Tunggu pratinjau dan kartu hasil menyegar otomatis setelah setiap perubahan.",
+        "Periksa ukuran file dan format yang dilaporkan, lalu klik Download untuk menyimpan file hasil konversi."
+      ],
+      "tips": [
+        "Quality hanya memengaruhi JPG dan WebP. Menggeser penggeser saat PNG terpilih akan meng-encode ulang gambar tetapi tidak menukar kualitas dengan ukuran, karena PNG lossless.",
+        "Saat mengonversi logo atau ikon berlatar transparan, hindari JPG kecuali kotak putih dapat diterima. Gunakan PNG untuk seni datar yang tajam dan WebP untuk aset web ringkas yang tetap mendukung alfa.",
+        "Untuk foto yang menuntut, bandingkan ukuran di 85 dan 90 sebelum turun lebih rendah. Teks dan garis tipis lebih dulu menunjukkan blok JPG, sedangkan WebP biasanya toleran terhadap pengaturan lebih rendah dengan artefak yang tidak terlalu jelas.",
+        "Konversi tidak mengubah ukuran gambar. Jika hasilnya perlu lebih kecil dalam piksel, gunakan Resize Image atau Crop Image sebagai langkah terpisah sebelum atau sesudah mengonversi."
+      ],
+      "example": "Seorang desainer mengekspor foto produk selebar 2400 piksel dari alat desain sebagai hero-final.png karena adegannya memakai overlay transparan. Halamannya butuh WebP, jadi file dimasukkan ke alat ini, Convert to diatur ke WebP, dan Quality diturunkan ke 82 untuk file pengiriman yang lebih kecil. Pratinjaunya mempertahankan tepi transparan, kartunya menampilkan ukuran hasil encoding dan label WEBP, dan unduhannya bernama hero-final.webp. Jika gambar yang sama diganti ke JPG untuk memenuhi formulir unggah, area transparannya berubah putih dan namanya menjadi hero-final.jpg. Pemeriksaan dimensi pada kedua hasil menunjukkan lebar 2400 piksel yang sama.",
+      "privacy": [
+        "Konversi terjadi sepenuhnya di browser: gambar dibaca dari disk, dilukis ke canvas, dan di-encode menjadi Blob tanpa dikirim ke server.",
+        "File yang diunduh dibuat secara lokal dengan format dan ekstensi baru, dan file aslinya tetap tidak berubah di foldernya.",
+        "Encoding ulang lewat canvas menghapus metadata EXIF dari salinan hasil konversi, jadi koordinat GPS dan catatan kamera di file asli tidak ikut terbawa."
+      ],
+      "faqs": [
+        [
+          "Apakah konversi mengubah dimensi gambar?",
+          "Tidak. Konverter menggambar gambar pada lebar dan tinggi alaminya dan hanya mengubah format encoding serta kompresinya. Gambar 1200 kali 800 tetap 1200 kali 800 di hasilnya. Jika Anda butuh dimensi piksel berbeda, ubah ukuran atau potong gambar secara terpisah; halaman ini murni konversi format."
+        ],
+        [
+          "Kenapa penggeser kualitas sepertinya tidak berpengaruh untuk PNG?",
+          "PNG adalah format lossless, jadi encoder browser tidak memakai persentase kualitas. Penggeser hanya memengaruhi encoder JPG dan WebP. Dengan PNG terpilih, hasilnya file lossless kualitas penuh, yang bisa lebih besar daripada JPG atau WebP sumbernya."
+        ],
+        [
+          "Kenapa latar transparan saya berubah putih?",
+          "JPG tidak punya kanal alfa, jadi alat ini mengisi canvas dengan putih sebelum menggambar gambar. Untuk mempertahankan transparansi, pilih PNG atau WebP sebagai target. Jika layanan lain mewajibkan JPG, simpan PNG aslinya dan terima latar putih hanya pada salinan yang Anda kirim."
+        ],
+        [
+          "Bisakah saya mengonversi beberapa gambar sekaligus?",
+          "Tidak, halaman ini menangani satu file per seretan. Setelah mengonversi satu gambar, seret file berikutnya ke kotak yang sama dan pratinjau serta kartu hasilnya akan diganti. Seluruh operasinya cepat untuk aset satuan, tetapi folder massal perlu diproses satu file sekali jalan."
+        ]
+      ]
+    },
+    "crop-image": {
+      "title": "Potong Gambar",
+      "desc": "Potong gambar dengan membuang piksel dari sisi mana pun atau memakai nilai persentase.",
+      "intro": "Potong Gambar membuang persentase gambar dari tepi atas, bawah, kiri, dan kanan lalu menggambar persegi panjang yang tersisa ke canvas baru. Anda memilih empat nilai di kolom Top (%), Bottom (%), Left (%), dan Right (%), menekan Crop image, dan alat ini menampilkan pratinjau hasil potongan plus kartu unduhan. Persentase diukur terhadap lebar dan tinggi asli, jadi angka yang sama bekerja identik pada avatar kecil maupun pindaian besar. Gambar sumbernya tidak pernah diubah: setiap penekanan mulai lagi dari file utuh, artinya Anda bisa menyempurnakan potongan sebanyak yang Anda mau. Hasilnya selalu disimpan sebagai PNG lossless yang dinamai dengan akhiran -cropped pada nama file asli, dan kartunya melaporkan dimensi piksel persisnya. Fotografer yang membetulkan margin miring, desainer yang memotong antarmuka browser dari tangkapan layar, dan siapa pun yang menyiapkan banner atau foto profil bisa memakainya tanpa memasang editor.",
+      "bullets": [
+        "Potongan tepi yang independen: masukkan persentase untuk Top (%), Bottom (%), Left (%), dan Right (%) antara 0 dan 95.",
+        "Canvas pratinjau diperbarui untuk menunjukkan persegi panjang hasil potongan setelah Anda menekan Crop image, bersama lebar dan tinggi baru dalam piksel.",
+        "Selalu mulai dari gambar asli, jadi potongan berulang memungkinkan Anda menyesuaikan keempat persentase tanpa menurunkan kualitas gambar.",
+        "Keluarannya PNG lossless opak atau transparan dengan piksel sisa yang persis dan nama file berakhiran -cropped.png.",
+        "Download sekali klik di kartu hasil, dengan file asli dibiarkan utuh di disk Anda."
+      ],
+      "steps": [
+        "Seret gambar ke kotak Choose a file or drop it here, atau klik kotaknya untuk memilih dari komputer Anda.",
+        "Baca lencana di bawah kontrol untuk memastikan nama asli, dimensi piksel, dan ukuran file.",
+        "Masukkan berapa banyak yang dibuang dari atas dan bawah di kolom Top (%) dan Bottom (%).",
+        "Masukkan potongan horizontal di kolom Left (%) dan Right (%); biarkan tepi mana pun di 0 agar tetap utuh.",
+        "Tekan Crop image untuk merender ulang area yang tersisa dan periksa pratinjau yang diperbarui.",
+        "Periksa lebar × tinggi yang ditunjukkan kartu hasil, lalu klik Download untuk menyimpan file sebagai your-name-cropped.png."
+      ],
+      "tips": [
+        "Ubah potongan piksel menjadi persentase lebih dulu: jumlah piksel dibagi dimensi asli, lalu dikali 100. Dimensi asli muncul di lencana di atas pratinjau.",
+        "Keempat nilainya independen, bukan rasio aspek yang terkunci. Untuk mencapai bingkai 16:9, sesuaikan Top dan Bottom dalam langkah kecil sambil memperhatikan dimensi piksel di kartu hasil.",
+        "Karena setiap potongan di-encode sebagai PNG, foto bisa menjadi jauh lebih berat daripada JPG aslinya yang kecil. Lewatkan PNG hasil potongan ke Convert Image atau Compress Image saat Anda butuh file web yang lebih ringan.",
+        "Jangan mendorong tepi yang berlawanan mendekati 100 persen bersamaan. Tidak ada peringatan validasi, dan canvas membatasi lebar atau tinggi yang tersisa paling sedikit satu piksel."
+      ],
+      "example": "Seorang agen dukungan menerima tangkapan layar 1600 kali 900 yang menyertakan bilah alat browser 60 piksel di bagian atas dan sidebar 280 piksel di kiri. Area konten yang bersih adalah satu-satunya bagian yang dibutuhkan untuk artikel bantuan. Membagi 60 dengan 900 menghasilkan 6,7 persen untuk Top (%), dan membagi 280 dengan 1600 menghasilkan 17,5 persen untuk Left (%). Bottom (%) dan Right (%) tetap 0. Setelah menekan Crop image, kartunya melaporkan 1320 × 840 px dan menawarkan file sebagai screenshot-cropped.png. Jika percobaan kedua harus menyisakan lebih sedikit tepi kanan, memasukkan nilai Right (%) menghitung ulang dari lebar asli 1600 piksel alih-alih melanjutkan edit lain yang lossy.",
+      "privacy": [
+        "Gambar didekode dan dipotong di canvas lokal di browser Anda; tidak ada data piksel yang diunggah ke ToolkitSmith atau ke pihak ketiga mana pun.",
+        "PNG yang diunduh dibangun dari Blob lokal, jadi file yang Anda simpan adalah gambar yang sama seperti di pratinjau dan file aslinya tetap di perangkat Anda.",
+        "Encoding ulang lewat canvas menghapus metadata EXIF file asli, termasuk detail kamera dan koordinat GPS yang mungkin tersemat di foto."
+      ],
+      "faqs": [
+        [
+          "Kenapa potongannya memakai persentase, bukan piksel?",
+          "Persentase memungkinkan empat nilai yang sama menggambarkan potongan relatif terhadap ukuran gambar mana pun dan menghindari ambiguitas tentang tepi mana yang diukur. Untuk menerjemahkan ukuran piksel, bagi dengan lebar atau tinggi asli lalu kalikan 100. Hasil persisnya dalam piksel muncul di kartu setelah Anda menekan Crop image."
+        ],
+        [
+          "Format apa file hasil potongannya?",
+          "Setiap potongan ditulis sebagai PNG, terlepas dari apakah sumbernya JPG, PNG, atau WebP. PNG mempertahankan transparansi dan menghindari langkah kompresi lossy kedua, tetapi potongan fotografis bisa lebih besar daripada JPG aslinya. Jika Anda butuh hasil JPG atau WebP, konversi PNG-nya sesudahnya."
+        ],
+        [
+          "Bisakah saya memotong ke rasio aspek persis seperti 1:1 atau 16:9?",
+          "Tidak ada preset rasio aspek atau pegangan tarik. Anda mendapatkan rasio persis dengan memilih persentase yang dimensi piksel sisanya cocok dengan rasio itu. Misalnya, potong sisi yang lebih panjang sampai lebar dan tinggi yang dilaporkan sama untuk bentuk persegi. Resize cepat atau kalkulator memudahkan aritmetikanya."
+        ],
+        [
+          "Apa yang terjadi jika keempat kolomnya nol?",
+          "Dengan Top, Bottom, Left, dan Right di 0, alat ini menyalin gambar utuh ke PNG baru dan menawarkannya untuk diunduh. Itu berguna untuk mengubah format tanpa mengubah bingkainya, meskipun hasilnya bisa lebih besar daripada sumbernya. Jika potongan yang berlawanan mendekati 100 persen, alat ini membatasi hasilnya paling sedikit satu piksel alih-alih menampilkan error."
+        ]
+      ]
+    },
+    "word-counter": {
+      "title": "Penghitung Kata",
+      "desc": "Hitung kata, karakter, kalimat, dan paragraf secara langsung sambil Anda mengetik.",
+      "intro": "Penghitung Kata mengukur sebuah tulisan saat Anda mengetik atau menempelnya, memperbarui delapan statistik pada setiap ketikan. Kartunya melaporkan Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time, dan Unique words. Kata dipisahkan oleh spasi, jadi kata majemuk bertanda hubung tetap satu item dan em dash tanpa spasi tidak memulai kata baru. Kalimat dihitung dari terminator . ! ?, paragraf dari baris kosong, dan waktu baca pada 200 kata per menit. Kata unik diubah ke huruf kecil dan dibersihkan dari tanda baca, kecuali apostrof dan tanda hubung, jadi The dan the dihitung sekali. Tidak ada tombol Run yang bisa terlupa: hasilnya menyegar langsung, dan tombol Clear mengosongkan kotak untuk draf berikutnya. Ini cocok untuk draf esai, ringkasan artikel, tugas mahasiswa, naskah pembicara, dan salinan produk tempat editor meminta perkiraan panjang sebelum tulisan siap. Semua penghitungan berjalan lokal di halaman dan tidak ada yang diunggah.",
+      "bullets": [
+        "Delapan kartu langsung: Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time, dan Unique words.",
+        "Penghitungan kata memperlakukan rentetan spasi, tab, atau baris baru sebagai pemisah, termasuk kata yang disambung tanda hubung atau garis miring.",
+        "Waktu baca diperkirakan pada 200 kata per menit dan dibulatkan ke menit penuh, dengan label kurang dari satu menit untuk teks pendek.",
+        "Jumlah paragraf memakai baris kosong, sedangkan Lines mengikuti setiap pemisah baris di kotak.",
+        "Tombol Clear mengatur ulang textarea dan kedelapan penghitung tanpa memuat ulang halaman."
+      ],
+      "steps": [
+        "Tempel draf ke kotak Your text, atau mulai mengetik; statistiknya langsung muncul di bawah delapan label.",
+        "Bandingkan kartu Words dan Characters untuk melihat perkiraan panjang tulisannya.",
+        "Periksa Sentences dan Paragraphs untuk menilai struktur teks sebelum dikirim ke editor.",
+        "Lihat Unique words saat Anda ingin sinyal kasar tentang pengulangan, terutama di salinan pemasaran yang pendek.",
+        "Gunakan Reading time sebagai panduan panjang bicara atau baca; nilai ini mengasumsikan 200 kata per menit.",
+        "Tekan Clear saat ingin memulai hitungan baru, lalu tempel versi berikutnya ke kotak kosong."
+      ],
+      "tips": [
+        "Pemisahan kata berbasis spasi, jadi state-of-the-art adalah satu kata dan New York dua kata. Jika klien menghitung dengan cara lain, bandingkan angka ini dengan penghitung di sistem penerbitan mereka alih-alih mengasumsikan keduanya sama.",
+        "Baris kosong membuat paragraf baru; satu baris baru tidak. Format draf Anda dengan satu baris kosong penuh di antara paragraf jika ingin kartu Paragraphs cocok dengan struktur visualnya.",
+        "Waktu baca dibulatkan ke menit penuh. Bagian 100 kata menjadi 1 min, sedangkan 99 kata menampilkan less than 1 min karena 0,495 dibulatkan ke nol dan labelnya berganti.",
+        "Unique words mengabaikan kapitalisasi dan sebagian besar tanda baca, jadi Apple, apple, dan apple, semuanya menyatu menjadi satu entri. Ini membuat kartunya berguna untuk melihat kata berulang, tetapi tidak untuk pekerjaan kosakata yang peka huruf besar-kecil."
+      ],
+      "example": "Seorang penulis konten menempelkan pengantar blog 500 kata ke kotak Your text. Kartu Words membaca 500, Characters menunjukkan sekitar 3.000 termasuk spasi, dan Reading time melaporkan 3 min karena 500 dibagi 200 adalah 2,5 dan tampilannya dibulatkan ke menit terdekat. Kartu paragraf memisahkan pembuka, tiga paragraf isi, dan penutup hanya jika ada baris kosong; pemisah baris tunggal di dalam paragraf tidak menambah hitungannya. Jika penulis menghapus frasa yang berulang dan menulis ulang kesimpulannya, setiap kartu diperbarui pada ketikan berikutnya. Menekan Clear memulai bagian baru tanpa menyentuh file apa pun yang tersimpan di komputer.",
+      "privacy": [
+        "Semua yang Anda ketik tetap di textarea dan di variabel JavaScript; teksnya tidak dikirim ke server atau disimpan di basis data.",
+        "Memuat ulang atau menutup tab menghapus draf dari penghitung, jadi tidak ada yang tersisa di alat ini setelah sesi berakhir.",
+        "Halaman ini situs statis yang di-cache oleh service worker, artinya penghitungan tetap berfungsi dengan jaringan dimatikan."
+      ],
+      "faqs": [
+        [
+          "Bagaimana penghitung kata menentukan apa yang dihitung sebagai kata?",
+          "Alat ini memangkas teks lalu memisahkannya pada setiap rentetan spasi. Artinya kata adalah apa pun di antara spasi, tab, atau pemisah baris, jadi tanda pisah panjang dan garis miring tanpa spasi di sekitarnya tidak menciptakan kata baru. Kata majemuk bertanda hubung seperti state-of-the-art dihitung satu, sedangkan frasa yang dipisahkan spasi dihitung dua."
+        ],
+        [
+          "Kenapa 500 kata menunjukkan waktu baca 3 menit?",
+          "Waktu baca membagi jumlah kata dengan 200 kata per menit lalu membulatkannya ke menit penuh terdekat. Lima ratus dibagi 200 adalah 2,5, yang dibulatkan menjadi 3. Ini hanya perkiraan untuk membaca dalam hati; bacaan lambat, naskah yang dibacakan, atau halaman dengan banyak istilah teknis akan lebih lama."
+        ],
+        [
+          "Apakah pemisah baris tunggal dihitung sebagai paragraf baru?",
+          "Tidak. Kartu Paragraphs memisahkan teks yang sudah dipangkas pada baris kosong, yaitu baris baru diikuti spasi opsional dan baris baru lagi. Satu tombol Enter di dalam satu blok tidak membuat paragraf, meskipun menambah kartu Lines. Gunakan satu baris kosong di antara paragraf agar hitungan paragrafnya akurat."
+        ],
+        [
+          "Apakah draf saya disimpan atau dikirim ke mana pun?",
+          "Tidak. Teksnya hanya dipegang oleh textarea di halaman, dan penghitungnya dihitung ulang di browser Anda pada setiap input. Tidak ada upload, tidak ada akun, dan tidak ada langkah simpan. Menyegarkan halaman menghapus draf, jadi salin apa pun yang Anda butuhkan sebelum menutup tab."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "ui": {
+    "skipToContent": "İçeriğe geç",
+    "brand": "ToolkitSmith",
+    "navAria": "Kategoriler",
+    "nav": {
+      "pdf": "PDF",
+      "image": "Görsel",
+      "text": "Metin",
+      "dev": "Geliştirici",
+      "calc": "Hesaplayıcılar",
+      "guides": "Rehberler"
+    },
+    "allTools": "Tüm araçlar",
+    "toggleTheme": "Temayı değiştir",
+    "themeDark": "Koyu temaya geç",
+    "themeLight": "Açık temaya geç",
+    "installApp": "Uygulamayı yükle",
+    "orgDescription": "ToolkitSmith, tamamen kullanıcının tarayıcısında çalışan {n} tarayıcı tabanlı araçtan oluşan ücretsiz bir koleksiyondur — yükleme yok, kayıt yok, sonsuza dek ücretsiz.",
+    "trust": [
+      "%100 ücretsiz",
+      "Kayıt gerekmez",
+      "Çevrimdışı çalışır",
+      "Dosyalarınız cihazınızdan asla ayrılmaz"
+    ],
+    "footerTagline": "PDF, görsel, metin ve daha fazlası için {n}+ ücretsiz çevrimiçi araç. Tasarım gereği gizli — her şey tarayıcınızda çalışır ve çevrimdışı da çalışır.",
+    "footerPopular": "Popüler",
+    "footerCategories": "Kategoriler",
+    "footerSite": "Web sitesi",
+    "footerGuides": "Rehberler",
+    "footerAllTools": "Tüm araçlar A–Z",
+    "footerAbout": "Hakkında",
+    "footerContact": "İletişim",
+    "footerPrivacy": "Gizlilik",
+    "footerTerms": "Koşullar",
+    "footerBottom": "Yükleme yok · Kayıt yok · Sonsuza dek ücretsiz",
+    "home": "Ana sayfa",
+    "breadcrumbAria": "Sayfa yolu",
+    "language": "Dil",
+    "guidesHeading": "Rehberler",
+    "otherCategories": "Diğer kategoriler",
+    "faqHeading": "{title} — sık sorulan sorular",
+    "categoryFaqHeading": "{name} — sık sorulan sorular",
+    "whatIs": "{title} nedir?",
+    "howToUse": "{title} nasıl kullanılır",
+    "exampleHeading": "{title}: gerçek hayattan bir örnek",
+    "tipsHeading": "{title} için ipuçları",
+    "privacyHeading": "{title}: gizlilik ve güvenlik",
+    "relatedCategory": "İlgili {category}",
+    "browseAllCategory": "Tüm {category} kategorisine göz atın",
+    "readGuide": "Rehberi okuyun: {title}",
+    "popularTools": "Popüler araçlar",
+    "freeToolsPill": "{n} ücretsiz araç",
+    "categoryLead": "{blurb} Her araç tarayıcınızda çalışır — yükleme yok, kayıt yok, sonsuza dek ücretsiz.",
+    "categoryBannerAlt": "ToolkitSmith'te {name}",
+    "toolTitle": "{title} — Ücretsiz Çevrimiçi Araç | ToolkitSmith",
+    "categoryTitle": "{name} — {n} Ücretsiz Çevrimiçi Araç | ToolkitSmith",
+    "categoryMetaDesc": "{blurb} {n} ücretsiz, tarayıcı tabanlı {nameLower} — çevrimdışı çalışır, dosya yüklemez.",
+    "shareHeading": "Bu aracı paylaşın",
+    "shareText": "{title} — ToolkitSmith'te ücretsiz çevrimiçi araç",
+    "shareOn": {
+      "x": "X'te paylaş",
+      "whatsapp": "WhatsApp'ta paylaş",
+      "telegram": "Telegram'da paylaş",
+      "linkedin": "LinkedIn'de paylaş",
+      "facebook": "Facebook'ta paylaş"
+    }
+  },
+  "home": {
+    "title": "ToolkitSmith — {n} Ücretsiz Çevrimiçi Araç",
+    "description": "PDF, görsel, metin, geliştirici, dönüştürücü ve hesaplayıcılar için {n} ücretsiz çevrimiçi araç. Dosyalarınız cihazınızda kalır, kayıt yok, hepsi çevrimdışı çalışır.",
+    "ogTitle": "ToolkitSmith — {n} Ücretsiz Çevrimiçi Araç, Gizli ve Çevrimdışı",
+    "ogDescription": "PDF birleştirin, görsel sıkıştırın, birim dönüştürün, QR kod oluşturun ve daha birçok araç. Sonsuza dek ücretsiz, tasarım gereği gizli, çevrimdışı çalışır.",
+    "imageAlt": "ToolkitSmith — tarayıcınızda çalışan {n} ücretsiz çevrimiçi araç",
+    "footerTagline": "PDF, görsel, metin ve daha fazlası için {n} ücretsiz çevrimiçi araç. Tasarım gereği gizli — her şey tarayıcınızda çalışır ve çevrimdışı da çalışır.",
+    "kicker": "{n} araç · 0 yükleme · sonsuza dek ücretsiz",
+    "headline": [
+      "İhtiyacınız olan her araç,",
+      "tam da",
+      "tarayıcınızda dövüldü."
+    ],
+    "subtitle": "PDF birleştirin, görselleri sıkıştırın, birimleri dönüştürün, daha temiz kod yazın ve daha nice işler yapın — ücretsiz, tasarım gereği gizli ve internetsiz bile hazır.",
+    "searchPlaceholder": "{n} araç arasından arayın — “pdf”, “sıkıştır”, “json” deneyin…",
+    "searchAria": "Araç ara",
+    "chips": {
+      "pdf": "PDF",
+      "image": "Görsel",
+      "text": "Metin",
+      "dev": "Geliştirici",
+      "convert": "Dönüştürücüler",
+      "calc": "Hesaplayıcılar",
+      "gen": "Oluşturucular"
+    },
+    "stats": [
+      "araç",
+      "yükleme",
+      "ücretsiz"
+    ],
+    "heroTags": [
+      "PDF Birleştir",
+      "Görsel Sıkıştır",
+      "JSON Biçimlendirici",
+      "QR Kod"
+    ],
+    "categoriesPill": "Göz at",
+    "categoriesHeading": [
+      "Sekiz tezgâh.",
+      "Tek tezgâh."
+    ],
+    "categoriesSub": "Her kategori bir rehberle, aranabilir bir dizinle ve işi saniyeler içinde bitiren araçlarla açılır.",
+    "categoryTiles": {
+      "pdf": "Birleştir, böl, döndür, filigran ekle, dönüştür",
+      "image": "Sıkıştır, boyutlandır, kırp, dönüştür, renk seç",
+      "text": "Say, dönüştür, temizle, karşılaştır, ayıkla",
+      "dev": "Biçimlendir, kodla, hash'le, çöz, regex dene",
+      "convert": "Uzunluk, ağırlık, sıcaklık, veri, hız",
+      "calc": "Finans, sağlık, tarihler, matematik, GPA",
+      "web": "Meta etiketleri, robots.txt, site haritaları, UTM",
+      "gen": "Şifreler, QR kodları, UUID'ler, rastgele veriler"
+    },
+    "categoryCount": "{n} araç",
+    "privacyPill": "Sıfır yükleme",
+    "privacyHeading": [
+      "Cihazınızda",
+      "çalışmak için yapıldı."
+    ],
+    "privacyBody": "Dosyalarınız sunucuda değil, tarayıcınızın içinde işlenir. Bu yüzden ToolkitSmith anında sonuç verir, gizliliğe önem verir ve internet olmadığında bile çalışmaya devam eder.",
+    "privacyPoints": [
+      "yükleme",
+      "çevrimdışı araç",
+      "hesap"
+    ],
+    "privacyArtAlt": "Dosyalarınız cihazınızda kalır — 0 bayt yüklenir",
+    "catalogPill": "Tüm araçlar",
+    "catalogHeading": "Aracınızı bulun",
+    "catalogCountAll": "{c} kategoride {n} araç",
+    "catalogCountMatch": "{total} araçtan {shown} tanesi “{q}” ile eşleşiyor",
+    "catalogNoResults": "Aramanızla eşleşen araç yok. “pdf”, “görsel” veya “json” gibi başka bir anahtar kelime deneyin.",
+    "guidesPill": "Rehberler",
+    "guidesHeading": "Nasılını ve nedenini öğrenin",
+    "guidesCta": "Tüm {n} rehber →",
+    "ctaPill": "Hemen başlayın",
+    "ctaHeading": "İşleri halletmeye hazır mısınız?",
+    "ctaBody": "{n} araç. Sıfır yükleme. Hesap gerekmez. Bir araç seçin ve işi saniyeler içinde bitirin.",
+    "ctaButton": "Tüm araçlara göz at"
+  },
+  "toolsIndex": {
+    "title": "Tüm {n} Ücretsiz Çevrimiçi Araç A–Z | ToolkitSmith",
+    "description": "Tüm ToolkitSmith araçları alfabetik sırayla: PDF, görsel, metin, geliştirici, dönüştürücü, hesaplayıcı ve oluşturucular için {n} ücretsiz tarayıcı tabanlı araç.",
+    "h1": "Tüm araçlar A–Z",
+    "lead": "Tüm ToolkitSmith araçları alfabetik sırayla. Hepsi ücretsiz, hiçbiri dosyalarınızı yüklemez ve yüklendikten sonra hepsi çevrimdışı çalışır.",
+    "pill": "{n} araç",
+    "home": "Ana sayfa",
+    "allTools": "Tüm araçlar"
+  }
+}

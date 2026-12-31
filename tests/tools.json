@@ -1920,5 +1920,14 @@
     "engine": "signPdf",
     "params": {},
     "page": "tools/sign-pdf/index.html"
+  },
+  {
+    "slug": "technical-analysis-chart",
+    "name": "Technical Analysis Chart",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "chart",
+    "params": {},
+    "page": "tools/technical-analysis-chart/index.html"
   }
 ]

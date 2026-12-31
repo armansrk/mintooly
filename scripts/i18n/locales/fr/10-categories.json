@@ -1,0 +1,220 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "Outils PDF",
+      "blurb": "Fusionnez, divisez, faites pivoter et convertissez des PDF dans votre navigateur.",
+      "intro": "Le PDF est le format dans lequel arrivent contrats, factures et CV — et celui qui est le plus difficile à modifier sans logiciel payant. Les outils PDF de ToolkitSmith ouvrent le fichier dans un onglet de votre navigateur plutôt que sur un serveur : vous pouvez donc le modifier directement là où il se trouve déjà sur votre disque.",
+      "faqs": [
+        [
+          "Ces outils PDF sont-ils vraiment gratuits ?",
+          "Oui — tous les outils de la catégorie Outils PDF sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les outils PDF envoient-ils mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien d'outils PDF existe-t-il ?",
+          "Cette catégorie compte 14 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel outil PDF commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "image": {
+      "name": "Outils image",
+      "blurb": "Compressez, redimensionnez, convertissez et modifiez des images sans les envoyer.",
+      "intro": "Les images sont la partie la plus lourde de la plupart des pages — et l'endroit le plus facile où sacrifier sa confidentialité ou ses performances. Ces outils lisent les pixels directement dans votre navigateur avec l'API Canvas : vos photos n'ont donc jamais à quitter votre appareil.",
+      "faqs": [
+        [
+          "Ces outils image sont-ils vraiment gratuits ?",
+          "Oui — tous les outils de la catégorie Outils image sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les outils image envoient-ils mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien d'outils image existe-t-il ?",
+          "Cette catégorie compte 18 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel outil image commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "text": {
+      "name": "Outils texte",
+      "blurb": "Comptez, transformez, nettoyez et analysez du texte instantanément.",
+      "intro": "Le travail sur le texte est répétitif : compter, supprimer les doublons, changer la casse, extraire des nombres. Passer par un outil ponctuel est plus efficace qu'écrire un script jetable — et comme le texte est traité localement, mots de passe, brouillons et notes privées restent privés.",
+      "faqs": [
+        [
+          "Ces outils texte sont-ils vraiment gratuits ?",
+          "Oui — tous les outils de la catégorie Outils texte sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les outils texte envoient-ils mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien d'outils texte existe-t-il ?",
+          "Cette catégorie compte 36 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel outil texte commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "dev": {
+      "name": "Outils développeurs",
+      "blurb": "Formatez, encodez, calculez des hachages et déboguez sans rien installer.",
+      "intro": "Les petites tâches de développeur ne devraient pas obliger à installer une CLI ni à envoyer une charge utile sur le serveur d'un inconnu. Ces utilitaires exécutent les mêmes algorithmes qu'une bibliothèque — analyse JSON, hachage, encodage, regex — directement dans l'onglet : ils fonctionnent donc aussi sur une machine coupée du réseau.",
+      "faqs": [
+        [
+          "Ces outils développeurs sont-ils vraiment gratuits ?",
+          "Oui — tous les outils de la catégorie Outils développeurs sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les outils développeurs envoient-ils mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien d'outils développeurs existe-t-il ?",
+          "Cette catégorie compte 40 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel outil développeur commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "convert": {
+      "name": "Convertisseurs",
+      "blurb": "Convertissez longueurs, poids, températures, données et bien plus encore.",
+      "intro": "Les conversions d'unités sont une simple arithmétique enveloppée dans une constante oubliée. Réunir tous les facteurs de conversion au même endroit — formule affichée — permet de vérifier le calcul plutôt que de faire confiance à une boîte noire.",
+      "faqs": [
+        [
+          "Ces convertisseurs sont-ils vraiment gratuits ?",
+          "Oui — tous les outils de la catégorie Convertisseurs sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les convertisseurs envoient-ils mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien de convertisseurs existe-t-il ?",
+          "Cette catégorie compte 23 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel convertisseur commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "calc": {
+      "name": "Calculatrices",
+      "blurb": "Calculatrices de finance, de santé, de dates et de maths du quotidien.",
+      "intro": "Les maths du quotidien — prêts, pourcentages, pourboires, dates, IMC — sont l'endroit où l'on commet les erreurs les plus coûteuses. Une calculatrice qui affiche clairement la formule et chaque étape permet de vérifier le résultat au lieu de l'espérer.",
+      "faqs": [
+        [
+          "Ces calculatrices sont-elles vraiment gratuites ?",
+          "Oui — tous les outils de la catégorie Calculatrices sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les calculatrices envoient-elles mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien de calculatrices existe-t-il ?",
+          "Cette catégorie compte 27 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quelle calculatrice commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "web": {
+      "name": "Web et SEO",
+      "blurb": "Générez des métabalises, des fichiers robots.txt, des slugs et des liens de campagne.",
+      "intro": "Le SEO et les métadonnées web sont de petits bouts de texte qui décident de l'aspect de votre page dans les résultats de recherche, les cartes sociales et les réponses des IA. Ces générateurs produisent des extraits valides, prêts à copier-coller, dans le bon ordre pour les plateformes qui les lisent.",
+      "faqs": [
+        [
+          "La catégorie Web et SEO est-elle vraiment gratuite ?",
+          "Oui — tous les outils de la catégorie Web et SEO sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "La catégorie Web et SEO envoie-t-elle mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien d'outils Web et SEO existe-t-il ?",
+          "Cette catégorie compte 12 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel outil Web et SEO commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    },
+    "gen": {
+      "name": "Générateurs",
+      "blurb": "Mots de passe, codes QR, UUID, lorem ipsum et données aléatoires.",
+      "intro": "Mots de passe, UUID, codes QR et données d'exemple doivent être imprévisibles ou uniques — pas récupérés depuis un serveur. Ces générateurs s'appuient sur le générateur aléatoire cryptographique du navigateur : les valeurs sont créées sur votre appareil et ne sont jamais vues par personne d'autre.",
+      "faqs": [
+        [
+          "Ces générateurs sont-ils vraiment gratuits ?",
+          "Oui — tous les outils de la catégorie Générateurs sont gratuits, sans inscription, sans filigrane et sans limite."
+        ],
+        [
+          "Les générateurs envoient-ils mes fichiers ?",
+          "Non. Chaque outil s'exécute dans votre navigateur en JavaScript, donc vos fichiers et vos textes ne quittent jamais votre appareil."
+        ],
+        [
+          "Ces outils fonctionnent-ils hors ligne ?",
+          "Oui. Installez ToolkitSmith en tant que PWA et les outils mis en cache continuent de fonctionner sans internet."
+        ],
+        [
+          "Combien de générateurs existe-t-il ?",
+          "Cette catégorie compte 10 outils, et la collection ToolkitSmith réunit 180 outils répartis dans 8 catégories."
+        ],
+        [
+          "Par quel générateur commencer ?",
+          "Choisissez l'outil le plus populaire en haut de la liste — ou utilisez la recherche pour accéder directement à la tâche dont vous avez besoin."
+        ]
+      ]
+    }
+  }
+}
