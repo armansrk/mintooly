@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 184 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 185 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -194,6 +194,7 @@ Finance, health, date and everyday math calculators.
 - [GPA Calculator](https://toolkitsmith.com/tools/gpa-calculator/): Calculate your GPA on a 4.0 scale from course credits and letter grades.
 - [Salary to Hourly Calculator](https://toolkitsmith.com/tools/salary-to-hourly-calculator/): Convert a yearly, monthly or weekly salary into an hourly rate and back.
 - [Persian (Jalali) Date Converter](https://toolkitsmith.com/tools/jalali-date-converter/): Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.
+- [Technical Analysis Chart](https://toolkitsmith.com/tools/technical-analysis-chart/): Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.
 
 ## Web & SEO
 
@@ -276,7 +277,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 ## About
 
 - [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
-- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 184 tools.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 185 tools.
 - [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
 - [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
 - [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.
