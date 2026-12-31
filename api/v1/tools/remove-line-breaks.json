@@ -1,0 +1,35 @@
+{
+  "slug": "remove-line-breaks",
+  "title": "Remove Line Breaks",
+  "description": "Join multiple lines into one paragraph by removing line breaks.",
+  "category": "Text Tools",
+  "categorySlug": "text-tools",
+  "url": "https://toolkitsmith.com/tools/remove-line-breaks/",
+  "howTo": [
+    "Paste or type your text into the left box.",
+    "Choose the option or transformation you need.",
+    "Copy the result from the right box — you can press the copy button to grab it in one click."
+  ],
+  "faq": [
+    {
+      "question": "Is Remove Line Breaks really free?",
+      "answer": "Yes. Remove Line Breaks is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Remove Line Breaks upload my data?",
+      "answer": "No. Remove Line Breaks runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Remove Line Breaks offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Remove Line Breaks used for?",
+      "answer": "Join multiple lines into one paragraph by removing line breaks. It is handy for clean up text quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Remove Line Breaks?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

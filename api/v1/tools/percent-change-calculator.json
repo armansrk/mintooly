@@ -1,0 +1,35 @@
+{
+  "slug": "percent-change-calculator",
+  "title": "Percentage Change Calculator",
+  "description": "Calculate the percentage increase or decrease between two values.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/percent-change-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Percentage Change Calculator really free?",
+      "answer": "Yes. Percentage Change Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Percentage Change Calculator upload my data?",
+      "answer": "No. Percentage Change Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Percentage Change Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Percentage Change Calculator used for?",
+      "answer": "Calculate the percentage increase or decrease between two values. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Percentage Change Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

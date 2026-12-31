@@ -1,0 +1,35 @@
+{
+  "slug": "discount-calculator",
+  "title": "Discount Calculator",
+  "description": "Work out the sale price and the amount you save.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/discount-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Discount Calculator really free?",
+      "answer": "Yes. Discount Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Discount Calculator upload my data?",
+      "answer": "No. Discount Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Discount Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Discount Calculator used for?",
+      "answer": "Work out the sale price and the amount you save. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Discount Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

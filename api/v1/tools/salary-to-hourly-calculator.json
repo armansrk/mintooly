@@ -1,0 +1,35 @@
+{
+  "slug": "salary-to-hourly-calculator",
+  "title": "Salary to Hourly Calculator",
+  "description": "Convert a yearly, monthly or weekly salary into an hourly rate and back.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/salary-to-hourly-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Salary to Hourly Calculator really free?",
+      "answer": "Yes. Salary to Hourly Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Salary to Hourly Calculator upload my data?",
+      "answer": "No. Salary to Hourly Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Salary to Hourly Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Salary to Hourly Calculator used for?",
+      "answer": "Convert a yearly, monthly or weekly salary into an hourly rate and back. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Salary to Hourly Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

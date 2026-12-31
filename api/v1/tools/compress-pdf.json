@@ -1,0 +1,35 @@
+{
+  "slug": "compress-pdf",
+  "title": "Compress PDF",
+  "description": "Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/compress-pdf/",
+  "howTo": [
+    "Choose your file from your computer (or drag it into the box).",
+    "Pick the options you need — page ranges, order, rotation or quality.",
+    "Download the finished PDF. The original stays untouched on your device."
+  ],
+  "faq": [
+    {
+      "question": "Is Compress PDF really free?",
+      "answer": "Yes. Compress PDF is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Compress PDF upload my file?",
+      "answer": "No. Compress PDF runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Compress PDF offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Compress PDF used for?",
+      "answer": "Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser. It is handy for edit PDF files quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Compress PDF?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

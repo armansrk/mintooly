@@ -1,0 +1,34 @@
+{
+  "slug": "resize-image",
+  "title": "Resize Image",
+  "description": "Resize any picture to exact pixel dimensions while keeping the aspect ratio.",
+  "category": "Image Tools",
+  "categorySlug": "image-tools",
+  "url": "https://toolkitsmith.com/tools/resize-image/",
+  "howTo": [
+    "Drop your picture into Choose a file or drop it here; the badge shows its name, original dimensions and file size, and both fields fill in with those numbers.",
+    "Type the target width into Width (px); with Keep aspect ratio ticked the height is matched to the original proportions.",
+    "If the exact shape matters, untick Keep aspect ratio and enter both Width (px) and Height (px) yourself.",
+    "Press Resize image — the button is the only trigger, so nothing changes while you type.",
+    "Check the result card, which lists the new size as 1200 × 800 px along with the PNG file size.",
+    "Click Download to save the PNG under its generated name; the source image is untouched."
+  ],
+  "faq": [
+    {
+      "question": "Does resizing reduce quality?",
+      "answer": "Shrinking an image loses some detail because fewer pixels survive, but the tool redraws at the new size in one step with the browser’s canvas scaler and saves losslessly as PNG, so the saved file adds no compression artefacts. Upscaling cannot invent detail: enlarging past roughly 1.5× the original starts to look soft or blocky."
+    },
+    {
+      "question": "Why is the resized file larger than my original JPG?",
+      "answer": "Because the result is always written as PNG, a lossless format that stores every pixel exactly. A heavily compressed JPEG of a photograph can easily be a tenth the size of the same picture in PNG. If size matters, run the resized PNG through Compress Image and choose WebP or JPG."
+    },
+    {
+      "question": "Can I crop while resizing?",
+      "answer": "No. With Keep aspect ratio off, the original picture is stretched or squeezed to the width and height you enter; nothing is cut away. To remove edges around the subject first, use the Crop Image tool and then resize the cropped result to the exact dimensions you need."
+    },
+    {
+      "question": "What happens if I enter a width only?",
+      "answer": "With Keep aspect ratio ticked, the height is recalculated to match the original proportions, so typing 1600 gives a height of 1067 on a 3:2 photo. Untick the box and the height stays at whatever the field shows, which distorts the picture unless the proportions already match."
+    }
+  ]
+}

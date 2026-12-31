@@ -1,0 +1,35 @@
+{
+  "slug": "age-calculator",
+  "title": "Age Calculator",
+  "description": "Calculate your exact age in years, months and days from a birth date.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/age-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Age Calculator really free?",
+      "answer": "Yes. Age Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Age Calculator upload my data?",
+      "answer": "No. Age Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Age Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Age Calculator used for?",
+      "answer": "Calculate your exact age in years, months and days from a birth date. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Age Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

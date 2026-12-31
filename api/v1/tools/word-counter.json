@@ -1,0 +1,34 @@
+{
+  "slug": "word-counter",
+  "title": "Word Counter",
+  "description": "Count words, characters, sentences and paragraphs while you type.",
+  "category": "Text Tools",
+  "categorySlug": "text-tools",
+  "url": "https://toolkitsmith.com/tools/word-counter/",
+  "howTo": [
+    "Paste a draft into the Your text box, or begin typing; the statistics appear immediately under the eight labels.",
+    "Compare the Words and Characters cards to see the approximate length of the piece.",
+    "Check Sentences and Paragraphs to judge how the text is structured before sending it to an editor.",
+    "Look at Unique words when you want a rough signal of repetition, especially in short marketing copy.",
+    "Use Reading time as a spoken or reading-length guide; it assumes 200 words per minute.",
+    "Press Clear when you want to start a fresh count, then paste the next version into the empty box."
+  ],
+  "faq": [
+    {
+      "question": "How does the word counter decide what counts as a word?",
+      "answer": "It trims the text and splits on any run of whitespace. That means a word is anything between spaces, tabs or line breaks, so long dashes and slashes without surrounding spaces do not create new words. Hyphenated compounds such as state-of-the-art count as one, while a space-separated phrase counts as two."
+    },
+    {
+      "question": "Why does 500 words show a reading time of 3 minutes?",
+      "answer": "Reading time divides the word count by 200 words per minute and rounds to the nearest whole minute. Five hundred divided by 200 is 2.5, which rounds to 3. It is only an estimate for silent reading; a slow read, a script spoken aloud or a page with many technical terms will take longer."
+    },
+    {
+      "question": "Do single line breaks count as new paragraphs?",
+      "answer": "No. The Paragraphs card splits the trimmed text on a blank line, meaning a newline followed by optional whitespace and another newline. A single Enter key inside one block does not create a paragraph, though it does increase the Lines card. Use one empty line between paragraphs for an accurate paragraph count."
+    },
+    {
+      "question": "Is my draft saved or sent anywhere?",
+      "answer": "No. The text is only held by the textarea on the page, and the counters are recalculated in your browser on each input. There is no upload, no account and no save step. Refreshing the page clears the draft, so copy anything you need before closing the tab."
+    }
+  ]
+}

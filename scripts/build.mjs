@@ -163,7 +163,7 @@ function footer(depth = 2) {
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}api/index.html">API</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
@@ -695,6 +695,111 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/) — ${g.descripti
 - This file is regenerated from the site data on every build; the content above reflects the build dated ${today} (UTC).
 `;
 
+/* ============================ PUBLIC JSON API ============================ */
+const apiToolSummary = (tool) => {
+  const cat = catById[tool.cat];
+  return {
+    slug: tool.slug,
+    title: tool.title,
+    description: tool.desc,
+    category: cat.name,
+    categorySlug: CAT_SLUG[cat.id],
+    url: `${SITE}/tools/${tool.slug}/`
+  };
+};
+
+const apiToolDetail = (tool) => {
+  const cat = catById[tool.cat];
+  const copy = toolCopy(tool, cat);
+  return {
+    ...apiToolSummary(tool),
+    howTo: copy.steps,
+    faq: copy.faqs.map(([question, answer]) => ({ question, answer }))
+  };
+};
+
+const apiToolsPayload = () => {
+  const list = [...tools].sort((a, b) => a.title.localeCompare(b.title)).map(apiToolSummary);
+  return { site: SITE, updated: today, count: list.length, tools: list };
+};
+
+const apiCategoriesPayload = () => ({
+  site: SITE,
+  updated: today,
+  count: categories.length,
+  categories: categories.map((c) => ({
+    id: c.id,
+    name: c.name,
+    slug: CAT_SLUG[c.id],
+    description: c.blurb,
+    url: catUrl(c.id),
+    toolCount: tools.filter((t) => t.cat === c.id).length
+  }))
+});
+
+const apiDocsPage = () => {
+  const url = `${SITE}/api/`;
+  const title = 'ToolkitSmith JSON API — Free Tool & Category Data';
+  const desc = `A free, static JSON API listing all ${TOOL_COUNT} ToolkitSmith tools and ${categories.length} categories, with per-tool how-to steps and FAQs. No key, no rate limit, CORS enabled.`;
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'en',
+      isPartOf: { '@id': `${SITE}/#website` }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'API', item: url }
+      ]
+    }
+  ];
+  const curlExample = `curl ${SITE}/api/v1/tools.json`;
+  const fetchExample = `const res = await fetch('${SITE}/api/v1/tools.json');
+const { count, tools } = await res.json();
+console.log(count, tools[0].title);`;
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
+</head>
+<body data-page="sub">
+${header(1)}
+<main id="main" class="tn-wrap tn-doc">
+  <span class="tn-pill">API</span>
+  <h1>ToolkitSmith JSON API</h1>
+  <p>A free, static JSON API for the same ${TOOL_COUNT} tools and ${categories.length} categories the site is built from — no key, no sign-up and no rate limit.</p>
+  <h2>Endpoints</h2>
+  <div class="tn-table-wrap">
+    <table class="tn-table">
+      <thead><tr><th>Endpoint</th><th>What it returns</th></tr></thead>
+      <tbody>
+        <tr><td><a href="/api/v1/tools.json"><code>/api/v1/tools.json</code></a></td><td>Every tool: slug, title, description, category, category slug and canonical URL.</td></tr>
+        <tr><td><a href="/api/v1/categories.json"><code>/api/v1/categories.json</code></a></td><td>Every category: id, name, slug, description, URL and tool count.</td></tr>
+        <tr><td><code>/api/v1/tools/&lt;slug&gt;.json</code></td><td>One tool, with its how-to steps and FAQ pairs. Example: <a href="/api/v1/tools/merge-pdf.json"><code>/api/v1/tools/merge-pdf.json</code></a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>Examples</h2>
+  <h3>curl</h3>
+  <div class="tn-code-block"><pre><code>${esc(curlExample)}</code></pre></div>
+  <h3>JavaScript fetch</h3>
+  <div class="tn-code-block"><pre><code>${esc(fetchExample)}</code></pre></div>
+  <h2>CORS</h2>
+  <p>Every JSON response sends <code>Access-Control-Allow-Origin: *</code>, so you can call the API directly from a browser on any domain. Responses are cached for an hour and regenerate on every site build.</p>
+  <h2>Free to use</h2>
+  <p>The data is free to use in apps, bots and research; please credit “ToolkitSmith” with a link to <a href="${SITE}/">${SITE.replace(/^https?:\/\//, '')}</a> when you republish it.</p>
+</main>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
 /* ============================ ROBOTS.TXT ============================ */
 const AI_CRAWLERS = [
   'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
@@ -740,6 +845,19 @@ fs.writeFileSync(path.join(ROOT, 'llms.txt'), llmsTxt(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFull(), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt(), 'utf8');
 
+/* ============================ WRITE PUBLIC JSON API ============================ */
+const apiJson = (data) => `${JSON.stringify(data, null, 2)}\n`;
+const apiV1Dir = path.join(ROOT, 'api', 'v1');
+const apiToolsDir = path.join(apiV1Dir, 'tools');
+fs.rmSync(apiToolsDir, { recursive: true, force: true });
+fs.mkdirSync(apiToolsDir, { recursive: true });
+fs.writeFileSync(path.join(apiV1Dir, 'tools.json'), apiJson(apiToolsPayload()), 'utf8');
+fs.writeFileSync(path.join(apiV1Dir, 'categories.json'), apiJson(apiCategoriesPayload()), 'utf8');
+for (const tool of tools) {
+  fs.writeFileSync(path.join(apiToolsDir, `${tool.slug}.json`), apiJson(apiToolDetail(tool)), 'utf8');
+}
+fs.writeFileSync(path.join(ROOT, 'api', 'index.html'), cleanLinks(apiDocsPage()), 'utf8');
+
 /* ============================ TOOL COUNT TOKENS ============================ */
 for (const rel of ['index.html', 'manifest.webmanifest', '404.html', 'about/index.html']) {
   const file = path.join(ROOT, rel);
@@ -748,7 +866,7 @@ for (const rel of ['index.html', 'manifest.webmanifest', '404.html', 'about/inde
   const next = src.replace(/\{\{TOOL_COUNT\}\}/g, String(tools.length));
   if (next !== src) fs.writeFileSync(file, next, 'utf8');
 }
-const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
+const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/', 'api/'];
 const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
@@ -762,5 +880,5 @@ ${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><chan
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, api pages, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
 console.log('SITE =', SITE);

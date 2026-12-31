@@ -1,0 +1,35 @@
+{
+  "slug": "fancy-text-generator",
+  "title": "Fancy Text Generator",
+  "description": "Turn plain text into bold, italic, script and other Unicode fancy fonts you can copy anywhere.",
+  "category": "Text Tools",
+  "categorySlug": "text-tools",
+  "url": "https://toolkitsmith.com/tools/fancy-text-generator/",
+  "howTo": [
+    "Paste or type your text into the left box.",
+    "Choose the option or transformation you need.",
+    "Copy the result from the right box — you can press the copy button to grab it in one click."
+  ],
+  "faq": [
+    {
+      "question": "Is Fancy Text Generator really free?",
+      "answer": "Yes. Fancy Text Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Fancy Text Generator upload my data?",
+      "answer": "No. Fancy Text Generator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Fancy Text Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Fancy Text Generator used for?",
+      "answer": "Turn plain text into bold, italic, script and other Unicode fancy fonts you can copy anywhere. It is handy for clean up text quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Fancy Text Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

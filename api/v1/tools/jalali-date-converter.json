@@ -1,0 +1,35 @@
+{
+  "slug": "jalali-date-converter",
+  "title": "Persian (Jalali) Date Converter",
+  "description": "Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/jalali-date-converter/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Persian (Jalali) Date Converter really free?",
+      "answer": "Yes. Persian (Jalali) Date Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Persian (Jalali) Date Converter upload my data?",
+      "answer": "No. Persian (Jalali) Date Converter runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Persian (Jalali) Date Converter offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Persian (Jalali) Date Converter used for?",
+      "answer": "Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Persian (Jalali) Date Converter?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

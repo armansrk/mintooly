@@ -20,7 +20,7 @@ jobs:
       - name: Assemble deploy directory
         run: |
           rm -rf dist && mkdir dist
-          cp -r index.html 404.html offline.html _headers _redirects robots.txt ads.txt sitemap.xml manifest.webmanifest sw.js a89768af6358be384bef135c655b5328.txt llms.txt llms-full.txt assets categories tools guides about contact privacy terms .well-known dist/
+          cp -r index.html 404.html offline.html _headers _redirects robots.txt ads.txt sitemap.xml manifest.webmanifest sw.js a89768af6358be384bef135c655b5328.txt llms.txt llms-full.txt assets categories tools guides about contact privacy terms api .well-known dist/
           cp -f google*.html dist/ 2>/dev/null || true
           rm -f dist/assets/og.html
       - name: Deploy to Cloudflare Pages

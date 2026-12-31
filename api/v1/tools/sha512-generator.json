@@ -1,0 +1,35 @@
+{
+  "slug": "sha512-generator",
+  "title": "SHA-512 Hash Generator",
+  "description": "Generate a long SHA-512 hash from any text.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/sha512-generator/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is SHA-512 Hash Generator really free?",
+      "answer": "Yes. SHA-512 Hash Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does SHA-512 Hash Generator upload my data?",
+      "answer": "No. SHA-512 Hash Generator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use SHA-512 Hash Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is SHA-512 Hash Generator used for?",
+      "answer": "Generate a long SHA-512 hash from any text. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on SHA-512 Hash Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

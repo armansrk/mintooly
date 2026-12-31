@@ -1,0 +1,35 @@
+{
+  "slug": "square-root-calculator",
+  "title": "Square Root Calculator",
+  "description": "Calculate square roots and cube roots of any number.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/square-root-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is Square Root Calculator really free?",
+      "answer": "Yes. Square Root Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Square Root Calculator upload my data?",
+      "answer": "No. Square Root Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Square Root Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Square Root Calculator used for?",
+      "answer": "Calculate square roots and cube roots of any number. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Square Root Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

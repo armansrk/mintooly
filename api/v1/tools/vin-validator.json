@@ -1,0 +1,35 @@
+{
+  "slug": "vin-validator",
+  "title": "VIN Validator & Decoder",
+  "description": "Check a 17-character VIN, recompute its ISO 3779 check digit and read the manufacturer region, model year and plant code.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/vin-validator/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is VIN Validator & Decoder really free?",
+      "answer": "Yes. VIN Validator & Decoder is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does VIN Validator & Decoder upload my data?",
+      "answer": "No. VIN Validator & Decoder runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use VIN Validator & Decoder offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is VIN Validator & Decoder used for?",
+      "answer": "Check a 17-character VIN, recompute its ISO 3779 check digit and read the manufacturer region, model year and plant code. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on VIN Validator & Decoder?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

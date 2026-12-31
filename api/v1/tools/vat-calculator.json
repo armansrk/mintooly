@@ -1,0 +1,35 @@
+{
+  "slug": "vat-calculator",
+  "title": "VAT Calculator",
+  "description": "Add or remove VAT from an amount with any tax rate.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/vat-calculator/",
+  "howTo": [
+    "Fill in the fields with your numbers.",
+    "The result updates as you type — the formula and a breakdown appear underneath.",
+    "Copy or note the result; adjust a field to explore scenarios."
+  ],
+  "faq": [
+    {
+      "question": "Is VAT Calculator really free?",
+      "answer": "Yes. VAT Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does VAT Calculator upload my data?",
+      "answer": "No. VAT Calculator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use VAT Calculator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is VAT Calculator used for?",
+      "answer": "Add or remove VAT from an amount with any tax rate. It is handy for calculate calculations quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on VAT Calculator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}
