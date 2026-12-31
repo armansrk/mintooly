@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 185 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 185 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Your files never leave your browser. 0 uploads · no sign-up · free forever · works offline.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -286,3 +286,10 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 
 - [llms-full.txt](https://toolkitsmith.com/llms-full.txt): Full machine-readable index — every tool with its description, guides, FAQ answers and citation notes.
 - [Sitemap](https://toolkitsmith.com/sitemap.xml): XML sitemap of every page on the site.
+
+## Compare
+
+- [ToolkitSmith vs iLovePDF — Honest Comparison](https://toolkitsmith.com/compare/toolkitsmith-vs-ilovepdf/): Broad cloud PDF suite with OCR, e-signing and AI tools, compared with 180 browser-based tools.
+- [ToolkitSmith vs Smallpdf — Honest Comparison](https://toolkitsmith.com/compare/toolkitsmith-vs-smallpdf/): Polished cloud PDF suite with e-signing and AI tools, compared with local, uncapped browser tools.
+- [ToolkitSmith vs TinyPNG — Honest Comparison](https://toolkitsmith.com/compare/toolkitsmith-vs-tinypng/): Image-only cloud compressor with modern formats, compared with a 180-tool browser toolbox.
+- [ToolkitSmith vs 10015.io — Honest Comparison](https://toolkitsmith.com/compare/toolkitsmith-vs-10015-io/): 1,270+ mostly free tools on mixed infrastructure, compared with 180 offline-ready browser tools.
