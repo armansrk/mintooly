@@ -1,5 +1,5 @@
 /* ToolkitSmith service worker — offline-first for the whole toolbox */
-const VERSION = 'toolkitsmith-v8';
+const VERSION = 'toolkitsmith-v9';
 const CORE = [
   './',
   './index.html',
@@ -18,6 +18,7 @@ const CORE = [
   './assets/js/engines-webgen.js',
   './assets/js/config.js',
   './assets/js/app.js',
+  './assets/js/consent.js',
   './assets/js/home-motion.js',
   './assets/vendor/gsap.min.js',
   './assets/vendor/ScrollTrigger.min.js',
