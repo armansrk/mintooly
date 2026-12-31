@@ -897,5 +897,788 @@ export const GUIDES = [
       ['Can I create a QR code for free?', 'Yes — QR Code Generator is free, has no watermark and works offline.'],
       ['Are QR codes safe?', 'The code itself is just text. The risk is the destination it points to, so always preview URLs from unknown codes.']
     ]
+  },
+  {
+    slug: 'blur-sensitive-information-images',
+    title: 'How to Blur Sensitive Information in Screenshots and Photos',
+    description: 'Learn how to blur part of an image — or crop it away — before you share a screenshot. Redact IDs, card numbers and plates safely in your browser.',
+    cat: 'image',
+    tools: ['blur-image', 'crop-image', 'watermark-image', 'compress-image'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>A screenshot of a bank transfer, a delivery label or an ID card takes two seconds to share, and in that moment a home address, an account number or a licence plate can go public with it. You do not need a design app or an upload site to redact it. The short answer to how to blur part of an image is: crop away anything you can, blur what is left, stamp the result, and check it at 100% zoom before you post. Here is how that works on ToolkitSmith, and where the limits of blurring are.</p>
+  <h2>What needs redacting in a screenshot or photo</h2>
+  <ul>
+  <li><strong>Identifiers:</strong> ID and passport numbers, dates of birth, customer or order numbers.</li>
+  <li><strong>Money:</strong> card numbers (including the last four), IBAN and account lines, balances.</li>
+  <li><strong>Places:</strong> home and work addresses, postcodes, house numbers, licence plates.</li>
+  <li><strong>People:</strong> faces, children, names in a chat list or a “Sent by” line.</li>
+  <li><strong>Secrets:</strong> session tokens in a browser address bar (<code>?token=…</code>), email addresses, phone numbers.</li>
+  </ul>
+  <p>Write this list before you open a tool. It is far easier to tick items off at the end than to notice, after posting, that the address also appeared in the footer.</p>
+  <h2>Crop or blur: pick the stronger tool</h2>
+  <p>Cropping deletes pixels. Blurring mixes them together. When the sensitive part is not needed to make your point, crop it out — the data cannot be recovered because it is no longer in the file. Blur is for the parts that have to stay in view.</p>
+  <ul>
+  <li><strong>Crop wins</strong> when the secret sits in a strip at an edge: a status bar, a header line, a footer, a totals row.</li>
+  <li><strong>Blur wins</strong> when the secret is surrounded by content you need — a photo of a car you are reviewing, or a face in a group shot.</li>
+  <li><strong>Neither is enough</strong> when the hidden value follows a predictable format. A light blur leaves outlines, and structured numbers can be guessed. More on that below.</li>
+  </ul>
+  <h2>Step by step: blur part of an image in your browser</h2>
+  <ol>
+  <li>Open <a href="/tools/crop-image/">Crop Image</a> and load the screenshot. The four boxes trim percentages from the top, bottom, left and right edges.</li>
+  <li>Worked example: a 1170 × 2532 phone screenshot has a status bar and account header in the top 8% and an email footer in the bottom 5%. Enter 8 in Top and 5 in Bottom. The tool removes about 203 px at the top and 127 px at the bottom, leaving 1170 × 2202 px — both bands are gone from the pixels, not covered.</li>
+  <li>Open <a href="/tools/blur-image/">Blur Image</a> and load the file you want to obscure. It has one control — a blur radius from 1 to 30 px, default 8 — and it applies that radius to the whole frame.</li>
+  <li>Choose the radius (the next section covers how much), check the preview, and download the PNG.</li>
+  <li>Open <a href="/tools/watermark-image/">Watermark Image</a> and add a short mark such as “REDACTED” or your own name with a copyright symbol. Position it bottom right or top left, pick 40–60 px and 60–80% opacity so it does not cover what you are trying to show.</li>
+  <li>Finish with <a href="/tools/compress-image/">Compress Image</a>: export WebP or JPG at quality 75–85. A redacted PNG from a phone screenshot can be several megabytes, and the compressed copy is usually a fraction of the size. It runs on the already-blurred pixels, so nothing comes back.</li>
+  </ol>
+  <h2>How much blur is enough</h2>
+  <p>Blur radius is measured in pixels, and it has to be larger than the strokes it is meant to destroy. For the 14–16 px interface text that fills most screenshots:</p>
+  <ul>
+  <li><strong>1–3 px:</strong> outlines and letter shapes survive. Treat it as decoration, not redaction.</li>
+  <li><strong>6 px:</strong> the practical minimum — characters stop being identifiable.</li>
+  <li><strong>8–10 px:</strong> comfortable for interface text; 8 is the default for a reason.</li>
+  <li><strong>16–30 px:</strong> whole-frame previews and background effects where nothing should be recognisable.</li>
+  </ul>
+  <p>Text that follows a known pattern is the hard case. Blur six digits of a 16-digit card number and ten digits stay visible, including the first six that identify the bank. The Luhn checksum used by card numbers removes one more unknown, leaving about 100,000 candidates — a computer can test that in seconds. For card numbers, remove the line entirely.</p>
+  <h3>One honest limitation: the blur covers the whole frame</h3>
+  <p>Blur Image has no brush and no region selector. It blurs the full image at one radius, which makes it the right tool for a whole screenshot or photo that should be unreadable, and the wrong tool for hiding a single line in an otherwise readable image. When the secret is in the middle of a screenshot you still want to share, the safe route is to crop that line out — the top, bottom, left or right percentages usually reach it — or to take the screenshot again with the balance or notification hidden.</p>
+  <h2>Check the export before you post</h2>
+  <ul>
+  <li>Open the downloaded file, not the preview, and zoom to 100%.</li>
+  <li>Look along the edges of the blurred area for half-visible characters and shadows.</li>
+  <li>Re-read your redaction list against the final image.</li>
+  <li>Check the corners for a second copy of the same data: the same address in a header and a footer, a browser tab title, a “recently viewed” row.</li>
+  </ul>
+  <p>The exported file is re-encoded through the browser canvas, so EXIF data from a phone photo — including GPS coordinates — is dropped. Screenshots rarely carry it, but phone photos usually do.</p>
+  <h2>Privacy: why the tool runs locally</h2>
+  <p>Redaction is the one job where uploading the file to a server defeats the purpose. Every step above runs in the browser tab with the Canvas API: your image never leaves the device, and the page keeps working if you disconnect after it loads. If you also need to shrink the result without hurting its sharpness, the same advice as in <a href="/guides/compress-images-without-losing-quality/">How to Compress Images Without Losing Quality (2026 Guide)</a> applies; and if you are redacting a PDF rather than an image, <a href="/guides/add-watermark-to-pdf-free/">How to Add a Watermark to a PDF for Free</a> covers the document workflow.</p>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Crop out what you do not need before touching blur.</li>
+  <li>Use a radius of 6 px or more for interface text.</li>
+  <li>Treat card and ID numbers as remove-only.</li>
+  <li>Add a watermark so the redacted copy is traceable.</li>
+  <li>Compress last to keep the file small.</li>
+  <li>Open the final file at 100% zoom and re-read your list.</li>
+  </ul>`,
+    faqs: [
+      ['Can blurred text in a screenshot be reversed?', 'Not reliably at a radius of 8–10 px on normal text, but a light blur of 2–4 px can sometimes be reversed, and values that follow a known format — card numbers, dates, account numbers — can be brute-forced. Crop the line out when you can.'],
+      ['Does Blur Image blur only the part I select?', 'No. Blur Image applies one radius across the entire frame, with no brush or rectangle. Crop to the region first, or crop the sensitive line out entirely if the rest of the image is still readable.'],
+      ['Does blurring remove EXIF location data?', 'Yes. The output is saved through the browser canvas, which produces a fresh PNG with no camera, date or GPS metadata from the original file.'],
+      ['Is it safe to blur a credit card number instead of removing it?', 'Removing it is safer. A partially blurred number leaves the bank prefix and the last digits visible, and the Luhn checksum leaves about 100,000 candidates. Crop the row out instead.'],
+      ['Are my images uploaded when I use these tools?', 'No. Cropping, blurring, watermarking and compressing all run locally in the browser tab, so the original never leaves your device.']
+    ]
+  },
+  {
+    slug: 'circle-crop-image-guide',
+    title: 'Crop a Photo Into a Perfect Circle (and Keep It Sharp)',
+    description: 'Turn any photo into a sharp circular avatar: square the source, centre the crop, export a transparent PNG at the right size and compress it for upload.',
+    cat: 'image',
+    tools: ['circle-crop-image', 'crop-image', 'resize-image', 'compress-image'],
+    date: '2026-12-31',
+    mins: 5,
+    body: `
+  <p>A square photo with a circular crop looks like a decision, not an accident: it frames a face, hides an awkward background and fits every avatar slot on the web. The catch is that a circle crop is only as good as the square it is cut from. This guide walks through a circle crop image that stays sharp at every size — from choosing the right source photo to the final compressed file you upload.</p>
+  <h2>Why circles win for avatars and thumbnails</h2>
+  <ul>
+  <li>Profile pictures are shown small — often 32 to 64&nbsp;px in comments — and a circle keeps the face centred where the eye expects it.</li>
+  <li>The shape is consistent across platforms, so one file works for a team chat, a code host, a CMS author box and a testimonial row.</li>
+  <li>For product thumbnails, a circular cut-out reads as a badge or sticker and separates the item from whatever background it lands on.</li>
+  </ul>
+  <h2>Start from a square: what Circle Crop Image actually does</h2>
+  <p><a href="/tools/circle-crop-image/">Circle Crop Image</a> takes the largest centred square it can from your photo — the side length is the shorter of the width and the height — then clips a perfect circle inside that square. Everything outside the circle becomes transparent, and the result is saved as PNG. A 3000&nbsp;×&nbsp;2000 photo produces a 2000&nbsp;×&nbsp;2000 PNG, so 500&nbsp;px are discarded from the left and 500&nbsp;px from the right.</p>
+  <p>That is deliberate: it guarantees a true circle with no stretching. It also means the tool always takes the <em>middle</em> of the image, so if your subject is off-centre you crop before you circle-crop, not after.</p>
+  <h2>Step by step: from photo to avatar</h2>
+  <ol>
+  <li><strong>Choose a source with enough pixels.</strong> The circle’s diameter equals the shorter side of the frame, so a 1200&nbsp;×&nbsp;800 photo can only give an 800&nbsp;px circle. That is plenty for any avatar; a 200&nbsp;px passport thumbnail is not.</li>
+  <li><strong>Decide where the circle should sit.</strong> If the face is not in the middle, open <a href="/tools/crop-image/">Crop Image</a> and trim from each side as a percentage. Load a 3000&nbsp;×&nbsp;2000 photo and enter Top 0, Bottom 30, Left 20, Right 20: the new size is 1800&nbsp;×&nbsp;1400 (width keeps 60%, height keeps 70%).</li>
+  <li><strong>Cut the circle.</strong> Open <a href="/tools/circle-crop-image/">Circle Crop Image</a> and select the cropped file. The circle appears immediately and downloads as <code>name-circle.png</code> with a transparent background. In the example above it is 1400&nbsp;×&nbsp;1400, because the shorter side of 1800&nbsp;×&nbsp;1400 is 1400.</li>
+  <li><strong>Scale it to your target.</strong> Open <a href="/tools/resize-image/">Resize Image</a>, enter 512&nbsp;px wide with <strong>Keep aspect ratio</strong> ticked, and download. The height follows automatically because the input is square.</li>
+  <li><strong>Compress before upload.</strong> Open <a href="/tools/compress-image/">Compress Image</a>, choose WebP for the smallest file with transparency intact, or PNG for a lossless copy, then compare the before/after preview.</li>
+  </ol>
+  <p>Every step runs in the browser tab. The photo is drawn to a canvas on your device and is never uploaded, which matters when the source is a private portrait or an unreleased product shot.</p>
+  <h2>Transparent PNG or a solid background?</h2>
+  <p>Circle Crop Image always exports transparency, and that is usually what you want: the avatar adopts the page background, so it sits cleanly on a light theme and a dark one alike. Two cases call for a solid fill instead:</p>
+  <ul>
+  <li><strong>Platforms that reject PNG or alpha.</strong> Compress Image with the output format set to JPG paints the transparent corners white, giving a normal white square around the circle.</li>
+  <li><strong>Print and email signatures.</strong> Where the backdrop is unknown, a white square is safer than transparency that may render black in an old viewer.</li>
+  </ul>
+  <h2>Recommended export sizes</h2>
+  <p>Upload larger than the slot and let the platform shrink it — upscaling a tiny avatar is what makes it fuzzy. Commonly recommended square sizes:</p>
+  <ul>
+  <li><strong>X and LinkedIn:</strong> 400&nbsp;×&nbsp;400&nbsp;px.</li>
+  <li><strong>Facebook:</strong> 170&nbsp;×&nbsp;170&nbsp;px.</li>
+  <li><strong>YouTube:</strong> 800&nbsp;×&nbsp;800&nbsp;px.</li>
+  <li><strong>GitHub:</strong> 500&nbsp;×&nbsp;500&nbsp;px, kept under 1&nbsp;MB.</li>
+  <li><strong>Discord:</strong> 128&nbsp;×&nbsp;128&nbsp;px.</li>
+  <li><strong>Your own site or app:</strong> 512&nbsp;×&nbsp;512&nbsp;px as the master, with a 128&nbsp;px copy for comments.</li>
+  </ul>
+  <h2>Keeping the circle sharp</h2>
+  <p>Sharpness comes down to one rule: shrink, never stretch. A 1400&nbsp;px circle resized down to 512&nbsp;px loses detail the eye never notices; a 180&nbsp;px circle forced up to 512&nbsp;px turns soft and blocky. The same logic applies inside the circle — crop first, resize second, compress last, so each step only throws pixels away once. For a deeper look, see <a href="/guides/resize-image-without-blurring/">How to Resize an Image Without Blurring It</a> and <a href="/guides/compress-images-without-losing-quality/">How to Compress Images Without Losing Quality</a>.</p>
+  <h2>Common mistakes</h2>
+  <ul>
+  <li><strong>Feeding a wide banner.</strong> A 4000&nbsp;×&nbsp;1200 hero image becomes a 1200&nbsp;px circle taken from the dead centre, which often chops through heads. Crop to a near-square first.</li>
+  <li><strong>Leaving no breathing room.</strong> Some platforms put a ring or badge over the avatar edge. Nudge the crop so the face sits with a small margin inside the circle.</li>
+  <li><strong>Exporting to JPG by habit.</strong> Transparent corners turn white; if a transparent avatar is the goal, keep PNG or WebP.</li>
+  <li><strong>Compressing the same file repeatedly.</strong> Each lossy pass costs quality. Keep the 1400&nbsp;px master and run exports from it.</li>
+  </ul>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>The source is at least as wide and tall as the final circle.</li>
+  <li>The subject is centred with Crop Image before the circle cut.</li>
+  <li>The circular PNG has transparent corners.</li>
+  <li>Resized to the platform’s size — 512&nbsp;×&nbsp;512 for a master.</li>
+  <li>Compressed to WebP or PNG and checked at 100% zoom.</li>
+  </ul>
+  <p>See the FAQ below for transparency, off-centre results and converting the circle to JPG.</p>`,
+    faqs: [
+      ['What size should a circular profile picture be?', 'A 512 × 512 px PNG is a safe master for any platform, with smaller copies such as 128 px for favicons and comment avatars. Upload larger than the display slot and let the site shrink it.'],
+      ['Does Circle Crop Image keep the background transparent?', 'Yes. Pixels outside the circle are transparent and the file is saved as PNG, so the avatar takes on whatever background sits behind it.'],
+      ['Why is my subject off-centre after a circle crop?', 'The tool always uses the centred square of the image. Pre-crop with Crop Image to move the subject into the middle, then run the circular crop.'],
+      ['Can I turn a circular crop into a JPG?', 'Yes, but JPG has no transparency, so the corners become white. Compress Image set to JPG does this flattening for you.'],
+      ['Does the circular crop reduce the image quality?', 'No. The circle is cut from the original pixels at full resolution of the shorter side; quality only drops if you later resize it to a smaller size or compress it.'],
+      ['Is my photo uploaded to create the circle?', 'No. Circle Crop Image runs entirely in your browser, so the photo stays on your device.']
+    ]
+  },
+  {
+    slug: 'csv-to-json-and-back',
+    title: 'How to Convert CSV to JSON (and JSON Back to CSV)',
+    description: 'Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.',
+    cat: 'dev',
+    tools: ['csv-to-json', 'json-to-csv', 'json-formatter', 'json-minifier'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>A spreadsheet export, a bank’s transaction report or a database dump arrives as CSV, and the API you are feeding it into wants JSON. The conversion itself takes seconds. What people trip over is what each cell turns into — a number or a string, a boolean or the word “true” — and what happens to a comma inside a city name. This guide covers CSV to JSON, JSON back to CSV, and the round trip in between, all inside your browser.</p>
+  <h2>Why APIs expect JSON</h2>
+  <p>CSV is a flat grid: one header row, then rows of text separated by commas. It has no way to say “this column holds numbers” or “this order has three line items”, so anything nested has to be flattened into extra columns by hand. JSON describes its own structure — every value carries a type, and an object can hold an array inside it — which is why every REST endpoint, webhook and import template speaks it.</p>
+  <ul>
+  <li><strong>Types survive.</strong> <code>14</code> is a number and <code>"14"</code> is a string; the receiving code can tell them apart.</li>
+  <li><strong>Nesting fits.</strong> An order can hold a <code>lineItems</code> array without inventing ten extra columns.</li>
+  <li><strong>Every parser reads it the same way</strong> — Node, Python, PHP, Go and the browser all agree on the format.</li>
+  <li><strong>Missing values have a spelling</strong>: <code>null</code> exists, whereas CSV has only an empty cell.</li>
+  </ul>
+  <p>Going the other way, reporting tools, Excel and Google Sheets all want flat rows, which is why JSON to CSV is mostly about flattening objects back into columns.</p>
+  <h2>What changes when CSV becomes JSON</h2>
+  <p>CSV has no types, so a converter has to guess. The rules below are the ones <a href="/tools/csv-to-json/">CSV to JSON</a> applies, and they are worth knowing before your endpoint rejects a field:</p>
+  <ul>
+  <li><strong>Numbers.</strong> A cell that is a plain integer or decimal — <code>14</code>, <code>0.5</code>, <code>-3</code> — becomes a JSON number. A leading zero is lost in the process: <code>02134</code> becomes <code>2134</code>.</li>
+  <li><strong>Booleans.</strong> Lowercase <code>true</code> and <code>false</code> become real booleans. <code>TRUE</code>, <code>True</code> and <code>yes</code> stay strings.</li>
+  <li><strong>Empty cells.</strong> A blank cell becomes an empty string <code>""</code>, not <code>null</code>. If the endpoint treats those differently, fix the field in the output.</li>
+  <li><strong>Everything else is a string</strong>, including dates such as <code>2026-12-31</code> — which is exactly how JSON represents a date anyway.</li>
+  </ul>
+  <h2>The four CSV gotchas</h2>
+  <ul>
+  <li><strong>Quoted fields.</strong> A correct CSV writer wraps any field containing a comma, a quote or a line break in double quotes and doubles the quote inside: <code>"said ""hello"""</code> is the single value <code>said "hello"</code>. A naive converter that splits on commas shreds rows like this.</li>
+  <li><strong>Commas inside cells.</strong> <code>Manchester, UK</code> only stays in one field because of those quotes. If your export leaves them off, the columns are already shifted — open the file in a spreadsheet and re-export with proper quoting before converting.</li>
+  <li><strong>Type guessing.</strong> Customer numbers, ZIP codes and product SKUs that happen to be digits will be turned into numbers. Adding quotes around them in the CSV does not prevent this, because the quotes are stripped before the type check.</li>
+  <li><strong>The byte order mark.</strong> Excel saves UTF-8 CSV with an invisible BOM at the very start. The converter trims leading whitespace, BOM included, so the first column name comes out clean.</li>
+  </ul>
+  <h2>Step by step: CSV to JSON</h2>
+  <ol>
+  <li>Open <a href="/tools/csv-to-json/">CSV to JSON</a>.</li>
+  <li>Paste the CSV text, header row included. Leave <strong>First row contains column names</strong> ticked; untick it and the keys become <code>col1</code>, <code>col2</code> and so on.</li>
+  <li>The JSON appears as you type, indented with two spaces. Copy it or download <code>data.json</code>.</li>
+  <li>Paste the result into <a href="/tools/json-formatter/">JSON Formatter</a> to validate it and switch between 2-space, 4-space, tab and compact indentation before you send it.</li>
+  </ol>
+  <h2>Worked example: a small orders export</h2>
+  <p>Take this six-column CSV with three rows:</p>
+  <p><code>id,name,city,orders,refund,active<br>1,Ada Lovelace,London,14,0.5,true<br>2,Alan Turing,"Manchester, UK",7,,false<br>3,Grace Hopper,Norfolk,02134,1.25,true</code></p>
+  <p>After conversion, the second record reads <code>"city": "Manchester, UK"</code> (the quoted comma stayed inside the field), <code>"orders": 7</code> (a number) and <code>"refund": ""</code> (the empty cell), while <code>"active": false</code> is a proper boolean. The third record shows the trap: <code>"orders": 2134</code>, because <code>02134</code> looks like a number. Keep that column out of number shape — a prefix such as <code>C-02134</code> works — or edit the value back to a string after converting.</p>
+  <h2>Minify when the JSON goes into a request</h2>
+  <p>Pretty JSON is for people and for diffs. When you paste a payload into an API client, an import template or a query string, the whitespace is dead weight. Those three records occupy 396 bytes with two-space indentation and 269 bytes once minified — 32% smaller. <a href="/tools/json-minifier/">JSON Minifier</a> strips the whitespace and shows the before-and-after byte count; minifying never changes the data, only the layout.</p>
+  <h2>Converting JSON back to CSV</h2>
+  <p>Going the other direction follows the same rules in reverse. For the worked example, a round trip gives back the same six columns and three rows, with the numbers unquoted and <code>Manchester, UK</code> quoted again.</p>
+  <ol>
+  <li>Open <a href="/tools/json-to-csv/">JSON to CSV</a>.</li>
+  <li>Paste a JSON array of objects — a single object is wrapped in an array for you.</li>
+  <li>Copy or download <code>data.csv</code>, then open it in a spreadsheet to check the columns landed where you expect.</li>
+  </ol>
+  <p>Four behaviours are worth remembering:</p>
+  <ul>
+  <li><strong>Columns are the union of every key</strong> across all rows, in order of first appearance. If the last row has a <code>note</code> field the others lack, the column still appears and the earlier rows get empty cells.</li>
+  <li><strong>Nested values are written as JSON text</strong> in the cell, so <code>["a","b"]</code> becomes <code>"[""a"",""b""]"</code>. Flatten the arrays first if the spreadsheet needs one value per column.</li>
+  <li><strong>Nulls become empty cells</strong> and booleans are written as <code>true</code> and <code>false</code>.</li>
+  <li><strong>Anything with a comma, quote or line break is quoted</strong>, and inner quotes are doubled — the same convention Excel uses.</li>
+  </ul>
+  <p>If a round trip does not match your original file, the difference is almost always one of the type rules above: a leading zero, an uppercased boolean, or a code that looked numeric. For parser error messages, see <a href="/guides/json-formatting-guide/">JSON formatting, validation and minification</a>; if the JSON has to travel inside a URL or an HTTP header, <a href="/guides/base64-encoding-explained/">Base64 encoding explained</a> covers that route.</p>
+  <h2>Privacy: some exports should not leave your machine</h2>
+  <p>Customer lists, invoices and payroll exports are exactly the files you should not paste into a site that ships them to a server to convert. Both converters here run entirely in your browser tab: nothing is uploaded, and the page keeps working after you disconnect from the internet.</p>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Check the header row: no blank columns, no stray spaces before a column name.</li>
+  <li>Scan for columns that are codes but look like numbers — leading zeros, long ID numbers.</li>
+  <li>Confirm booleans are lowercase <code>true</code> or <code>false</code> before converting.</li>
+  <li>Validate the output in the JSON Formatter before sending it.</li>
+  <li>Minify only for requests; keep the pretty version in version control.</li>
+  <li>Round-trip a sample of ten rows back to CSV to confirm nothing shifted.</li>
+  </ul>`,
+    faqs: [
+      ['Does CSV to JSON convert numbers automatically?', 'Yes. Cells that look like plain integers or decimals become JSON numbers, lowercase true and false become booleans, and every other value stays a string with its original text.'],
+      ['Why did my ZIP codes lose their leading zeros?', 'A value such as 02134 matches the number pattern, so it is converted to 2134. Adding quotes in the CSV does not stop it; use a prefix like C-02134, or edit the value back to a string after converting.'],
+      ['Can I convert JSON with nested objects to CSV?', 'Yes, with a caveat. Nested arrays and objects are written as JSON text inside a single cell, so flatten them first if each value needs its own column.'],
+      ['Can I turn off the header row option?', 'Yes. Untick First row contains column names and every row is treated as data, with keys named col1, col2 and so on.'],
+      ['Is my CSV uploaded to a server?', 'No. Parsing, conversion, formatting and minifying all run in your browser tab, so the file never leaves your device.'],
+      ['Is there a row limit?', 'No fixed limit. The practical ceiling is your device’s memory, which comfortably handles files of tens of thousands of rows.']
+    ]
+  },
+  {
+    slug: 'days-between-two-dates',
+    title: 'How to Calculate the Days Between Two Dates (Including Business Days)',
+    description: 'Count the days between two dates correctly: inclusive vs exclusive counts, 90-day notice periods, business days, leap years and adding days to a date.',
+    cat: 'calc',
+    tools: ['date-difference-calculator', 'date-add-calculator', 'age-calculator', 'time-duration-calculator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>Counting the days between two dates looks like simple subtraction until a contract, a visa application or a 90-day notice period lands on your desk. The answer changes depending on whether the start date, the end date or both are counted, and that single decision is where most deadline disputes begin. This guide explains inclusive and exclusive counting, how to count business days by hand, how to add or subtract days from a date, and the edge cases — leap years, time zones, month ends — that trip people up.</p>
+  <h2>Inclusive vs exclusive: which count do you need?</h2>
+  <p>Every date difference comes in two flavours, and they differ by exactly one day.</p>
+  <ul>
+  <li><strong>Exclusive</strong>: end date minus start date. The start day is not counted, so 1 March to 31 March is 30 days. This is the normal meaning of “how many days until…”.</li>
+  <li><strong>Inclusive</strong>: the first and the last day both count, which is the exclusive figure plus one. The same 1 March to 31 March is 31 days.</li>
+  </ul>
+  <p>In everyday speech, “days between dates” means exclusive. Contracts are less consistent: a 90-day notice period usually begins the day after notice is served and ends on the 90th day, which is an exclusive count; rental agreements and event bookings often bill both the pick-up and return day, which is inclusive. Read the wording before you pick a number.</p>
+  <h2>Step by step with Date Difference Calculator</h2>
+  <ol>
+  <li>Open <a href="/tools/date-difference-calculator/">Date Difference Calculator</a>.</li>
+  <li>Enter the start date and the end date in the two date fields.</li>
+  <li>Read the main result in days. Below it you also get weeks, approximate months and total hours.</li>
+  <li>Add 1 if your wording includes both endpoints; subtract 1 only if you intentionally want to exclude both.</li>
+  </ol>
+  <p>The calculator subtracts calendar dates directly, so its answer is exclusive. Example: 1 January 2026 to 1 March 2026 gives <strong>59 days</strong> — 31 days in January plus 28 in February. 2026 is not a leap year, so February stops at the 28th.</p>
+  <p>The approximate months figure divides by 30.44, the average month length. It is handy for a rough sense of scale, but never use it for a contract that says “three months” — count calendar months instead.</p>
+  <h3>Worked example: a 90-day notice period</h3>
+  <p>Your contract requires 90 days’ notice, served on 15 January 2026.</p>
+  <ol>
+  <li>Open <a href="/tools/date-add-calculator/">Date Add Calculator</a>, enter 15 January 2026 as the start date and 90 in the “Add / subtract days” field.</li>
+  <li>The result is <strong>15 April 2026</strong>, a Wednesday.</li>
+  <li>Check it backwards: put 15 January 2026 and 15 April 2026 into Date Difference Calculator and you get 90 days.</li>
+  </ol>
+  <p>The arithmetic behind the result: 16 days left in January, 28 in February, 31 in March and 15 in April — 16 + 28 + 31 + 15 = 90. If the notice period legally starts the day after service, start from 16 January and the final day moves to 16 April. That one-day shift is exactly why inclusive and exclusive must be agreed before the clock starts.</p>
+  <h2>Business days: Monday to Friday without a calendar</h2>
+  <p>The calculators above count calendar days, weekends included. For a business-day deadline, count full weeks first: every seven calendar days contain five business days.</p>
+  <ol>
+  <li>Find the number of calendar days between the dates (exclusive) with Date Difference Calculator.</li>
+  <li>Divide by 7 in your head: each full week gives 5 business days.</li>
+  <li>Count the leftover days one by one, keeping only Monday to Friday.</li>
+  <li>Subtract any public holidays that fall inside the window.</li>
+  </ol>
+  <p>Example: Monday 9 March to Friday 3 April 2026 is 25 calendar days. That is 3 full weeks (15 business days) plus four days, Monday to Thursday, so 19 business days. For longer periods, 90 business days is 18 full weeks of five working days — about 123 to 125 calendar days depending on which weekday you start, before public holidays.</p>
+  <h2>Adding and subtracting dates</h2>
+  <p><a href="/tools/date-add-calculator/">Date Add Calculator</a> accepts days, months and years in the same form; use negative numbers to subtract. An invoice dated 28 February 2026 on 30-day terms becomes due on <strong>Monday, 30 March 2026</strong>. If the terms read “one month” instead, enter 1 in the months field.</p>
+  <p><strong>Watch month-end rollover.</strong> Adding one month to 31 January lands on 3 March, because February has no 31st day and the calculator rolls the overflow into the next month. That is mathematically consistent but rarely what a contract means. If a due date falls on a weekend or public holiday, move it to the next working day and write the adjusted date down.</p>
+  <h2>Leap years, time zones and other off-by-one traps</h2>
+  <ul>
+  <li><strong>Leap years:</strong> February has 29 days in 2024, 2028, 2032 and so on, so 1 February to 1 March is 29 days in a leap year and 28 otherwise. A full leap year is 366 days.</li>
+  <li><strong>Daylight saving:</strong> on a clock-change weekend a day is 23 or 25 hours long. Date calculators ignore this because they count calendar days, which is what you want for deadlines.</li>
+  <li><strong>Time zones:</strong> a date entered as 2 January means a local calendar date. If you are comparing a deadline in another country, convert both dates to the same zone before selecting them — two people can be on different days at the same moment.</li>
+  <li><strong>Age cut-offs:</strong> “18 on polling day” is a completed-years test, not a division by 365.</li>
+  </ul>
+  <h2>Hours, shifts and ages: the time calculators</h2>
+  <ol>
+  <li>Open <a href="/tools/time-duration-calculator/">Time Duration Calculator</a>.</li>
+  <li>Enter the start and end time. 09:00 to 17:30 returns 8 h 30 min.</li>
+  <li>If the end time is earlier than the start, the count crosses midnight: 22:00 to 06:30 is also 8 h 30 min.</li>
+  <li>Use the total minutes or decimal hours for timesheets and invoices, and subtract unpaid breaks yourself.</li>
+  </ol>
+  <p>For birthdays, warranty cut-offs and eligibility checks, <a href="/tools/age-calculator/">Age Calculator</a> returns an exact age in years, months and days plus total days, weeks and hours. Fill in the optional “Age at date” field to test how old someone will be on a future deadline.</p>
+  <p>The calculators all run in your browser: the dates you type are never uploaded, and the page keeps working offline after the first load.</p>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Decide whether the wording counts the start day, the end day or both.</li>
+  <li>Use the exclusive result for “how many days until”, and add 1 for inclusive counts.</li>
+  <li>For business days, remove weekends and public holidays after counting calendar days.</li>
+  <li>When adding days, check the resulting weekday and move weekend due dates to the next working day.</li>
+  <li>Check leap years and 29th–31st month-end rollovers before trusting a date.</li>
+  <li>Use the time calculator for hours and shifts, and the age calculator for birthdays and cut-offs.</li>
+  </ul>
+  <p>Related reading: <a href="/guides/loan-emi-and-interest-explained/">Loan EMI, Interest and Percentages Explained with Examples</a> shows how monthly dates drive a repayment schedule, and <a href="/guides/common-unit-conversions-guide/">Common Unit Conversions: kg to lbs, cm to inches and More</a> covers the other everyday conversions you may need for the same project.</p>`,
+    faqs: [
+      ['How do I calculate the days between two dates?', 'Subtract the start date from the end date. That gives the exclusive count — for example, 1 March to 31 March is 30 days. Add 1 if both the first and last day are included.'],
+      ['Do you count the start date in a 90-day notice period?', 'It depends on the contract wording. Most notice periods start the day after notice is served and end on the 90th day, which is an exclusive count. Read the clause, then use Date Add Calculator and confirm the result with Date Difference Calculator.'],
+      ['How many business days are in 90 calendar days?', 'Ninety calendar days cover 12 full weeks plus 6 days, so 60 business days from the weeks plus 4 or 5 from the remainder — 64 or 65 weekdays, depending on the starting day. Subtract any public holidays in the window.'],
+      ['Does Date Difference Calculator include weekends?', 'Yes. It counts every calendar day between the dates, including Saturdays and Sundays. Remove weekends yourself or use the week-by-week method above for business days.'],
+      ['How many days are in a leap year?', 'A leap year has 366 days because February gets a 29th day. Leap years fall every four years, including 2024, 2028 and 2032.'],
+      ['How do I add 30 days to a date?', 'Open Date Add Calculator, enter the starting date and put 30 in the “Add / subtract days” field. The result shows the full date and its ISO form so you can paste it into a contract or invoice.']
+    ]
+  },
+  {
+    slug: 'hex-vs-rgb-color-conversion',
+    title: 'HEX vs RGB: Convert Colours and Pick Them From Any Image',
+    description: 'HEX, RGB, RGBA and HSL are the same colour in different notation. Convert hex to rgb by hand or in the browser, pick from images, and check WCAG contrast.',
+    cat: 'dev',
+    tools: ['color-converter', 'color-picker-image', 'contrast-checker', 'image-palette-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>A designer sends you a hex code, your CSS needs RGB, and the logo you are matching exists only as a screenshot. HEX and RGB are the same colour written two ways: one as hexadecimal pairs, one as three numbers from 0 to 255. This guide shows how to convert hex to rgb by hand, how to do it in the browser, how to pull exact colours out of an image, and how to check that the text on top of that colour is actually readable.</p>
+  <h2>The three notations in one minute</h2>
+  <ul>
+  <li><strong>HEX</strong> — <code>#1F6FEB</code>. Six hexadecimal digits in three pairs: red, green, blue. Each pair runs from <code>00</code> to <code>FF</code>, which is 0 to 255 in decimal, so there are 16,777,216 possible colours. A three-digit form like <code>#FFF</code> is shorthand for <code>#FFFFFF</code>.</li>
+  <li><strong>RGB</strong> — <code>rgb(31, 111, 235)</code>. The same three values written in decimal. CSS accepts them as numbers or percentages.</li>
+  <li><strong>HSL</strong> — <code>hsl(216, 84%, 52%)</code>. Hue in degrees (0–360), saturation and lightness as percentages. It is the friendliest model for making a colour lighter, darker or more muted without changing its hue.</li>
+  <li><strong>RGBA</strong> — the RGB triple plus an alpha channel from 0 to 1, written <code>rgba(31, 111, 235, 0.5)</code>.</li>
+  </ul>
+  <h2>Convert HEX to RGB by hand</h2>
+  <p>Split the hex code into three pairs and read each pair as base 16: the first digit is worth 16, the second is worth 1. For <code>#1F6FEB</code>:</p>
+  <ul>
+  <li><code>1F</code> = 1 × 16 + 15 = <strong>31</strong></li>
+  <li><code>6F</code> = 6 × 16 + 15 = <strong>111</strong></li>
+  <li><code>EB</code> = 14 × 16 + 11 = <strong>235</strong></li>
+  </ul>
+  <p>So <code>#1F6FEB</code> is <code>rgb(31, 111, 235)</code>. Going back, divide each number by 16: 31 gives 1 with a remainder of 15, and 15 is <code>F</code>; 111 gives 6 remainder 15 (<code>6F</code>); 235 gives 14 remainder 11 (<code>EB</code>). With a little practice this takes ten seconds, and it is useful for spotting a typo in a brand guide.</p>
+  <p>HSL is less comfortable to do in your head. For the same colour: the largest channel is 235 and the smallest is 31, so lightness is (235 + 31) ÷ 2 ÷ 255 ≈ 52%. The hue falls between green and blue, at about 216°. Leave that conversion to a tool.</p>
+  <h2>Step by step: convert with the Color Converter</h2>
+  <ol>
+  <li>Open <a href="/tools/color-converter/">Color Converter</a>.</li>
+  <li>Type a hex code such as <code>#1F6FEB</code> in the text box, or paste an <code>rgb(31, 111, 235)</code> value — both are accepted, and a <code>#RGB</code> short form works too.</li>
+  <li>Read the result cards: HEX, RGB, HSL and the three raw RGB values, each one click to copy.</li>
+  <li>Prefer to pick visually? Open the <strong>Pick a color</strong> colour picker next to the text box; every change updates the values immediately.</li>
+  </ol>
+  <p>There is a live preview square, so you can see what you are converting rather than trusting the numbers.</p>
+  <h2>Pick a colour from a screenshot or a logo</h2>
+  <p>When all you have is a picture, the eye is a poor judge: a button that looks “brand blue” may be three different blues once shadows and anti-aliasing are involved. <a href="/tools/color-picker-image/">Image Color Picker</a> reads the exact value of any pixel.</p>
+  <ol>
+  <li>Open Image Color Picker and drop in a PNG or JPG screenshot.</li>
+  <li>Click the part of the image you want. The panel shows the hex code and the matching <code>rgb()</code> value.</li>
+  <li>Repeat on two or three spots of a gradient to see how much the colour drifts.</li>
+  </ol>
+  <p>Three practical notes. Click a flat area rather than an edge — anti-aliased edges blend the shape with the background and give you a value that exists nowhere in the design. JPEG compression shifts colour by a point or two, so a PNG screenshot is always the better source. And a fully transparent pixel reads as <code>#000000</code>, so ignore the empty corners of a logo file.</p>
+  <h2>Pull a palette out of a photo</h2>
+  <p>For a whole colour scheme, <a href="/tools/image-palette-generator/">Image Palette Extractor</a> samples the image and returns up to six dominant colours, each swatch showing its hex code and its contrast against white and against black. Fully transparent pixels are ignored, so cut-out logos work fine. The same colours are offered as a ready-to-paste CSS block with one variable per colour; the first two of its six lines look like this:</p>
+  <p><code>:root {<br>&nbsp;&nbsp;--color-1: #1f6feb;<br>&nbsp;&nbsp;--color-2: #0a0e1c;<br>&nbsp;&nbsp;/* …four more */<br>}</code></p>
+  <p>That block is the start of a small design system: take the two strongest colours as your brand and text colours, then test them as text and background combinations.</p>
+  <h2>Check contrast before you ship</h2>
+  <p>A colour that looks fine to you can still fail WCAG 2 contrast rules, which exist so that body text stays readable for people with low vision and on bright screens. <a href="/tools/contrast-checker/">Contrast Checker</a> takes a text colour and a background colour and reports the ratio, calculated from relative luminance rather than from brightness as the eye perceives it.</p>
+  <ul>
+  <li><strong>AA, normal text</strong> — at least <strong>4.5 : 1</strong>.</li>
+  <li><strong>AA, large text</strong> — at least <strong>3 : 1</strong> (roughly 24 px regular or 19 px bold).</li>
+  <li><strong>AAA, normal text</strong> — at least <strong>7 : 1</strong>.</li>
+  <li><strong>AAA, large text</strong> — at least <strong>4.5 : 1</strong>.</li>
+  </ul>
+  <p>Worked example: white text on <code>#1F6FEB</code> comes out at <strong>4.63 : 1</strong>, so it passes AA for body text but fails AAA. White text on the purplish <code>#7C5CFF</code> is <strong>4.35 : 1</strong> — good enough for a heading, too low for paragraphs; pair that purple with near-black text instead, or darken it a step. Grey is the classic near miss: <code>#777777</code> on white is 4.48 : 1 and just misses the 4.5 bar, while <code>#767676</code> reaches 4.54 : 1 — one single step in the hex code.</p>
+  <h2>Alpha, RGBA and eight-digit hex</h2>
+  <p>CSS also lets you add transparency. <code>rgba(31, 111, 235, 0.5)</code> is the example blue at 50% opacity, and the modern hex equivalent is <code>#1F6FEB80</code> — the last two digits are the alpha in the same base-16 scale (rounded to 128 out of 255). The Color Converter parses hex and <code>rgb()</code> or <code>rgba()</code> values and returns HEX, RGB and HSL without an alpha channel, so drop the last two digits before pasting an eight-digit code, and add transparency back in your stylesheet. If you are choosing a format for the screenshot itself, <a href="/guides/convert-images-to-webp/">converting images to WebP</a> keeps a PNG’s transparency at a smaller size — useful when the image is a logo you want to sample again later. And if the palette is going into link previews, <a href="/guides/open-graph-cards-that-get-clicks/">Open Graph cards that get clicked</a> covers sizing those images.</p>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Keep one notation per project and convert at the edges, not in the middle.</li>
+  <li>Use the short form <code>#FFF</code> only when the pairs really are doubled.</li>
+  <li>Sample flat areas of a PNG, never anti-aliased edges or JPEG artefacts.</li>
+  <li>Convert small logos to WebP only after you have picked your colours from the original.</li>
+  <li>Run every text/background pair through the Contrast Checker; aim for 4.5 : 1 minimum.</li>
+  <li>Store the final palette as CSS variables so a change happens in one place.</li>
+  </ul>`,
+    faqs: [
+      ['How do I convert hex to rgb by hand?', 'Split the hex code into three pairs and convert each one from base 16. For #1F6FEB that gives 1F = 31, 6F = 111 and EB = 235, so the colour is rgb(31, 111, 235).'],
+      ['Does RGB support transparency?', 'Not on its own. RGBA adds a fourth value from 0 to 1, as in rgba(31, 111, 235, 0.5), and modern CSS also accepts an eight-digit hex code such as #1F6FEB80.'],
+      ['What contrast ratio do I need for accessibility?', 'WCAG AA asks for 4.5:1 for normal text and 3:1 for large text; AAA raises those to 7:1 and 4.5:1. The Contrast Checker shows all four results for a pair of colours.'],
+      ['Why does a colour picked from an image differ from the brand guide?', 'Anti-aliased edges, shadows and JPEG compression all shift the value of a pixel. Pick the centre of a flat area in a PNG screenshot and compare it with the official code.'],
+      ['Is HSL better than RGB?', 'Neither is better. HSL is easier for adjusting lightness and saturation by hand, while RGB matches what screens and image tools actually store, so computers usually work in RGB.'],
+      ['Are the colour tools free to use?', 'Yes. The converter, image picker, palette extractor and contrast checker are free and run inside your browser, so no image or colour value is uploaded.']
+    ]
+  },
+  {
+    slug: 'how-to-add-a-favicon',
+    title: 'How to Create a Favicon That Looks Right in Every Tab',
+    description: 'Build a complete favicon pack from one square image: the sizes browsers ask for (16, 32, 180, 192, 512), how to stay legible at 16 px, and the tags to paste.',
+    cat: 'web',
+    tools: ['favicon-generator', 'resize-image', 'crop-image', 'image-palette-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>A blank square or a broken-image glyph in the tab bar is the first thing visitors notice about a site, and it is usually a five-minute fix. The tricky part is not the file — it is that the same image has to survive being shrunk to 16 × 16 pixels in a tab, 180 × 180 on a phone home screen and 512 × 512 in an app install prompt. This guide takes one square source image through a favicon generator, shows how to keep the design legible at the smallest size, and gives you the exact tags to paste.</p>
+  <h2>What a favicon actually needs</h2>
+  <p>These sizes cover every browser and device in use today. Each one is referenced by its own tag, and each has a job:</p>
+  <ul>
+  <li><strong>16 × 16 px</strong> — the browser tab. The default and the smallest.</li>
+  <li><strong>32 × 32 px</strong> — high-density tabs, the bookmarks bar and Windows taskbar shortcuts.</li>
+  <li><strong>48 × 48 px</strong> — desktop shortcuts; the classic .ico size.</li>
+  <li><strong>180 × 180 px</strong> — the Apple touch icon shown on an iPhone or iPad home screen.</li>
+  <li><strong>192 × 192 px and 512 × 512 px</strong> — the web app manifest icons used when the site is installed on Android or a desktop.</li>
+  </ul>
+  <p>The <a href="/tools/favicon-generator/">Favicon Generator</a> creates all six PNGs from a single square image and packages them in one ZIP, named <code>favicon-16x16.png</code> through <code>favicon-512x512.png</code>.</p>
+  <h2>Start from a square source image</h2>
+  <p>The generator scales your image to a square, so a wide wordmark handed in at 2000 × 800 gets squashed rather than trimmed. Make it square first. Take that 2000 × 800 logo: 2000 − 800 = 1200 pixels have to go, which is 600 from each side, or 30% left and 30% right. Open <a href="/tools/crop-image/">Crop Image</a>, enter 30 in Left and 30 in Right, leave Top and Bottom at 0, and you have an 800 × 800 square. Then open <a href="/tools/resize-image/">Resize Image</a> with “Keep aspect ratio” ticked and set the width to 512 — you now have a clean 512 × 512 master to feed the generator.</p>
+  <h2>Design for 16 pixels first</h2>
+  <p>16 × 16 is only 256 pixels in total. No tagline survives that, and neither does a four-letter wordmark. Design the smallest version first and let the larger sizes inherit it:</p>
+  <ul>
+  <li><strong>One idea per icon.</strong> A single initial letter or a single shape. A letter that fills about 80% of the square reads at 16 px; two letters usually do not.</li>
+  <li><strong>Two colours at most.</strong> A solid background tile plus one contrasting mark.</li>
+  <li><strong>Give it a background.</strong> A favicon with a transparent background vanishes against dark-mode tab bars, which sit close to <code>#202124</code>. A filled tile with slightly rounded corners survives both light and dark themes.</li>
+  <li><strong>Keep the mark in the central 80%.</strong> At 16 px that leaves roughly 13 px of drawing area, and it also keeps the icon safe if Android masks it into a circle.</li>
+  <li><strong>Avoid hairlines and fine serifs.</strong> Strokes thinner than 2 px at the 16 px size disappear. Bold, round shapes downscale better.</li>
+  </ul>
+  <h3>Pick colours from the brand palette</h3>
+  <p>Do not guess the hex values. Drop the logo or a brand screenshot into <a href="/tools/image-palette-generator/">Image Palette Extractor</a>: it samples the picture and returns its six dominant colours as hex codes and CSS variables, so the icon’s tile matches the site rather than clashing with it. A reliable pairing is the darkest brand colour as the background and white, or the lightest brand colour, as the mark. Keep the same two colours across all six sizes.</p>
+  <h2>Step by step: run the favicon generator</h2>
+  <ol>
+  <li>Crop your logo to a square that contains only the symbol with Crop Image.</li>
+  <li>Resize that square to 512 × 512 with Resize Image.</li>
+  <li>If you want the colours checked or matched, run the logo through Image Palette Extractor and note the two hex codes for your CSS.</li>
+  <li>Open Favicon Generator and drop the 512 px file in. It builds the six PNGs and downloads a ZIP named after your file, such as <code>logo-favicons.zip</code>.</li>
+  <li>Unzip and upload the files to your site root — or into an <code>/icons/</code> folder — keeping the names so the tags below match.</li>
+  <li>Paste the tags below into the <code>&lt;head&gt;</code> of every page.</li>
+  </ol>
+  <h2>The HTML tags to paste</h2>
+  <p>Modern browsers pick the right icon from a set of <code>&lt;link&gt;</code> tags. Add these inside <code>&lt;head&gt;</code>, after the character-set tag:</p>
+  <ul>
+  <li><code>&lt;link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"&gt;</code></li>
+  <li><code>&lt;link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"&gt;</code></li>
+  <li><code>&lt;link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png"&gt;</code></li>
+  <li><code>&lt;link rel="apple-touch-icon" sizes="180x180" href="/favicon-180x180.png"&gt;</code></li>
+  <li><code>&lt;link rel="manifest" href="/manifest.webmanifest"&gt;</code></li>
+  </ul>
+  <p>The manifest is a plain JSON file that names the two largest icons for installed apps:</p>
+  <ul>
+  <li><code>{ "icons": [</code></li>
+  <li><code>&nbsp;&nbsp;{ "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png" },</code></li>
+  <li><code>&nbsp;&nbsp;{ "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png" }</code></li>
+  <li><code>] }</code></li>
+  </ul>
+  <p>If your icon has a solid background that fills the whole square, add a second 512 px entry with <code>"purpose": "maskable"</code>; keep the mark inside the central 80% circle so Android’s circular mask does not clip it.</p>
+  <h3>Why you still see the old icon</h3>
+  <p>Browsers cache favicons separately from pages and hold on to them stubbornly. After uploading the new files, check in a private window or a different browser first. If the new icon shows there but not in your normal tab, force a hard refresh, or rename the files — <code>favicon-32x32-v2.png</code> — and update the tags; a changed file name is the one cache-buster every browser respects. Also remember that a browser requests <code>/favicon.ico</code> at the site root when a page has no icon tags at all, so an old .ico left there can reappear until you delete it.</p>
+  <h2>Common mistakes</h2>
+  <ul>
+  <li><strong>Feeding a rectangle to the generator.</strong> It stretches to square; crop first.</li>
+  <li><strong>Transparent background.</strong> Invisible on dark tab bars.</li>
+  <li><strong>Only a 512 px icon.</strong> Browsers shrink it themselves, and text in the mark turns to grey mush at 16 px.</li>
+  <li><strong>Text in the icon.</strong> Anything longer than a single letter is unreadable in a tab. The full name belongs in the <a href="/guides/seo-meta-tags-checklist/">page title and meta tags</a>.</li>
+  <li><strong>Forgetting the social card.</strong> A favicon is not a link preview — that is the <a href="/guides/open-graph-cards-that-get-clicks/">Open Graph card</a>, built from a 1200 × 630 image.</li>
+  </ul>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Square source, 512 × 512, cropped with Crop Image.</li>
+  <li>One letter or one shape, two colours, filled background.</li>
+  <li>All six PNGs generated and uploaded with matching paths.</li>
+  <li>Icon, apple-touch-icon and manifest tags in <code>&lt;head&gt;</code>.</li>
+  <li>Verified in a private window on desktop and on a phone home screen.</li>
+  </ul>`,
+    faqs: [
+      ['What size should a favicon be?', 'The core set is 16×16 and 32×32 for browser tabs, 48×48 for desktop shortcuts, 180×180 for iOS home screens, and 192×192 plus 512×512 for the web app manifest. The Favicon Generator produces all six from one square image.'],
+      ['Can I use a PNG as a favicon instead of an ICO?', 'Yes. Every current browser accepts a PNG through a link tag with type image/png and a sizes attribute. The .ico format is only needed for very old browsers, and the generator does not create one.'],
+      ['Why is my favicon still the old one?', 'Browsers cache favicons separately from pages. Check in a private window, hard-refresh, or rename the files and update the paths — a changed file name is the most reliable way to force a refresh.'],
+      ['Do I need the 512 px icon?', 'It is used by the web app manifest when the site is installed on Android or a desktop, and as the high-resolution source for link previews. Browsers do not load it for ordinary tabs.'],
+      ['Is my logo uploaded to the generator?', 'No. The favicon pack is built in your browser with the Canvas API and zipped locally, so the source image never leaves your device.']
+    ]
+  },
+  {
+    slug: 'how-to-extract-text-from-a-pdf',
+    title: 'How to Extract Text from a PDF (Without Copy-Paste Headaches)',
+    description: 'Extract clean text from any PDF in your browser, then fix broken lines, stray spaces and page markers — and count the words before you reuse them.',
+    cat: 'pdf',
+    tools: ['pdf-to-text', 'find-and-replace', 'remove-extra-spaces', 'word-counter'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>You drag the mouse across a paragraph in a PDF, paste it into a document, and the text arrives with a line break after every six words, double spaces where a single one belongs, and page labels glued into the middle of a sentence. Copying from a PDF is easy; getting usable text out of it is not. This guide shows how to extract text from a PDF cleanly — pull the text layer out in one pass, repair the spacing, then count the words before you reuse them.</p>
+  <h2>The text layer: what actually comes out of a PDF</h2>
+  <p>A PDF does not store paragraphs. It stores drawing instructions: put this character at this coordinate, then that one at the next. Documents exported from Word, Google Docs, LaTeX or a web page still carry a hidden text layer, and that layer is what your viewer copies. But the line breaks in it are a side effect of the layout, not real paragraph marks — which is why pasted text looks broken even when the page looks fine.</p>
+  <p>A scanned PDF is different. It is a picture of a page wrapped in a PDF container, so the text layer is empty. You find out quickly: you get page markers with nothing in between.</p>
+  <h2>How to extract text from a PDF in four steps</h2>
+  <ol>
+  <li>Open <a href="/tools/pdf-to-text/">PDF to Text</a> and select the file. Extraction starts as soon as the file loads — there is no separate convert button.</li>
+  <li>Watch the status line, for example “Extracted text from 12 pages”. The result appears in the <strong>Extracted text</strong> box.</li>
+  <li>Copy the part you need from the box, or download the whole thing as a <code>.txt</code> file.</li>
+  <li>Note the page markers. Between pages the tool writes a line such as <code>----- Page 3 of 12 -----</code>, which tells you exactly where each page starts.</li>
+  </ol>
+  <p>The PDF is read with pdf.js inside your browser tab. Nothing is uploaded, so contracts, invoices and medical records stay on your own computer, and the page keeps working offline after the first load.</p>
+  <h2>Cleaning the output: the fixes that cover most cases</h2>
+  <ul>
+  <li><strong>Page markers and repeated headers.</strong> Strip them before you do anything else, so later passes only see real content.</li>
+  <li><strong>Hyphenated line breaks.</strong> “custom-” at the end of one line and “er” at the start of the next should become “customer”, not “custom- er”.</li>
+  <li><strong>Line breaks inside paragraphs.</strong> A sentence split over four lines has to be joined back into one line.</li>
+  <li><strong>Repeated spaces.</strong> Columns and justified text leave runs of spaces that break searching and copy-paste.</li>
+  </ul>
+  <h2>A worked example: cleaning a two-page newsletter</h2>
+  <p>Suppose you have extracted a two-page newsletter. The raw box holds about 1,900 characters across 64 lines, and the original article had 38 real lines. Three passes in <a href="/tools/find-and-replace/">Find and Replace Text</a> clean it up — tick the <strong>Regular expression</strong> box for each one:</p>
+  <ol>
+  <li>Delete the page markers. Find <code>----- Page \d+ of \d+ -----\n*</code> and leave the replacement empty. The badge reports two replacements for a two-page file.</li>
+  <li>Re-join hyphenated words. Find <code>([a-z])-\n([a-z])</code> and replace with <code>$1$2</code>. The <code>$1</code> and <code>$2</code> keep the letters on either side of the hyphen.</li>
+  <li>Join wrapped lines. Find <code>([a-z,;])\n([A-Za-z])</code> and replace with <code>$1 $2</code>. The pattern only fires when a line ends in a lowercase letter or punctuation, so headings and short list items keep their line breaks.</li>
+  </ol>
+  <p>Finally, paste the text into <a href="/tools/remove-extra-spaces/">Remove Extra Spaces</a>. It collapses every run of tabs or spaces into one space and trims each line, without touching the line breaks you deliberately kept. The 64 fragments become 38 clean lines — roughly 40 manual joins you did not have to make with the Backspace key.</p>
+  <p>One extra pass worth knowing: a non-breaking space is not a normal space and survives the cleanup above. Find <code>\\u00a0</code> with the regular expression box ticked and replace it with a single space before running Remove Extra Spaces.</p>
+  <h2>Check the word count before you reuse the text</h2>
+  <p>Paste the cleaned version into <a href="/tools/word-counter/">Word Counter</a>. It reports words, characters, sentences and paragraphs as you type, so you can confirm the extraction is complete rather than cut short halfway through a page. As a rough sanity check, a dense A4 page of body text is usually 450–600 words; a result of 60 words for a full page points to a scanned page or a failed page, not a short chapter.</p>
+  <p>Counter tools disagree on small things — whether “state-of-the-art” is one word or five, whether “2026” counts as a word — so compare like with like. The <a href="/guides/word-count-and-readability-guide/">Word Count, Character Count and Readability guide</a> covers how counting rules differ and which number matters for a byline or a translation quote.</p>
+  <h2>Scanned PDFs and pages that look empty</h2>
+  <p>If the Extracted text box contains only page markers, the PDF has no text layer. PDF to Text does not do OCR, so there is nothing to pull out of an image. Realistic options:</p>
+  <ul>
+  <li>Go back to the scanning app that produced the file — most phone scanning apps include an OCR or “recognise text” step that re-exports the PDF with a text layer.</li>
+  <li>If the publisher offers a text or HTML version of the same document, download that instead.</li>
+  <li>For a page or two, retype or dictate the passages you need. That beats fighting a tool that cannot see the text.</li>
+  </ul>
+  <p>Mixed documents are common: a scanned cover or signature page alongside real text. Extract once, find the page markers with nothing between them, and deal with only those pages separately. If a few pages are irrelevant to the text you want, <a href="/guides/split-pdf-into-pages/">split the PDF into pages</a> first and extract only the part you need.</p>
+  <h2>Things that surprise people</h2>
+  <ul>
+  <li><strong>Two-column layouts.</strong> Research papers and magazines come out interleaved, because the text layer is read across the whole page. Expect to cut the columns apart and reorder them by hand.</li>
+  <li><strong>Ligatures.</strong> Words like “file” can arrive with a single “ﬁ” character, so searching for the letters f-i finds nothing. It looks identical on screen and behaves differently in a search box.</li>
+  <li><strong>Running headers.</strong> A line such as “Company report — draft” repeated on every page is easiest to delete literally: find the exact line, leave the replacement empty, and turn off the regular expression box.</li>
+  <li><strong>Bullets and numbers.</strong> List markers become detached from the text they belong to; one quick pass is usually enough to tidy them.</li>
+  <li><strong>Password-protected files.</strong> Remove the password in your PDF reader first — an encrypted file cannot be parsed until it is unlocked.</li>
+  </ul>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Extract with PDF to Text and check the page count in the status line.</li>
+  <li>Delete page markers with a regular expression before any other cleanup.</li>
+  <li>Re-join hyphenated and wrapped lines, then collapse extra spaces.</li>
+  <li>Confirm the word count looks right for the number of pages.</li>
+  <li>If the box is nearly empty, treat the file as a scan and look for an OCR route.</li>
+  </ul>
+  <p>See the FAQ below for scanned files, password-protected PDFs and how tables come through.</p>`,
+    faqs: [
+      ['Is PDF to Text free, and is there a file limit?', 'Yes, it is free with no account and no page limit. Processing runs on your own device, so the only practical ceiling is your browser’s memory for very large files.'],
+      ['Why does every line of extracted text end in a line break?', 'A PDF records where each line was drawn, not where paragraphs begin. Joining the wrapped lines with Find and Replace Text restores real paragraphs in a few passes.'],
+      ['Can it extract text from a scanned PDF?', 'No. A scanned PDF is an image with no text layer, and the tool does not perform OCR. Use the OCR step in your scanning app or a text version of the same document.'],
+      ['Are my PDFs uploaded to a server?', 'No. The file is parsed inside your browser tab and never leaves your computer, and the page keeps working offline after the first load.'],
+      ['Do tables come out in rows and columns?', 'No. Tables flatten into lines of text in reading order. For a table you plan to edit, copy the lines into a spreadsheet and tidy them there.'],
+      ['What happens with a password-protected PDF?', 'It cannot be read until the password is removed. Open it in your PDF reader, save an unlocked copy, then extract the text from that copy.']
+    ]
+  },
+  {
+    slug: 'images-to-pdf-guide',
+    title: 'How to Convert Images to PDF',
+    description: 'Convert JPG, PNG and WebP photos into one tidy PDF in your browser: page size, order, rotation and file size, with a worked six-photo example.',
+    cat: 'pdf',
+    tools: ['images-to-pdf', 'compress-image', 'rotate-image', 'merge-pdf'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>You have six phone photos of a signed form and the portal only accepts a single PDF. Converting JPG, PNG or WebP images into one PDF takes about a minute in your browser — no account, no upload — and this guide also explains why the result is sometimes 20&nbsp;MB when it should be 2&nbsp;MB.</p>
+  <h2>When images-to-PDF is the right tool</h2>
+  <ul>
+  <li>Phone photos of ID pages, signed forms, receipts or handwritten notes that must become one submission file.</li>
+  <li>Scans saved as JPG or PNG from a flatbed or a scanner app.</li>
+  <li>A short proof sheet, portfolio or set of product shots for a client.</li>
+  <li>Any application portal that rejects .jpg uploads but accepts .pdf.</li>
+  </ul>
+  <p>If your pages already exist as PDFs, don’t convert them to images at all — combine them directly with <a href="/tools/merge-pdf/">Merge PDF</a>, and read <a href="/guides/merge-pdf-files-free/">How to Merge PDF Files for Free</a> for the order and quality checks.</p>
+  <h2>Pick the page size before you add photos</h2>
+  <p>The <a href="/tools/images-to-pdf/">Images to PDF</a> tool offers three page-size modes and a margin in points (the default 20&nbsp;pt is roughly 7&nbsp;mm).</p>
+  <ul>
+  <li><strong>Fit to image</strong> — each page takes the pixel dimensions of its photo as points, plus the margin on each side (2 × margin). It is the default, and it is usually the wrong choice for printing: a 4032&nbsp;×&nbsp;3024&nbsp;px phone photo becomes a page 56&nbsp;×&nbsp;42&nbsp;inches, because 1&nbsp;px maps to 1&nbsp;pt (1/72&nbsp;inch).</li>
+  <li><strong>A4</strong> (595&nbsp;×&nbsp;842&nbsp;pt) — the safe default for Europe, Asia and most government portals. Each image is scaled to fit inside the margins, centred, with its aspect ratio kept.</li>
+  <li><strong>US Letter</strong> (612&nbsp;×&nbsp;792&nbsp;pt) — for US and Canadian employers, universities and agencies.</li>
+  </ul>
+  <p>A 4032&nbsp;×&nbsp;3024 photo on A4 with 20&nbsp;pt margins fits the 555&nbsp;pt content width and ends up 555&nbsp;×&nbsp;416&nbsp;pt, centred on the page. Nothing is cropped. Set the margin to 0 if the photo already has white borders and you want it as large as possible.</p>
+  <h2>Step by step: convert images to PDF in your browser</h2>
+  <ol>
+  <li><strong>Fix sideways photos first.</strong> Open <a href="/tools/rotate-image/">Rotate Image</a>, drop a photo and pick 90° clockwise, 180° or 270°. The rotated copy is re-encoded, so the rotation is baked into the pixels rather than left as EXIF metadata that PDF viewers ignore. Download the rotated file and use that instead of the original.</li>
+  <li><strong>Shrink the heavy ones.</strong> Open <a href="/tools/compress-image/">Compress Image</a>, drop a photo, choose <strong>JPG</strong> as the output format and move the quality slider to about 70–80%. The tool shows the before and after sizes; aim for 300–500&nbsp;KB per photo of text.</li>
+  <li><strong>Combine them.</strong> Open <a href="/tools/images-to-pdf/">Images to PDF</a>, select all the photos in one go (or drop them together), choose <strong>A4</strong> and keep the 20&nbsp;pt margin.</li>
+  <li><strong>Process and download.</strong> Press <strong>Process file</strong>; the result is a single <code>images.pdf</code> with one page per photo, in the order the files were listed on the drop zone.</li>
+  <li><strong>Adding a cover letter or appendix?</strong> If part of the submission is already a PDF, convert the photos first, then pass both files through <a href="/tools/merge-pdf/">Merge PDF</a> to put the cover first.</li>
+  </ol>
+  <h2>Worked example: six phone photos into a 2.1 MB PDF</h2>
+  <p>Six 12&nbsp;MP photos (4032&nbsp;×&nbsp;3024&nbsp;px) straight from a phone typically weigh 3–4&nbsp;MB each — call it 3.4&nbsp;MB, or <strong>20.4&nbsp;MB</strong> for the set. That is over the 10&nbsp;MB attachment limit of most portals, and it is the version people try to upload before giving up.</p>
+  <ol>
+  <li>One photo was sideways, so it went through Rotate Image (90° clockwise) first.</li>
+  <li>All six went through Compress Image with JPG output at quality 75. Each came out at roughly 350&nbsp;KB — about 90% smaller than the original — and small print was still readable at 100% zoom.</li>
+  <li>The six compressed files went into Images to PDF with A4 and a 20&nbsp;pt margin: six pages, one per photo, each image centred and scaled to fit.</li>
+  <li>Result: a 6-page <code>images.pdf</code> of about <strong>2.1&nbsp;MB</strong> — 6&nbsp;×&nbsp;350&nbsp;KB for the embedded photos plus a few kilobytes of PDF structure.</li>
+  </ol>
+  <p>The arithmetic scales: eight photos at 250&nbsp;KB each give a PDF of roughly 2&nbsp;MB. A scanned A4 page saved as a PNG, by contrast, can weigh 1–2&nbsp;MB on its own.</p>
+  <h2>Why the PDF gets so big</h2>
+  <p>Images to PDF does not re-compress the JPEGs you give it — it embeds the file bytes exactly as they are, which is good for quality and speed, but it means the PDF is roughly the sum of its images. Two inputs then surprise people:</p>
+  <ul>
+  <li><strong>PNG scans and screenshots.</strong> A lossless PNG of a page of text can be several megabytes, and it stays that size inside the PDF. Converting it to JPG at 75–80% first typically cuts it by 80–90%.</li>
+  <li><strong>WebP photos.</strong> WebP is re-encoded to PNG internally before embedding, because PDF has no native WebP support. A 200&nbsp;KB WebP can become a 2&nbsp;MB page. Convert it to JPG in Compress Image first and the ballooning disappears.</li>
+  </ul>
+  <p>If the finished document still needs to fit a strict portal limit, compress the photos again rather than the PDF. For guidance on choosing quality values, see <a href="/guides/compress-images-without-losing-quality/">How to Compress Images Without Losing Quality</a>.</p>
+  <h2>Things that surprise people</h2>
+  <ul>
+  <li><strong>Page order is the selection order.</strong> The drop zone lists files in the order they were received, which is usually alphabetical on Windows and macOS. Rename photos 01-… 02-… before selecting if order matters, and check the first and last page after download.</li>
+  <li><strong>No automatic rotation.</strong> Phone photos often store orientation as EXIF metadata. Because the JPEG is embedded untouched, a portrait shot can print sideways — fix it with Rotate Image first, as in step 1.</li>
+  <li><strong>Mixed orientations are fine.</strong> A portrait photo and a landscape photo both fit A4 centred; the landscape one simply leaves more white space above and below.</li>
+  <li><strong>The text is not selectable.</strong> A PDF built from photos is a stack of images with no text layer. To pick up text instead, start from the <a href="/guides/pdf-to-jpg-every-page-as-image/">PDF-to-image workflow</a> and the PDF to Text tool — this converter does no OCR.</li>
+  </ul>
+  <h2>Privacy: why local conversion beats upload sites</h2>
+  <p>Identity documents, medical letters and signed contracts are exactly the files people convert most often — and the ones that should not be sent to a stranger’s server. Everything here runs in your browser tab: photos are read from your disk and assembled into a PDF locally. Nothing is uploaded, no account is needed, and the page keeps working offline once loaded.</p>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Rotate sideways photos before combining them.</li>
+  <li>Compress each photo to 250–500&nbsp;KB as JPG.</li>
+  <li>Use A4 or US Letter, not Fit to image, for anything that will be printed.</li>
+  <li>Name files 01, 02, 03… so the page order is predictable.</li>
+  <li>Open the PDF and check page 1, the last page and the total count.</li>
+  <li>Keep the original photos; share only the PDF.</li>
+  </ul>`,
+    faqs: [
+      ['Can I convert JPG, PNG and WebP images into one PDF?', 'Yes. Images to PDF accepts JPG, PNG and WebP in the same selection and places each file on its own page in the order you select them. WebP files are converted internally first because PDF has no native WebP support.'],
+      ['Why is my image-to-PDF file so large?', 'JPEGs are embedded at their original quality, so the PDF size is roughly the sum of the photos. Compress each photo to 250–500 KB as JPG before combining, and convert any WebP files to JPG first.'],
+      ['Does converting images to PDF reduce quality?', 'Not by itself — uncompressed JPEGs are embedded untouched. Quality only drops if you compress the images first, and at JPG quality 75–80 the loss is usually invisible for documents while cutting size by about 90%.'],
+      ['Should I choose A4, US Letter or Fit to image?', 'Choose A4 or US Letter for anything that will be printed or submitted, so every page is a standard size. Fit to image makes each page as large as the photo in pixels, which is only sensible for screen-only PDFs.'],
+      ['Is there a page or file size limit?', 'No fixed limit. The practical ceiling is your device’s memory — phones handle a few dozen photos comfortably, desktops far more.'],
+      ['Are my photos uploaded anywhere?', 'No. The conversion runs entirely in your browser tab and nothing is sent to a server; the page works offline after the first load.']
+    ]
+  },
+  {
+    slug: 'markup-vs-margin',
+    title: "Markup vs Margin: What's the Difference and How to Set Prices",
+    description: 'Markup is profit as a share of cost; margin is profit as a share of price. The formulas, a conversion list, a worked pricing example and the discount trap.',
+    cat: 'calc',
+    tools: ['markup-calculator', 'margin-calculator', 'percentage-calculator', 'discount-calculator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>Two shopkeepers can sell the same product at the same price, earn the same profit, and still argue about their numbers — because one is talking about markup and the other about margin. Confusing the two is the most common pricing mistake in small business, and it often ends with a product selling well at a loss. This guide separates the two formulas, shows how to convert between them, and walks through pricing a product backwards from the margin you want.</p>
+  <h2>Markup vs margin: the difference in one sentence</h2>
+  <p><strong>Markup</strong> measures profit as a percentage of what the item cost you. <strong>Margin</strong> measures profit as a percentage of what the customer pays.</p>
+  <p>Both use the same profit figure — price minus cost — but they divide it by a different number. That is the whole story, and it explains why the same sale can be described as a 150% markup or a 60% margin without either number being wrong.</p>
+  <ul>
+  <li><strong>Markup %</strong> = (Price − Cost) ÷ Cost × 100</li>
+  <li><strong>Margin %</strong> = (Price − Cost) ÷ Price × 100</li>
+  <li><strong>Price from cost and markup</strong> = Cost × (1 + Markup ÷ 100)</li>
+  <li><strong>Price from cost and target margin</strong> = Cost ÷ (1 − Margin ÷ 100)</li>
+  </ul>
+  <p>Markup’s denominator is your cost — a number you know before you sell anything. Margin’s denominator is the price — the number your customer sees. Because price is always larger than cost in a profitable sale, margin is always the smaller percentage of the two.</p>
+  <h2>Why a 50% markup is only a 33.3% margin</h2>
+  <p>Take an item that costs 100 and sells for 150. The profit is 50.</p>
+  <ul>
+  <li>Markup: 50 ÷ 100 × 100 = <strong>50%</strong></li>
+  <li>Margin: 50 ÷ 150 × 100 = <strong>33.3%</strong></li>
+  </ul>
+  <p>Nothing was lost or miscalculated; the base simply changed from 100 to 150. The gap widens as prices rise: a 100% markup is a 50% margin, and a 150% markup is a 60% margin. At small markups the difference is modest, which is why the mistake hides in routine pricing until the numbers get bigger.</p>
+  <p>One formula in each direction converts between them:</p>
+  <ul>
+  <li><strong>Margin from markup:</strong> Margin = Markup ÷ (1 + Markup)</li>
+  <li><strong>Markup from margin:</strong> Markup = Margin ÷ (1 − Margin)</li>
+  </ul>
+  <p>Remember to use fractions, not whole percentages (50% = 0.5). A quick reference list:</p>
+  <ul>
+  <li>20% markup → 16.7% margin</li>
+  <li>25% markup → 20% margin</li>
+  <li>33.3% markup → 25% margin</li>
+  <li>50% markup → 33.3% margin</li>
+  <li>100% markup → 50% margin</li>
+  <li>150% markup → 60% margin</li>
+  <li>200% markup → 66.7% margin</li>
+  </ul>
+  <p>Going the other way, a 40% margin needs a 66.7% markup, and a 25% margin needs a 33.3% markup. Notice that no margin can ever reach 100% while the item still costs something.</p>
+  <h2>Pricing backwards from a target margin</h2>
+  <p>Suppose a product costs you 40 and you want a 60% gross margin. The wrong instinct is to multiply: 40 × 1.60 = 64. That price only produces a 37.5% margin, because 24 ÷ 64 = 0.375.</p>
+  <p>The correct calculation divides: 40 ÷ (1 − 0.60) = 40 ÷ 0.40 = <strong>100</strong>. At 100 the profit is 60, and 60 ÷ 100 is exactly 60%.</p>
+  <p>Try a smaller item: cost 28 and a target margin of 40% gives 28 ÷ 0.60 = 46.67. Round to 46.50 and the margin slips to 39.8% — a small slip, but worth checking before you publish the price.</p>
+  <h2>Step by step with the markup and margin calculators</h2>
+  <ol>
+  <li>To set a price from a planned markup, open <a href="/tools/markup-calculator/">Markup Calculator</a>, enter the cost price and your markup percentage, and read the profit and selling price.</li>
+  <li>To see what an existing price really earns, open <a href="/tools/margin-calculator/">Margin Calculator</a>, enter the cost and the revenue, and it shows the gross profit margin plus the equivalent markup in one go.</li>
+  <li>To double-check any step, use <a href="/tools/percentage-calculator/">Percentage Calculator</a> — for example, asking what percentage 60 is of 100.</li>
+  <li>Before running a sale, open <a href="/tools/discount-calculator/">Discount Calculator</a>, enter the list price and the discount, and use the final price in the margin calculator to see what is left.</li>
+  </ol>
+  <p>Everything runs in your browser, so your cost prices and supplier figures stay on your device.</p>
+  <h2>What a discount does to your margin</h2>
+  <p>Discounts fall on the price, while your cost stays put — so every percentage point of discount comes straight out of profit.</p>
+  <ul>
+  <li>Cost 60, price 100: margin 40%. A 20% discount drops the price to 80, leaving a profit of 20 and a margin of 25%.</li>
+  <li>Cost 75, price 100: margin 25%. The same 20% discount drops the price to 80, leaving 5 of profit and a margin of just 6.25%.</li>
+  <li>A 25% discount on that 25% margin item wipes the profit out entirely: 75 left against a cost of 75.</li>
+  </ul>
+  <p>That is why a “20% off” promotion is not a 20% cut in profit — it is usually a 50% or larger cut in margin. If you plan to run discounts regularly, build the sale price into your list price first: to keep a 40% margin after a 20% discount, the list price must be 46.67 ÷ 0.80 = 58.33 for a 28 cost item, not 46.67.</p>
+  <h2>Common pricing mistakes</h2>
+  <ul>
+  <li><strong>Multiplied instead of divided</strong> — cost × (1 + target margin) never gives the margin you asked for.</li>
+  <li><strong>Mixing gross and net</strong> — gross margin covers price minus product cost; rent, salaries, ads and payment fees come out of that margin afterwards.</li>
+  <li><strong>Counting sales tax as revenue</strong> — VAT or sales tax is collected on someone else’s behalf, so calculate margin from the price excluding it.</li>
+  <li><strong>Forgetting delivery and fees</strong> — add shipping, packaging and payment processing to the cost before you divide.</li>
+  <li><strong>Averaging across a catalogue</strong> — a bestseller at 15% margin drags a whole range down; check each product or category.</li>
+  </ul>
+  <h2>Quick checklist</h2>
+  <ul>
+  <li>Write down the true cost: purchase, shipping, packaging and payment fees.</li>
+  <li>Decide the margin you need first, then divide by (1 − margin) to get the price.</li>
+  <li>Convert to markup only if a supplier or marketplace quotes it that way.</li>
+  <li>Re-run the margin after any discount before approving the promotion.</li>
+  <li>Review prices whenever supplier costs change — a 10% cost rise eats a surprising share of margin.</li>
+  </ul>
+  <p>Related reading: <a href="/guides/percentage-increase-discount-guide/">How to Calculate Percentage Increase, Discounts and Tips</a> covers the percentage basics behind these formulas, and <a href="/guides/loan-emi-and-interest-explained/">Loan EMI, Interest and Percentages Explained with Examples</a> shows how borrowing costs eat into the profit your margin protects.</p>`,
+    faqs: [
+      ['What is the difference between markup and margin?', 'Markup is profit as a percentage of cost, while margin is profit as a percentage of selling price. A 50 profit on a 100 cost item is a 50% markup but only a 33.3% margin at a price of 150.'],
+      ['How do you convert markup to margin?', 'Divide the markup by 1 plus the markup: a 50% markup is 0.50 ÷ 1.50 = 33.3% margin. To go the other way, divide the margin by 1 minus the margin.'],
+      ['Is a 50% markup the same as a 50% margin?', 'No. A 50% margin requires a 100% markup, because half the selling price must be profit. A 50% markup leaves a 33.3% margin.'],
+      ['How do I price a product for a 40% margin?', 'Divide the cost by 1 minus the margin: cost ÷ 0.60. A 30 cost item needs a price of 50 to earn a 40% margin.'],
+      ['Does margin include taxes and overheads?', 'Gross margin only subtracts the cost of the product from the selling price, and should be worked out on the price excluding sales tax or VAT. Rent, salaries and marketing are then covered from that gross margin to give net profit.'],
+      ['What does a 20% discount do to a 25% margin?', 'It cuts it to 6.25%. A product costing 75 and selling for 100 drops to 80 after the discount, leaving 5 of profit — a 20% discount removes 20 of the 25 margin points.']
+    ]
+  },
+  {
+    slug: 'pdf-to-jpg-every-page-as-image',
+    title: 'PDF to JPG: How to Save Every Page as an Image',
+    description: 'Save every page of a PDF as an image in your browser: pick the right resolution, fix blank or huge pages, and compress the exports before sharing.',
+    cat: 'pdf',
+    tools: ['pdf-to-jpg', 'pdf-info', 'compress-image', 'pdf-to-text'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+  <p>Sometimes the file you are uploading has to be a picture, not a document: a slide page for a chat group, a preview for a website, a single diagram for a report. This guide shows how to turn every page of a PDF into an image in your browser, how large the exports actually are, and what to do when a page renders blank or comes out enormous.</p>
+  <h2>When you need images instead of a PDF</h2>
+  <ul>
+  <li>Posting a page of a PDF on a website, in a social post or in a messaging app where PDFs are awkward to open.</li>
+  <li>Adding page images to slides, a portfolio or a learning platform that only accepts JPG or PNG.</li>
+  <li>Making a thumbnail or preview of the first page of a report.</li>
+  <li>Sending one page to someone whose phone will not preview PDFs.</li>
+  </ul>
+  <p>If you need the words rather than the look of the page, skip the conversion and extract the text instead — the PDF to Text section below explains when that is the better route. If you already have page photos and need the opposite direction, <a href="/guides/images-to-pdf-guide/">How to Convert Images to PDF</a> covers it.</p>
+  <h2>How PDF to JPG exports every page</h2>
+  <p><a href="/tools/pdf-to-jpg/">PDF to JPG</a> renders each page in the browser and saves the result as an image file, so what you see is exactly what a PDF reader would draw.</p>
+  <ul>
+  <li><strong>One page</strong> — a single file named <code>page-001.png</code> is offered for download directly.</li>
+  <li><strong>Two or more pages</strong> — every page goes into a ZIP named after your file, for example <code>brochure-images.zip</code>, containing <code>page-001.png</code>, <code>page-002.png</code> and so on in page order.</li>
+  <li><strong>Image quality (scale)</strong> — choose Standard (1×), High (1.5×) or Very high (2×).</li>
+  <li><strong>Format</strong> — the exported images are PNG, not JPEG: a lossless format that keeps text crisp. If a portal insists on a .jpg file, run the PNGs through Compress Image with JPG output, which converts and shrinks them in a single pass.</li>
+  </ul>
+  <h2>Step by step: save every PDF page as an image</h2>
+  <ol>
+  <li><strong>Check the source first.</strong> Open <a href="/tools/pdf-info/">PDF Info</a> and drop the PDF. It reports the page count and the first page size in points (A4 is 595&nbsp;×&nbsp;842&nbsp;pt, US Letter 612&nbsp;×&nbsp;792&nbsp;pt), so you know how many images to expect in the ZIP.</li>
+  <li><strong>Render the pages.</strong> Open <a href="/tools/pdf-to-jpg/">PDF to JPG</a>, drop the same PDF and choose a scale: 1.5× for screen use, 2× for slides or zooming, 1× for very large pages.</li>
+  <li><strong>Process and download.</strong> Press <strong>Process file</strong>; the status line counts pages as they render. Download the ZIP, or the single PNG for a one-page document.</li>
+  <li><strong>Unzip and check.</strong> Files are numbered in page order. Open page 1 and the last page to confirm nothing is missing or rotated.</li>
+  <li><strong>Compress or convert if needed.</strong> Drop the exported images into <a href="/tools/compress-image/">Compress Image</a>, pick JPG as the output format and set quality to 80–85%. The before/after sizes show what you saved.</li>
+  </ol>
+  <h2>Resolution and file size: what each scale produces</h2>
+  <p>A point is 1/72&nbsp;inch, so the three scales correspond to 72, 108 and 144 DPI.</p>
+  <ul>
+  <li><strong>Standard (1×)</strong> — 72 DPI. An A4 page becomes 595&nbsp;×&nbsp;842&nbsp;px, a Letter page 612&nbsp;×&nbsp;792&nbsp;px. Fine for previews and thumbnails.</li>
+  <li><strong>High (1.5×)</strong> — 108 DPI. An A4 page becomes 893&nbsp;×&nbsp;1263&nbsp;px. The practical default: readable on a phone and sharp on a laptop screen.</li>
+  <li><strong>Very high (2×)</strong> — 144 DPI. An A4 page becomes 1191&nbsp;×&nbsp;1684&nbsp;px. Best for slide images, zooming in and office printing at about A4.</li>
+  </ul>
+  <p>For comparison, a print shop asking for 300 DPI wants 2480&nbsp;×&nbsp;3508&nbsp;px for A4, which a browser export at 2× does not reach. For real print jobs, keep the PDF; export images only for proofs and screens.</p>
+  <h2>Worked example: a 12-page brochure for a web page</h2>
+  <p>A 12-page A4 product brochure, exported at Very high (2×), gives twelve 1191&nbsp;×&nbsp;1684&nbsp;px PNGs. Text-heavy pages typically come out at 150–400&nbsp;KB; pages with a full-bleed photo land at 1.5–2.5&nbsp;MB, so a mixed set averages around 1.5&nbsp;MB per page — an <strong>18&nbsp;MB ZIP</strong> (12&nbsp;×&nbsp;1.5&nbsp;MB). That is far too heavy for a web page.</p>
+  <ol>
+  <li>If the page displays the images at about 800&nbsp;px wide, re-export at High (1.5×) instead: 893&nbsp;px covers the slot and skips an extra resize step.</li>
+  <li>Run the PNGs through Compress Image with JPG output at quality 80. A typical page falls to roughly 300–350&nbsp;KB, so twelve pages total about <strong>4&nbsp;MB</strong> (12&nbsp;×&nbsp;330&nbsp;KB ≈ 3.9&nbsp;MB).</li>
+  <li>Keep the 2× PNGs in a folder as the archive; publish the JPGs.</li>
+  </ol>
+  <p>Choosing a quality value is covered in <a href="/guides/compress-images-without-losing-quality/">How to Compress Images Without Losing Quality</a>.</p>
+  <h2>When a page comes out blank or enormous</h2>
+  <ul>
+  <li><strong>Blank page.</strong> First check whether it is genuinely blank in the source. PDF Info gives the page count, and <a href="/tools/pdf-to-text/">PDF to Text</a> prints a <code>----- Page 5 of 12 -----</code> separator for every page — if the section under a separator has no text, that page is either a scan or an empty page. Remove unwanted pages with <a href="/tools/delete-pdf-pages/">Delete PDF Pages</a> before exporting.</li>
+  <li><strong>Encrypted PDF.</strong> A password-protected file cannot be rendered until it is unlocked; remove the password in your PDF reader, save a copy and drop that in.</li>
+  <li><strong>Enormous page.</strong> PDF Info reports the first page size. A 24&nbsp;×&nbsp;36&nbsp;inch poster is 1728&nbsp;×&nbsp;2592&nbsp;pt, so at 2× every page is 3456&nbsp;×&nbsp;5184&nbsp;px — an 18-megapixel image. Use Standard (1×) for posters and large-format pages, or split the poster into A4 tiles before rendering.</li>
+  <li><strong>Huge ZIP overall.</strong> Lower the scale first, then compress the exports as JPG. Rendering 60 pages at 2× also eats memory on a phone; do it in smaller batches.</li>
+  </ul>
+  <h2>When text extraction works better (PDF to Text)</h2>
+  <p>If the goal is to quote, translate, search or paste a paragraph, an image is the hard way round — you would need OCR, which ToolkitSmith does not do. <a href="/tools/pdf-to-text/">PDF to Text</a> reads the text layer of each page and lays it out with page separators, ready to download as a <code>.txt</code> file. If it outputs nothing for a page, that page is a scan with no text layer. And if you only want part of a document as images, <a href="/guides/split-pdf-into-pages/">How to Split a PDF into Separate Pages</a> shows how to extract just those pages first so you are not rendering 80 pages to use two.</p>
+  <h2>Privacy and a quick checklist</h2>
+  <p>Contracts, ID scans and draft reports are the files people convert most often — and the ones that should not travel to a stranger’s server. The rendering happens in your browser tab, so the PDF never leaves your device, no account is needed, and the page keeps working offline after it loads.</p>
+  <ul>
+  <li>The number of PNGs matches the page count PDF Info reported.</li>
+  <li>1.5× for screens, 2× for slides, 1× for oversized pages.</li>
+  <li>Convert to JPG at 80–85% when a portal demands .jpg or the ZIP is too heavy.</li>
+  <li>Remove blank or unwanted pages before exporting, not after.</li>
+  <li>Keep the original PDF; images are derivatives.</li>
+  </ul>`,
+    faqs: [
+      ['Does PDF to JPG export real JPG files?', 'It renders each page to a PNG image, which is lossless and keeps text sharper than JPEG. If a form requires .jpg, open the PNGs in Compress Image, choose JPG as the output format and download the converted copies.'],
+      ['Can I convert every page of a long PDF at once?', 'Yes. All pages are rendered in order and delivered in one ZIP named after the source file, with files named page-001.png, page-002.png and so on. Very long documents use more memory, so smaller batches are safer on a phone.'],
+      ['Why is one of the exported pages blank?', 'Either the source page is genuinely empty or it is a scan with no visible content. Check with PDF Info for the page count and PDF to Text to see whether the page contains a text layer, then delete unwanted pages before exporting.'],
+      ['What resolution should I choose?', 'Standard (1×) is 72 DPI and suits previews; High (1.5×) is 108 DPI and the best default for screens; Very high (2×) is 144 DPI for slides and zooming. None of them reaches the 300 DPI that professional print usually asks for.'],
+      ['Is my PDF uploaded to a server?', 'No. Pages are rendered in your browser tab and the file never leaves your device. The page also works offline once it has loaded.']
+    ]
   }
 ];
