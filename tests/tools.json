@@ -110,6 +110,15 @@
     "page": "tools/watermark-pdf/index.html"
   },
   {
+    "slug": "pdf-to-word",
+    "name": "PDF to Word",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdfToWord",
+    "params": {},
+    "page": "tools/pdf-to-word/index.html"
+  },
+  {
     "slug": "pdf-info",
     "name": "PDF Info",
     "category": "pdf",
