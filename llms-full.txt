@@ -1,20 +1,20 @@
 # ToolkitSmith — Full Index for AI Assistants
 
-> A free collection of 181 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
+> A free collection of 182 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
 
 Generated: 2026-12-31 (UTC). Canonical site: https://toolkitsmith.com/
 
 ## About ToolkitSmith
 
-ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 181 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 182 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
 
 ## FAQ
 
 **What is ToolkitSmith?**
-ToolkitSmith is a free collection of 181 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
+ToolkitSmith is a free collection of 182 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
 
 **What tools does ToolkitSmith have?**
-ToolkitSmith has 181 tools in 8 categories: PDF Tools (14 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
+ToolkitSmith has 182 tools in 8 categories: PDF Tools (15 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (10 tools). The full list is at https://toolkitsmith.com/tools/.
 
 **Is ToolkitSmith free?**
 Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.
@@ -39,7 +39,7 @@ This page was last built on 2026-12-31 (UTC). Tool pages, categories and the sit
 
 ## Tools by category
 
-### PDF Tools (14 tools)
+### PDF Tools (15 tools)
 
 Merge, split, rotate and convert PDF files right in your browser.
 
@@ -51,6 +51,7 @@ Merge, split, rotate and convert PDF files right in your browser.
 - [Images to PDF](https://toolkitsmith.com/tools/images-to-pdf/) — Turn JPG, PNG and WebP images into a single PDF with a custom page size and margins.
 - [PDF to JPG](https://toolkitsmith.com/tools/pdf-to-jpg/) — Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP.
 - [PDF to Text](https://toolkitsmith.com/tools/pdf-to-text/) — Extract selectable text from any PDF quickly, without sending the file to a server.
+- [PDF to Excel](https://toolkitsmith.com/tools/pdf-to-excel/) — Turn the selectable text of each PDF page into its own worksheet in an Excel-ready .xlsx file, right in your browser.
 - [Add Page Numbers to PDF](https://toolkitsmith.com/tools/add-page-numbers-pdf/) — Insert clean page numbers in any corner of your PDF with a custom position and starting number.
 - [Watermark PDF](https://toolkitsmith.com/tools/watermark-pdf/) — Stamp a text watermark across every page of a PDF to mark drafts or confidential files.
 - [PDF Info](https://toolkitsmith.com/tools/pdf-info/) — Inspect a PDF file: page count, page sizes, title, author and creation date.
