@@ -16,7 +16,9 @@ await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
+const { COMPARISONS } = await import('./comparisons.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+const COMPARE_PUBLISHED = '2026-12-31';
 
 const CAT_SLUG = {
   pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
@@ -163,7 +165,7 @@ function footer(depth = 2) {
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}compare/index.html">Compare</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
@@ -567,6 +569,181 @@ ${footer(1)}
 `;
 };
 
+/* ============================ COMPARISON PAGES ============================ */
+const compareUrl = (c) => `${SITE}/compare/${c.slug}/`;
+
+const compareRows = (c) => [
+  ['Price', 'Free — funded by ads and clearly labelled partner links.', c.competitorTable.price],
+  ['Sign-up', 'None. Open the tool and start.', c.competitorTable.signup],
+  ['Where files are processed', 'In your browser — files never leave your device.', c.competitorTable.processing],
+  ['Works offline', 'Yes, after the first load (installable PWA).', c.competitorTable.offline],
+  ['Watermarks / limits', 'No watermarks and no daily task caps; only your device’s memory limits size.', c.competitorTable.limits],
+  ['Best for', c.kitBestFor, c.competitorTable.bestFor]
+];
+
+const comparePage = (c) => {
+  const url = compareUrl(c);
+  const cat = catById[c.cat];
+  const catSlug = CAT_SLUG[c.cat];
+  const h1 = `ToolkitSmith vs ${c.competitor}: free ${c.categoryTitle} alternative (2026)`;
+  const metaTitle = `${h1} | ToolkitSmith`;
+  const related = c.tools.map((s) => tools.find((t) => t.slug === s)).filter(Boolean);
+  const others = COMPARISONS.filter((x) => x.slug !== c.slug);
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'Article', headline: h1, description: c.description,
+      datePublished: COMPARE_PUBLISHED, dateModified: today, inLanguage: 'en',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      author: { '@type': 'Organization', name: 'ToolkitSmith', url: SITE + '/' },
+      publisher: { '@type': 'Organization', name: 'ToolkitSmith', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/og-image.png` } },
+      image: `${SITE}/assets/og-image.png`, articleSection: c.categoryLabel
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Compare', item: `${SITE}/compare/` },
+        { '@type': 'ListItem', position: 3, name: `ToolkitSmith vs ${c.competitor}`, item: url }
+      ]
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: c.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    }
+  ];
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title: metaTitle, description: c.description, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
+</head>
+<body data-page="sub">
+${header(2)}
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a><span>/</span><a href="../index.html">Compare</a><span>/</span><span>ToolkitSmith vs ${esc(c.competitor)}</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Comparison · ${esc(c.categoryLabel)}</span>
+    <h1>${esc(h1)}</h1>
+    <p class="tn-lead">${esc(c.intro)}</p>
+  </header>
+  <div class="tn-content">
+    <div class="tn-main">
+      <section class="tn-panel">
+        <h2>ToolkitSmith vs ${esc(c.competitor)} at a glance</h2>
+        <div class="tn-table-wrap">
+          <table class="tn-table tn-compare-table">
+            <caption>ToolkitSmith and ${esc(c.competitor)} compared — December 2026</caption>
+            <thead>
+              <tr><th scope="col">Feature</th><th scope="col">ToolkitSmith</th><th scope="col">${esc(c.competitor)}</th></tr>
+            </thead>
+            <tbody>
+              ${compareRows(c).map(([label, kit, them]) => `<tr><th scope="row">${esc(label)}</th><td>${esc(kit)}</td><td>${esc(them)}</td></tr>`).join('\n              ')}
+            </tbody>
+          </table>
+        </div>
+        <p class="tn-compare-note">Comparison dated December 2026. Competitor plans and limits change — <a href="${esc(c.pricingUrl)}" target="_blank" rel="noopener nofollow">check ${esc(c.competitor)}’s current plans and limits</a>. ToolkitSmith is free and supported by ads and clearly labelled partner links.</p>
+      </section>
+      <section class="tn-panel">
+        <h2>Where ToolkitSmith wins</h2>
+        <ul>
+          ${c.toolkitBetter.map((t) => `<li>${esc(t)}</li>`).join('\n          ')}
+        </ul>
+      </section>
+      <section class="tn-panel">
+        <h2>Where ${esc(c.competitor)} is the better pick</h2>
+        <ul>
+          ${c.competitorBetter.map((t) => `<li>${esc(t)}</li>`).join('\n          ')}
+        </ul>
+        <p><a href="${esc(c.url)}" target="_blank" rel="noopener nofollow">Visit ${esc(c.competitor)} →</a></p>
+      </section>
+      <section class="tn-panel tn-faq">
+        <h2>ToolkitSmith vs ${esc(c.competitor)} — frequently asked questions</h2>
+        ${c.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </section>
+      <section class="tn-panel">
+        <h2>Try the tools</h2>
+        <div class="tn-grid">${related.map((t) => card(t)).join('')}</div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/${catSlug}/index.html">Browse all ${esc(cat.name)} →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>More comparisons</strong>
+        ${others.map((x) => `<a href="../${x.slug}/index.html">ToolkitSmith vs ${esc(x.competitor)}</a>`).join('\n        ')}
+        <a href="../index.html">All comparisons</a>
+      </div>
+    </aside>
+  </div>
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
+const compareIndex = () => {
+  const url = `${SITE}/compare/`;
+  const title = 'ToolkitSmith vs the Alternatives — Honest Comparisons (2026)';
+  const desc = `Side-by-side comparisons of ToolkitSmith with well-known online tools: free tier, sign-up, where files are processed, offline use and limits — dated December 2026.`;
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url,
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: COMPARISONS.length,
+        itemListElement: COMPARISONS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: `ToolkitSmith vs ${c.competitor}`, url: compareUrl(c) }))
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Compare', item: url }
+      ]
+    }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
+</head>
+<body data-page="sub">
+${header(1)}
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Compare</span></nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">${COMPARISONS.length} comparisons</span>
+    <h1>ToolkitSmith vs the alternatives</h1>
+    <p class="tn-lead">Honest side-by-side comparisons with well-known online tools. Each page lists where ToolkitSmith wins, where the competitor is the better pick, and how the two compare on price, sign-up, privacy and offline use.</p>
+  </header>
+  <div class="tn-grid">
+    ${COMPARISONS.map((c) => `<a class="tn-card" href="${c.slug}/index.html"><span class="tn-card-icon">${icon(catById[c.cat].icon)}</span><span class="tn-card-body"><strong>ToolkitSmith vs ${esc(c.competitor)}</strong><small>Free ${esc(c.categoryTitle)} alternative · compared December 2026</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
+  </div>
+  <section class="tn-panel tn-compare-method">
+    <h2>How these comparisons are written</h2>
+    <ul>
+      <li>Competitor details reflect publicly listed information as of December 2026 and can change — every page links to the competitor’s own site so you can confirm current plans and limits.</li>
+      <li>ToolkitSmith facts are verifiable on this site: free, no sign-up, processing in your browser, works offline after the first load, and funded by ads and clearly labelled partner links.</li>
+      <li>Each comparison names the cases where the competitor is the better pick — including features ToolkitSmith does not offer.</li>
+    </ul>
+  </section>
+</main>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
 /* ============================ ABOUT PAGE ============================ */
 const aboutPage = () => {
   const url = `${SITE}/about/`;
@@ -733,6 +910,13 @@ for (const g of GUIDES) {
 }
 fs.mkdirSync(path.join(ROOT, 'guides'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), cleanLinks(guidesIndex()), 'utf8');
+for (const c of COMPARISONS) {
+  const dir = path.join(ROOT, 'compare', c.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), cleanLinks(comparePage(c)), 'utf8');
+}
+fs.mkdirSync(path.join(ROOT, 'compare'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'compare', 'index.html'), cleanLinks(compareIndex()), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), cleanLinks(toolsIndex()), 'utf8');
 fs.mkdirSync(path.join(ROOT, 'about'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'about', 'index.html'), cleanLinks(aboutPage()), 'utf8');
@@ -753,7 +937,9 @@ const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
   ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, priority: '0.9', freq: 'monthly' })),
-  ...GUIDES.map((g) => ({ loc: guideUrl(g), priority: '0.8', freq: 'monthly' }))
+  ...GUIDES.map((g) => ({ loc: guideUrl(g), priority: '0.8', freq: 'monthly' })),
+  { loc: `${SITE}/compare/`, priority: '0.7', freq: 'monthly' },
+  ...COMPARISONS.map((c) => ({ loc: compareUrl(c), priority: '0.7', freq: 'monthly' }))
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -762,5 +948,5 @@ ${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><chan
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`Built ${count} tool pages, ${categories.length} category hubs, ${COMPARISONS.length} comparison pages + hub, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
 console.log('SITE =', SITE);
