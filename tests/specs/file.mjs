@@ -557,6 +557,56 @@ export default {
     }
   },
 
+  'png-to-ico': async (page) => {
+    await upload(page, 'split-200x100.png');
+    const { name, buf } = await downloadCard(page, 'favicon.ico');
+    assert.equal(name, 'favicon.ico');
+    const readIco = (b) => {
+      assert.equal(b.readUInt16LE(0), 0, 'ICONDIR reserved');
+      assert.equal(b.readUInt16LE(2), 1, 'ICONDIR type 1');
+      const count = b.readUInt16LE(4);
+      const entries = [];
+      for (let i = 0; i < count; i++) {
+        const p = 6 + i * 16;
+        entries.push({
+          width: b[p] === 0 ? 256 : b[p],
+          height: b[p + 1] === 0 ? 256 : b[p + 1],
+          colors: b[p + 2],
+          reserved: b[p + 3],
+          planes: b.readUInt16LE(p + 4),
+          bits: b.readUInt16LE(p + 6),
+          bytes: b.readUInt32LE(p + 8),
+          offset: b.readUInt32LE(p + 12),
+        });
+      }
+      return { count, entries };
+    };
+    const checkIco = (b, expected) => {
+      const { count, entries } = readIco(b);
+      assert.deepEqual(entries.map((e) => e.width), expected, 'ICONDIRENTRY widths');
+      let end = 6 + count * 16;
+      for (const e of entries) {
+        assert.equal(e.width, e.height, 'frames are square');
+        assert.equal(e.colors, 0, 'colorCount');
+        assert.equal(e.reserved, 0, 'entry reserved');
+        assert.equal(e.planes, 1, 'planes');
+        assert.equal(e.bits, 32, 'bitCount');
+        assert.equal(e.offset, end, 'payload offset follows the directory');
+        assert.deepEqual(pngSize(b.subarray(e.offset, e.offset + e.bytes)), [e.width, e.height], 'PNG payload matches the entry');
+        end += e.bytes;
+      }
+      assert.equal(b.length, end, 'file length is header + all payloads');
+    };
+    checkIco(buf, [16, 32, 48, 256]);
+    assert.deepEqual(await page.locator('#tool-mount .tn-ico-frame').allTextContents(), ['16×16', '32×32', '48×48', '256×256'], 'preview frames');
+
+    await page.locator('#tool-mount label.tn-check:has-text("64×64") input').check();
+    await page.locator('#tool-mount label.tn-check:has-text("256×256") input').uncheck();
+    await page.waitForFunction(() => document.querySelectorAll('#tool-mount .tn-ico-frame').length === 4, null, { timeout: 20000 });
+    const { buf: custom } = await downloadCard(page, 'favicon.ico');
+    checkIco(custom, [16, 32, 48, 64]);
+  },
+
   'circle-crop-image': async (page) => {
     await upload(page, 'split-200x100.png');
     const { name, buf } = await downloadCard(page, '-circle.png');
