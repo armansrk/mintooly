@@ -5,22 +5,55 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found — ToolkitSmith</title>
 <meta name="robots" content="noindex,follow">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/theme-v2.css">
 </head>
-<body data-page="sub">
-<main class="tn-wrap tn-doc" style="text-align:center;min-height:70vh;display:grid;place-content:center;gap:14px">
-  <span class="tn-pill">404</span>
-  <h1 style="font-size:clamp(2.2rem,6vw,4rem);letter-spacing:-.04em">This page took a wrong turn.</h1>
-  <p class="tn-lead" style="margin:0 auto">The tool or page you were looking for does not exist — but 178 more tools are one click away.</p>
-  <p style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+<body data-page="sub" data-base="/">
+<a class="tn-skip" href="#main">Skip to content</a>
+<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="/"><span class="tn-brand-mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>ToolkitSmith</a>
+    <nav class="tn-nav" id="site-nav" aria-label="Primary">
+      <a href="/categories/pdf-tools/">PDF</a><a href="/categories/image-tools/">Image</a><a href="/categories/text-tools/">Text</a><a href="/categories/developer-tools/">Developer</a><a href="/categories/unit-converters/">Converters</a><a href="/categories/calculators/">Calculators</a><a href="/categories/web-seo-tools/">Web & SEO</a><a href="/categories/generators/">Generators</a><a href="/guides/">Guides</a><a href="/tools/">All tools</a>
+    </nav>
+    <div class="tn-header-actions">
+      <button class="tn-search-btn" type="button" data-search-open aria-label="Search tools and guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tn-search-label">Search</span><kbd>Ctrl K</kbd></button>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="tn-install-btn" type="button" data-install hidden>Install</button>
+      <button class="tn-icon-btn tn-nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main" class="tn-wrap tn-doc" style="text-align:center;padding:96px 0;min-height:60vh">
+  <span class="tn-pill" style="margin-inline:auto">404</span>
+  <h1>This page took a wrong turn.</h1>
+  <p class="tn-lead" style="margin:0 auto 8px">The tool or page you were looking for does not exist. Try a search, or browse every tool from the home page.</p>
+  <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
     <a class="tn-btn primary" href="/">Browse all tools</a>
-    <a class="tn-btn" href="/#tools">Search tools</a>
+    <button class="tn-btn" type="button" data-search-open>Search tools</button>
   </p>
 </main>
-<script src="/assets/js/config.js"></script>
+<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="/"><span class="tn-brand-mark"><img src="/assets/logo.svg" alt="" width="30" height="30"></span>ToolkitSmith</a>
+        <p>180 free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+      </div>
+      <div><h3>Popular</h3><a href="/tools/merge-pdf/">Merge PDF</a><a href="/tools/compress-image/">Compress Image</a><a href="/tools/word-counter/">Word Counter</a><a href="/tools/json-formatter/">JSON Formatter</a></div>
+      <div><h3>Categories</h3><a href="/categories/pdf-tools/">PDF Tools</a><a href="/categories/image-tools/">Image Tools</a><a href="/categories/text-tools/">Text Tools</a><a href="/categories/developer-tools/">Developer Tools</a><a href="/categories/unit-converters/">Unit Converters</a><a href="/categories/calculators/">Calculators</a></div>
+      <div><h3>Site</h3><a href="/guides/">Guides</a><a href="/tools/">All tools A–Z</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
+  </div>
+</footer>
+<script src="/assets/js/shell.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
 <script src="/assets/js/consent.js" defer></script>
 </body>
 </html>

@@ -14,51 +14,57 @@
 <meta property="og:title" content="How to Convert CSV to JSON (and JSON Back to CSV)">
 <meta property="og:description" content="Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.">
 <meta property="og:url" content="https://toolkitsmith.com/guides/csv-to-json-and-back/">
-<meta property="og:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta property="og:image" content="https://toolkitsmith.com/assets/og/developer-tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How to Convert CSV to JSON (and JSON Back to CSV)">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Convert CSV to JSON (and JSON Back to CSV)">
 <meta name="twitter:description" content="Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.">
-<meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<meta name="twitter:image" content="https://toolkitsmith.com/assets/og/developer-tools.png">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="manifest" href="../../manifest.webmanifest">
 <link rel="alternate" type="text/markdown" href="/llms.txt">
+<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="../../assets/styles.css">
-<link rel="stylesheet" href="../../assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 180 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert CSV to JSON (and JSON Back to CSV)","description":"Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://toolkitsmith.com/guides/csv-to-json-and-back/"},"author":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/og-image.png"}},"image":"https://toolkitsmith.com/assets/og-image.png","articleSection":"Developer Tools","wordCount":1170}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon-512.png"},"description":"ToolkitSmith is a free collection of 180 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Convert CSV to JSON (and JSON Back to CSV)","description":"Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://toolkitsmith.com/guides/csv-to-json-and-back/"},"author":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon-512.png"}},"image":"https://toolkitsmith.com/assets/og/developer-tools.png","articleSection":"Developer Tools","wordCount":1170}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does CSV to JSON convert numbers automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cells that look like plain integers or decimals become JSON numbers, lowercase true and false become booleans, and every other value stays a string with its original text."}},{"@type":"Question","name":"Why did my ZIP codes lose their leading zeros?","acceptedAnswer":{"@type":"Answer","text":"A value such as 02134 matches the number pattern, so it is converted to 2134. Adding quotes in the CSV does not stop it; use a prefix like C-02134, or edit the value back to a string after converting."}},{"@type":"Question","name":"Can I convert JSON with nested objects to CSV?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a caveat. Nested arrays and objects are written as JSON text inside a single cell, so flatten them first if each value needs its own column."}},{"@type":"Question","name":"Can I turn off the header row option?","acceptedAnswer":{"@type":"Answer","text":"Yes. Untick First row contains column names and every row is treated as data, with keys named col1, col2 and so on."}},{"@type":"Question","name":"Is my CSV uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing, conversion, formatting and minifying all run in your browser tab, so the file never leaves your device."}},{"@type":"Question","name":"Is there a row limit?","acceptedAnswer":{"@type":"Answer","text":"No fixed limit. The practical ceiling is your device’s memory, which comfortably handles files of tens of thousands of rows."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://toolkitsmith.com/guides/"},{"@type":"ListItem","position":3,"name":"How to Convert CSV to JSON (and JSON Back to CSV)","item":"https://toolkitsmith.com/guides/csv-to-json-and-back/"}]}</script>
 </head>
-<body data-page="sub">
-<a class="wb-skip" href="#main">Skip to content</a>
+<body data-page="sub" data-base="../../">
+<a class="tn-skip" href="#main">Skip to content</a>
 <header class="tn-header">
   <div class="tn-wrap tn-header-in">
-    <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-    <nav class="tn-nav" aria-label="Categories">
-      <a href="../../categories/pdf-tools/">PDF</a><a href="../../categories/image-tools/">Image</a><a href="../../categories/text-tools/">Text</a><a href="../../categories/developer-tools/">Developer</a><a href="../../categories/calculators/">Calculators</a><a href="../../guides/">Guides</a>
+    <a class="tn-brand" href="../../"><span class="tn-brand-mark"><img src="../../assets/logo.svg" alt="" width="30" height="30"></span>ToolkitSmith</a>
+    <nav class="tn-nav" id="site-nav" aria-label="Primary">
+      <a href="../../categories/pdf-tools/">PDF</a><a href="../../categories/image-tools/">Image</a><a href="../../categories/text-tools/">Text</a><a href="../../categories/developer-tools/">Developer</a><a href="../../categories/unit-converters/">Converters</a><a href="../../categories/calculators/">Calculators</a><a href="../../categories/web-seo-tools/">Web & SEO</a><a href="../../categories/generators/">Generators</a><a href="../../guides/">Guides</a><a href="../../tools/">All tools</a>
     </nav>
     <div class="tn-header-actions">
-      <a class="tn-icon-btn" href="../../#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-search-btn" type="button" data-search-open aria-label="Search tools and guides"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="tn-search-label">Search</span><kbd>Ctrl K</kbd></button>
       <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
-      <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
+      <button class="tn-install-btn" type="button" data-install hidden>Install</button>
+      <button class="tn-icon-btn tn-nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
 </header>
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
-    <a href="../../">Home</a><span>/</span><a href="../../guides/">Guides</a><span>/</span><span>How to Convert CSV to JSON (and JSON Back to CSV)</span>
+    <a href="../../">Home</a><span>/</span><a href="../../guides/">Guides</a><span>/</span><span aria-current="page">How to Convert CSV to JSON (and JSON Back to CSV)</span>
   </nav>
   <header class="tn-tool-head">
     <span class="tn-pill">Developer Tools · 6 min read</span>
     <h1>How to Convert CSV to JSON (and JSON Back to CSV)</h1>
     <p class="tn-lead">Convert CSV to JSON and JSON back to CSV in your browser: how types are detected, how quotes and commas are handled, and how to format or minify.</p>
   </header>
-  <div class="tn-content">
-    <div class="tn-main">
+  <div class="tn-guide-layout">
+    <div class="tn-content">
       <article class="tn-panel tn-article">
   <p>A spreadsheet export, a bank’s transaction report or a database dump arrives as CSV, and the API you are feeding it into wants JSON. The conversion itself takes seconds. What people trip over is what each cell turns into — a number or a string, a boolean or the word “true” — and what happens to a comma inside a city name. This guide covers CSV to JSON, JSON back to CSV, and the round trip in between, all inside your browser.</p>
-  <h2>Why APIs expect JSON</h2>
+  <h2 id="s-why-apis-expect-json">Why APIs expect JSON</h2>
   <p>CSV is a flat grid: one header row, then rows of text separated by commas. It has no way to say “this column holds numbers” or “this order has three line items”, so anything nested has to be flattened into extra columns by hand. JSON describes its own structure — every value carries a type, and an object can hold an array inside it — which is why every REST endpoint, webhook and import template speaks it.</p>
   <ul>
   <li><strong>Types survive.</strong> <code>14</code> is a number and <code>"14"</code> is a string; the receiving code can tell them apart.</li>
@@ -67,7 +73,7 @@
   <li><strong>Missing values have a spelling</strong>: <code>null</code> exists, whereas CSV has only an empty cell.</li>
   </ul>
   <p>Going the other way, reporting tools, Excel and Google Sheets all want flat rows, which is why JSON to CSV is mostly about flattening objects back into columns.</p>
-  <h2>What changes when CSV becomes JSON</h2>
+  <h2 id="s-what-changes-when-csv-becomes-json">What changes when CSV becomes JSON</h2>
   <p>CSV has no types, so a converter has to guess. The rules below are the ones <a href="/tools/csv-to-json/">CSV to JSON</a> applies, and they are worth knowing before your endpoint rejects a field:</p>
   <ul>
   <li><strong>Numbers.</strong> A cell that is a plain integer or decimal — <code>14</code>, <code>0.5</code>, <code>-3</code> — becomes a JSON number. A leading zero is lost in the process: <code>02134</code> becomes <code>2134</code>.</li>
@@ -75,27 +81,27 @@
   <li><strong>Empty cells.</strong> A blank cell becomes an empty string <code>""</code>, not <code>null</code>. If the endpoint treats those differently, fix the field in the output.</li>
   <li><strong>Everything else is a string</strong>, including dates such as <code>2026-12-31</code> — which is exactly how JSON represents a date anyway.</li>
   </ul>
-  <h2>The four CSV gotchas</h2>
+  <h2 id="s-the-four-csv-gotchas">The four CSV gotchas</h2>
   <ul>
   <li><strong>Quoted fields.</strong> A correct CSV writer wraps any field containing a comma, a quote or a line break in double quotes and doubles the quote inside: <code>"said ""hello"""</code> is the single value <code>said "hello"</code>. A naive converter that splits on commas shreds rows like this.</li>
   <li><strong>Commas inside cells.</strong> <code>Manchester, UK</code> only stays in one field because of those quotes. If your export leaves them off, the columns are already shifted — open the file in a spreadsheet and re-export with proper quoting before converting.</li>
   <li><strong>Type guessing.</strong> Customer numbers, ZIP codes and product SKUs that happen to be digits will be turned into numbers. Adding quotes around them in the CSV does not prevent this, because the quotes are stripped before the type check.</li>
   <li><strong>The byte order mark.</strong> Excel saves UTF-8 CSV with an invisible BOM at the very start. The converter trims leading whitespace, BOM included, so the first column name comes out clean.</li>
   </ul>
-  <h2>Step by step: CSV to JSON</h2>
+  <h2 id="s-step-by-step-csv-to-json">Step by step: CSV to JSON</h2>
   <ol>
   <li>Open <a href="/tools/csv-to-json/">CSV to JSON</a>.</li>
   <li>Paste the CSV text, header row included. Leave <strong>First row contains column names</strong> ticked; untick it and the keys become <code>col1</code>, <code>col2</code> and so on.</li>
   <li>The JSON appears as you type, indented with two spaces. Copy it or download <code>data.json</code>.</li>
   <li>Paste the result into <a href="/tools/json-formatter/">JSON Formatter</a> to validate it and switch between 2-space, 4-space, tab and compact indentation before you send it.</li>
   </ol>
-  <h2>Worked example: a small orders export</h2>
+  <h2 id="s-worked-example-a-small-orders-export">Worked example: a small orders export</h2>
   <p>Take this six-column CSV with three rows:</p>
   <p><code>id,name,city,orders,refund,active<br>1,Ada Lovelace,London,14,0.5,true<br>2,Alan Turing,"Manchester, UK",7,,false<br>3,Grace Hopper,Norfolk,02134,1.25,true</code></p>
   <p>After conversion, the second record reads <code>"city": "Manchester, UK"</code> (the quoted comma stayed inside the field), <code>"orders": 7</code> (a number) and <code>"refund": ""</code> (the empty cell), while <code>"active": false</code> is a proper boolean. The third record shows the trap: <code>"orders": 2134</code>, because <code>02134</code> looks like a number. Keep that column out of number shape — a prefix such as <code>C-02134</code> works — or edit the value back to a string after converting.</p>
-  <h2>Minify when the JSON goes into a request</h2>
+  <h2 id="s-minify-when-the-json-goes-into-a-request">Minify when the JSON goes into a request</h2>
   <p>Pretty JSON is for people and for diffs. When you paste a payload into an API client, an import template or a query string, the whitespace is dead weight. Those three records occupy 396 bytes with two-space indentation and 269 bytes once minified — 32% smaller. <a href="/tools/json-minifier/">JSON Minifier</a> strips the whitespace and shows the before-and-after byte count; minifying never changes the data, only the layout.</p>
-  <h2>Converting JSON back to CSV</h2>
+  <h2 id="s-converting-json-back-to-csv">Converting JSON back to CSV</h2>
   <p>Going the other direction follows the same rules in reverse. For the worked example, a round trip gives back the same six columns and three rows, with the numbers unquoted and <code>Manchester, UK</code> quoted again.</p>
   <ol>
   <li>Open <a href="/tools/json-to-csv/">JSON to CSV</a>.</li>
@@ -110,9 +116,9 @@
   <li><strong>Anything with a comma, quote or line break is quoted</strong>, and inner quotes are doubled — the same convention Excel uses.</li>
   </ul>
   <p>If a round trip does not match your original file, the difference is almost always one of the type rules above: a leading zero, an uppercased boolean, or a code that looked numeric. For parser error messages, see <a href="/guides/json-formatting-guide/">JSON formatting, validation and minification</a>; if the JSON has to travel inside a URL or an HTTP header, <a href="/guides/base64-encoding-explained/">Base64 encoding explained</a> covers that route.</p>
-  <h2>Privacy: some exports should not leave your machine</h2>
+  <h2 id="s-privacy-some-exports-should-not-leave-your-machi">Privacy: some exports should not leave your machine</h2>
   <p>Customer lists, invoices and payroll exports are exactly the files you should not paste into a site that ships them to a server to convert. Both converters here run entirely in your browser tab: nothing is uploaded, and the page keeps working after you disconnect from the internet.</p>
-  <h2>Quick checklist</h2>
+  <h2 id="s-quick-checklist">Quick checklist</h2>
   <ul>
   <li>Check the header row: no blank columns, no stray spaces before a column name.</li>
   <li>Scan for columns that are codes but look like numbers — leading zeros, long ID numbers.</li>
@@ -132,17 +138,25 @@
       </section>
       <section class="tn-panel">
         <h2>Tools mentioned in this guide</h2>
-        <div class="tn-grid"><a class="tn-card" href="../../tools/csv-to-json/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>CSV to JSON</strong><small>Convert CSV data into a clean JSON array with automatic type detection.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/json-to-csv/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON to CSV</strong><small>Convert a JSON array of objects into a CSV spreadsheet.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/json-formatter/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON Formatter</strong><small>Beautify, validate and explore JSON with clear error messages and indentation options.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/json-minifier/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON Minifier</strong><small>Minify JSON by removing whitespace to reduce payload size.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
-        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/developer-tools/">Browse all Developer Tools →</a></p>
+        <div class="tn-grid"><a class="tn-card" href="../../tools/csv-to-json/"><span class="tn-card-icon"><svg class="tn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>CSV to JSON</strong><small>Convert CSV data into a clean JSON array with automatic type detection.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/json-to-csv/"><span class="tn-card-icon"><svg class="tn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON to CSV</strong><small>Convert a JSON array of objects into a CSV spreadsheet.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/json-formatter/"><span class="tn-card-icon"><svg class="tn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON Formatter</strong><small>Beautify, validate and explore JSON with clear error messages and indentation options.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/json-minifier/"><span class="tn-card-icon"><svg class="tn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JSON Minifier</strong><small>Minify JSON by removing whitespace to reduce payload size.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+        <p><a class="tn-btn secondary" href="../../categories/developer-tools/">Browse all Developer Tools →</a></p>
       </section>
     </div>
-    <aside class="tn-side">
-      <div class="tn-ad" data-ad="sidebar"></div>
-      <div class="tn-side-links">
-        <strong>More guides</strong>
-        <a href="../compress-images-without-losing-quality/">How to Compress Images Without Losing Quality (2026 Guide)</a><a href="../merge-pdf-files-free/">How to Merge PDF Files for Free — Without Uploading Them</a><a href="../word-count-and-readability-guide/">Word Count, Character Count and Readability: A Practical Guide</a><a href="../json-formatting-guide/">JSON Formatting, Validation and Minification: A Practical Guide</a><a href="../unit-conversion-guide/">Unit Conversion Guide: Length, Weight, Temperature and Data</a><a href="../loan-emi-and-interest-explained/">Loan EMI, Interest and Percentages Explained with Examples</a><a href="../seo-meta-tags-checklist/">Meta Tags, Open Graph and robots.txt: A Practical SEO Checklist</a><a href="../strong-passwords-and-qr-codes/">Strong Passwords and QR Codes: How to Generate Them Safely</a><a href="../convert-images-to-webp/">How to Convert Images to WebP (and When Not To)</a><a href="../resize-image-without-blurring/">How to Resize an Image Without Blurring It</a><a href="../split-pdf-into-pages/">How to Split a PDF into Separate Pages (Free, No Upload)</a><a href="../add-watermark-to-pdf-free/">How to Add a Watermark to a PDF for Free</a><a href="../character-limits-social-media/">Character Limits for Every Platform in 2026 (Cheat Sheet)</a><a href="../remove-duplicate-lines-from-list/">How to Remove Duplicate Lines from a List (Fast, No Upload)</a><a href="../base64-encoding-explained/">Base64 Encoding Explained (and When Not to Use It)</a><a href="../how-to-decode-jwt/">How to Decode a JWT Safely (and What to Check)</a><a href="../common-unit-conversions-guide/">Common Unit Conversions: kg to lbs, cm to inches and More</a><a href="../percentage-increase-discount-guide/">How to Calculate Percentage Increase, Discounts and Tips</a><a href="../how-to-calculate-bmi/">How to Calculate BMI (Formula, Limits and What It Misses)</a><a href="../open-graph-cards-that-get-clicks/">Open Graph Cards That Get Clicked: Sizes, Tags and Common Mistakes</a><a href="../qr-codes-that-get-scanned/">How to Make QR Codes People Actually Scan</a><a href="../blur-sensitive-information-images/">How to Blur Sensitive Information in Screenshots and Photos</a><a href="../circle-crop-image-guide/">Crop a Photo Into a Perfect Circle (and Keep It Sharp)</a><a href="../days-between-two-dates/">How to Calculate the Days Between Two Dates (Including Business Days)</a><a href="../hex-vs-rgb-color-conversion/">HEX vs RGB: Convert Colours and Pick Them From Any Image</a><a href="../how-to-add-a-favicon/">How to Create a Favicon That Looks Right in Every Tab</a><a href="../how-to-extract-text-from-a-pdf/">How to Extract Text from a PDF (Without Copy-Paste Headaches)</a><a href="../images-to-pdf-guide/">How to Convert Images to PDF</a><a href="../markup-vs-margin/">Markup vs Margin: What&#39;s the Difference and How to Set Prices</a><a href="../pdf-to-jpg-every-page-as-image/">PDF to JPG: How to Save Every Page as an Image</a><a href="../how-password-strength-is-measured/">How Password Strength Is Measured: Entropy, Crack Time and Breach Checks</a><a href="../fair-random-picker-guide/">Random Picker Fairness: How to Pick Winners and Build Balanced Teams</a><a href="../celsius-to-fahrenheit-formula/">Celsius to Fahrenheit: The Formula, Mental Shortcuts and a Quick Reference</a><a href="../kg-to-lbs-conversion-guide/">kg to lbs and Back: Converting Weight Without a Calculator</a><a href="../kb-kib-mb-mib-data-units/">KB vs KiB, MB vs MiB: Which Data-Storage Unit Is Which</a><a href="../case-converters-explained/">camelCase vs snake_case vs kebab-case: Which Naming Style Goes Where</a><a href="../text-diff-guide/">Text Diff 101: How to Compare Two Drafts and Spot Every Change</a><a href="../extract-emails-urls-numbers/">How to Extract Emails, URLs and Numbers from Text — Cleanly</a><a href="../utm-parameters-campaign-tracking-guide/">UTM Parameters: How to Tag Campaign Links So Analytics Works</a><a href="../htaccess-301-redirects-guide/">301 Redirects with .htaccess: Rules That Work and How to Test Them</a><a href="../web-design-launch-checklist/">A Web Design Checklist Before You Launch a Site</a>
+    <aside class="tn-guide-side">
+      <nav class="tn-side-card" aria-label="On this page">
+        <strong>On this page</strong>
+        <div class="tn-toc"><a href="#s-why-apis-expect-json">Why APIs expect JSON</a><a href="#s-what-changes-when-csv-becomes-json">What changes when CSV becomes JSON</a><a href="#s-the-four-csv-gotchas">The four CSV gotchas</a><a href="#s-step-by-step-csv-to-json">Step by step: CSV to JSON</a><a href="#s-worked-example-a-small-orders-export">Worked example: a small orders export</a><a href="#s-minify-when-the-json-goes-into-a-request">Minify when the JSON goes into a request</a><a href="#s-converting-json-back-to-csv">Converting JSON back to CSV</a><a href="#s-privacy-some-exports-should-not-leave-your-machi">Privacy: some exports should not leave your machine</a><a href="#s-quick-checklist">Quick checklist</a></div>
+      </nav>
+      <div class="tn-side-card">
+        <strong>Tools in this guide</strong>
+        <div class="tn-side-links">
+          <a class="tn-side-link" href="../../tools/csv-to-json/">CSV to JSON</a>
+          <a class="tn-side-link" href="../../tools/json-to-csv/">JSON to CSV</a>
+          <a class="tn-side-link" href="../../tools/json-formatter/">JSON Formatter</a>
+          <a class="tn-side-link" href="../../tools/json-minifier/">JSON Minifier</a>
+        </div>
       </div>
-      <div class="tn-side-links tn-share">
+      <div class="tn-side-card tn-share">
         <strong>Share this tool</strong>
         <div class="tn-share-row">
           <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fcsv-to-json-and-back%2F&text=How%20to%20Convert%20CSV%20to%20JSON%20(and%20JSON%20Back%20to%20CSV)" target="_blank" rel="noopener nofollow" aria-label="Share on X">X</a>
@@ -159,20 +173,20 @@
   <div class="tn-wrap">
     <div class="tn-footer-grid">
       <div>
-        <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>180+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+        <a class="tn-brand" href="../../"><span class="tn-brand-mark"><img src="../../assets/logo.svg" alt="" width="30" height="30"></span>ToolkitSmith</a>
+        <p>180 free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
       </div>
-      <div><h3>Popular</h3><a href="../../tools/merge-pdf/">Merge PDF</a><a href="../../tools/compress-image/">Compress Image</a><a href="../../tools/word-counter/">Word Counter</a><a href="../../tools/qr-code-generator/">QR Code Generator</a></div>
+      <div><h3>Popular</h3><a href="../../tools/merge-pdf/">Merge PDF</a><a href="../../tools/compress-image/">Compress Image</a><a href="../../tools/word-counter/">Word Counter</a><a href="../../tools/json-formatter/">JSON Formatter</a></div>
       <div><h3>Categories</h3><a href="../../categories/pdf-tools/">PDF Tools</a><a href="../../categories/image-tools/">Image Tools</a><a href="../../categories/text-tools/">Text Tools</a><a href="../../categories/developer-tools/">Developer Tools</a><a href="../../categories/unit-converters/">Unit Converters</a><a href="../../categories/calculators/">Calculators</a></div>
       <div><h3>Site</h3><a href="../../guides/">Guides</a><a href="../../tools/">All tools A–Z</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
 </footer>
-<script src="../../assets/js/consent.js" defer></script>
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/shell.js" defer></script>
+<script src="../../assets/js/tools-data.js" defer></script>
+<script src="../../assets/js/core.js" defer></script>
+<script src="../../assets/js/config.js" defer></script>
+<script src="../../assets/js/app.js" defer></script>
 </body>
 </html>

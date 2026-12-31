@@ -1,16 +1,17 @@
 /* ToolkitSmith service worker — offline-ready app shell and tool pages */
-const VERSION = 'toolkitsmith-v10';
+const VERSION = 'toolkitsmith-v11';
 const CORE = [
   './',
-  './offline',
+  './offline.html',
   './manifest.webmanifest',
-  './assets/icon.svg',
-  './assets/icons/icon-192.png',
-  './assets/icons/icon-512.png',
-  './assets/og-image.png',
-  './assets/img/privacy-art.svg',
+  './assets/favicon.svg',
+  './assets/logo.svg',
+  './assets/apple-touch-icon.png',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
+  './assets/og/home.png',
   './assets/styles.css',
-  './assets/theme-v2.css',
+  './assets/search-index.json',
   './assets/js/tools-data.js',
   './assets/js/core.js',
   './assets/js/engines-text.js',
@@ -20,12 +21,9 @@ const CORE = [
   './assets/js/engines-webgen.js',
   './assets/js/config.js',
   './assets/js/app.js',
+  './assets/js/shell.js',
   './assets/js/consent.js',
   './assets/js/contact.js',
-  './assets/js/home-motion.js',
-  './assets/vendor/gsap.min.js',
-  './assets/vendor/ScrollTrigger.min.js',
-  './assets/vendor/lenis.min.js',
   './assets/vendor/qrcode.js',
   './about/',
   './contact/',
@@ -65,7 +63,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(async () => (await caches.match(request)) || caches.match('./offline'))
+        .catch(async () => (await caches.match(request)) || caches.match('./offline.html'))
     );
     return;
   }
