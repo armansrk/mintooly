@@ -1,20 +1,20 @@
 # ToolkitSmith — Full Index for AI Assistants
 
-> Your files never leave your browser. A free collection of 182 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. 0 uploads · no sign-up · free forever · works offline.
+> Your files never leave your browser. A free collection of 183 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. 0 uploads · no sign-up · free forever · works offline.
 
 Generated: 2026-12-31 (UTC). Canonical site: https://toolkitsmith.com/
 
 ## About ToolkitSmith
 
-ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 182 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 183 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
 
 ## FAQ
 
 **What is ToolkitSmith?**
-ToolkitSmith is a free collection of 182 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
+ToolkitSmith is a free collection of 183 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
 
 **What tools does ToolkitSmith have?**
-ToolkitSmith has 182 tools in 8 categories: PDF Tools (14 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (27 tools), Web & SEO (12 tools), Generators (11 tools). The full list is at https://toolkitsmith.com/tools/.
+ToolkitSmith has 183 tools in 8 categories: PDF Tools (14 tools), Image Tools (19 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (28 tools), Web & SEO (12 tools), Generators (11 tools). The full list is at https://toolkitsmith.com/tools/.
 
 **Is ToolkitSmith free?**
 Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.
@@ -196,7 +196,7 @@ Convert length, weight, temperature, data and much more.
 - [Celsius to Fahrenheit](https://toolkitsmith.com/tools/celsius-to-fahrenheit/) — Convert temperatures from Celsius to Fahrenheit.
 - [Fahrenheit to Celsius](https://toolkitsmith.com/tools/fahrenheit-to-celsius/) — Convert temperatures from Fahrenheit to Celsius.
 
-### Calculators (27 tools)
+### Calculators (28 tools)
 
 Finance, health, date and everyday math calculators.
 
@@ -227,6 +227,7 @@ Finance, health, date and everyday math calculators.
 - [GPA Calculator](https://toolkitsmith.com/tools/gpa-calculator/) — Calculate your GPA on a 4.0 scale from course credits and letter grades.
 - [Salary to Hourly Calculator](https://toolkitsmith.com/tools/salary-to-hourly-calculator/) — Convert a yearly, monthly or weekly salary into an hourly rate and back.
 - [Persian (Jalali) Date Converter](https://toolkitsmith.com/tools/jalali-date-converter/) — Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.
+- [Technical Analysis Chart](https://toolkitsmith.com/tools/technical-analysis-chart/) — Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.
 
 ### Web & SEO (12 tools)
 

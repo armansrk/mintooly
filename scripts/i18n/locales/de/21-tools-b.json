@@ -1,0 +1,469 @@
+{
+  "tools": {
+    "character-counter": {
+      "title": "Zeichenzähler",
+      "desc": "Zeichen mit und ohne Leerzeichen zählen – ideal für Social-Media-Beiträge und Meta-Beschreibungen.",
+      "intro": "Der Zeichenzähler liefert die exakte Zeichenlänge für Text, der in ein festes Feld passen muss: Meta-Beschreibungen, Social-Media-Beiträge, SMS, Formularfelder, Anzeigen-Überschriften und Produkttitel. Fügen Sie den Text in das Feld „Ihr Text“ ein, und die Karte „Zeichen“ aktualisiert sich beim Tippen und zählt jedes Zeichen in der Zeichenkette, so wie JavaScript sie misst. Die separate Karte „Zeichen (ohne Leerzeichen)“ entfernt allen Leerraum, einschließlich Leerzeichen, Tabulatoren und Zeilenumbrüchen, sodass Sie den Unterschied zwischen den sichtbaren Zeichen und der vollen Länge sehen. Dasselbe Raster meldet außerdem Wörter, Sätze, Absätze, Zeilen, Lesezeit und eindeutige Wörter – praktisch, wenn eine Plattform sowohl Wort- als auch Zeichenrichtwerte nennt. Es gibt keine Plattform-Voreinstellungen oder Limit-Balken, nur die nackten Zahlen und einen Button „Leeren“. Da die Zählung auf Codeeinheiten basiert, kann ein Emoji zwei oder mehr Zeichen verbrauchen – deshalb lohnt es sich, vor dem Veröffentlichen zu prüfen.",
+      "bullets": [
+        "Eine Live-Gesamtzahl „Zeichen“, die Buchstaben, Satzzeichen, Leerzeichen und Zeilenumbrüche im Textfeld abdeckt.",
+        "Ein Wert „Zeichen (ohne Leerzeichen)“, der jedes Leerraumzeichen entfernt, sodass Sie beide Längen vergleichen können.",
+        "Weitere Karten für Wörter, Sätze, Absätze, Zeilen, Lesezeit und eindeutige Wörter in derselben Ansicht.",
+        "Die Ergebnisse aktualisieren sich bei jedem Tastendruck; es gibt keinen separaten Berechnen-Button.",
+        "Ein Button „Leeren“ leert den Text und setzt alle Zähler für das nächste Feld zurück."
+      ],
+      "steps": [
+        "Fügen Sie Ihre Überschrift, Ihren Beitrag oder Ihre Meta-Beschreibung in das Feld „Ihr Text“ ein.",
+        "Lesen Sie die Karte „Zeichen“ für die Gesamtzahl inklusive Leerzeichen und Satzzeichen.",
+        "Prüfen Sie „Zeichen (ohne Leerzeichen)“, wenn ein Feld oder Kunde nur Zeichen ohne Leerraum zählt.",
+        "Kürzen Sie Formulierungen oder Satzzeichen und beobachten Sie, wie sich die Summen beim Bearbeiten aktualisieren.",
+        "Nutzen Sie „Wörter“ und „Sätze“, wenn das Ziel zusätzlich eine Wort- oder Satzgrenze nennt.",
+        "Kopieren Sie den fertigen Text aus Ihrem Editor und drücken Sie „Leeren“, bevor Sie den nächsten Eintrag prüfen."
+      ],
+      "tips": [
+        "Ein Emoji wie ein Smiley oder eine Flagge wird meist als zwei UTF-16-Codeeinheiten gespeichert, und manche kombinierten Emojis brauchen mehr – die Karte „Zeichen“ kann also höher sein als die Zahl der sichtbaren Symbole. Prüfen Sie das Limit in der Zielplattform, wenn Emojis im Spiel sind.",
+        "„Zeichen (ohne Leerzeichen)“ entfernt Leerzeichen, Tabulatoren und Zeilenumbrüche gleichermaßen. Eine zweizeilige Bio mit einem Zeilenumbruch verliert diesen Umbruch in der zweiten Zahl, nutzen Sie also die erste Karte, wenn Zeilenumbrüche aufs Limit einzahlen.",
+        "Es gibt keine eingebaute Warnung bei 280 oder 160 Zeichen. Vergleichen Sie die Zahl direkt mit dem Limit des Ziels und lassen Sie ein paar Zeichen übrig, falls die Plattform Satzzeichen normalisiert oder eine Linkvorschau anhängt.",
+        "Die Zeichenzahl umfasst Satzzeichen und Leerzeichen, daher bringt das Kürzen einer Wendung oft mehr als das Löschen eines einzelnen Wortes. Beobachten Sie die Karte „Zeichen“ beim Bearbeiten, statt nach Augenmaß zu schätzen."
+      ],
+      "example": "Eine Marketing-Fachkraft schreibt eine Such-Meta-Beschreibung für das Anzeigenlimit von 160 Zeichen und fügt sie in das Feld ein. Die Karte „Zeichen“ zeigt 164, während „Zeichen (ohne Leerzeichen)“ 137 zeigt – es gibt also 27 Leerzeichen zum Arbeiten. Das Entfernen einer überflüssigen Wendung bringt „Zeichen“ auf 156, und der letzte Satz liest sich weiterhin natürlich. Ein einzelner Emoji-Platzhalter am Ende erhöht den Zähler um zwei statt um eins, was erklärt, warum die Plattformvorschau eine andere Zahl sichtbarer Symbole zeigen kann. Nach dem Kopieren des fertigen Textes setzt „Leeren“ das Tool für die nächste Produktseite zurück.",
+      "privacy": [
+        "Der Text wird in der Seite mit reinem JavaScript gezählt und verlässt nie Ihren Browser; kein Entwurf, keine E-Mail und kein Social-Text wird an einen Server gesendet.",
+        "Da nichts gespeichert wird, entfernt ein Neuladen des Tabs oder Drücken von „Leeren“ den Text aus dem Tool. Nur Inhalte, die Sie absichtlich anderswo einfügen, können bleiben.",
+        "Der Zähler ist Teil einer statischen Website, die nach dem ersten Besuch offline läuft, sodass privater Text auch auf einem getrennten Gerät geprüft werden kann."
+      ],
+      "faqs": [
+        [
+          "Warum zählt ein Emoji als zwei Zeichen?",
+          "JavaScript-Zeichenketten werden in UTF-16-Codeeinheiten gemessen, und die meisten Emojis liegen außerhalb der Basic Multilingual Plane und belegen daher ein Surrogatpaar aus zwei Einheiten. Kombinierte Emojis und Flaggen können noch mehr brauchen. Die Karte folgt dieser Codeeinheiten-Zählung, während eine Plattform womöglich sichtbare Graphem-Cluster zählt."
+        ],
+        [
+          "Entfernt „Zeichen (ohne Leerzeichen)“ auch Zeilenumbrüche und Tabulatoren?",
+          "Ja. Die Karte entfernt jedes Zeichen, das als Leerraum gilt, also normale Leerzeichen, Tabulatoren und Zeilenumbruchzeichen. Deshalb kann sie bei einer mehrzeiligen Bio deutlich niedriger liegen. Nutzen Sie die einfache Karte „Zeichen“, wenn Zeilenumbrüche im Feld, das Sie füllen, Platz einnehmen."
+        ],
+        [
+          "Kann ich ein Limit von 280 Zeichen setzen und sehen, wie viel übrig bleibt?",
+          "Nein. Das Tool meldet die aktuelle Länge und kein Restbudget, und es hat keine Plattform-Voreinstellungen oder Fortschrittsbalken. Schreiben oder fügen Sie den Text ein, lesen Sie die Karte „Zeichen“ und vergleichen Sie selbst mit der Ziellänge. So bleibt die Seite für jedes Limit nützlich, nicht nur für einen Dienst."
+        ],
+        [
+          "Wird eingefügter Text irgendwo aufbewahrt, nachdem ich die Seite schließe?",
+          "Nein. Das Textfeld existiert nur in der geöffneten Seite, und das Zählen geschieht lokal ohne Upload oder Konto. Neuladen oder Schließen des Tabs verwirft den Entwurf, und der Button „Leeren“ leert es sofort. Kopieren Sie Text, den Sie behalten wollen, vorher in Ihr eigenes Dokument."
+        ]
+      ]
+    },
+    "remove-duplicate-lines": {
+      "title": "Duplikate entfernen",
+      "desc": "Wiederholte Zeilen aus einer Liste löschen und dabei die Originalreihenfolge behalten.",
+      "intro": "„Duplikate entfernen“ nimmt eine Liste mit einem Eintrag pro Zeile und löscht jede Wiederholung nach dem ersten Vorkommen, während die übrigen Zeilen in ihrer ursprünglichen Reihenfolge bleiben. Fügen Sie die Liste in das Feld „Eingabe“ ein; der Bereich „Ergebnis“ füllt sich sofort. Der Abschnitt „Optionen“ enthält ein einziges Kästchen „Groß-/Kleinschreibung beachten“, das zu Beginn aktiv ist. Aktiviert gelten Apple und apple als verschiedene Einträge. Deaktivieren Sie es, wird jede Zeile nach Kleinschreibung und Trimming des äußeren Leerraums verglichen, sodass beide zu einem Eintrag zusammenfallen und die erste Version bleibt. Leere Zeilen werden unverändert durchgelassen und nicht als Duplikate behandelt, und in das Ergebnis wird der ursprüngliche Zeilentext geschrieben, keine normalisierte Kopie. Der Button „Verarbeiten“ wiederholt den Vergleich, und „Kopieren“ oder „Herunterladen“ (lines.txt) nimmt die bereinigte Liste mit. Ein unkomplizierter Weg, E-Mail-Listen, Keyword-Exporte, URL-Listen, Bestandscodes und CSV-Spalten vor dem Import oder Vergleich zu deduplizieren.",
+      "bullets": [
+        "Behält das erste Vorkommen jeder Zeile und bewahrt die ursprüngliche Listenreihenfolge.",
+        "Ein Kästchen „Groß-/Kleinschreibung beachten“, standardmäßig aktiv, steuert, ob Apple und apple als derselbe Eintrag gelten.",
+        "Deaktiviert vergleicht es Zeilen nach dem Entfernen von führendem und nachfolgendem Leerraum und behält die erste Zeile wie geschrieben.",
+        "Leerzeilen bleiben genau so erhalten, wie sie erscheinen, statt entfernt oder zusammengezogen zu werden.",
+        "Ergebnisbox mit Ein-Klick-„Kopieren“ und einem „Herunterladen“-Button, der lines.txt erzeugt; „Verarbeiten“ wiederholt den Filter auf Wunsch."
+      ],
+      "steps": [
+        "Fügen Sie eine Liste mit einem Eintrag pro Zeile in das Feld „Eingabe“ ein und ersetzen Sie den Platzhaltertext.",
+        "Lassen Sie „Groß-/Kleinschreibung beachten“ aktiv, wenn Groß- und Kleinschreibung unterschiedliche Bedeutungen hat, etwa bei Codes, Pfaden oder Namen.",
+        "Deaktivieren Sie „Groß-/Kleinschreibung beachten“ für E-Mails, Domains oder gewöhnliche Wortlisten, bei denen die Schreibung zufällig ist; die Duplikatprüfung ignoriert dann Schreibung und umgebenden Leerraum.",
+        "Drücken Sie „Verarbeiten“, um den Vergleich nach jeder Änderung erneut auszuführen, oder verlassen Sie sich auf die automatische Aktualisierung beim Tippen.",
+        "Prüfen Sie die Ergebnisbox, um zu bestätigen, dass das erste Vorkommen jedes Werts das ist, was Sie behalten wollen.",
+        "Klicken Sie auf „Kopieren“, um die bereinigten Zeilen in die Zwischenablage zu legen, oder auf „Herunterladen“, um sie als lines.txt zu speichern."
+      ],
+      "tips": [
+        "Nach dem Deaktivieren von „Groß-/Kleinschreibung beachten“ zählt die Reihenfolge: Die zuerst vorkommende Schreibweise überlebt. Sortieren oder ordnen Sie die bevorzugte Schreibweise zuerst, wenn das für ein Verzeichnis oder eine Anzeigeliste zählt.",
+        "Leerzeilen gelten nicht als Duplikate. Lassen Sie die bereinigte Liste durch „Leere Zeilen entfernen“ laufen, wenn Sie einen fortlaufenden Block ohne Leerzeilen-Trenner brauchen.",
+        "Der Modus ohne Groß-/Kleinschreibung trimmt nur die äußeren Ränder vor dem Vergleich. New York und New  York mit zwei Leerzeichen in der Mitte bleiben verschiedene Einträge; bereinigen Sie doppelte innere Leerzeichen zuerst, falls es diese Abweichung gibt.",
+        "Es gibt kein Fuzzy-Matching: Satzzeichen, Unicode-Doppelgänger und vertauschte Wortreihenfolge gelten alle als verschiedene Zeilen. Prüfen Sie das Ergebnis auf Beinahe-Duplikate, bevor Sie es in eine Datenbank oder ein Mailprogramm importieren."
+      ],
+      "example": "Ein Fundraiser hat eine eingefügte Liste von E-Mail-Anmeldungen, in der mehrere Personen unter unterschiedlicher Schreibweise doppelt stehen. Der erste Durchlauf mit aktivem „Groß-/Kleinschreibung beachten“ lässt Duplikate wie Priya@Example.org und priya@example.org übrig. Das Deaktivieren der Option schreibt den Vergleich klein und trimmt die äußeren Leerzeichen, sodass diese zu einem Eintrag werden und die erste Schreibweise in der Ausgabe bleibt. Eine Leerzeile zwischen zwei Gruppen bleibt in der Ergebnisbox erhalten, was nützlich ist, wenn die Liste später in Abschnitte geteilt wird. Unterscheiden sich zwei Zeilen nur durch ein zusätzliches Leerzeichen in der Mitte, bleiben sie getrennt, weil der Vergleich inneren Leerraum nicht zusammenzieht.",
+      "privacy": [
+        "Die Liste wird vollständig in Ihrem Browser verarbeitet, indem das Textfeld in Zeilen geteilt und mit einem Set gefiltert wird; nichts wird an einen Server übertragen.",
+        "„Herunterladen“ erzeugt lines.txt lokal aus einem Blob, sodass das gespeicherte Ergebnis dem Inhalt in der Ergebnisbox entspricht.",
+        "Der Text lebt nur in der geöffneten Seite und wird nicht in einem Konto oder einer Datenbank gespeichert; ein Neuladen des Tabs verwirft ihn."
+      ],
+      "faqs": [
+        [
+          "Behält das Entfernen von Duplikaten die Originalreihenfolge?",
+          "Ja. Der Filter merkt sich das erste Vorkommen jeder Zeile und verwirft spätere Treffer. Die Ausgabe folgt daher der Eingabereihenfolge, nur ohne Wiederholungen. Es wird nichts sortiert oder umgeworfen, sodass das erste Erscheinen einer Zeile an seiner ursprünglichen Stelle bleibt."
+        ],
+        [
+          "Was ändert das Kästchen „Groß-/Kleinschreibung beachten“?",
+          "Wenn es aktiv ist, werden Zeilen exakt verglichen, sodass Apple und apple beide bleiben. Wenn es deaktiviert ist, wird der Vergleichsschlüssel kleingeschrieben und getrimmt, sodass diese Zeilen als Duplikate gelten und nur die erste bleibt. Die Ausgabe verwendet weiterhin die Originalschreibweise der ersten Zeile."
+        ],
+        [
+          "Werden leere Zeilen automatisch entfernt?",
+          "Nein. Jede Leerzeile läuft durch den Filter, auch wiederholte Leerzeilen, und gilt niemals als Duplikat. Wenn Sie sie ebenfalls entfernen wollen, nutzen Sie nach dem Deduplizieren das separate Tool „Leere Zeilen entfernen“ oder streichen Sie sie vor dem Einfügen aus der Liste."
+        ],
+        [
+          "Erkennt es Zeilen, die fast gleich sind?",
+          "Nein. Es gibt keine Ähnlichkeitsbewertung und kein Fuzzy-Matching. Zwei Zeilen gelten nur dann als Duplikate, wenn sie exakt übereinstimmen oder – bei deaktiviertem „Groß-/Kleinschreibung beachten“ – nach Normalisierung von Schreibung und äußerem Leerraum. Unterschiede in innerem Abstand, Satzzeichen oder Wortreihenfolge halten sie getrennt."
+        ]
+      ]
+    },
+    "text-diff": {
+      "title": "Textvergleich",
+      "desc": "Zwei Textblöcke vergleichen und die hinzugefügten oder entfernten Zeilen hervorheben.",
+      "intro": "Textvergleich ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Vergleichen Sie zwei Textblöcke und heben Sie die hinzugefügten oder entfernten Zeilen hervor. Gesucht wird es auch als text difference, diff checker oder compare text. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Unicode, Emojis und Text von rechts nach links werden als UTF-8 behandelt.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als text difference, diff checker oder compare text – dieselbe Aufgabe unter anderen Namen.",
+        "Unicode, Emojis und Text von rechts nach links werden als UTF-8 behandelt."
+      ],
+      "steps": [
+        "Fügen Sie Ihren Text in das linke Feld ein oder tippen Sie ihn dort.",
+        "Wählen Sie die gewünschte Option oder Umwandlung.",
+        "Kopieren Sie das Ergebnis aus dem rechten Feld – mit dem Kopieren-Button holen Sie es in einem Klick."
+      ],
+      "tips": [
+        "Bei sehr großen Eingaben (100k+ Zeichen) macht das vorherige Kürzen des Textes das Ergebnis leichter überprüfbar.",
+        "Nutzen Sie nach dem Aufräumen den Zeichen- und Wortzähler, um zu bestätigen, dass nichts verloren ging."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist Textvergleich wirklich kostenlos?",
+          "Ja. Textvergleich ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt Textvergleich meine Daten hoch?",
+          "Nein. Textvergleich läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich Textvergleich offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird Textvergleich verwendet?",
+          "Um zwei Textblöcke zu vergleichen und die hinzugefügten oder entfernten Zeilen hervorzuheben. Praktisch, um Text schnell zu bereinigen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit bei Textvergleich?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "json-formatter": {
+      "title": "JSON formatieren",
+      "desc": "JSON verschönern, prüfen und mit klaren Fehlermeldungen und Einrückungsoptionen erkunden.",
+      "intro": "Fügen Sie ein JSON-Dokument in das Eingabefeld ein, und dieser Formatierer sagt Ihnen innerhalb eines Tastendrucks, ob es syntaktisch gültig ist, und gibt dann dieselben Daten mit lesbarer Einrückung aus. Er macht eine Sache: Der JSON-Parser des Browsers liest Ihren Text, und sein Serialisierer schreibt ihn mit der gewählten Einrückung zurück. Das Statusbadge neben dem Button „Formatieren“ liefert das Urteil – „Gültiges JSON“ nach erfolgreichem Parsen oder „Ungültiges JSON“ gefolgt von der eigenen Meldung des Parsers, wenn etwas kaputt ist. Das Menü „Einrückung“ bietet 2 Leerzeichen, 4 Leerzeichen, Tabulator und Kompakt, sodass dieselbe Seite eingerückte Ausgabe und schnelles Komprimieren abdeckt. Minifizierte API-Antworten, Webhook-Payloads, Konfigurationsdateien und Paket-Manifeste sind die typischen Eingaben, und sie liegt neben den anderen Entwickler-Werkzeugen für Minifizierung, CSV-Umwandlung und Hashing. Die Arbeit geschieht im Tab mit JSON.parse und JSON.stringify, sodass interne Payloads wie Kundenakten oder Umgebungseinstellungen das Gerät nie verlassen.",
+      "bullets": [
+        "Live-Prüfung: Das Statusbadge wechselt sofort zu „Gültiges JSON“ oder „Ungültiges JSON“ mit der Parser-Meldung, sobald sich der Text ändert.",
+        "Vier Einrückungsoptionen – 2 Leerzeichen, 4 Leerzeichen, Tabulator und Kompakt – werden angewendet, wenn Sie das Menü ändern oder „Formatieren“ drücken.",
+        "Akzeptiert jeden JSON-Wert auf oberster Ebene, einschließlich Objekten, Arrays, Zeichenketten, Zahlen, Booleans und null.",
+        "„Kopieren“ oder „Herunterladen“ per Klick aus der Ausgabebox, gespeichert als data.json mit dem Typ application/json.",
+        "Die Schlüsselreihenfolge bleibt genau so, wie der Parser sie gelesen hat; das Tool sortiert keine Schlüssel und filtert keine Felder."
+      ],
+      "steps": [
+        "Fügen Sie Ihr JSON in das Eingabefeld ein oder tippen Sie es; ein kleines Beispielobjekt wird als Platzhalter gezeigt.",
+        "Prüfen Sie das Statusbadge neben dem Button „Formatieren“ – „Gültiges JSON“ bedeutet, dass der Text geparst wurde, und „Ungültiges JSON“ zitiert die Parser-Meldung.",
+        "Wählen Sie das gewünschte Layout im Menü „Einrückung“: 2 Leerzeichen, 4 Leerzeichen, Tabulator oder Kompakt.",
+        "Drücken Sie „Formatieren“, um manuell erneut zu laufen; die Ausgabebox aktualisiert sich auch bei jeder Bearbeitung und bei Änderung der Einrückung.",
+        "Lesen Sie das Ergebnis in der Ausgabebox, wo das neu serialisierte JSON mit der gewählten Einrückung erscheint.",
+        "Kopieren Sie den Text in die Zwischenablage oder laden Sie ihn als data.json herunter."
+      ],
+      "tips": [
+        "Nachstehende Kommas und Kommentare werden abgelehnt, weil JSON strenger ist als ein JavaScript-Objektliteral – löschen Sie das Komma nach der letzten Eigenschaft, bevor Sie formatieren.",
+        "Neu-Serialisieren normalisiert Zahlen, sodass 1.0 zu 1 und 1e3 zu 1000 wird; Ganzzahlen über 9007199254740991 können an Genauigkeit verlieren, behalten Sie lange Bezeichner daher als Zeichenketten.",
+        "Doppelte Schlüssel sind kein Fehler: Beim Parsen gewinnt der letzte, und nur dieser Wert wird zurückgeschrieben.",
+        "Greifen Sie im Menü „Einrückung“ zu „Kompakt“, wenn Sie minifizierte Ausgabe wollen; es ist derselbe Serialisierer ohne Abstände, sodass der separate JSON-Minifier optional ist."
+      ],
+      "example": "Ein Entwickler holt ein sechs Kilobyte großes Versandangebot von einer API, und es kommt als eine einzige ungebrochene Zeile an. Beim Einfügen in das Eingabefeld springt das Badge auf „Gültiges JSON“, und mit 2 Leerzeichen zeigt die Ausgabebox das Angebot, seine Positionen und einen verschachtelten Adressblock jeweils in einer eigenen Zeile. Der Wechsel der Einrückung auf „Tabulator“ formatiert denselben Text für ein Projekt mit Tabulatoren um, und „Kompakt“ erzeugt die einzeilige Version zum Zurückkopieren in eine Anfrage oder einen Konfigurationswert. Wäre ein nachstehendes Komma nach dem letzten Angebot stehen geblieben, würde das Badge auf „Ungültiges JSON“ springen und das unerwartete Token zitieren, was direkt auf das zu behebende Zeichen zeigt.",
+      "privacy": [
+        "Ihr JSON wird von JavaScript im Tab geparst und serialisiert; der Text wird nicht an einen Server gesendet, sodass Tokens, Kundenakten und Datenbankexporte auf Ihrem Gerät bleiben.",
+        "„Herunterladen“ baut data.json lokal aus einem Blob, sodass die gespeicherte Datei dem Text in der Ausgabebox entspricht.",
+        "Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert, sodass das Formatieren auch ohne Netzwerkverbindung funktioniert."
+      ],
+      "faqs": [
+        [
+          "Warum heißt es „Ungültiges JSON“, obwohl mein Objekt im Code funktioniert?",
+          "JavaScript-Objektliterale erlauben nachstehende Kommas, Kommentare, Schlüssel in einfachen Anführungszeichen und unquotierte Eigenschaftsnamen, und JSON erlaubt nichts davon. Das Badge zitiert die Meldung des Browser-Parsers, meist etwas über ein unerwartetes Token oder ein unerwartetes Eingabeende, was auf das erste Zeichen zeigt, das gegen den Standard verstößt. Korrigieren Sie diese Stelle, und der Text parst hier wie in jedem strengen JSON-Reader."
+        ],
+        [
+          "Ändert das Formatieren meine Daten?",
+          "Nur Leerraum und Serialisierungsdetails ändern sich. Schlüssel behalten die Reihenfolge, in der sie geschrieben wurden, String-Escapes werden in eine kanonische Form umgeschrieben, und Zahlen werden normalisiert, sodass 1.0 zu 1 wird. Doppelte Schlüssel fallen auf den letzten Wert zusammen, und Ganzzahlen über etwa 2 hoch 53 können an Genauigkeit verlieren. Behalten Sie lange IDs als zitierte Zeichenketten, wenn es auf exakte Ziffern ankommt."
+        ],
+        [
+          "Kann ich ein JSON-Array oder eine reine Zeichenkette formatieren?",
+          "Ja. Der Parser akzeptiert jeden JSON-Wert auf oberster Ebene, nicht nur Objekte: Arrays, zitierte Zeichenketten, Zahlen, true, false und null werden alle in ihre eingerückte oder kompakte Form gebracht. Ein Array von Datensätzen ist der übliche Fall, aber eine einzelne Zeichenkette oder Zahl funktioniert ebenso und erscheint in der Ausgabebox mit geändertem Abstand."
+        ],
+        [
+          "Kann es Schlüssel sortieren oder gegen ein Schema prüfen?",
+          "Nein. Diese Seite parst den Text und druckt ihn mit der gewählten Einrückung erneut. Die Schlüsselreihenfolge bleibt genau wie geschrieben, es gibt keine alphabetische Sortierung, kein Abfragefeld und keine Schema-Prüfung. Wenn Sie den Inhalt umformen müssen, formatieren Sie zuerst und bearbeiten die Felder von Hand, oder nutzen Sie den JSON-nach-CSV-Konverter in derselben Kategorie."
+        ]
+      ]
+    },
+    "base64-encoder": {
+      "title": "Base64-Encoder",
+      "desc": "Text (UTF-8-sicher) in Base64 kodieren für Data-URIs, Header und Tokens.",
+      "intro": "Base64 verwandelt jede Bytefolge in eine Zeichenkette aus A–Z, a–z, 0–9, + und /, damit sie durch Kanäle reisen kann, die nur Text erwarten: E-Mail-Header, JSON-Felder, Data-URIs, Basic-Authentifizierungsheader und API-Payloads. Dieser Encoder liest Ihren Text mit dem TextEncoder des Browsers als UTF-8-Bytes und führt btoa im Tab aus, sodass Buchstaben mit Akzent, Kyrillisch, Arabisch und Emojis aus ihren echten Bytes kodiert werden, statt wie bei einem naiven Zeichencode-Aufruf zu brechen. Tippen oder fügen Sie in das Feld „Ihr Text“ ein, und die Ergebnisbox aktualisiert sich sofort; „Kopieren“ oder „Herunterladen“ nimmt die Ausgabe als output.txt mit. Die Ausgabe ist Standard-Base64 mit =-Padding, nicht die URL-sichere Variante, und Zeilenumbrüche in Ihrer Eingabe werden als echte Bytes kodiert statt ignoriert. Der dazugehörige Base64-Decoder akzeptiert für den Rückweg sowohl Standard- als auch URL-sichere Zeichenketten.",
+      "bullets": [
+        "UTF-8-fähig: Mehrbyte-Zeichen wie é, japanischer Text oder ein Emoji werden aus ihren echten Bytes kodiert, statt zu scheitern.",
+        "Standard-Base64-Alphabet mit + / und =-Padding, passend zu dem, was die meisten APIs, Header und Data-URIs erwarten.",
+        "Die Ergebnisbox aktualisiert sich beim Tippen in „Ihr Text“, und der Button „Ausführen“ wiederholt die Kodierung auf Wunsch.",
+        "Kopieren Sie das Ergebnis in einem Klick oder laden Sie es als output.txt herunter.",
+        "Die Gegenrichtung und andere Eingaben decken der Base64-Decoder und das Tool „Datei in Base64“ in derselben Kategorie ab."
+      ],
+      "steps": [
+        "Fügen Sie den Text, den Sie kodieren wollen, in das Feld „Ihr Text“ ein oder tippen Sie ihn.",
+        "Beobachten Sie die Ergebnisbox: Sie aktualisiert sich bei jedem Tastendruck mit der Base64-Zeichenkette für die UTF-8-Bytes Ihrer Eingabe.",
+        "Drücken Sie „Ausführen“, wenn Sie den Encoder nach dem Einfügen eines großen Blocks erneut laufen lassen wollen.",
+        "Bestätigen Sie, dass die Ausgabe vollständig ist – eine Standard-Base64-Zeichenkette endet auf = oder ==, wenn die Eingabelänge kein Vielfaches von drei ist.",
+        "Nutzen Sie „Kopieren“ für die Zwischenablage oder „Herunterladen“, um sie als output.txt zu speichern.",
+        "Für den Rückweg fügen Sie die Zeichenkette in den Base64-Decoder ein, statt sie neu zu tippen."
+      ],
+      "tips": [
+        "Es gibt keinen Zeilenumbruch: Eine lange Eingabe erzeugt eine durchgehende Base64-Zeichenkette, ideal für JSON-Felder und Data-URIs, aber MIME-Bodies und manche E-Mail-Header erwarten Umbrüche bei 76 Zeichen.",
+        "Die Ausgabe verwendet + und / statt der URL-sicheren - und _; schicken Sie das Ergebnis daher durch den URL-Encoder, bevor Sie es in einen Query-String setzen.",
+        "Base64 macht die Daten etwa ein Drittel größer, weshalb es für Transport und Einbettung gedacht ist und nicht zum Sparen von Speicher.",
+        "Leerzeichen und Zeilenumbrüche in „Ihr Text“ werden als Daten kodiert, nicht getrimmt; entfernen Sie zuerst versehentliche Leerzeilen aus einem eingefügten Block."
+      ],
+      "example": "Ein Support-Ingenieur braucht einen Basic-Authentifizierungsheader für eine Testanfrage mit dem Benutzernamen alice und dem Passwort p@ssw0rd. Die Eingabe von alice:p@ssw0rd in das Feld „Ihr Text“ erzeugt YWxpY2U6cEBzc3cwcmQ= in der Ergebnisbox, was nach Basic in einem Authorization-Header genau dem entspricht, was die API erwartet. Dieselbe Methode baut eine Data-URI: Kodieren Sie den Text oder das Markup, das Sie wollen, und stellen Sie data:text/plain;base64, davor, um es in einen Link oder ein style-Attribut einzubetten. Weil der Encoder zuerst durch UTF-8-Bytes geht, liefert ein Passwort oder eine Nachricht mit é oder einem anderen Nicht-ASCII-Zeichen trotzdem eine saubere, gültige Zeichenkette.",
+      "privacy": [
+        "Die Kodierung läuft vollständig im Browser-Tab über die UTF-8-Bytes Ihres Textes, sodass Passwörter, Tokens und Header, die Sie einfügen, nie an einen Server gesendet werden.",
+        "Base64 ist keine Verschlüsselung. Wer die Zeichenkette hat, kann sie in Sekunden mit dem Base64-Decoder zurück in die exakte Eingabe dekodieren, daher sollte es nicht zum Verstecken von Geheimnissen dienen.",
+        "„Kopieren“ nutzt die Clipboard-API und „Herunterladen“ schreibt output.txt lokal; die Website speichert keine Kopie dessen, was Sie kodiert haben."
+      ],
+      "faqs": [
+        [
+          "Warum endet das Ergebnis mit Gleichheitszeichen?",
+          "Base64 verpackt drei Bytes in vier Zeichen. Ist die Eingabelänge kein Vielfaches von drei, wird die letzte Gruppe mit =-Zeichen aufgefüllt, damit die Zeichenkette sauber dekodiert: ein = bedeutet zwei Bytes in der letzten Gruppe, zwei = bedeuten ein verbleibendes Byte. Das Padding gehört zu einer gültigen Base64-Zeichenkette und sollte nicht von Hand entfernt werden."
+        ],
+        [
+          "Kommt es mit Emojis und nicht-englischem Text klar?",
+          "Ja. Die Eingabe wird vor dem Kodieren in UTF-8-Bytes umgewandelt, sodass Emojis, Arabisch, Chinesisch, Akzente und andere Mehrbyte-Zeichen die Base64 ihrer echten Bytes erzeugen. Der passende Base64-Decoder kehrt diesen Schritt um und dekodiert die Bytes zurück nach UTF-8, sodass ein Hin und Her durch beide Tools den Originaltext erhält."
+        ],
+        [
+          "Ist die Ausgabe URL-sicher?",
+          "Nicht standardmäßig. Der Encoder gibt das Standardalphabet aus, in dem das 62. und 63. Zeichen + und / sind, und das Padding nutzt =. Das ist richtig für Header, Data-URIs und JSON-Felder. Für einen Query-Parameter oder einen Dateinamen kodieren Sie das Ergebnis zuerst mit dem URL-Encoder; auf dem Rückweg akzeptiert der Base64-Decoder sowohl - als auch _."
+        ],
+        [
+          "Kann ich hier eine Datei oder ein Bild kodieren?",
+          "Nein, diese Seite hat ein Textfeld und kodiert, was Sie tippen oder einfügen. Für eine echte Datei wie eine PNG, PDF oder ein Binärdokument öffnen Sie das Tool „Datei in Base64“ in derselben Kategorie „Entwickler-Tools“, das die Datei liest und eine Data-URI mit dem richtigen MIME-Präfix erzeugt."
+        ]
+      ]
+    },
+    "regex-tester": {
+      "title": "Regex-Tester",
+      "desc": "Reguläre Ausdrücke live testen, alle Übereinstimmungen auflisten und Ersetzungen in der Vorschau sehen.",
+      "intro": "Der Regex-Tester ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Testen Sie reguläre Ausdrücke live, listen Sie alle Übereinstimmungen auf und sehen Sie Ersetzungen in der Vorschau. Gesucht wird es auch als regex tester oder regular expression tester. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Keine Abhängigkeiten zu installieren – die Seite ist das Tool.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als regex tester oder regular expression tester – dieselbe Aufgabe unter anderen Namen.",
+        "Keine Abhängigkeiten zu installieren – die Seite ist das Tool."
+      ],
+      "steps": [
+        "Fügen Sie Ihre Eingabe ein – JSON, Text, eine URL, ein Token oder ein Ziel für einen Hash.",
+        "Wählen Sie das gewünschte Format oder die Option (Einrückungsgröße, Kodierung, Algorithmus).",
+        "Kopieren Sie das Ergebnis oder laden Sie es als Datei herunter."
+      ],
+      "tips": [
+        "Halten Sie beim Debuggen einen Testvektor griffbereit – dieselbe Eingabe sollte offline immer dieselbe Ausgabe liefern.",
+        "Prüfen Sie die Eingabe vor dem Hashen doppelt: Eine einzelne geänderte Leerstelle erzeugt einen völlig anderen Digest."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der Regex-Tester wirklich kostenlos?",
+          "Ja. Der Regex-Tester ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der Regex-Tester meine Daten hoch?",
+          "Nein. Der Regex-Tester läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den Regex-Tester offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der Regex-Tester verwendet?",
+          "Um reguläre Ausdrücke live zu testen, alle Übereinstimmungen aufzulisten und Ersetzungen in der Vorschau zu sehen. Praktisch, um Entwickleraufgaben schnell zu prüfen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim Regex-Tester?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "jwt-decoder": {
+      "title": "JWT-Decoder",
+      "desc": "Ein JSON Web Token dekodieren und Header, Payload und Ablauf prüfen.",
+      "intro": "Fügen Sie ein JSON Web Token in das Feld „JWT-Token“ ein, und dieser Decoder teilt es an den Punkten, dekodiert die ersten beiden Segmente aus Base64Url und gibt Header und Payload als eingerücktes JSON aus. Sie können den Algorithmus lesen, den das Token im Header angibt, und die Claims, die es in der Payload trägt – sub, iss, aud, Scopes und alles andere, was der Aussteller hineingelegt hat. Hat die Payload einen exp-Claim, wandelt ein Hinweis unter den Blöcken ihn von Unix-Sekunden in Ihr lokales Datum um und sagt Ihnen, ob das Token abgelaufen ist oder noch gültig. Das Signatursegment wird weder dekodiert noch geprüft, und nirgends kommt ein Schlüssel zum Einsatz – behandeln Sie die Ausgabe also als Einsicht in das, was das Token behauptet, nicht als Beweis, dass es echt ist. Es liegt neben dem Base64-Decoder, dem Tool der Wahl, wenn ein Token in eine andere Kodierung gehüllt ist.",
+      "bullets": [
+        "Teilt das Token und dekodiert Header und Payload aus Base64Url – inklusive der Zeichen - und _ – in formatiertes JSON.",
+        "Zeigt jeden Block mit eigenem „Kopieren“-Button, der das eingerückte JSON kopiert und nicht das rohe Segment.",
+        "Liest den exp-Claim, wenn vorhanden, und zeigt einen Hinweis in lokaler Zeit, ob das Token abgelaufen oder noch gültig ist.",
+        "Fehlerhafte Eingabe erzeugt eine lesbare Meldung „Dieses Token konnte nicht dekodiert werden“ statt eines leeren Felds.",
+        "Prüft nie die Signatur oder andere Claims – der Signaturteil wird völlig ignoriert."
+      ],
+      "steps": [
+        "Kopieren Sie das ganze Token – die drei durch Punkte getrennten Teile – und fügen Sie es in das Feld „JWT-Token“ ein.",
+        "Die Blöcke „Header“ und „Payload“ erscheinen beim Tippen; drücken Sie „Dekodieren“, um die Prüfung nach einer Bearbeitung erneut auszuführen.",
+        "Lesen Sie den alg-Wert im Header, um zu sehen, mit welchem Algorithmus das Token laut Aussteller signiert wurde.",
+        "Durchsuchen Sie die Payload nach Claims wie sub, iss, aud, roles oder scopes – die Tatsachen, die das Token behauptet.",
+        "Schauen Sie unter die Blöcke, wenn exp vorhanden ist: Der Hinweis nennt den Ablauf in Ihrer lokalen Zeit und sagt „abgelaufen“ oder „noch gültig“.",
+        "Kopieren Sie einen Block mit seinem „Kopieren“-Button oder leeren Sie das Feld und fügen Sie ein zweites Token zum Vergleich ein."
+      ],
+      "tips": [
+        "Dekodieren ist keine Verifikation: Jeder kann die Payload umschreiben und neu kodieren, daher sind alg und Claims erst vertrauenswürdig, nachdem Ihr Server die Signatur geprüft hat.",
+        "Ein Token, das mit eyJ beginnt, ist nur Base64Url für ein JSON-Objekt; der Decoder akzeptiert die URL-sicheren Zeichen - und _ und ignoriert Leerraum.",
+        "Wenn Sie „Dieses Token konnte nicht dekodiert werden“ erhalten, prüfen Sie auf einen Zeilenumbruch, den ein E-Mail- oder Chat-Client eingefügt hat, und entfernen Sie ein eventuelles Bearer-Präfix – das Feld erwartet nur das nackte Token.",
+        "exp zählt Sekunden seit der Unix-Epoche; der Hinweis multipliziert es mit 1000 und formatiert es mit Ihrer Systemsprache, prüfen Sie also Ihre Uhr, bevor Sie dem Server die Schuld geben."
+      ],
+      "example": "Eine Frontend-Entwicklerin erhält eine 401-Antwort und kopiert das Bearer-Token in das Feld „JWT-Token“. Der Header-Block meldet alg mit HS256, und die Payload zeigt sub 1024, role admin und einen exp-Wert, den der Hinweis in eine Zeit von heute umwandelt, mit dem Label „Dieses Token ist abgelaufen“. Damit ist die Frage sofort beantwortet: Die Sitzung braucht eine Aktualisierung, nicht eine Codeänderung. Hätte der Hinweis „noch gültig“ gesagt, würde die Suche zu Scopes, Audience oder der Serveruhr weitergehen. In jedem Fall bleibt die Signatur unberührt, das Tool bestätigt also, was das Token behauptet, nicht dass die API ihm trauen sollte.",
+      "privacy": [
+        "Das Token wird im Tab mit atob und JSON.parse dekodiert und nicht an einen Server gesendet, sodass echte Sitzungstokens geprüft werden können, ohne sie einer Drittseite zu überlassen.",
+        "Ein JWT ist Base64Url, keine Verschlüsselung – wer die Zeichenkette sieht, kann ihre Payload lesen, fügen Sie also keine Tokens ein, deren Inhalt Sie nicht teilen würden.",
+        "Ein kopiertes Token bleibt eine gültige Anmeldeinformation, bis es abläuft; vermeiden Sie es, eines auf einem geteilten Bildschirm einzufügen oder die dekodierte Payload in einer Sitzung zu lassen, die Sie nicht kontrollieren."
+      ],
+      "faqs": [
+        [
+          "Prüft dieses Tool die JWT-Signatur?",
+          "Nein. Der Decoder dekodiert nur Header und Payload aus Base64Url und zeigt sie an; der dritte Teil, die Signatur, wird nie geprüft oder angezeigt. Ein Token, das hier dekodiert, kann trotzdem gefälscht, abgelaufen oder mit einem Schlüssel signiert sein, dem Sie nicht trauen. Ihr Server sollte Signatur und Claims prüfen, bevor er auf ein Token reagiert."
+        ],
+        [
+          "Warum erscheint „Dieses Token konnte nicht dekodiert werden“?",
+          "Die üblichen Gründe sind ein abgeschnittener Einfügevorgang, ein mitten ins Token gesetzter Zeilenumbruch oder eine Zeichenkette, die gar kein JWT ist. Das Tool braucht mindestens zwei durch Punkte getrennte Base64Url-Segmente, und beide müssen zu JSON dekodieren. Ein Bearer-Präfix vor dem Token bricht die Teilung ebenfalls, fügen Sie also nur das Token selbst ein."
+        ],
+        [
+          "Ist der Ablaufhinweis zuverlässig?",
+          "Er liest nur den exp-Claim aus der Payload, vergleicht ihn mit Ihrer Geräteuhr und zeigt ihn in Ihrer lokalen Zeitzone; Tokens ohne exp bekommen keinen Hinweis. Da nichts geprüft wird, ist das Label „abgelaufen“ ein Anhaltspunkt und kein Beweis. Ein Server kann ein Token aus vielen unabhängigen Gründen ablehnen, etwa wegen Audience- oder Ausstellerprüfungen."
+        ],
+        [
+          "Wie unterscheidet sich das vom Base64-Decoder?",
+          "Der Base64-Decoder liefert rohe Zeichen, während ein JWT aus drei durch Punkte verbundenen Base64Url-Teilen besteht, deren Header und Payload JSON sind. Dieses Tool teilt diese Teile, wendet das URL-sichere Alphabet an, parst und formatiert beide JSON-Objekte und fügt den Ablaufhinweis hinzu. Der Base64-Decoder bleibt nützlich für das Signatursegment oder für ein Token, das in eine andere Kodierung gehüllt ist."
+        ]
+      ]
+    },
+    "unix-timestamp-converter": {
+      "title": "Unix-Zeitstempel-Rechner",
+      "desc": "Unix-Zeitstempel in lesbare Datumswerte und zurück umwandeln, in lokaler Zeit oder UTC.",
+      "intro": "Der Unix-Zeitstempel-Rechner ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Wandeln Sie Unix-Zeitstempel in lesbare Datumswerte und zurück um, in lokaler Zeit oder UTC. Gesucht wird es auch als unix timestamp converter oder epoch converter. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Deterministisch: Dieselbe Eingabe liefert immer dieselbe Ausgabe.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als unix timestamp converter oder epoch converter – dieselbe Aufgabe unter anderen Namen.",
+        "Deterministisch: Dieselbe Eingabe liefert immer dieselbe Ausgabe."
+      ],
+      "steps": [
+        "Fügen Sie Ihre Eingabe ein – JSON, Text, eine URL, ein Token oder ein Ziel für einen Hash.",
+        "Wählen Sie das gewünschte Format oder die Option (Einrückungsgröße, Kodierung, Algorithmus).",
+        "Kopieren Sie das Ergebnis oder laden Sie es als Datei herunter."
+      ],
+      "tips": [
+        "Nutzen Sie die Byte-/Zeichenzahlen neben der Ausgabe, um zu bestätigen, dass nichts abgeschnitten wurde.",
+        "Halten Sie beim Debuggen einen Testvektor griffbereit – dieselbe Eingabe sollte offline immer dieselbe Ausgabe liefern."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der Unix-Zeitstempel-Rechner wirklich kostenlos?",
+          "Ja. Der Unix-Zeitstempel-Rechner ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der Unix-Zeitstempel-Rechner meine Daten hoch?",
+          "Nein. Der Unix-Zeitstempel-Rechner läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den Unix-Zeitstempel-Rechner offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der Unix-Zeitstempel-Rechner verwendet?",
+          "Um Unix-Zeitstempel in lesbare Datumswerte und zurück umzuwandeln, in lokaler Zeit oder UTC. Praktisch, um Entwickleraufgaben schnell zu prüfen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim Unix-Zeitstempel-Rechner?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "temperature-converter": {
+      "title": "Temperatur-Umrechner",
+      "desc": "Celsius, Fahrenheit und Kelvin sofort umrechnen.",
+      "intro": "Der Temperatur-Umrechner ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Rechnen Sie Celsius, Fahrenheit und Kelvin sofort um. Gesucht wird es auch als temperature converter oder celsius to fahrenheit. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Bei Zwischenschritten wird nicht gerundet.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als temperature converter oder celsius to fahrenheit – dieselbe Aufgabe unter anderen Namen.",
+        "Bei Zwischenschritten wird nicht gerundet."
+      ],
+      "steps": [
+        "Geben Sie den Wert ein, den Sie umrechnen möchten.",
+        "Wählen Sie die Ausgangseinheit und die Zieleinheit.",
+        "Lesen Sie den umgerechneten Wert – die Formel steht darunter, damit Sie sie prüfen können."
+      ],
+      "tips": [
+        "Temperaturumrechnungen sind keine einfachen Vielfachen – der Versatz wird nach dem Skalierungsfaktor angewendet.",
+        "Wenn es auf Präzision ankommt, runden Sie erst am Ende einer Rechenkette."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der Temperatur-Umrechner wirklich kostenlos?",
+          "Ja. Der Temperatur-Umrechner ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der Temperatur-Umrechner meine Daten hoch?",
+          "Nein. Der Temperatur-Umrechner läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den Temperatur-Umrechner offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der Temperatur-Umrechner verwendet?",
+          "Um Celsius, Fahrenheit und Kelvin sofort umzurechnen. Praktisch, um Einheiten schnell umzurechnen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim Temperatur-Umrechner?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "length-converter": {
+      "title": "Längen-Umrechner",
+      "desc": "Millimeter, Meter, Kilometer, Zoll, Fuß, Yard und Meilen umrechnen.",
+      "intro": "Der Längen-Umrechner ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Rechnen Sie zwischen Millimetern, Metern, Kilometern, Zoll, Fuß, Yard und Meilen um. Gesucht wird es auch als length converter, cm to inches oder m to feet. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Der exakte Faktor wird bei jedem Ergebnis angezeigt.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als length converter, cm to inches oder m to feet – dieselbe Aufgabe unter anderen Namen.",
+        "Der exakte Faktor wird bei jedem Ergebnis angezeigt."
+      ],
+      "steps": [
+        "Geben Sie den Wert ein, den Sie umrechnen möchten.",
+        "Wählen Sie die Ausgangseinheit und die Zieleinheit.",
+        "Lesen Sie den umgerechneten Wert – die Formel steht darunter, damit Sie sie prüfen können."
+      ],
+      "tips": [
+        "Achten Sie auf US- und imperiale Einheiten: Eine US-Gallone unterscheidet sich von einer imperialen Gallone um etwa 20 %.",
+        "Temperaturumrechnungen sind keine einfachen Vielfachen – der Versatz wird nach dem Skalierungsfaktor angewendet."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der Längen-Umrechner wirklich kostenlos?",
+          "Ja. Der Längen-Umrechner ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der Längen-Umrechner meine Daten hoch?",
+          "Nein. Der Längen-Umrechner läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den Längen-Umrechner offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der Längen-Umrechner verwendet?",
+          "Um zwischen Millimetern, Metern, Kilometern, Zoll, Fuß, Yard und Meilen umzurechnen. Praktisch, um Einheiten schnell umzurechnen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim Längen-Umrechner?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "tools": {
+    "kg-to-lbs": {
+      "title": "kg a libras",
+      "desc": "Convierte kilogramos a libras rápidamente.",
+      "intro": "Kilogramos a libras, resuelto en un solo campo. Escribe un peso en kilogramos en el cuadro etiquetado Kilogramo → Libra y la página lo multiplica por uno dividido entre 0,453592 —el factor de libra guardado en la tabla de pesos del sitio— e imprime la respuesta en libras en el momento en que escribes. El cuadro de resultado repite la ecuación debajo en la forma 80 Kilogramo = 176,3699536 Libra, así que ves tanto la respuesta como lo que se convirtió. Los valores se muestran con hasta diez dígitos significativos y un máximo de ocho decimales, con separadores de millares, y un campo vacío te pide que escribas un valor. Esta página no tiene botón de intercambio: el sentido inverso vive en la página lbs a kg, mientras que el Conversor de peso general añade gramos, onzas, stone y toneladas métricas.",
+      "bullets": [
+        "Un solo campo numérico con un valor por defecto de 1, así que la página muestra el factor de conversión desde el primer momento.",
+        "Convierte con una libra de 0,453592 kilogramos, lo que da 2,20462442 libras por 1 kilogramo.",
+        "Muestra la ecuación completa debajo del resultado, por ejemplo 80 Kilogramo = 176,3699536 Libra.",
+        "La salida se redondea a diez dígitos significativos con un máximo de ocho decimales y agrupación con comas.",
+        "Se actualiza con cada pulsación y muestra Escribe un valor para convertir cuando el campo está vacío."
+      ],
+      "steps": [
+        "Haz clic en el campo Kilogramo → Libra, que empieza en 1.",
+        "Escribe el peso en kilogramos, usando un punto decimal para las fracciones como 72.5.",
+        "Lee la cifra grande de libras que aparece debajo del campo.",
+        "Revisa la línea pequeña de abajo, que repite la entrada y el signo igual en libras.",
+        "Borra el campo con retroceso para ver el aviso, o sobrescríbelo con el siguiente peso.",
+        "Para pasar de libras a kilogramos, cambia a la herramienta lbs a kg; para otras unidades, abre el Conversor de peso."
+      ],
+      "tips": [
+        "El factor usado es 0,453592, un dígito más corto que la definición internacional exacta de 0,45359237 kg por libra; en unos cientos de kilogramos la diferencia queda en el séptimo decimal, así que no importa para envíos ni para el gimnasio.",
+        "El campo es una entrada numérica, así que los navegadores rechazan separadores de millares como 1.000; escribe 1000 o 1000.5 y deja que el resultado añada sus propias comas.",
+        "Los números negativos se aceptan y se convierten tal cual: la herramienta no trata el peso como una cantidad solo positiva.",
+        "Esta página no tiene botón de copiar; selecciona el texto del resultado o vuelve a escribir la cifra desde la línea de la ecuación."
+      ],
+      "example": "El valor por defecto de 1 kilogramo ya muestra 2,20462442 libras. Escribe 70 y el resultado pasa a 154,3237094 libras, que coincide con el factor que mucha gente tiene en la cabeza. Una maleta facturada de 23 kg da 50,70636166 libras, justo por encima del límite de 50 libras que anuncian algunas aerolíneas: el tipo de comparación para la que sirve esta página. Como el resultado se calcula en vivo, puedes probar pesos sucesivos y ver moverse la cifra en libras hasta dar con el valor que necesitas para una etiqueta o un formulario.",
+      "privacy": [
+        "La conversión es una sola multiplicación en la página; el peso que escribes nunca se transmite.",
+        "No se guarda nada de lo que escribes, y al recargar el campo vuelve a 1.",
+        "El service worker guarda la página en caché y sigue convirtiendo sin conexión de red."
+      ],
+      "faqs": [
+        [
+          "¿Cuántas libras tiene un kilogramo?",
+          "Esta página multiplica por 1 dividido entre 0,453592, así que un kilogramo se muestra como 2,20462442 libras. Ese es el valor de libra almacenado en el sitio; la definición exacta de la libra internacional es 0,45359237 kg, que da 2,20462262. Para pesos cotidianos la diferencia es despreciable, mucho menor que la precisión de una báscula de baño."
+        ],
+        [
+          "¿Puedo convertir libras de vuelta a kilogramos aquí?",
+          "No. Esta página es de un solo sentido: no tiene control de intercambio y el par de unidades está fijado como Kilogramo a Libra. Usa la herramienta libras a kg para el sentido inverso, o el Conversor de peso general, que tiene menús De y A y un botón Intercambiar unidades para gramos, onzas o stone."
+        ],
+        [
+          "¿Por qué el resultado tiene tantos decimales?",
+          "Los resultados se muestran con diez dígitos significativos y hasta ocho decimales, en lugar de redondearse a un número fijo de posiciones. Eso sirve para comprobar la aritmética, pero cuando copies una cifra a un documento, redondea a la precisión que realmente necesitas, como un decimal para un peso corporal."
+        ],
+        [
+          "¿El campo acepta valores con comas?",
+          "Es una entrada numérica, y los navegadores rechazan separadores de millares como 1.000 en esos campos; escribe 1000 o 1000.5 y el resultado añade la agrupación por su cuenta. Los teclados que producen una coma decimal también pueden ser rechazados, así que usa un punto para la parte fraccionaria."
+        ]
+      ]
+    },
+    "cm-to-inches": {
+      "title": "cm a pulgadas",
+      "desc": "Convierte centímetros a pulgadas.",
+      "intro": "cm a pulgadas es una herramienta gratuita de ToolkitSmith que funciona en el navegador. Convierte centímetros a pulgadas. También se busca como cm to inches, centimeters to inches. Funciona dentro de la pestaña actual, así que no hay nada que instalar y no hace falta crear una cuenta: abre la página y la herramienta está lista. No se aplica redondeo a los pasos intermedios.",
+      "bullets": [
+        "Funciona en computadora, tablet y teléfono: no hace falta ninguna app, instalación ni cuenta.",
+        "También se busca como cm to inches, centimeters to inches, así que cubre el mismo trabajo con otros nombres.",
+        "No se aplica redondeo a los pasos intermedios."
+      ],
+      "steps": [
+        "Escribe el valor que quieres convertir.",
+        "Elige la unidad de origen y la unidad de destino.",
+        "Lee el valor convertido: debajo se muestra la fórmula para que puedas comprobarla."
+      ],
+      "tips": [
+        "Las conversiones de temperatura no son múltiplos simples: el desplazamiento se aplica después del factor de escala.",
+        "Cuando la precisión importa, redondea solo al final de una cadena de cálculos."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "¿cm a pulgadas es realmente gratis?",
+          "Sí. cm a pulgadas es gratis, sin registro, sin marca de agua y sin límite diario. La publicidad opcional mantiene ToolkitSmith en marcha."
+        ],
+        [
+          "¿cm a pulgadas sube mis datos?",
+          "No. cm a pulgadas funciona por completo en tu navegador, así que tu entrada nunca sale de tu dispositivo."
+        ],
+        [
+          "¿Puedo usar cm a pulgadas sin conexión?",
+          "Sí. Después de la primera carga, el service worker guarda la página en caché y sigue funcionando sin conexión a internet."
+        ],
+        [
+          "¿Para qué sirve cm a pulgadas?",
+          "Convierte centímetros a pulgadas. Resulta práctico para convertir unidades rápido sin instalar software."
+        ],
+        [
+          "¿Hay algún límite en cm a pulgadas?",
+          "No hay un límite artificial: el techo real es la memoria de tu dispositivo. Las entradas muy grandes pueden tardar un momento en teléfonos antiguos."
+        ]
+      ]
+    },
+    "percentage-calculator": {
+      "title": "Calculadora de porcentajes",
+      "desc": "Calcula el porcentaje de un número o qué porcentaje representa un número respecto a otro.",
+      "intro": "Dos preguntas cotidianas sobre porcentajes comparten un solo formulario. La primera pregunta cuánto es una tasa de un número: escribe la tasa en Porcentaje (%) y la cantidad en De número, y el cuadro de resultado muestra la respuesta con una frase como 15% de 200 = 30. La segunda funciona al revés: pon una parte en O: valor y un total en Es qué % de, y la fila Valor es % del total da la proporción en porcentaje: 50 de 400 es 12,5 %. Ambos cálculos se actualizan mientras escribes, sin botón de envío; los campos vacíos o no numéricos simplemente dejan el cuadro vacío hasta que los números son válidos. Comparte su motor de formularios con las calculadoras de cambio porcentual, descuento, propina e IVA, pero se reduce a las dos preguntas más frecuentes: la fracción de algo y un número como parte de otro.",
+      "bullets": [
+        "Dos cálculos independientes en una misma pantalla: cuánto es un porcentaje de un número y qué porcentaje es un número de otro.",
+        "Los resultados se actualizan con cada pulsación sin botón de envío, y la respuesta principal se repite en una frase legible.",
+        "Una fila de desglose muestra la proporción en porcentaje junto a la primera respuesta, así que ambos resultados están visibles a la vez.",
+        "Los decimales, los valores negativos y las tasas por encima del 100 % funcionan sin casos especiales; la salida se redondea a un máximo de ocho decimales.",
+        "Los campos por defecto traen un ejemplo resuelto, 15 % de 200 y 50 de 400, desde que la página carga."
+      ],
+      "steps": [
+        "Abre la herramienta: el formulario empieza con 15, 200, 50 y 400 rellenos, así que el cuadro de resultado ya muestra un ejemplo resuelto.",
+        "Para qué es el X % de Y, pon la tasa en Porcentaje (%) y la cantidad en De número.",
+        "Lee el resultado principal bajo los campos; la frase de abajo lo repite como 15% de 200 = 30.",
+        "Para X es qué porcentaje de Y, sustituye O: valor por la parte y Es qué % de por el total.",
+        "Lee la fila Valor es % del total de la tabla bajo la respuesta para la proporción en porcentaje.",
+        "Cambia cualquier campo y los números se recalculan al instante; vacía un campo para dejar el resultado en blanco mientras piensas."
+      ],
+      "tips": [
+        "Las dos mitades son independientes: editar Porcentaje (%) o De número cambia solo el primer resultado y su frase, mientras que la fila Valor es % del total sigue a O: valor y Es qué % de.",
+        "Los resultados conservan hasta ocho decimales y no se redondean a céntimos, así que redondea a dos decimales tú mismo cuando la respuesta sea dinero.",
+        "Un cero en Es qué % de no tiene una proporción con sentido: la división entre cero no está bloqueada, así que la fila muestra infinito; mantén ese campo positivo.",
+        "Para aumentos y disminuciones usa la Calculadora de cambio porcentual vecina, que toma un valor original y uno nuevo; esta página solo multiplica por una tasa y divide un valor entre otro."
+      ],
+      "example": "Una persona compara dos precios del mismo portátil. La primera tienda ofrece un 12 % de descuento sobre un precio de lista de 850 dólares, así que escribe 12 en Porcentaje (%) y 850 en De número y lee 102, el descuento. La segunda tienda lista el portátil a 749 dólares; para comparar, escribe 749 en O: valor y 850 en Es qué % de, y la fila Valor es % del total responde 88,11764706 %. Dos líneas en un teléfono responden qué oferta es mejor, y la frase bajo el primer resultado confirma que escribió 12 % de 850 antes de confiar en la cifra.",
+      "privacy": [
+        "Los cuatro números se quedan en la página y se evalúan con aritmética normal de JavaScript; no se registra nada ni se envía a un servidor, así que la herramienta también funciona sin conexión.",
+        "No hay cuenta, historial ni cálculo guardado: recargar la página restaura 15, 200, 50 y 400, y no se conserva nada de lo que escribiste.",
+        "Tras la primera carga, el service worker guarda la página en caché, así que la calculadora sigue funcionando con la red apagada."
+      ],
+      "faqs": [
+        [
+          "¿Cómo calculo el 18 % de 64?",
+          "Pon 18 en el campo Porcentaje (%) y 64 en De número. El cuadro de resultado muestra 11,52 y la frase de abajo dice 18% de 64 = 11,52. No hay que pulsar nada: la respuesta se actualiza mientras escribes, y los decimales funcionan igual, así que el 18,5 % de 64 da 11,84."
+        ],
+        [
+          "¿Qué hace la fila Valor es % del total?",
+          "Usa O: valor y Es qué % de, no el par de porcentaje. Escribe 50 y 400 y reporta 12,5 %, es decir, que 50 es el 12,5 % de 400. Úsala cuando tengas una parte y un todo y quieras la proporción, como una puntuación sobre un total o una partida sobre un presupuesto."
+        ],
+        [
+          "¿Puedo calcular aquí un aumento o una disminución porcentual?",
+          "No en esta página. Esta calculadora multiplica un número por una tasa y divide un número entre otro; no compara un valor original con uno nuevo. Para pasar de un valor antiguo a uno nuevo y ver la subida o la bajada, abre la Calculadora de cambio porcentual de la misma categoría de Calculadoras, que imprime un porcentaje con signo y la diferencia absoluta."
+        ],
+        [
+          "¿Por qué el resultado muestra tantos decimales?",
+          "Las respuestas se redondean a diez dígitos significativos y como máximo a ocho decimales, lo que es suficientemente preciso para la mayoría de preguntas de tasas pero se ve largo en fracciones periódicas. Si trabajas con dinero, redondea tú a dos decimales el valor mostrado, o usa los dígitos extra para confirmar que copiaste el número correcto."
+        ]
+      ]
+    },
+    "bmi-calculator": {
+      "title": "Calculadora de IMC",
+      "desc": "Calcula tu índice de masa corporal en unidades métricas o imperiales.",
+      "intro": "Escribe el peso en kilogramos y la altura en centímetros y esta página divide el peso entre el cuadrado de la altura en metros, y devuelve el índice de masa corporal que las clínicas y las apps de fitness usan como número orientativo de cribado. El panel de resultado muestra el cociente sin redondear, una versión con un decimal en la tabla y el rango en el que cae: Bajo peso por debajo de 18,5, Peso normal por debajo de 25, Sobrepeso por debajo de 30 y Obesidad a partir de 30. Solo lee cifras métricas, así que primero hay que convertir libras y pies: las páginas lbs a kg y pulgadas a cm del sitio hacen ese trabajo. La fórmula es la misma que se usa en el cribado poblacional, sin ajuste por edad, sexo, masa muscular ni composición corporal, y por eso la salida es mejor tratarla como un punto de partida para una conversación que como un diagnóstico.",
+      "bullets": [
+        "Entradas solo métricas etiquetadas Peso (kg) y Altura (cm), con valores por defecto de 70 y 175 para que haya un ejemplo funcionando en pantalla al cargar.",
+        "Devuelve el IMC sin redondear (por ejemplo 22,85714286) junto con un valor de un decimal y una categoría en lenguaje llano.",
+        "Los umbrales de las categorías coinciden con los cortes adultos estándar: 18,5 para bajo peso, 25 para peso normal y 30 para obesidad.",
+        "Recálculo en vivo con cada pulsación; si dejas un campo vacío aparece el aviso de rellenarlo en lugar de adivinar un valor.",
+        "La altura se convierte a metros dentro de la fórmula, así que no hace falta dividir entre 100 antes de escribirla."
+      ],
+      "steps": [
+        "Escribe tu peso en kilogramos en Peso (kg).",
+        "Escribe tu altura en centímetros en Altura (cm): ni en metros ni en pies.",
+        "Lee el número de IMC sobre la tabla; su valor con un decimal y la categoría aparecen en las filas de abajo.",
+        "Usa la etiqueta de categoría como interpretación rápida: Bajo peso, Peso normal, Sobrepeso u Obesidad.",
+        "Revisa primero las unidades: si tu báscula marca libras o tu cinta marca pies, convierte a kg y cm con los conversores correspondientes.",
+        "Cambia un campo para ver cómo otro peso mueve el rango; no se guarda nada cuando cierras la página."
+      ],
+      "tips": [
+        "Convierte las medidas imperiales antes de empezar: no hay campos de pies y pulgadas, y escribir 5 y 10 se leería como 5 kg y 10 cm.",
+        "El número grande llega a diez dígitos significativos, lo que hace visibles diferencias pequeñas, pero la fila con un decimal es la cifra que registraría una clínica.",
+        "Los niños, los deportistas y las personas embarazadas necesitan valoraciones distintas; esta página aplica solo los cortes de adulto.",
+        "La circunferencia de la cintura o el porcentaje de grasa corporal dicen más sobre la salud que el IMC por sí solo, sobre todo cuando la masa muscular es alta."
+      ],
+      "example": "Supongamos que alguien pesa 82 kg y mide 178 cm. Escribir 82 y 178 da un IMC de 25,88057064, que aparece como 25,9 en la tabla con la categoría Sobrepeso, justo por encima de la línea de 25 que separa el peso normal del sobrepeso. Bajar unos tres kilogramos, a 79 kg con la misma altura, lleva la cifra a 24,9 y la etiqueta de vuelta a Peso normal. Como la altura va al cuadrado en el denominador, un pequeño cambio de altura mueve más el número que el mismo cambio de peso: añadir 5 cm con los mismos 82 kg baja el IMC a unos 24,5.",
+      "privacy": [
+        "El peso y la altura se escriben en la pestaña y solo se usan para la aritmética; ninguna petición los envía a ningún sitio.",
+        "Las entradas viven en memoria y vuelven a 70 kg y 175 cm al recargar: no hay perfil guardado, ni historial, ni cuenta.",
+        "Una vez cargada, el service worker guarda la página en caché y funciona sin conexión, así que un dato de salud nunca toca la red."
+      ],
+      "faqs": [
+        [
+          "¿Puedo usar libras y pies?",
+          "No en esta página. Los campos solo aceptan kilogramos y centímetros, aunque la descripción general mencione unidades imperiales. Convierte tu peso con la herramienta libras a kg y tu altura con pulgadas a cm —una altura de cinco pies y diez pulgadas pasa a unos 178 cm— y luego escribe ambas cifras aquí."
+        ],
+        [
+          "¿Por qué el IMC difiere de la cifra de mi médico?",
+          "Los profesionales sanitarios pueden usar la misma fórmula pero redondear a otro número de decimales, medir la altura con un tallímetro o aplicar tablas específicas por edad. El resultado aquí es el peso dividido entre la altura en metros al cuadrado, así que cualquier diferencia debería ser menor a una décima salvo que las propias medidas sean distintas."
+        ],
+        [
+          "¿La obesidad es una sola categoría aquí?",
+          "Sí. En cuanto el IMC llega a 30, la etiqueta dice Obesidad, sin dividir en clase uno, dos o tres. La herramienta es deliberadamente simple: cuatro rangos, un número y ningún consejo añadido; usa el rango como una señal aproximada para hablar de los detalles con un profesional sanitario."
+        ],
+        [
+          "¿Tiene en cuenta la masa muscular?",
+          "No. El IMC no distingue músculo de grasa, así que una persona musculosa puede aparecer con sobrepeso mientras alguien con poca masa muscular puede parecer normal. La calculadora aplica solo la fórmula estándar de peso sobre altura al cuadrado; trátala como un punto de partida de cribado, no como un análisis de composición corporal."
+        ]
+      ]
+    },
+    "loan-emi-calculator": {
+      "title": "Calculadora de cuota de préstamo",
+      "desc": "Calcula la cuota mensual de un préstamo, los intereses totales y el coste de la devolución.",
+      "intro": "Esta página toma tres números —el importe prestado, el tipo de interés anual y la duración del préstamo en años— y devuelve la cuota mensual fija que necesita un préstamo amortizable, usando la fórmula estándar de anualidad con un tipo mensual de una doceava parte de la cifra anual. El panel de resultado abre con la cuota mensual y luego enumera el total pagado durante todo el plazo, los intereses totales y el número de pagos mensuales. Todo se recalcula mientras escribes, y como la misma fórmula cubre hipotecas, financiaciones de coche y préstamos personales, la respuesta vale lo que valgan el tipo y el plazo que le das. No hay selector de moneda: las salidas son números simples agrupados con comas y dos decimales, así que sirven en dólares, euros o cualquier otra unidad. La calculadora se detiene en el resumen y no construye un cuadro de amortización ni añade comisiones.",
+      "bullets": [
+        "La cuota mensual, el total pagado, los intereses totales y el número de pagos se muestran juntos, así que ves el coste del préstamo, no solo la cuota.",
+        "Acepta años fraccionarios: el plazo se multiplica por doce y se redondea al mes más cercano, así que 1,5 años pasan a 18 pagos.",
+        "Resuelve un tipo del 0 % sin dividir entre cero repartiendo el préstamo en partes iguales entre los pagos.",
+        "Se recalcula con cada pulsación; los campos vacíos o no numéricos muestran el aviso de rellenar en lugar de un error o una cifra antigua.",
+        "Sin símbolo de moneda, sin cuenta y sin historial guardado: los tres campos son las únicas entradas y la tabla de resumen es la única salida."
+      ],
+      "steps": [
+        "Escribe el capital en Importe del préstamo; el valor por defecto es 200000.",
+        "Introduce el tipo anual en Tipo de interés anual (%), por ejemplo 6 para el seis por ciento: no lo dividas tú entre doce.",
+        "Fija la duración en Plazo (años); se admiten decimales y se convierten a meses enteros.",
+        "Lee la cifra grande que hay sobre la tabla: es la Cuota mensual de cada mes del plazo.",
+        "Revisa las filas de abajo para Total pagado, Intereses totales y Número de pagos.",
+        "Ajusta el tipo o el plazo para comparar ofertas; el panel se actualiza en cuanto cambia un dígito y no hace falta guardar ni copiar nada."
+      ],
+      "tips": [
+        "El tipo es anual y el plazo es en años, así que una oferta a 24 meses hay que escribirla como 2: teclear 24 calcularía un préstamo a 24 años.",
+        "La fórmula asume un tipo fijo durante todo el plazo, así que una oferta a tipo variable solo da una estimación; prueba dos o tres tipos para ver el rango de resultados.",
+        "El importe del préstamo no tiene unidad: la herramienta nunca añade un símbolo de moneda ni convierte entre monedas, así que etiqueta tú las cifras antes de pegarlas en un documento.",
+        "Un plazo más largo siempre baja la cuota y sube los intereses totales; compara la fila Total pagado, no solo la cifra mensual, al juzgar dos ofertas."
+      ],
+      "example": "Alguien que compara una hipoteca de 250.000 a un 6 % durante 30 años con un préstamo de coche de 18.000 a un 7 % durante cinco años escribe primero 250000, 6 y 30. El panel devuelve 1.498,88 como cuota mensual, con 539.595,47 pagados en total y 289.595,47 de ellos en intereses a lo largo de 360 pagos, un recordatorio de que el tipo y el plazo importan más que el precio de la etiqueta. Escribir luego 18000, 7 y 5 muestra una cuota de 356,42, un total pagado de 21.385,29 y 3.385,29 en intereses durante 60 pagos. Acortar el plazo de la hipoteca sube su cuota mientras recorta los intereses totales, algo que la fila Total pagado permite comprobar fácilmente.",
+      "privacy": [
+        "Los tres números se quedan en la página: el cálculo es JavaScript puro en la pestaña, así que ninguna petición lleva tu importe o tu tipo a un servidor.",
+        "No se guarda ninguna entrada entre visitas; recargar devuelve los campos a 200000, 5.5 y 20.",
+        "Una vez cargada, el service worker guarda la página en caché y sigue calculando con la red desconectada.",
+        "La salida es un resultado matemático, no asesoramiento financiero; las comisiones, los seguros y las condiciones de amortización anticipada varían según el prestamista y quedan fuera de esta fórmula."
+      ],
+      "faqs": [
+        [
+          "¿Incluye comisiones, impuestos o seguros?",
+          "No. La calculadora solo conoce el capital, el tipo anual y el plazo. Las comisiones de apertura, el seguro hipotecario, el impuesto de la propiedad y la protección de pagos quedan fuera de la fórmula; súmalos al importe que pides prestado o calcúlalos aparte para ver su efecto real en el coste mensual."
+        ],
+        [
+          "¿Por qué la oferta de mi banco difiere en unos céntimos?",
+          "Los prestamistas redondean el tipo de interés, la cuota o ambos en etapas distintas y pueden usar los días reales de cada mes en lugar de un tipo mensual fijo. La fórmula aquí divide el tipo anual entre doce y redondea el plazo a meses enteros, así que las diferencias de unos céntimos son normales."
+        ],
+        [
+          "¿Puedo escribir el plazo en meses?",
+          "No directamente. El campo se llama Plazo (años) y el código lo multiplica por doce y lo redondea al mes entero más cercano. Un préstamo a 30 meses son 2,5 años, que producen 30 pagos; un préstamo a 18 meses es 1,5 años. Se admiten fracciones, así que no hay que redondear a mano."
+        ],
+        [
+          "¿Qué pasa con un préstamo al 0 % de interés?",
+          "Funciona igual. Cuando el tipo es cero, el código se salta la fórmula de anualidad y divide el importe del préstamo entre el número de pagos, así que 12000 a 2 años devuelve una cuota mensual de 500, un total pagado igual al importe prestado y cero intereses."
+        ]
+      ]
+    },
+    "age-calculator": {
+      "title": "Calculadora de edad",
+      "desc": "Calcula tu edad exacta en años, meses y días a partir de una fecha de nacimiento.",
+      "intro": "Calculadora de edad es una herramienta gratuita de ToolkitSmith que funciona en el navegador. Calcula tu edad exacta en años, meses y días a partir de una fecha de nacimiento. También se busca como age calculator, date of birth calculator. Funciona dentro de la pestaña actual, así que no hay nada que instalar y no hace falta crear una cuenta: abre la página y la herramienta está lista. Funciona sin conexión.",
+      "bullets": [
+        "Funciona en computadora, tablet y teléfono: no hace falta ninguna app, instalación ni cuenta.",
+        "También se busca como age calculator, date of birth calculator, así que cubre el mismo trabajo con otros nombres.",
+        "Funciona sin conexión."
+      ],
+      "steps": [
+        "Rellena los campos con tus números.",
+        "El resultado se actualiza mientras escribes: la fórmula y un desglose aparecen debajo.",
+        "Copia o anota el resultado; ajusta un campo para explorar escenarios."
+      ],
+      "tips": [
+        "Usa un redondeo realista en los cálculos de dinero, pero conserva el valor sin redondear para los pasos siguientes.",
+        "En préstamos, comprueba si el tipo es anual y si el plazo está en meses o en años."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "¿Calculadora de edad es realmente gratis?",
+          "Sí. Calculadora de edad es gratis, sin registro, sin marca de agua y sin límite diario. La publicidad opcional mantiene ToolkitSmith en marcha."
+        ],
+        [
+          "¿Calculadora de edad sube mis datos?",
+          "No. Calculadora de edad funciona por completo en tu navegador, así que tu entrada nunca sale de tu dispositivo."
+        ],
+        [
+          "¿Puedo usar Calculadora de edad sin conexión?",
+          "Sí. Después de la primera carga, el service worker guarda la página en caché y sigue funcionando sin conexión a internet."
+        ],
+        [
+          "¿Para qué sirve Calculadora de edad?",
+          "Calcula tu edad exacta en años, meses y días a partir de una fecha de nacimiento. Resulta práctico para calcular rápido sin instalar software."
+        ],
+        [
+          "¿Hay algún límite en Calculadora de edad?",
+          "No hay un límite artificial: el techo real es la memoria de tu dispositivo. Las entradas muy grandes pueden tardar un momento en teléfonos antiguos."
+        ]
+      ]
+    },
+    "meta-tag-generator": {
+      "title": "Generador de meta etiquetas",
+      "desc": "Genera etiquetas title, description, canonical, robots y Open Graph optimizadas para SEO.",
+      "intro": "Generador de meta etiquetas es una herramienta gratuita de ToolkitSmith que funciona en el navegador. Genera etiquetas title, description, canonical, robots y Open Graph optimizadas para SEO. También se busca como meta tag generator, seo tags generator. Funciona dentro de la pestaña actual, así que no hay nada que instalar y no hace falta crear una cuenta: abre la página y la herramienta está lista. Todo se genera en local.",
+      "bullets": [
+        "Funciona en computadora, tablet y teléfono: no hace falta ninguna app, instalación ni cuenta.",
+        "También se busca como meta tag generator, seo tags generator, así que cubre el mismo trabajo con otros nombres.",
+        "Todo se genera en local."
+      ],
+      "steps": [
+        "Rellena los campos de tu página o tu campaña.",
+        "Previsualiza el fragmento generado.",
+        "Cópialo en el head de tu HTML, en robots.txt o en tu hoja de cálculo de campaña."
+      ],
+      "tips": [
+        "Prueba la salida con una herramienta de vista previa de enlaces después de pegarla en el sitio.",
+        "Mantén las meta descripciones por debajo de unos 155 caracteres para que los buscadores no las corten a mitad de frase."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "¿Generador de meta etiquetas es realmente gratis?",
+          "Sí. Generador de meta etiquetas es gratis, sin registro, sin marca de agua y sin límite diario. La publicidad opcional mantiene ToolkitSmith en marcha."
+        ],
+        [
+          "¿Generador de meta etiquetas sube mis datos?",
+          "No. Generador de meta etiquetas funciona por completo en tu navegador, así que tu entrada nunca sale de tu dispositivo."
+        ],
+        [
+          "¿Puedo usar Generador de meta etiquetas sin conexión?",
+          "Sí. Después de la primera carga, el service worker guarda la página en caché y sigue funcionando sin conexión a internet."
+        ],
+        [
+          "¿Para qué sirve Generador de meta etiquetas?",
+          "Genera etiquetas title, description, canonical, robots y Open Graph optimizadas para SEO. Resulta práctico para generar recursos web rápido sin instalar software."
+        ],
+        [
+          "¿Hay algún límite en Generador de meta etiquetas?",
+          "No hay un límite artificial: el techo real es la memoria de tu dispositivo. Las entradas muy grandes pueden tardar un momento en teléfonos antiguos."
+        ]
+      ]
+    },
+    "password-generator": {
+      "title": "Generador de contraseñas",
+      "desc": "Crea contraseñas seguras y aleatorias con longitud y conjuntos de caracteres ajustables.",
+      "intro": "Esta página construye contraseñas con el generador de números aleatorios criptográfico del navegador, crypto.getRandomValues, y toma un búfer nuevo en cada generación para que dos clics nunca repitan la misma secuencia. Elige una longitud entre 4 y 128 caracteres, con 16 por defecto, y marca los conjuntos de caracteres que quieras: mayúsculas, minúsculas, dígitos y símbolos. Los conjuntos están recortados a propósito —las mayúsculas omiten I y O, las minúsculas omiten l, y los dígitos omiten 0 y 1— para que el resultado sea más fácil de leer en voz alta o de copiar de una pantalla. Cada conjunto seleccionado garantiza al menos un carácter, y la cadena terminada aparece en un cuadro de texto plano con botones Copiar y Descargar. Una etiqueta de fortaleza califica la combinación de Débil a Muy fuerte multiplicando la longitud por el número de conjuntos seleccionados.",
+      "bullets": [
+        "Se apoya en crypto.getRandomValues en lugar de Math.random; cada generación toma valores aleatorios nuevos y baraja el resultado.",
+        "La longitud se puede fijar entre 4 y 128 caracteres; los valores fuera de rango se ajustan y el valor por defecto es 16.",
+        "Cuatro conjuntos de caracteres independientes —Mayúsculas A–Z, Minúsculas a–z, Números 0–9 y Símbolos !@#$— con los caracteres ambiguos eliminados.",
+        "Garantiza al menos un carácter de cada conjunto marcado antes de barajar, así que nunca se queda fuera un símbolo por accidente.",
+        "La etiqueta de fortaleza puntúa la longitud multiplicada por los conjuntos seleccionados: 50 o más es Muy fuerte, 30 Fuerte, 16 Aceptable y por debajo, Débil."
+      ],
+      "steps": [
+        "Fija la Longitud de la contraseña; 16 es el valor por defecto y el campo acepta de 4 a 128.",
+        "Marca o desmarca Mayúsculas A–Z, Minúsculas a–z, Números 0–9 y Símbolos !@#$: al menos un conjunto debe quedar seleccionado.",
+        "El cuadro de Contraseña generada se rellena al instante; pulsa Generar nueva contraseña para una tirada nueva con la misma configuración.",
+        "Copia la contraseña al portapapeles o usa Descargar para guardarla como password.txt.",
+        "Lee la etiqueta de Fortaleza junto al botón para confirmar que la configuración actual no se queda en Débil o Aceptable.",
+        "Pega la contraseña en tu gestor de contraseñas y confirma que llegó intacta antes de cerrar la pestaña."
+      ],
+      "tips": [
+        "La puntuación es la longitud por el número de conjuntos, no una estimación real de entropía: 20 caracteres solo en minúsculas puntúan 20 (Aceptable), mientras que 12 caracteres de los cuatro conjuntos puntúan 48 (Fuerte).",
+        "Activar o desactivar una casilla regenera la contraseña al instante, así que termina de cambiar la configuración antes de copiar: un pegado antiguo quedará obsoleto.",
+        "No hay historial de contraseñas: en cuanto cierras o recargas la página, el valor generado desaparece, así que guárdalo antes en tu gestor.",
+        "El conjunto de símbolos se detiene en !@#$%^&*()-_=+[]{};:,.? — si un sitio rechaza alguno de esos caracteres, desmarca Símbolos y alarga la contraseña en lugar de pelear con el formulario."
+      ],
+      "example": "Una cuenta de trabajo nueva necesita una contraseña que se escribirá una sola vez, porque va directa a un gestor. Fijar la Longitud de la contraseña en 24 con las cuatro casillas marcadas da una puntuación de 96 y la etiqueta Muy fuerte. Una tirada típica se parece a 9vT#kLm2!pQw8xRz@4sBdF6y —mayúsculas, minúsculas, dígitos y símbolos en una sola cadena y sin O, 0, I, l ni 1 que puedan confundir en una captura—. Copiar la pone en el portapapeles y Descargar escribe password.txt para una máquina compartida. Bajar la longitud a 10 con solo Mayúsculas y Números marcados baja la puntuación a 20 y la etiqueta a Aceptable, lo que muestra el equilibrio que la etiqueta está señalando.",
+      "privacy": [
+        "La generación ocurre por completo en la pestaña con la API Web Crypto; ninguna contraseña se envía, se registra ni se almacena en ningún servidor.",
+        "El cuadro de salida es texto plano en la página; copiar usa la API del portapapeles y descargar escribe password.txt en local.",
+        "No hay historial, ni cuenta, ni telemetría: recargar borra la contraseña para siempre.",
+        "Cualquiera que vea la pantalla puede leer el cuadro, así que genera en el momento de usarla y pégala directa en tu gestor."
+      ],
+      "faqs": [
+        [
+          "¿Se envía la contraseña a algún sitio?",
+          "No. Los valores aleatorios vienen de crypto.getRandomValues en tu navegador, los caracteres se ensamblan en JavaScript local y el resultado se escribe en el cuadro de texto de la misma página. No hay paso de subida ni cuenta, así que la contraseña solo existe en tu pantalla hasta que la copias."
+        ],
+        [
+          "¿Puedo usar mis propios conjuntos de caracteres?",
+          "No en esta herramienta. Las cuatro casillas son fijas: mayúsculas, minúsculas, números y símbolos. Desactivar Símbolos deja alfanuméricos, desactivar Mayúsculas produce minúsculas más dígitos, y así sucesivamente. Para una lista exacta de caracteres permitidos, genera aquí y sustituye cualquier carácter que el sitio rechace."
+        ],
+        [
+          "¿Por qué faltan algunas letras del alfabeto?",
+          "Los conjuntos omiten a propósito los caracteres que se confunden: la I y la O mayúsculas, la l minúscula y los dígitos 0 y 1. Eso hace que la contraseña sea más fácil de leer en una pantalla o de anotar sin ambigüedad, y apenas cuesta fortaleza porque el conjunto sigue siendo grande."
+        ],
+        [
+          "¿La etiqueta de Fortaleza mide la entropía de verdad?",
+          "No. Multiplica la longitud por el número de conjuntos seleccionados, así que una contraseña de 16 caracteres que use los cuatro se etiqueta como Muy fuerte. No puede saber si una cadena generada resulta adivinable por casualidad. Para una estimación basada en entropía, usa el Comprobador de fortaleza de contraseñas de la misma categoría."
+        ]
+      ]
+    },
+    "qr-code-generator": {
+      "title": "Generador de códigos QR",
+      "desc": "Crea un código QR para un enlace, un texto, un número de teléfono o una contraseña de Wi-Fi y descárgalo como PNG.",
+      "intro": "Escribe cualquier texto o dirección web en el cuadro Texto o URL y esta página dibuja un código QR escaneable en un canvas del navegador, actualizándose mientras escribes. Eliges el tamaño de salida —256, 512 o 1024 píxeles de lado— y el nivel de corrección de errores, desde Bajo (7 %) a Medio (15 %), Cuartil (25 %) y Alto (30 %), que controla cuánto del patrón puede dañarse antes de que un escáner falle. El código se renderiza con una zona silenciosa fija de cuatro módulos sobre fondo blanco, con los módulos oscuros en #0a0e1c, y la línea de estado junto al botón Descargar PNG indica las dimensiones en píxeles y el número de módulos de la matriz final. La biblioteca de codificación va incluida en el sitio en lugar de descargarse de un CDN de terceros, y el PNG lo produce el propio canvas, así que el enlace o el texto que codificas nunca sale de la página.",
+      "bullets": [
+        "Vista previa en vivo: el canvas se redibuja con cada pulsación, con una etiqueta que muestra el tamaño elegido en píxeles y el número de módulos.",
+        "Tres tamaños de salida —256 × 256 px, 512 × 512 px y 1024 × 1024 px— dibujados en el mismo canvas.",
+        "Cuatro ajustes de corrección de errores: Medio (15 %) es el valor por defecto, junto a Bajo (7 %), Cuartil (25 %) y Alto (30 %).",
+        "Incluye siempre una zona silenciosa blanca de cuatro módulos y fondo blanco, que los escáneres necesitan para engancharse.",
+        "Descargar PNG guarda el canvas exacto como qr-code.png en el tamaño seleccionado; no se sube nada."
+      ],
+      "steps": [
+        "Escribe o pega el destino en el cuadro Texto o URL; empieza con https://example.com como ejemplo.",
+        "Elige el tamaño en píxeles en el menú Tamaño de imagen: 256 × 256 px, 512 × 512 px o 1024 × 1024 px.",
+        "Elige un Nivel de corrección de errores: Medio (15 %) va bien para la mayoría de enlaces; Alto (30 %) si la impresión puede desgastarse.",
+        "Revisa la etiqueta junto a Descargar PNG: indica el tamaño en píxeles y el número de módulos en cuanto el código se renderiza.",
+        "Escanea el código de la pantalla con un teléfono antes de descargarlo para confirmar que lleva al texto correcto.",
+        "Pulsa Descargar PNG para guardar qr-code.png en tu dispositivo."
+      ],
+      "tips": [
+        "La herramienta no construye formatos de carga especiales; para compartir Wi-Fi, escribe tú mismo la cadena WIFI:T:WPA;S:network;P:password;; y compruébala con la cámara del teléfono.",
+        "La corrección Alta añade redundancia, pero mete el mismo texto en más módulos, así que cada módulo queda más pequeño en papel: elígela para superficies dañadas, no para URL muy largas.",
+        "Mantén corto el texto codificado: a partir de cierta longitud, la etiqueta sustituye el código por un mensaje de que el texto es demasiado largo para un código QR.",
+        "Para imprimir, elige 1024 × 1024 px y prueba el tamaño impreso con un escáner real; los recortes ajustados pueden comerse la zona silenciosa y romper el escaneo."
+      ],
+      "example": "Una cafetería quiere un código QR en una tarjeta de mesa que abra su página de menú, de unos 60 caracteres. Pegar la URL con Tamaño de imagen en 512 × 512 px y Corrección de errores en Medio (15 %) redibuja el canvas al instante, y la etiqueta confirma un código de 512 × 512 px junto con su número de módulos. Descargar PNG produce qr-code.png, que la imprenta puede colocar en una tarjeta de unos cinco centímetros de ancho. Subir la corrección a Alto (30 %) añade módulos al patrón, así que la misma URL queda más densa, algo que vale la pena para una tarjeta impresa a la que podría caerle café.",
+      "privacy": [
+        "La biblioteca se carga desde los propios recursos del sitio, assets/vendor/qrcode.js, no desde un script de terceros, y la codificación se ejecuta en local sobre el canvas.",
+        "Cualquier URL, token o dato de contacto que escribas se queda en la pestaña; ninguna petición lo lleva a un servidor.",
+        "El archivo descargado lo genera canvas.toBlob como qr-code.png: una imagen local, no un enlace alojado."
+      ],
+      "faqs": [
+        [
+          "¿Puedo poner un logotipo en el centro?",
+          "No. El generador dibuja la cuadrícula simple de módulos con una zona silenciosa blanca y módulos oscuros sólidos; no hay superposición de imagen, selector de color ni opción de estilo. Con la Corrección de errores en Alto (30 %) el código impreso puede sobrevivir a algunos daños, pero esta página no añadirá tu logotipo por ti."
+        ],
+        [
+          "¿Por qué dice el estado que el texto es demasiado largo?",
+          "Los códigos QR tienen una capacidad que depende del nivel de corrección de errores, y el codificador incluido avisa cuando una cadena no cabe. Acorta la URL, o baja la Corrección de errores de Alto a Medio o Bajo para meter más caracteres en el mismo símbolo."
+        ],
+        [
+          "¿Qué cambia exactamente la corrección de errores?",
+          "Fija cuánto del patrón puede quedar tapado o dañado y seguir siendo legible: Bajo tolera alrededor del 7 %, Medio alrededor del 15 %, Cuartil alrededor del 25 % y Alto alrededor del 30 %. Los niveles más altos también añaden módulos, lo que hace el código más denso, y por eso Medio es el valor por defecto para enlaces normales."
+        ],
+        [
+          "¿Puedo obtener un SVG u otro tipo de archivo?",
+          "Solo se ofrece PNG. El botón de descarga convierte el canvas en un blob PNG llamado qr-code.png en cualquiera de los tamaños de 256, 512 o 1024 píxeles que elijas. Para imprimir, la opción de 1024 da suficientes píxeles para un póster pequeño; un SVG necesitaría otra herramienta."
+        ]
+      ]
+    },
+    "uuid-generator": {
+      "title": "Generador de UUID",
+      "desc": "Genera uno o muchos UUID versión 4 de RFC 4122 al instante.",
+      "intro": "Generador de UUID es una herramienta gratuita de ToolkitSmith que funciona en el navegador. Genera uno o muchos UUID versión 4 de RFC 4122 al instante. También se busca como uuid generator, guid generator. Funciona dentro de la pestaña actual, así que no hay nada que instalar y no hace falta crear una cuenta: abre la página y la herramienta está lista. Funciona sin conexión.",
+      "bullets": [
+        "Funciona en computadora, tablet y teléfono: no hace falta ninguna app, instalación ni cuenta.",
+        "También se busca como uuid generator, guid generator, así que cubre el mismo trabajo con otros nombres.",
+        "Funciona sin conexión."
+      ],
+      "steps": [
+        "Elige el generador y ajusta sus opciones (longitud, tipo, cantidad).",
+        "Genera: los valores aparecen al instante y se pueden regenerar con un clic.",
+        "Copia o descarga lo que necesites."
+      ],
+      "tips": [
+        "Guarda las contraseñas en un gestor de contraseñas: el generador no se puede restablecer.",
+        "La longitud importa más que la complejidad: una frase de paso de 20 caracteres es más fuerte y más fácil de recordar que una sopa corta de símbolos."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "¿Generador de UUID es realmente gratis?",
+          "Sí. Generador de UUID es gratis, sin registro, sin marca de agua y sin límite diario. La publicidad opcional mantiene ToolkitSmith en marcha."
+        ],
+        [
+          "¿Generador de UUID sube mis datos?",
+          "No. Generador de UUID funciona por completo en tu navegador, así que tu entrada nunca sale de tu dispositivo."
+        ],
+        [
+          "¿Puedo usar Generador de UUID sin conexión?",
+          "Sí. Después de la primera carga, el service worker guarda la página en caché y sigue funcionando sin conexión a internet."
+        ],
+        [
+          "¿Para qué sirve Generador de UUID?",
+          "Genera uno o muchos UUID versión 4 de RFC 4122 al instante. Resulta práctico para crear datos aleatorios rápido sin instalar software."
+        ],
+        [
+          "¿Hay algún límite en Generador de UUID?",
+          "No hay un límite artificial: el techo real es la memoria de tu dispositivo. Las entradas muy grandes pueden tardar un momento en teléfonos antiguos."
+        ]
+      ]
+    }
+  }
+}

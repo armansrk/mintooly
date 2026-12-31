@@ -1,0 +1,234 @@
+{
+  "tools": {
+    "age-calculator": {
+      "title": "Yaş Hesaplayıcı",
+      "desc": "Bir doğum tarihinden tam yaşınızı yıl, ay ve gün olarak hesaplayın.",
+      "intro": "Yaş Hesaplayıcı, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Bir doğum tarihinden tam yaşınızı yıl, ay ve gün olarak hesaplayın. Aynı zamanda age calculator, date of birth calculator olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Çevrimdışı çalışır.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu age calculator, date of birth calculator olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Çevrimdışı çalışır."
+      ],
+      "steps": [
+        "Alanları kendi sayılarınızla doldurun.",
+        "Sonuç yazdıkça güncellenir — formül ve bir döküm altta görünür.",
+        "Sonucu kopyalayın veya not alın; senaryoları keşfetmek için bir alanı ayarlayın."
+      ],
+      "tips": [
+        "Para hesaplarında gerçekçi yuvarlama kullanın ama sonraki adımlar için yuvarlanmamış değeri saklayın.",
+        "Kredilerde oranın yıllık olup olmadığını ve vadenin ay mı yıl mı olduğunu kontrol edin."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Yaş Hesaplayıcı gerçekten ücretsiz mi?",
+          "Evet. Yaş Hesaplayıcı kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Yaş Hesaplayıcı verilerimi yükler mi?",
+          "Hayır. Yaş Hesaplayıcı tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Yaş Hesaplayıcı'yı çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Yaş Hesaplayıcı ne için kullanılır?",
+          "Bir doğum tarihinden tam yaşınızı yıl, ay ve gün olarak hesaplar. Yazılım yüklemeden hesaplamaları hızla yapmak için kullanışlıdır."
+        ],
+        [
+          "Yaş Hesaplayıcı için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "meta-tag-generator": {
+      "title": "Meta Etiket Oluşturucu",
+      "desc": "SEO dostu title, description, canonical, robots ve Open Graph etiketleri oluşturun.",
+      "intro": "Meta Etiket Oluşturucu, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. SEO dostu title, description, canonical, robots ve Open Graph etiketleri oluşturun. Aynı zamanda meta tag generator, seo tags generator olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Her şey yerel olarak oluşturulur.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu meta tag generator, seo tags generator olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Her şey yerel olarak oluşturulur."
+      ],
+      "steps": [
+        "Sayfanız veya kampanyanız için alanları doldurun.",
+        "Oluşturulan parçayı önizleyin.",
+        "HTML head'inize, robots.txt dosyanıza veya kampanya tablonuza kopyalayın."
+      ],
+      "tips": [
+        "Siteye yapıştırdıktan sonra çıktıyı bir bağlantı önizleme aracıyla test edin.",
+        "Meta açıklamaları ~155 karakterin altında tutun ki arama motorları onları cümle ortasında kesmesin."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Meta Etiket Oluşturucu gerçekten ücretsiz mi?",
+          "Evet. Meta Etiket Oluşturucu kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Meta Etiket Oluşturucu verilerimi yükler mi?",
+          "Hayır. Meta Etiket Oluşturucu tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Meta Etiket Oluşturucu'yu çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Meta Etiket Oluşturucu ne için kullanılır?",
+          "SEO dostu title, description, canonical, robots ve Open Graph etiketleri oluşturur. Yazılım yüklemeden web varlıklarını hızla oluşturmak için kullanışlıdır."
+        ],
+        [
+          "Meta Etiket Oluşturucu için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "password-generator": {
+      "title": "Şifre Oluşturucu",
+      "desc": "Ayarlanabilir uzunluk ve karakter kümeleriyle güçlü, rastgele şifreler oluşturun.",
+      "intro": "Bu sayfa, tarayıcının kriptografik rastgele sayı üreteci crypto.getRandomValues ile şifreler oluşturur ve her üretim için yeni bir tampon çeker; böylece iki tıklama aynı diziyi asla tekrarlamaz. 4 ile 128 karakter arasında bir uzunluk seçin (varsayılan 16) ve istediğiniz karakter kümelerini işaretleyin: büyük harfler, küçük harfler, rakamlar ve simgeler. Havuzlar bilinçli olarak kırpılmıştır — büyük harfler I ve O'yu, küçük harfler l'yi, rakamlar ise 0 ve 1'i atlar — böylece sonucu yüksek sesle okumak veya ekrandan kopyalamak daha kolaydır. Seçilen her kümeden en az bir karakter garanti edilir ve bitmiş dize Copy ve Download düğmeleriyle düz bir metin kutusunda görünür. Bir güç rozeti, uzunluk çarpı seçili küme sayısını kullanarak birleşimi Weak'ten Very strong'a kadar derecelendirir.",
+      "bullets": [
+        "Math.random yerine crypto.getRandomValues üzerine kuruludur; her üretim yeni rastgele değerler çeker ve sonucu karıştırır.",
+        "Uzunluk 4 ile 128 karakter arasında ayarlanabilir; aralık dışı girişler sınırlandırılır ve varsayılan 16'dır.",
+        "Dört bağımsız karakter kümesi — Uppercase A–Z, Lowercase a–z, Numbers 0–9 ve Symbols !@#$ — belirsiz karakterler çıkarılmış halde.",
+        "Karıştırmadan önce işaretli her kümeden en az bir karakter garanti eder; böylece bir simge yanlışlıkla hiç eksik kalmaz.",
+        "Güç rozeti, uzunluk çarpı seçili küme sayısını puanlar: 50 veya üzeri Very strong, 30 Strong, 16 Okay, altı Weak."
+      ],
+      "steps": [
+        "Password length değerini ayarlayın; varsayılan 16'dır ve alan 4 ile 128 arasını kabul eder.",
+        "Uppercase A–Z, Lowercase a–z, Numbers 0–9 ve Symbols !@#$ seçeneklerini işaretleyin veya işaretini kaldırın — en az bir küme seçili kalmalıdır.",
+        "Generated password kutusu hemen dolar; aynı ayarlarla yeni bir çekiliş için Generate new password düğmesine basın.",
+        "Şifreyi panoya kopyalayın veya password.txt olarak kaydetmek için Download düğmesini kullanın.",
+        "Geçerli ayarların Weak veya Okay'da kalmadığını doğrulamak için düğmenin yanındaki Strength rozetini okuyun.",
+        "Şifreyi parola yöneticinize yapıştırın ve sekmeyi kapatmadan önce eksiksiz geldiğini doğrulayın."
+      ],
+      "tips": [
+        "Puan, gerçek bir entropi tahmini değil uzunluk çarpı küme sayısıdır: yalnızca küçük harften 20 karakter 20 (Okay) puan alırken dört kümenin tümünden 12 karakter 48 (Strong) puan alır.",
+        "Bir onay kutusunu açmak veya kapatmak şifreyi hemen yeniden üretir; bu yüzden kopyalamadan önce ayarları değiştirmeyi bitirin — eski bir yapıştırma bayat kalır.",
+        "Şifre geçmişi yoktur: sayfayı kapattığınızda veya yeniden yüklediğinizde üretilen değer kaybolur; bu yüzden önce yöneticinize kaydedin.",
+        "Simge havuzu !@#$%^&*()-_=+[]{};:,.? ile durur — bir site bu karakterlerden birini reddederse Symbols işaretini kaldırın ve formla uğraşmak yerine şifreyi uzatın."
+      ],
+      "example": "Yeni bir iş hesabı, doğrudan bir yöneticiye girdiği için bir kez yazılacak bir şifreye ihtiyaç duyar. Password length değerini 24'e ayarlayıp dört kutuyu da işaretlemek 96 puan ve Very strong rozeti verir. Tipik bir çekiliş 9vT#kLm2!pQw8xRz@4sBdF6y gibi görünür — büyük harf, küçük harf, rakam ve simgeler tek bir dizede; ekran görüntüsünü karıştıracak O, 0, I, l veya 1 yok. Copy onu panoya koyar ve Download paylaşılan bir makine için password.txt yazar. Uzunluğu 10'a düşürüp yalnızca Uppercase ve Numbers seçili bırakmak puanı 20'ye ve rozeti Okay'da indirir; bu da rozetin işaret ettiği ödünleşimi gösterir.",
+      "privacy": [
+        "Üretim tamamen sekmede Web Crypto API ile gerçekleşir; hiçbir şifre bir sunucuya gönderilmez, kaydedilmez veya saklanmaz.",
+        "Çıktı kutusu sayfadaki düz metindir; kopyalama pano API'sini kullanır ve indirme password.txt dosyasını yerel olarak yazar.",
+        "Geçmiş, hesap ve telemetri yoktur — yeniden yükleme şifreyi kalıcı olarak siler.",
+        "Ekranı görebilen herkes kutuyu okuyabilir; bu yüzden kullanım anında üretin ve doğrudan yöneticinize yapıştırın."
+      ],
+      "faqs": [
+        [
+          "Şifre bir yere gönderiliyor mu?",
+          "Hayır. Rastgele değerler tarayıcınızdaki crypto.getRandomValues'ten gelir, karakterler yerel JavaScript'te birleştirilir ve sonuç aynı sayfadaki metin kutusuna yazılır. Yükleme adımı ve hesap yoktur; bu yüzden şifre siz kopyalayana kadar yalnızca ekranınızda bulunur."
+        ],
+        [
+          "Kendi karakter kümelerimi kullanabilir miyim?",
+          "Bu araçta hayır. Dört onay kutusu sabittir: büyük harf, küçük harf, rakamlar ve simgeler. Symbols'ü kapatmak alfanümerik bırakır, Uppercase'i kapatmak küçük harf artı rakam üretir vb. Tam olarak izin verilen karakter listesi için burada üretin ve sitenin reddettiği herhangi bir karakteri değiştirin."
+        ],
+        [
+          "Neden alfabede bazı harfler eksik?",
+          "Havuzlar bilinçli olarak benzer görünen karakterleri dışarıda bırakır: büyük I ve O, küçük l ve 0 ile 1 rakamları. Bu, şifreyi ekrandan okumayı veya belirsizlik olmadan yazmayı kolaylaştırır ve güçten neredeyse hiçbir şey kaybettirmez çünkü havuz yine de büyüktür."
+        ],
+        [
+          "Strength rozeti gerçek bir entropi ölçüsü mü?",
+          "Hayır. Uzunluğu seçili küme sayısıyla çarpar; bu yüzden dört kümenin tümünü kullanan 16 karakterlik bir şifre Very strong olarak etiketlenir. Üretilen bir dizenin tahmin edilebilir olup olmadığını bilemez. Entropi tabanlı bir tahmin için aynı kategorideki Password Strength Checker aracını kullanın."
+        ]
+      ]
+    },
+    "qr-code-generator": {
+      "title": "QR Kod Oluşturucu",
+      "desc": "Bir bağlantı, metin, telefon numarası veya Wi-Fi parolası için QR kod oluşturun ve PNG olarak indirin.",
+      "intro": "Text or URL kutusuna herhangi bir metin veya web adresi yazın; bu sayfa tarayıcı içi bir canvas'ta taranabilir bir QR kod çizer ve yazdıkça günceller. Çıktı boyutunu — 256, 512 veya 1024 piksel kare — ve hata düzeltme düzeyini seçersiniz: Low (7%)'dan Medium (15%) ve Quartile (25%) üzerinden High (30%)'a kadar; bu, bir tarayıcı başarısız olmadan önce desenin ne kadarının zarar görebileceğini denetler. Kod, beyaz bir arka plan üzerinde sabit dört modüllük sessiz bölgeyle ve #0a0e1c koyu modüllerle işlenir; Download PNG düğmesinin yanındaki durum satırı piksel boyutlarını ve bitmiş matristeki modül sayısını bildirir. Kodlama kütüphanesi üçüncü taraf bir CDN'den alınmak yerine siteyle birlikte paketlenir ve PNG canvas'ın kendisi tarafından üretilir; bu yüzden kodladığınız bağlantı veya metin sayfadan asla çıkmaz.",
+      "bullets": [
+        "Canlı önizleme: canvas her tuş vuruşunda yeniden çizilir; bir rozet seçilen boyutu piksel ve modül sayısı olarak gösterir.",
+        "Üç çıktı boyutu — 256 × 256 px, 512 × 512 px ve 1024 × 1024 px — aynı canvas'a çizilir.",
+        "Dört hata düzeltme ayarı: varsayılan Medium (15%) ile birlikte Low (7%), Quartile (25%) ve High (30%).",
+        "Tarayıcıların kilitlemek için ihtiyaç duyduğu dört modüllük beyaz sessiz bölgeyi ve beyaz arka planı her zaman içerir.",
+        "Download PNG, canvas'ı seçtiğiniz boyutta qr-code.png olarak kaydeder; hiçbir şey yüklenmez."
+      ],
+      "steps": [
+        "Hedefi Text or URL kutusuna yazın veya yapıştırın; örnek olarak https://example.com ile başlar.",
+        "Image size menüsünden piksel boyutunu seçin: 256 × 256 px, 512 × 512 px veya 1024 × 1024 px.",
+        "Bir Error correction level seçin — Medium (15%) çoğu bağlantı için uygundur; baskı zarar görebilirse High (30%).",
+        "Download PNG yanındaki rozeti kontrol edin: kod çizildiğinde piksel boyutunu ve modül sayısını okur.",
+        "İndirmeden önce ekrandaki kodu bir telefonla tarayarak doğru metne çözüldüğünü doğrulayın.",
+        "qr-code.png dosyasını cihazınıza kaydetmek için Download PNG düğmesine basın."
+      ],
+      "tips": [
+        "Araç özel yük biçimleri oluşturmaz; Wi-Fi paylaşımı için WIFI:T:WPA;S:network;P:password;; dizesini kendiniz yazın ve bir telefon kamerasıyla kontrol edin.",
+        "High hata düzeltme yedeklilik ekler ama aynı metni daha fazla modüle sığdırır; bu yüzden kağıtta her modül küçülür — çok uzun URL'ler için değil, zarar görebilecek yüzeyler için seçin.",
+        "Kodlanan metni kısa tutun: belirli bir uzunluğun ötesinde rozet, metnin bir QR kod için çok uzun olduğuna dair bir mesajla kodun yerini alır.",
+        "Baskı için 1024 × 1024 px seçin ve basılmış boyutu gerçek bir tarayıcıyla test edin; sıkı kırpmalar sessiz bölgeye girebilir ve taramayı bozabilir."
+      ],
+      "example": "Bir kafe, menü sayfasını açan bir QR kodunu masa kartına koymak ister; bağlantı yaklaşık 60 karakterdir. URL'yi Image size 512 × 512 px ayarlıyken yapıştırmak ve Error correction'ı Medium (15%)'ta bırakmak canvas'ı hemen yeniden çizer; rozet de modül sayısıyla birlikte 512 × 512 px'lik bir kodu doğrular. Download PNG, matbaanın yaklaşık beş santimetre genişliğinde bir karta koyabileceği qr-code.png dosyasını üretir. Hata düzeltmeyi High (30%)'a çıkarmak desene modül ekler; bu yüzden aynı URL yoğunlaşır — üzerine kahve dökülebilecek basılı bir kart için buna değer.",
+      "privacy": [
+        "Kütüphane üçüncü taraf bir betikten değil sitenin kendi assets/vendor/qrcode.js dosyasından yüklenir ve kodlama canvas üzerinde yerel olarak çalışır.",
+        "Yazdığınız herhangi bir URL, belirteç veya iletişim bilgisi sekmede kalır; hiçbir istek bunu bir sunucuya taşımaz.",
+        "İndirilen dosya canvas.toBlob ile qr-code.png olarak üretilir — barındırılan bir bağlantı değil, yerel bir görsel."
+      ],
+      "faqs": [
+        [
+          "Ortasına bir logo koyabilir miyim?",
+          "Hayır. Oluşturucu düz modül ızgarasını beyaz sessiz bölgeyle ve katı koyu modüllerle çizer; görsel kaplama, renk seçici veya stil seçeneği yoktur. Error correction High (30%) ayarlandığında basılı kod bir miktar hasara dayanabilir, ama bu sayfa sizin için logo eklemez."
+        ],
+        [
+          "Neden durum metnin çok uzun olduğunu söylüyor?",
+          "QR kodlarının kapasitesi hata düzeltme düzeyine bağlıdır ve paketlenmiş kodlayıcı bir dizenin sığmayacağı zaman uyarı verir. URL'yi kısaltın ya da aynı simgeye daha fazla karakter sığdırmak için Error correction'ı High'dan Medium veya Low'a düşürün."
+        ],
+        [
+          "Error correction gerçekte neyi değiştiriyor?",
+          "Desenin okunabilir kalarak ne kadarının örtülebileceğini veya zarar görebileceğini belirler: Low yaklaşık %7, Medium yaklaşık %15, Quartile yaklaşık %25 ve High yaklaşık %30 tolere eder. Daha yüksek düzeyler modül de ekler ve kodu yoğunlaştırır; bu yüzden sıradan bağlantılar için varsayılan Medium'dur."
+        ],
+        [
+          "SVG veya farklı bir dosya türü alabilir miyim?",
+          "Yalnızca PNG sunulur. İndirme düğmesi, canvas'ı 256, 512 veya 1024 piksel boyutlarından seçtiğinizde qr-code.png adlı bir PNG blob'a dönüştürür. Baskı için 1024 seçeneği küçük bir poster için yeterli piksel verir; SVG farklı bir araç gerektirir."
+        ]
+      ]
+    },
+    "uuid-generator": {
+      "title": "UUID Oluşturucu",
+      "desc": "Bir veya birçok RFC 4122 sürüm 4 UUID'sini anında oluşturun.",
+      "intro": "UUID Oluşturucu, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Bir veya birçok RFC 4122 sürüm 4 UUID'sini anında oluşturun. Aynı zamanda uuid generator, guid generator olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Çevrimdışı çalışır.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu uuid generator, guid generator olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Çevrimdışı çalışır."
+      ],
+      "steps": [
+        "Oluşturucuyu seçin ve seçeneklerini ayarlayın (uzunluk, tür, miktar).",
+        "Oluşturun — değerler anında görünür ve tek tıkla yeniden üretilebilir.",
+        "İhtiyacınız olanı kopyalayın veya indirin."
+      ],
+      "tips": [
+        "Şifreleri bir parola yöneticisinde saklayın — oluşturucu sıfırlanamaz.",
+        "Uzunluk karmaşıklıktan iyidir: 20 karakterlik bir parola cümlesi kısa bir simge çorbasından hem daha güçlü hem daha kolay hatırlanır."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "UUID Oluşturucu gerçekten ücretsiz mi?",
+          "Evet. UUID Oluşturucu kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "UUID Oluşturucu verilerimi yükler mi?",
+          "Hayır. UUID Oluşturucu tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "UUID Oluşturucu'yu çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "UUID Oluşturucu ne için kullanılır?",
+          "Bir veya birçok RFC 4122 sürüm 4 UUID'sini anında oluşturur. Yazılım yüklemeden rastgele verileri hızla oluşturmak için kullanışlıdır."
+        ],
+        [
+          "UUID Oluşturucu için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    }
+  }
+}

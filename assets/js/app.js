@@ -3,7 +3,7 @@
   const { tools, categories } = window.ToolkitSmithData;
   const config = window.TOOLKITSMITH_CONFIG || {};
   const page = document.body.dataset.page || 'home';
-  const base = page === 'tool' ? '../../' : '';
+  const base = document.body.dataset.base ?? (page === 'tool' ? '../../' : '');
   Nivra.asset = (p) => base + p;
 
   const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
@@ -35,7 +35,7 @@
     syncThemeMeta();
     if (!themeBtn) return;
     const dark = isDarkTheme();
-    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtn.setAttribute('aria-label', dark ? (themeBtn.dataset.labelDark || 'Switch to dark theme') : (themeBtn.dataset.labelLight || 'Switch to light theme'));
     themeBtn.innerHTML = dark
       ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
       : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
@@ -101,6 +101,10 @@
     const search = document.getElementById('tool-search');
     const chips = document.getElementById('category-chips');
     const count = document.getElementById('search-count');
+    const countAllTpl = document.body.dataset.countAll || '{n} tools in {c} categories';
+    const countMatchTpl = document.body.dataset.countMatch || '{shown} of {total} tools match “{q}”';
+    const fillCount = (tpl, vars) => tpl.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
+    const countAll = () => fillCount(countAllTpl, { n: tools.length, c: categories.length });
 
     const cardHtml = (tool) => {
       const cat = catById[tool.cat];
@@ -112,7 +116,7 @@
     };
 
     if (catalog) {
-      catalog.innerHTML = categories.map((cat) => {
+      if (!catalog.children.length) catalog.innerHTML = categories.map((cat) => {
         const list = tools.filter((t) => t.cat === cat.id);
         return `<section class="tn-cat" id="cat-${cat.id}" data-cat="${cat.id}">
           <div class="tn-cat-head">
@@ -123,7 +127,7 @@
         </section>`;
       }).join('');
 
-      if (count) count.textContent = `${tools.length} tools in ${categories.length} categories`;
+      if (count && !count.textContent.trim()) count.textContent = countAll();
 
       const applyFilter = () => {
         const q = (search?.value || '').trim().toLowerCase();
@@ -141,7 +145,7 @@
         });
         const empty = document.getElementById('no-results');
         if (empty) empty.hidden = visible !== 0;
-        if (count) count.textContent = q ? `${visible} of ${max} tools match “${search.value.trim()}”` : `${max} tools in ${categories.length} categories`;
+        if (count) count.textContent = q ? fillCount(countMatchTpl, { shown: visible, total: max, q: search.value.trim() }) : countAll();
       };
       search?.addEventListener('input', applyFilter);
       chips?.querySelectorAll('a').forEach((chip) => chip.addEventListener('click', (e) => {
@@ -166,7 +170,7 @@
     }
 
     const related = document.getElementById('related-tools');
-    if (related && tool) {
+    if (related && tool && !related.children.length) {
       const same = tools.filter((t) => t.cat === tool.cat && t.slug !== tool.slug);
       const others = tools.filter((t) => t.cat !== tool.cat);
       const pool = [...same, ...others].slice(0, 6);

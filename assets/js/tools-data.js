@@ -466,7 +466,10 @@
       'compress pdf, reduce pdf size, pdf compressor, shrink pdf to 500kb'),
     T('sign-pdf', 'Sign PDF', 'pdf', 'signPdf', {},
       'Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.',
-      'sign pdf, add signature to pdf, pdf signature generator, sign document online')
+      'sign pdf, add signature to pdf, pdf signature generator, sign document online'),
+    T('technical-analysis-chart', 'Technical Analysis Chart', 'calc', 'chart', {},
+      'Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.',
+      'technical analysis chart, candlestick chart, trading chart, crypto chart, sma ema rsi macd, bollinger bands, fibonacci retracement, support resistance, csv chart')
   ];
 
   global.ToolkitSmithData = { categories: CATEGORIES, tools: TOOLS };

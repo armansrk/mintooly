@@ -1,0 +1,226 @@
+{
+  "tools": {
+    "regex-tester": {
+      "title": "Regex Test Aracı",
+      "desc": "Düzenli ifadeleri canlı test edin, tüm eşleşmeleri listeleyin ve değiştirmeleri önizleyin.",
+      "intro": "Regex Test Aracı, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Düzenli ifadeleri canlı test edin, tüm eşleşmeleri listeleyin ve değiştirmeleri önizleyin. Aynı zamanda regex tester, regular expression tester olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Yüklenecek sıfır bağımlılık — sayfanın kendisi araçtır.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu regex tester, regular expression tester olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Yüklenecek sıfır bağımlılık — sayfanın kendisi araçtır."
+      ],
+      "steps": [
+        "Girdinizi yapıştırın — JSON, metin, bir URL, bir belirteç veya bir hash hedefi.",
+        "İhtiyacınız olan biçimi veya seçeneği seçin (girinti boyutu, kodlama, algoritma).",
+        "Sonucu kopyalayın veya bir dosya olarak indirin."
+      ],
+      "tips": [
+        "Hata ayıklarken yanınızda bir test vektörü bulundurun — aynı girdi çevrimdışı da her zaman aynı çıktıyı vermelidir.",
+        "Hash'lemeden önce girdiyi iki kez kontrol edin: tek bir boşluk değişikliği tamamen farklı bir özet üretir."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Regex Test Aracı gerçekten ücretsiz mi?",
+          "Evet. Regex Test Aracı kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Regex Test Aracı verilerimi yükler mi?",
+          "Hayır. Regex Test Aracı tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Regex Test Aracı'nı çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Regex Test Aracı ne için kullanılır?",
+          "Düzenli ifadeleri canlı test eder, tüm eşleşmeleri listeler ve değiştirmeleri önizler. Yazılım yüklemeden geliştirici görevlerini hızla incelemek için kullanışlıdır."
+        ],
+        [
+          "Regex Test Aracı için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "jwt-decoder": {
+      "title": "JWT Çözücü",
+      "desc": "Bir JSON Web Token'ı çözün ve başlığını, yükünü ve son kullanma tarihini inceleyin.",
+      "intro": "Bir JSON Web Token'ı JWT token kutusuna yapıştırın; bu çözücü onu noktalardan böler, ilk iki bölümü Base64Url ile çözer ve Header ile Payload'ı girintili JSON olarak yazdırır. Başlıkta tokenın iddia ettiği algoritmayı, yükte taşıdığı talepleri — sub, iss, aud, kapsamlar ve düzenleyenin koyduğu her şeyi — okuyabilirsiniz. Yük bir exp talebi içerdiğinde blokların altındaki bir bildirim bunu Unix saniyelerinden yerel tarihinize çevirir ve tokenın süresinin dolup dolmadığını ya da hâlâ geçerli olup olmadığını söyler. İmza bölümü ne çözülür ne de denetlenir ve hiçbir yerde anahtar kullanılmaz; bu yüzden çıktıyı tokenın gerçek olduğunun kanıtı değil, tokenın ne söylediğinin bir incelemesi olarak ele alın. Base64 Decoder aracının yanında yer alır; bir token başka bir kodlama içinde sarılıysa başvurulacak araç odur.",
+      "bullets": [
+        "Tokenı böler ve başlığını ve yükünü - ve _ karakterlerini kabul eden Base64Url'den biçimlendirilmiş JSON'a çözer.",
+        "Her bloğu kendi Copy düğmesiyle gösterir; ham bölümü değil girintili JSON'u kopyalar.",
+        "exp talebi varsa okur ve tokenın süresinin dolduğunu ya da hâlâ geçerli olduğunu söyleyen yerel saatli bir bildirim gösterir.",
+        "Bozuk girdi boş bir panel yerine okunabilir bir Could not decode this token mesajı üretir.",
+        "İmzayı veya başka bir talebi asla doğrulamaz — imza bölümü tamamen yok sayılır."
+      ],
+      "steps": [
+        "Tokenın tamamını, noktalarla ayrılmış üç parçasını kopyalayın ve JWT token kutusuna yapıştırın.",
+        "Header ve Payload blokları yazdıkça görünür; bir düzenlemeden sonra incelemeyi yeniden çalıştırmak için Decode düğmesine basın.",
+        "Düzenleyenin tokenın hangi algoritmayla imzalandığını iddia ettiğini görmek için Header içindeki alg değerini okuyun.",
+        "Tokenın ileri sürdüğü olgular olan sub, iss, aud, roller veya kapsamlar gibi talepleri görmek için Payload'ı tarayın.",
+        "exp varsa blokların altına bakın: bildirim son kullanma tarihini yerel saatinizle verir ve expired ya da still valid der.",
+        "Herhangi bir bloğu Copy düğmesiyle kopyalayın ya da kutuyu temizleyip karşılaştırma için ikinci bir token yapıştırın."
+      ],
+      "tips": [
+        "Çözme doğrulama değildir: herkes yükü yeniden yazıp yeniden kodlayabilir; bu yüzden alg ve talepler ancak sunucunuz imzayı doğruladıktan sonra güvenilirdir.",
+        "eyJ ile başlayan bir token, bir JSON nesnesinin Base64Url hali olmaktan ibarettir; çözücü URL-güvenli - ve _ karakterlerini kabul eder ve boşlukları yok sayar.",
+        "Could not decode this token alırsanız, bir e-posta veya sohbet istemcisinin eklediği satır kaydırmasını kontrol edin ve varsa Bearer önekini kaldırın — kutu yalnızca çıplak tokenı bekler.",
+        "exp Unix döneminden bu yana geçen saniyeleri sayar; bildirim bunu 1000 ile çarpar ve sistem yerelinize göre biçimlendirir; bu yüzden sunucuyu suçlamadan önce saatinizi kontrol edin."
+      ],
+      "example": "Bir ön uç geliştiricisi 401 yanıtı alır ve bearer tokenı JWT token kutusuna kopyalar. Header bloğu HS256 alg değerini bildirir; Payload, sub 1024, rol admin ve bildirimin bugün daha erken bir saate çevirdiği, this token has expired etiketiyle birlikte bir exp değeri gösterir. Bu soruyu hemen yanıtlar: oturumun yenilenmesi gerekir, kod değişikliği değil. Bildirim still valid deseydi arama kapsamlara, hedef kitleye veya sunucu saatine kayardı. Her iki durumda da imzaya dokunulmaz; bu yüzden araç tokenın ne iddia ettiğini doğrular, API'nin ona güvenmesi gerektiğini değil.",
+      "privacy": [
+        "Token sekmede atob ve JSON.parse ile çözülür ve bir sunucuya gönderilmez; bu yüzden gerçek oturum tokenları bir üçüncü taraf sitesine teslim edilmeden incelenebilir.",
+        "JWT şifreleme değil Base64Url'dir — dizeyi gören herkes yükünü okuyabilir; bu yüzden içeriğini paylaşmayacağınız tokenları yapıştırmayın.",
+        "Kopyalanan bir token süresi dolana kadar etkin bir kimlik bilgisi olarak kalır; paylaşılan bir ekrana yapıştırmaktan veya çözülmüş yükü kontrolünüzde olmayan bir oturumda bırakmaktan kaçının."
+      ],
+      "faqs": [
+        [
+          "Bu araç JWT imzasını doğruluyor mu?",
+          "Hayır. Çözücü yalnızca başlığı ve yükü Base64Url ile çözer ve gösterir; üçüncü bölüm olan imza hiçbir zaman denetlenmez veya gösterilmez. Burada çözülen bir token yine de sahte olabilir, süresi dolmuş olabilir ya da güvenmediğiniz bir anahtarla imzalanmış olabilir. Sunucunuz herhangi bir token üzerinde işlem yapmadan önce imzayı ve talepleri doğrulamalıdır."
+        ],
+        [
+          "Neden Could not decode this token alıyorum?",
+          "Olağan nedenler kesik bir yapıştırma, tokenın ortasına eklenmiş bir satır sonu veya hiç JWT olmayan bir dizedir. Araç en az iki nokta ile ayrılmış Base64Url bölümüne ihtiyaç duyar ve ikisi de JSON'a çözülmelidir. Tokenın önündeki bir Bearer öneki de bölmeyi bozar; bu yüzden yalnızca tokenın kendisini yapıştırın."
+        ],
+        [
+          "Son kullanma bildirimi güvenilir mi?",
+          "Yükten yalnızca exp talebini okur, cihaz saatinizle karşılaştırır ve yerel saat diliminizde gösterir; exp içermeyen tokenlarda bildirim çıkmaz. Hiçbir şey doğrulanmadığı için expired etiketi kanıt değil bir ipucudur. Bir sunucu bir tokenı hedef kitle veya düzenleyen denetimleri dahil birçok ilgisiz nedenle reddedebilir."
+        ],
+        [
+          "Base64 Decoder'dan farkı ne?",
+          "Base64 Decoder ham karakterler döndürür; JWT ise başlığı ve yükü JSON olan, noktalarla birleştirilmiş üç Base64Url parçasıdır. Bu araç bu parçaları böler, URL-güvenli alfabeyi uygular, her iki JSON nesnesini ayrıştırıp biçimlendirir ve son kullanma bildirimini ekler. Base64 Decoder imza bölümü veya başka bir kodlama içinde sarılı bir token için hâlâ kullanışlıdır."
+        ]
+      ]
+    },
+    "unix-timestamp-converter": {
+      "title": "Unix Zaman Dönüştürücü",
+      "desc": "Unix zaman damgalarını yerel veya UTC saatinde insan tarihlerine ve geri dönüştürün.",
+      "intro": "Unix Zaman Dönüştürücü, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Unix zaman damgalarını yerel veya UTC saatinde insan tarihlerine ve geri dönüştürün. Aynı zamanda unix timestamp converter, epoch converter olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Belirlenimci: aynı girdi her zaman aynı çıktıyı döndürür.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu unix timestamp converter, epoch converter olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Belirlenimci: aynı girdi her zaman aynı çıktıyı döndürür."
+      ],
+      "steps": [
+        "Girdinizi yapıştırın — JSON, metin, bir URL, bir belirteç veya bir hash hedefi.",
+        "İhtiyacınız olan biçimi veya seçeneği seçin (girinti boyutu, kodlama, algoritma).",
+        "Sonucu kopyalayın veya bir dosya olarak indirin."
+      ],
+      "tips": [
+        "Hiçbir şeyin kesilmediğini doğrulamak için çıktının yanında gösterilen bayt/karakter sayılarını kullanın.",
+        "Hata ayıklarken yanınızda bir test vektörü bulundurun — aynı girdi çevrimdışı da her zaman aynı çıktıyı vermelidir."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Unix Zaman Dönüştürücü gerçekten ücretsiz mi?",
+          "Evet. Unix Zaman Dönüştürücü kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Unix Zaman Dönüştürücü verilerimi yükler mi?",
+          "Hayır. Unix Zaman Dönüştürücü tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Unix Zaman Dönüştürücü'yü çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Unix Zaman Dönüştürücü ne için kullanılır?",
+          "Unix zaman damgalarını yerel veya UTC saatinde insan tarihlerine ve geri dönüştürür. Yazılım yüklemeden geliştirici görevlerini hızla incelemek için kullanışlıdır."
+        ],
+        [
+          "Unix Zaman Dönüştürücü için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "temperature-converter": {
+      "title": "Sıcaklık Dönüştürücü",
+      "desc": "Santigrat, Fahrenheit ve Kelvin'i anında dönüştürün.",
+      "intro": "Sıcaklık Dönüştürücü, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Santigrat, Fahrenheit ve Kelvin'i anında dönüştürün. Aynı zamanda temperature converter, celsius to fahrenheit olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Ara adımlara yuvarlama uygulanmaz.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu temperature converter, celsius to fahrenheit olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Ara adımlara yuvarlama uygulanmaz."
+      ],
+      "steps": [
+        "Dönüştürmek istediğiniz değeri girin.",
+        "Kaynak birimi ve hedef birimi seçin.",
+        "Dönüştürülmüş değeri okuyun — doğrulayabilmeniz için formül altında gösterilir."
+      ],
+      "tips": [
+        "Sıcaklık dönüşümleri basit çarpanlar değildir — ölçek faktöründen sonra kaydırma uygulanır.",
+        "Hassasiyet önemliyse yalnızca bir hesaplama zincirinin sonunda yuvarlayın."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Sıcaklık Dönüştürücü gerçekten ücretsiz mi?",
+          "Evet. Sıcaklık Dönüştürücü kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Sıcaklık Dönüştürücü verilerimi yükler mi?",
+          "Hayır. Sıcaklık Dönüştürücü tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Sıcaklık Dönüştürücü'yü çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Sıcaklık Dönüştürücü ne için kullanılır?",
+          "Santigrat, Fahrenheit ve Kelvin'i anında dönüştürür. Yazılım yüklemeden birimleri hızla dönüştürmek için kullanışlıdır."
+        ],
+        [
+          "Sıcaklık Dönüştürücü için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "length-converter": {
+      "title": "Uzunluk Dönüştürücü",
+      "desc": "Milimetre, metre, kilometre, inç, fit, yarda ve mil arasında dönüştürün.",
+      "intro": "Uzunluk Dönüştürücü, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Milimetre, metre, kilometre, inç, fit, yarda ve mil arasında dönüştürün. Aynı zamanda length converter, cm to inches, m to feet olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Tam faktör her sonuçla birlikte gösterilir.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu length converter, cm to inches, m to feet olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Tam faktör her sonuçla birlikte gösterilir."
+      ],
+      "steps": [
+        "Dönüştürmek istediğiniz değeri girin.",
+        "Kaynak birimi ve hedef birimi seçin.",
+        "Dönüştürülmüş değeri okuyun — doğrulayabilmeniz için formül altında gösterilir."
+      ],
+      "tips": [
+        "ABD ve İngiliz birimlerine dikkat edin: bir ABD galonu, İngiliz galonundan yaklaşık %20 farklıdır.",
+        "Sıcaklık dönüşümleri basit çarpanlar değildir — ölçek faktöründen sonra kaydırma uygulanır."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Uzunluk Dönüştürücü gerçekten ücretsiz mi?",
+          "Evet. Uzunluk Dönüştürücü kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Uzunluk Dönüştürücü verilerimi yükler mi?",
+          "Hayır. Uzunluk Dönüştürücü tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Uzunluk Dönüştürücü'yü çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Uzunluk Dönüştürücü ne için kullanılır?",
+          "Milimetre, metre, kilometre, inç, fit, yarda ve mil arasında dönüştürür. Yazılım yüklemeden birimleri hızla dönüştürmek için kullanışlıdır."
+        ],
+        [
+          "Uzunluk Dönüştürücü için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    }
+  }
+}

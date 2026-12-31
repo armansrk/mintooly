@@ -1,0 +1,254 @@
+{
+  "tools": {
+    "compress-image": {
+      "title": "Görsel Sıkıştır",
+      "desc": "JPG, PNG ve WebP görsellerini istediğiniz boyuta, canlı bir önce/sonra önizlemesiyle küçültün.",
+      "intro": "Görsel Sıkıştır, tek bir JPG, PNG veya WebP resmi piksel boyutlarına dokunmadan daha düşük bir kalite ayarında yeniden kodlar. Dosya yüklendiği anda tarayıcı onu orijinal genişlik ve yüksekliğiyle bir canvas'a çizer ve canvas'ı Output format menüsünde seçilen biçimle bir Blob'a yeniden kodlar: JPG, WebP veya PNG (lossless). Quality kaydırıcısı 10 ile 95 arasında gider ve 80'den başlar; JPG ve WebP için tarayıcı kodlayıcısının kalite parametresini besler; PNG seçildiğinde ise önemsiz hale gelir çünkü PNG kayıpsızdır. Kaydırıcıda veya biçimde yapılan her değişiklik sıkıştırmayı hemen yeniden çalıştırır ve sonuç kartı önceki ve sonraki boyutları tasarruf yüzdesiyle bildirir, örneğin 2.4 MB → 310 KB (%87 daha küçük). Kiralık ev ilanı belgeleyenler, Core Web Vitals puanlarının peşine düşen geliştiriciler ve boyutu sınırlı bir gelen kutusuna tarama gönderen herkes saniyeler içinde aynı sonuca ulaşır. Çıktı JPG olduğunda saydam alanların arkasına beyaz boyanır; WebP ve PNG ise alfa kanalını korur.",
+      "bullets": [
+        "10'dan 95'e kalite kaydırıcısı, varsayılan 80; sürükledikçe canlı uygulanır ve yanındaki rozet geçerli yüzdeyi gösterir.",
+        "Üç çıktı biçimi: JPG, WebP veya PNG (lossless). Genişlik ve yükseklik asla değişmez, yalnızca kodlama değişir.",
+        "Saydam pikseller WebP ve PNG için korunur, JPG için beyazın üzerine düzleştirilir.",
+        "Sonuç kartı eski boyutu, yeni boyutu ve tasarrufu gösterir ya da yeniden kodlama bayt eklediğinde slightly larger der.",
+        "Kaydedilen dosyalar seçilen biçime göre originalname-compressed.jpg, -compressed.webp veya -compressed.png olarak adlandırılır."
+      ],
+      "steps": [
+        "Choose a file or drop it here kutusuna bir JPG, PNG veya WebP bırakın; %80 JPG ile ilk geçiş otomatik olarak çalışır.",
+        "Önizlemeyi ve sonuç kartını izleyin: önceki ve sonraki dosya boyutlarını ve tasarruf yüzdesini gösterirler.",
+        "Quality kaydırıcısını 10 ile 95 arasında tasarruf ihtiyacınıza uyana kadar sürükleyin; her hareket resmi yeniden kodlar.",
+        "Gerçekten küçük olması gereken fotoğraflar için Output format'ı WebP'ye ya da resimde keskin metin, düz renkler veya korunacak saydamlık varsa PNG (lossless) olarak değiştirin.",
+        "Rakamın pozitif olduğunu kontrol edin — kart slightly larger diyorsa kaliteyi düşürün veya başka bir biçim deneyin.",
+        "Sıkıştırılmış kopyayı kaydetmek için dosya adı kartındaki Download düğmesine tıklayın; diskteki orijinal dokunulmadan kalır."
+      ],
+      "tips": [
+        "Piksel boyutları asla küçültülmez; bir fotoğraf en düşük kalitede bile hâlâ ağırsa önce yeniden boyutlandırın ve küçük görseli sıkıştırın — dosya boyutu için kaydırıcıdan çok daha önemlisi yeniden boyutlandırmadır.",
+        "PNG (lossless) Quality kaydırıcısını yok sayar: canvas kayıpsız olarak yeniden kodlanır; bu, şişkin bir ekran görüntüsünü küçültebilir ya da milyonlarca renkli bir fotoğrafı geldiği JPEG'den çok daha ağır hale getirebilir.",
+        "JPG'nin saydamlığı yoktur; bu yüzden saydam pikseller kodlamadan önce beyazla doldurulur. Logolar ve kesik görseller için PNG veya WebP'de kalın.",
+        "Baskı ya da sonraki çalıştırmalar için keskin orijinalin el altında kalması adına oluşturulan -compressed adıyla kaydedin."
+      ],
+      "example": "Küçük bir çevrimiçi mağaza, seramik bir kupaya ait 3.8 MB'lık akıllı telefon fotoğrafını ürün ızgarası için yükler; tema görselleri 300 KB ile sınırlar. JPEG'i araca bırakmak, onu varsayılan %80'de kodlayıcıdan geçirir ve yaklaşık 420 KB'lık bir JPG üretir. Quality değerini %62'ye sürüklemek boyutu 260 KB'ye indirir, %93 daha küçük olarak bildirilir ve önizleme hâlâ kulplardaki kenarları keskin gösterir. Aynı kalitede biçimi WebP'ye çevirmek boyutu yaklaşık 140 KB'ye düşürür. Resim baştan sona 4032 × 3024 piksel kalır; böylece ürün sayfasındaki yakınlaştırma ayrıntıyı korur.",
+      "privacy": [
+        "Görsel tamamen tarayıcı sekmesinde Canvas API ile çözülür, yeniden çizilir ve yeniden kodlanır; dosya adı bile cihazınızdan çıkmaz.",
+        "Orijinalin meta verileri bu sırada düşer: kamera modeli, GPS koordinatları ve diğer EXIF etiketleri sıkıştırılmış kopyaya kopyalanmaz.",
+        "Yükleme olmadığı için belge, kimlik kartı veya çocuk fotoğraflarını sıkıştırmak, dosyayı yerel olarak açmanın ötesinde hiçbir riske yol açmaz."
+      ],
+      "faqs": [
+        [
+          "Sıkıştırma görselimin boyutlarını değiştirir mi?",
+          "Hayır. Canvas, görselin orijinal doğal genişliği ve yüksekliğiyle oluşturulur; bu yüzden çıktı tam piksel boyutlarını korur. Yalnızca kodlama değişir: JPG ve WebP kalite değerine göre bir miktar ayrıntı kaybeder, PNG kayıpsızdır. Piksel boyutlarını küçültmek için önce Resize Image kullanın ve küçülmüş sonucu sıkıştırın."
+        ],
+        [
+          "Hangi kalite değerini kullanmalıyım?",
+          "Kaydırıcı 80'den başlar; fotoğraflar için iyi bir dengedir. Ekran görüntüleri, metinler ve çizimler temiz kalması için genellikle 85 ile 95 arasına ihtiyaç duyar; büyük fotoğraflar ise normal boyutta fark görünmeden önce sıklıkla 60 veya 70'e inebilir. Sonuç kartı her harekette tasarruf yüzdesini yeniden hesaplar; bu yüzden o sayıya ve önizlemeye göre karar verin."
+        ],
+        [
+          "PNG neden dosyamı büyüttü?",
+          "PNG kayıpsız bir biçimdir; bu yüzden kaydırıcı hiçbir işe yaramaz ve her renk tam olarak saklanır. Milyonlarca ince ton içeren bir fotoğraf PNG olarak zayıf sıkışırken düz renkli bir ekran görüntüsü küçülebilir. Fotoğrafik bir görsel için boyut önemliyse JPG veya WebP seçin; saydamlık veya keskin metin daha önemliyse PNG'de kalın."
+        ],
+        [
+          "Sıkıştırdığımda görselim yükleniyor mu?",
+          "Hayır. Dosya tarayıcının File API'siyle okunur, bir canvas'a çizilir ve tarayıcının kendi kodlayıcısıyla yeniden kodlanır; ortaya çıkan Blob yerel bir indirme bağlantısına dönüşür. Ağ üzerinden hiçbir şey gönderilmez ve ilk yüklemeden sonra sayfa çevrimdışı çalışır."
+        ]
+      ]
+    },
+    "resize-image": {
+      "title": "Görsel Boyutlandır",
+      "desc": "Herhangi bir resmi en-boy oranını koruyarak tam piksel boyutlarına yeniden boyutlandırın.",
+      "intro": "Görsel Boyutlandır, bir resmin piksel boyutlarını yazdığınız tam genişlik ve yüksekliğe değiştirir. Dosya yüklendiğinde Width (px) ve Height (px) kutuları görselin gerçek ölçüleriyle doldurulur ve Keep aspect ratio onay kutusu işaretlidir. Bir kutuyu düzenleyip Resize image düğmesine bastığınızda araç ortaya çıkan oranı orijinalle karşılaştırır ve uyuşmayan kenarı sessizce ayarlar; böylece 4000 × 3000 bir fotoğraf 4:3 kalır. 1200 × 1200'lük bir pazar yeri küçük resmi gibi belirli bir şekil gerektiğinde onay kutusunun işaretini kaldırın; resim o zaman kırpılmadan verdiğiniz sayılara gerdirilir. Yeniden örneklenen sonuç her zaman PNG olarak çıkar ve kullanılan boyutlara göre photo-1200x800.png adını alır; bu yüzden yeniden boyutlandırılmış bir JPEG, küçük dosya boyutunu biçimin kayıpsız baytlarıyla değişir. Hem büyütmeye hem küçültmeye izin verilir ve canvas işleminin tamamı yükleme olmadan sekmede gerçekleşir.",
+      "bullets": [
+        "Width (px) ve Height (px) alanları görselin orijinal boyutundan başlar ve 1'den yukarı değerler kabul eder.",
+        "Varsayılan olarak işaretli olan Keep aspect ratio, oranların çekildiği gibi kalması için bir kenarı yeniden hesaplar.",
+        "Tam bir genişlik ve yükseklik için işareti kaldırın; resim kırpılmak yerine yeni kutuya gerdirilir.",
+        "Her sonuç, dosya adında boyutlarla birlikte PNG olarak kodlanır, örneğin photo-1200x800.png.",
+        "Resize image düğmesine basana kadar hiçbir şey çalışmaz; böylece iki alanı da baştan ayarlayabilirsiniz."
+      ],
+      "steps": [
+        "Resminizi Choose a file or drop it here kutusuna bırakın; rozet adını, orijinal boyutlarını ve dosya boyutunu gösterir, iki alan da bu sayılarla dolar.",
+        "Hedef genişliği Width (px) alanına yazın; Keep aspect ratio işaretliyken yükseklik orijinal oranlarla eşleşir.",
+        "Tam şekil önemliyse Keep aspect ratio'nun işaretini kaldırın ve Width (px) ile Height (px) değerlerini kendiniz girin.",
+        "Resize image düğmesine basın — düğme tek tetikleyicidir, bu yüzden yazarken hiçbir şey değişmez.",
+        "Yeni boyutu 1200 × 800 px olarak ve PNG dosya boyutunu listeleyen sonuç kartını kontrol edin.",
+        "PNG'yi oluşturulan adıyla kaydetmek için Download düğmesine tıklayın; kaynak görsel dokunulmadan kalır."
+      ],
+      "tips": [
+        "Girdi ne olursa olsun çıktı her zaman PNG'dir. Yeniden boyutlandırılmış bir JPG çoğu zaman birkaç kat büyür; dosyanın e-postayla gitmesi gerekiyorsa ardından Görsel Sıkıştır aracını çalıştırın.",
+        "Büyütme çalışır ama gerçek ayrıntı eklemez — 400 × 300 bir resmi 1600 × 1200'e büyütmek aynı pikselleri yaymaktan ibarettir; yumuşamadan önceki sınır yaklaşık 1.5×'tir.",
+        "Keep aspect ratio açıkken araç, orijinal oranla zaten eşleşen kenarı korur; bu yüzden yalnızca bir kutuyu düzenleyerek büyütmek eski değere geri sıçrayabilir; bu olursa diğer boyutu da değiştirin.",
+        "0 girmek veya bir alanı boşaltmak o kenar için orijinal boyuta geri döner; bu yüzden bir kutuyu yalnızca o tarafta gerçekten değişiklik istemediğinizde boş bırakın."
+      ],
+      "example": "Bir web geliştiricisi, 6000 × 4000 kamerayla çekilmiş bir fotoğraftan 1600 piksel genişliğinde bir hero banner'a ihtiyaç duyar. JPEG'i bırakmak Width (px) alanını 6000 ve Height (px) alanını 4000 ile doldurur. Keep aspect ratio işaretliyken genişlik kutusuna 1600 yazmak, aracın yüksekliği 1067 px olarak hesaplamasını ve photo-1600x1067.png çıktısını verir. Sonuç PNG olduğu için orijinal JPEG'den çok daha ağırdır; bu yüzden geliştirici yüklemeden önce onu Compress Image aracından WebP olarak %75'te geçirir. Onay kutusu işaretsiz ikinci bir çalıştırma, pazar yeri ilanının istediği 1200 × 1200 kareyi üretir.",
+      "privacy": [
+        "Fotoğraf kendi diskinizden bir canvas'a yüklenir ve sekme içinde bir Blob olarak dışa aktarılır; hiçbir kopya hiçbir yere yüklenmez.",
+        "Yeniden boyutlandırma orijinal kamera meta verilerini atar — GPS konumu gibi EXIF alanları PNG'ye yazılmaz.",
+        "İndirme bağlantısı geçici bir blob URL'sine işaret eder; bu yüzden sonuç, siz kaydedene kadar yalnızca tarayıcının belleğinde bulunur."
+      ],
+      "faqs": [
+        [
+          "Yeniden boyutlandırma kaliteyi düşürür mü?",
+          "Bir görseli küçültmek bir miktar ayrıntı kaybeder çünkü daha az piksel kalır, ama araç tarayıcının canvas ölçekleyicisiyle yeni boyutta tek adımda yeniden çizer ve kayıpsız olarak PNG biçiminde kaydeder; bu yüzden kaydedilen dosya sıkıştırma artefaktı eklemez. Büyütme ayrıntı uyduramaz: orijinalin yaklaşık 1.5× ötesine büyütmek yumuşak veya bloklu görünmeye başlar."
+        ],
+        [
+          "Yeniden boyutlandırılmış dosya neden orijinal JPG'imden büyük?",
+          "Çünkü sonuç her zaman her pikseli tam olarak saklayan kayıpsız bir biçim olan PNG olarak yazılır. Bir fotoğrafın yoğun sıkıştırılmış JPEG'i, aynı resmin PNG hali boyutunun kolayca onda biri olabilir. Boyut önemliyse yeniden boyutlandırılmış PNG'yi Compress Image'dan geçirin ve WebP veya JPG seçin."
+        ],
+        [
+          "Yeniden boyutlandırırken kırpabilir miyim?",
+          "Hayır. Keep aspect ratio kapalıyken orijinal resim girdiğiniz genişlik ve yüksekliğe gerdirilir veya sıkıştırılır; hiçbir şey kesilmez. Önce öznenin çevresindeki kenarları kaldırmak için Crop Image aracını kullanın, sonra kırpılmış sonucu ihtiyacınız olan tam boyutlara getirin."
+        ],
+        [
+          "Yalnızca genişlik girersem ne olur?",
+          "Keep aspect ratio işaretliyken yükseklik orijinal oranlarla eşleşecek şekilde yeniden hesaplanır; bu yüzden 3:2 bir fotoğrafta 1600 yazmak 1067 yükseklik verir. Kutunun işaretini kaldırırsanız yükseklik alanda yazan değerde kalır; bu da oranlar zaten uyuşmuyorsa resmi bozar."
+        ]
+      ]
+    },
+    "convert-image": {
+      "title": "Görsel Dönüştürücü",
+      "desc": "Görselleri tek tıkla PNG, JPG ve WebP arasında dönüştürün, doğrudan tarayıcınızda.",
+      "intro": "Görsel Dönüştürücü, bir resmi piksel boyutlarını değiştirmeden PNG, JPG veya WebP olarak yeniden yazar. Hedefi Convert to menüsünden seçin, Quality (JPG / WebP) değerini ayarlayın; araç görseli hemen bir canvas'a çizer, seçilen tarayıcı biçimiyle kodlar ve bir önizleme ile indirme kartı sunar. Kaydırıcı 10 ile 100 arasında gider ve 90'dan başlar; JPG ve WebP kodlayıcılarını değiştirir, PNG ise kayıpsız kalır. JPG seçmek önce beyaz bir arka plan doldurur çünkü bu biçimin saydamlık kanalı yoktur; PNG ve WebP ise alfayı korur. Dosya adı orijinal kökünü korur ve yeni uzantıyı alır; böylece hero-final.png, hero-final.webp olur. Bir iş ortağı portalı WebP'yi reddettiğinde, bir yükleme formu JPG'de ısrar ettiğinde ya da bir ekran görüntüsünün saf PNG olması gerektiğinde başvurulacak sayfa budur. Yükleme sunucusu veya kurulum gerekmez; biçimi ya da kaliteyi değiştirmek dönüşümü otomatik olarak yeniden çalıştırır.",
+      "bullets": [
+        "Convert to menüsünde üç çıktı biçimi: PNG, JPG ve WebP; orijinal genişlik ve yükseklik korunur.",
+        "10'dan 100'e, 90'dan başlayan bir Quality (JPG / WebP) kaydırıcısı; hareket ettirildiğinde görseli yeniden kodlar.",
+        "Saydamlık PNG ve WebP'de korunur; JPG çıktısı kodlamadan önce beyaz üzerine birleştirilir.",
+        "Biçim menüsünü değiştirmek dönüşümü otomatik olarak yeniden çalıştırır, ayrı bir gönderme adımı yoktur.",
+        "Sonuç kartı yeni dosya adını, kodlanmış boyutu ve biçimi tek tıkla Download ile birlikte gösterir."
+      ],
+      "steps": [
+        "Choose a file or drop it here alanına bir görsel bırakın ya da PNG, JPG veya WebP dosyası seçmek için tıklayın.",
+        "Önizlemenin üzerindeki rozette kaynak boyutlarını ve dosya boyutunu doğrulayın.",
+        "Hedefi Convert to menüsünden seçin: PNG, JPG veya WebP.",
+        "Daha küçük ya da yüksek aslına uygunlukta bir JPG veya WebP istiyorsanız Quality (JPG / WebP) değerini ayarlayın; PNG bu ayarı yok sayar.",
+        "Her değişiklikten sonra önizlemenin ve sonuç kartının otomatik olarak yenilenmesini bekleyin.",
+        "Bildirilen dosya boyutunu ve biçimi kontrol edin, ardından dönüştürülmüş dosyayı kaydetmek için Download düğmesine tıklayın."
+      ],
+      "tips": [
+        "Kalite yalnızca JPG ve WebP'yi etkiler. PNG seçiliyken kaydırıcıyı hareket ettirmek resmi yeniden kodlar ama kaliteyi boyut karşılığında takas etmez; çünkü PNG kayıpsızdır.",
+        "Saydam arka planlı bir logo veya simge dönüştürürken beyaz bir kutu kabul edilebilir değilse JPG'den kaçının. Keskin düz çizimler için PNG, alfayı da destekleyen kompakt bir web varlığı için WebP kullanın.",
+        "Zorlu bir fotoğraf için aşağı inmeden önce 85 ve 90'daki boyutları karşılaştırın. Metin ve ince çizgiler JPG bloklanmasını önce gösterir; WebP ise genellikle daha az belirgin artefaktla daha düşük bir ayarı tolere eder.",
+        "Dönüştürme görseli yeniden boyutlandırmaz. Sonucun piksel olarak daha küçük olması gerekiyorsa, dönüştürmeden önce ya da sonra ayrı bir adım olarak Resize Image veya Crop Image kullanın."
+      ],
+      "example": "Bir tasarımcı, sahne saydam katmanlar kullandığı için 2400 piksel genişliğindeki ürün çekimini tasarım aracından hero-final.png olarak dışa aktarır. Sayfanın WebP'ye ihtiyacı vardır; bu yüzden dosya araca bırakılır, Convert to WebP'ye ayarlanır ve daha küçük bir teslim dosyası için Quality 82'ye çekilir. Önizleme saydam kenarı korur, kart kodlanmış boyutu ve WEBP etiketini gösterir ve indirme dosyası hero-final.webp adını alır. Aynı görsel bir yükleme formunu karşılamak için JPG'ye çevrilirse saydam alan beyaza döner ve ad hero-final.jpg olur. Her iki sonuçtaki boyut kontrolleri aynı 2400 piksel genişliğini gösterir.",
+      "privacy": [
+        "Dönüştürme tamamen tarayıcıda gerçekleşir: görsel diskten okunur, bir canvas'a boyanır ve bir sunucuya gönderilmeden bir Blob'a kodlanır.",
+        "İndirilen dosya yeni biçim ve uzantıyla yerel olarak oluşturulur; orijinal de klasöründe değiştirilmeden kalır.",
+        "Canvas ile yeniden kodlama, dönüştürülmüş kopyadan EXIF meta verilerini siler; bu yüzden orijinaldeki GPS koordinatları ve kamera notları çıktıyla birlikte gitmez."
+      ],
+      "faqs": [
+        [
+          "Dönüştürme görsel boyutlarını değiştirir mi?",
+          "Hayır. Dönüştürücü resmi doğal genişlik ve yüksekliğinde çizer ve yalnızca kodlama biçimini ve sıkıştırmayı değiştirir. 1200'de 800 bir görsel çıktıda 1200'de 800 olarak kalır. Farklı piksel boyutlarına ihtiyacınız varsa görseli ayrıca yeniden boyutlandırın veya kırpın; bu sayfa yalnızca biçim dönüştürme işidir."
+        ],
+        [
+          "Kalite kaydırıcısı PNG'de neden hiçbir şey yapmıyor gibi görünüyor?",
+          "PNG kayıpsız bir biçimdir; bu yüzden tarayıcı kodlayıcısı bir kalite yüzdesi kullanmaz. Kaydırıcı yalnızca JPG ve WebP kodlayıcılarını etkiler. PNG seçiliyken sonuç tam kalitede kayıpsız bir dosyadır ve geldiği kaynak JPG veya WebP'den daha büyük olabilir."
+        ],
+        [
+          "Saydam arka planım neden beyaza döndü?",
+          "JPG'nin alfa kanalı yoktur; bu yüzden araç görseli çizmeden önce canvas'ı beyazla doldurur. Saydamlığı korumak için hedef olarak PNG veya WebP seçin. Başka bir hizmet JPG istiyorsa PNG orijinalini saklayın ve yalnızca gönderdiğiniz kopyada beyaz arka planı kabul edin."
+        ],
+        [
+          "Aynı anda birkaç görsel dönüştürebilir miyim?",
+          "Hayır, bu sayfa her bırakmada tek dosya işler. Bir görseli dönüştürdükten sonra sıradaki dosyayı aynı kutuya bırakın; önizleme ve sonuç kartı yenilenir. Tüm işlem tek tek varlıklar için hızlıdır, ama toplu klasörlerin dosya başına tek tek işlenmesi gerekir."
+        ]
+      ]
+    },
+    "crop-image": {
+      "title": "Görsel Kırp",
+      "desc": "Bir görseli herhangi bir kenardan piksel kırparak ya da yüzde değerleri kullanarak kırpın.",
+      "intro": "Görsel Kırp, resmin bir yüzdesini üst, alt, sol ve sağ kenarlardan kaldırır ve kalan dikdörtgeni yeni bir canvas'a çizer. Dört değeri Top (%), Bottom (%), Left (%) ve Right (%) alanlarında siz seçersiniz, Crop image düğmesine basarsınız; araç kırpılmış sonucun bir önizlemesini ve bir indirme kartını gösterir. Yüzdeler orijinal genişlik ve yüksekliğe göre ölçülür; bu yüzden aynı sayılar küçük bir avatarda ve büyük bir taramada birebir aynı çalışır. Kaynak görsel asla değiştirilmez: her basış tam dosyadan baştan başlar; bu da bir kırpmayı istediğiniz kadar rafine edebileceğiniz anlamına gelir. Sonuç her zaman orijinal dosya adına -cropped eklenmiş adla kayıpsız bir PNG olarak kaydedilir ve kart tam piksel boyutlarını bildirir. Eğik bir kenar boşluğunu düzelten fotoğrafçılar, bir ekran görüntüsünden tarayıcı çerçevesini kesen tasarımcılar ve bir banner ya da profil resmi hazırlayan herkes, bir düzenleyici kurmadan bunu kullanabilir.",
+      "bullets": [
+        "Bağımsız kenar kırpmaları: Top (%), Bottom (%), Left (%) ve Right (%) için 0 ile 95 arasında yüzde değerleri girin.",
+        "Önizleme canvas'ı, Crop image düğmesine bastıktan sonra kırpılmış dikdörtgeni yeni genişlik ve yükseklik piksel değerleriyle birlikte gösterecek şekilde güncellenir.",
+        "Her zaman orijinal görselden başlar; bu yüzden tekrarlanan kırpmalar dört yüzdeyi resmi bozmadan ayarlamanıza izin verir.",
+        "Çıktı, kalan pikselleri tam olarak içeren ve adı -cropped.png ile biten opak ya da saydam, kayıpsız bir PNG'dir.",
+        "Sonuç kartında tek tıkla Download; orijinal dosya diskinizde dokunulmadan kalır."
+      ],
+      "steps": [
+        "Choose a file or drop it here kutusuna bir görsel bırakın ya da bilgisayarınızdan seçmek için kutuya tıklayın.",
+        "Orijinal adı, piksel boyutlarını ve dosya boyutunu doğrulamak için denetimlerin altındaki rozeti okuyun.",
+        "Üstten ve alttan ne kadar kaldırılacağını Top (%) ve Bottom (%) alanlarına girin.",
+        "Yatay kırpmaları Left (%) ve Right (%) alanlarına girin; dokunulmadan kalması gereken herhangi bir kenarı 0'da bırakın.",
+        "Kalan alanı yeniden çizmek ve güncellenmiş önizlemeyi incelemek için Crop image düğmesine basın.",
+        "Sonuç kartında gösterilen genişlik × yükseklik değerini kontrol edin, ardından dosyayı your-name-cropped.png olarak kaydetmek için Download düğmesine tıklayın."
+      ],
+      "tips": [
+        "Önce piksel cinsinden bir kırpmayı yüzdeye çevirin: piksel miktarını orijinal boyuta bölüp 100 ile çarpın. Orijinal boyutlar önizlemenin üzerindeki rozette görünür.",
+        "Dört değer bağımsızdır, kilitli bir en-boy oranı değildir. 16:9 bir çerçeveye ulaşmak için sonuç kartındaki piksel boyutlarını izleyerek Top ve Bottom değerlerini küçük adımlarla ayarlayın.",
+        "Her kırpma PNG olarak kodlandığı için bir fotoğraf, küçük bir JPG orijinalinden çok daha ağır hale gelebilir. Daha hafif bir web dosyası gerektiğinde kırpılmış PNG'yi Convert Image veya Compress Image aracından geçirin.",
+        "Karşılıklı kenarları birlikte 100 yüzdeye yaklaştırmayın. Doğrulama uyarısı yoktur ve canvas kalan genişlik veya yüksekliği en az bir piksele sıkıştırır."
+      ],
+      "example": "Bir destek temsilcisi, üstte 60 piksellik bir tarayıcı araç çubuğu ve solda 280 piksellik bir kenar çubuğu içeren 1600'e 900 bir ekran görüntüsü alır. Bir yardım makalesi için yalnızca temiz içerik alanı gereklidir. 60'ı 900'e bölmek Top (%) için yüzde 6.7, 280'i 1600'e bölmek Left (%) için yüzde 17.5 verir. Bottom (%) ve Right (%) 0'da kalır. Crop image düğmesine bastıktan sonra kart 1320 × 840 px bildirir ve dosyayı screenshot-cropped.png olarak sunar. İkinci denemede sağ kenardan daha azı tutulacaksa bir Right (%) değeri girmek, başka bir kayıplı düzenlemeyi zincirlemek yerine orijinal 1600 piksel genişliğinden yeniden hesaplar.",
+      "privacy": [
+        "Görsel tarayıcınızda yerel bir canvas'ta çözülür ve kırpılır; hiçbir piksel verisi ToolkitSmith'e ya da herhangi bir üçüncü tarafa yüklenmez.",
+        "İndirilen PNG yerel bir Blob'dan oluşturulur; bu yüzden kaydettiğiniz dosya önizlemede gösterilen aynı görseldir ve orijinal cihazınızda kalır.",
+        "Canvas üzerinden yeniden kodlama, orijinal dosyanın EXIF meta verilerini — bir fotoğrafa gömülmüş olabilecek kamera ayrıntıları ve GPS koordinatları dahil — atar."
+      ],
+      "faqs": [
+        [
+          "Kırpma neden piksel yerine yüzde kullanıyor?",
+          "Yüzdeler, aynı dört değerin herhangi bir görsel boyutuna göre kırpmayı tanımlamasına izin verir ve hangi kenarın ölçüldüğü konusundaki belirsizliği ortadan kaldırır. Bir piksel ölçümünü çevirmek için onu orijinal genişliğe veya yüksekliğe bölüp 100 ile çarpın. Piksel cinsinden tam sonuç, Crop image düğmesine bastıktan sonra kartta görünür."
+        ],
+        [
+          "Kırpılmış dosya hangi biçimde?",
+          "Kaynak JPG, PNG veya WebP olsun, her kırpma PNG olarak yazılır. PNG saydamlığı korur ve ikinci bir kayıplı sıkıştırma adımından kaçınır, ama fotoğrafik kırpmalar orijinal JPG'den büyük olabilir. JPG veya WebP sonucu gerekiyorsa PNG'yi sonradan dönüştürün."
+        ],
+        [
+          "1:1 veya 16:9 gibi tam bir en-boy oranına kırpabilir miyim?",
+          "En-boy oranı ön ayarı ya da sürükleme tutamacı yoktur. Kalan piksel boyutları oranla eşleşen yüzdeleri seçerek tam bir oran elde edersiniz. Örneğin kare için bildirilen genişlik ve yükseklik eşit olana kadar uzun kenarı kırpın. Hızlı bir yeniden boyutlandırma veya bir hesap makinesi aritmetiği kolaylaştırır."
+        ],
+        [
+          "Dört alanın hepsi sıfırsa ne olur?",
+          "Top, Bottom, Left ve Right 0 iken araç tüm görseli yeni bir PNG'ye kopyalar ve indirilmeye sunar. Bu, çerçeveyi değiştirmeden biçimi değiştirmek için kullanışlıdır, ama çıktı kaynaktan büyük olabilir. Karşılıklı kırpmalar yüzde 100'e yaklaşırsa araç hata göstermek yerine sonucu en az bir piksele sıkıştırır."
+        ]
+      ]
+    },
+    "word-counter": {
+      "title": "Kelime Sayacı",
+      "desc": "Yazdıkça kelimeleri, karakterleri, cümleleri ve paragrafları sayın.",
+      "intro": "Kelime Sayacı, bir yazıyı yazdığınızda ya da yapıştırdığınızda ölçer ve her giriş olayında sekiz istatistiği günceller. Kartlar Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time ve Unique words değerlerini bildirir. Kelimeler boşluklara göre bölünür; bu yüzden tireli bir bileşik tek öğe kalır ve boşluksuz bir uzun çizgi yeni bir kelime başlatmaz. Cümleler . ! ? sonlandırıcılarıyla, paragraflar boş satırlarla sayılır ve okuma süresi dakikada 200 kelimedir. Benzersiz kelimeler küçük harfe çevrilir ve kesme işareti ile tire dışındaki noktalama işaretlerinden temizlenir; bu yüzden The ve the bir kez sayılır. Unutulacak bir Run düğmesi yoktur: sonuçlar canlı yenilenir ve bir Clear düğmesi sonraki taslak için kutuyu boşaltır. Bu; makale taslakları, içerik özetleri, öğrenci ödevleri, konuşma metinleri ve editörün yazı hazır olmadan önce yaklaşık bir uzunluk istediği ürün metinleri için uygundur. Tüm sayım sayfada yerel olarak çalışır ve hiçbir şey yüklenmez.",
+      "bullets": [
+        "Sekiz canlı kart: Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time ve Unique words.",
+        "Kelime sayımı herhangi bir boşluk, sekme veya satır sonu dizisini ayırıcı sayar; tire veya eğik çizgiyle birleştirilmiş kelimeler dahil.",
+        "Okuma süresi dakikada 200 kelime üzerinden tahmin edilir ve tam dakikaya yuvarlanır; kısa metinler için bir dakikadan az etiketi gösterilir.",
+        "Paragraf sayısı boş satırları kullanır; Lines ise kutudaki her satır sonunu izler.",
+        "Bir Clear düğmesi sayfayı yeniden yüklemeden metin alanını ve sekiz sayacın tümünü sıfırlar."
+      ],
+      "steps": [
+        "Bir taslağı Your text kutusuna yapıştırın ya da yazmaya başlayın; istatistikler sekiz etiketin hemen altında görünür.",
+        "Yazının yaklaşık uzunluğunu görmek için Words ve Characters kartlarını karşılaştırın.",
+        "Metnin bir editöre gönderilmeden önce nasıl yapılandığını değerlendirmek için Sentences ve Paragraphs değerlerini kontrol edin.",
+        "Özellikle kısa pazarlama metinlerinde tekrar hakkında kaba bir sinyal istediğinizde Unique words değerine bakın.",
+        "Reading time değerini konuşma veya okuma uzunluğu kılavuzu olarak kullanın; dakikada 200 kelime varsayar.",
+        "Yeni bir sayıma başlamak istediğinizde Clear düğmesine basın, ardından sonraki sürümü boş kutuya yapıştırın."
+      ],
+      "tips": [
+        "Kelime bölme boşluk tabanlıdır; bu yüzden state-of-the-art tek kelime, New York ise iki kelimedir. Bir müşteri farklı sayıyorsa, ikisinin de aynı olduğunu varsaymak yerine bu rakamı yayın sistemlerindeki sayaçla karşılaştırın.",
+        "Bir boş satır yeni bir paragraf oluşturur; tek satır sonu oluşturmaz. Paragraphs kartının görsel yapıyla eşleşmesini istiyorsanız taslağınızı paragraflar arasında tamamen boş bir satırla biçimlendirin.",
+        "Okuma süresi tam dakikaya yuvarlanır. 100 kelimelik bir pasaj 1 min olarak çıkar; 99 kelime ise 1 min'den az gösterir çünkü 0.495 sıfıra yuvarlanır ve etiket değişir.",
+        "Unique words büyük/küçük harf farkını ve noktalama işaretlerinin çoğunu yok sayar; bu yüzden Apple, apple ve apple hepsi tek girişe çöker. Bu, kartı tekrarlanan kelimeleri yakalamak için kullanışlı kılar, ama büyük/küçük harfe duyarlı kelime çalışması için değil."
+      ],
+      "example": "Bir içerik yazarı, 500 kelimelik bir blog girişini Your text kutusuna yapıştırır. Words kartı 500 okur, Characters boşluklar dahil yaklaşık 3.000 gösterir ve Reading time 3 min bildirir çünkü 500'ü 200'e bölmek 2.5 eder ve görüntü en yakın dakikaya yuvarlanır. Paragraf kartı açılışı, üç gövde paragrafını ve kapanışı yalnızca boş satır bırakılan yerlerde ayırır; bir paragraf içindeki tek satır sonları bu sayıyı artırmaz. Yazar tekrarlanan bir ifadeyi çıkarıp sonucu yeniden yazarsa her kart bir sonraki tuş vuruşunda güncellenir. Clear düğmesine basmak bilgisayarda kayıtlı hiçbir dosyaya dokunmadan yeni bir bölüm başlatır.",
+      "privacy": [
+        "Yazdığınız her şey metin alanında ve JavaScript değişkenlerinde kalır; metin bir sunucuya gönderilmez veya bir veritabanında saklanmaz.",
+        "Sekmeyi yeniden yüklemek veya kapatmak taslağı sayaçtan kaldırır; bu yüzden oturum bittikten sonra araçta hiçbir şey kalmaz.",
+        "Sayfa service worker tarafından önbelleğe alınan statik bir sitedir; bu da sayımın ağ kapalıyken de çalışmaya devam ettiği anlamına gelir."
+      ],
+      "faqs": [
+        [
+          "Kelime sayacı neyin kelime sayılacağına nasıl karar veriyor?",
+          "Metni kırpar ve herhangi bir boşluk dizisine göre böler. Bu, bir kelimenin boşluk, sekme veya satır sonu arasındaki her şey olduğu anlamına gelir; bu yüzden çevresinde boşluk olmayan uzun çizgiler ve eğik çizgiler yeni kelimeler oluşturmaz. state-of-the-art gibi tireli bileşikler tek sayılır, boşlukla ayrılmış bir ifade ise iki."
+        ],
+        [
+          "500 kelime neden 3 dakikalık okuma süresi gösteriyor?",
+          "Okuma süresi kelime sayısını dakikada 200 kelimeye böler ve en yakın tam dakikaya yuvarlar. Beş yüz bölü 200, 2.5 eder ve bu da 3'e yuvarlanır. Bu yalnızca sessiz okuma için bir tahmindir; yavaş bir okuma, sesli okunan bir metin ya da çok sayıda teknik terim içeren bir sayfa daha uzun sürer."
+        ],
+        [
+          "Tek satır sonları yeni paragraf sayılır mı?",
+          "Hayır. Paragraphs kartı kırpılmış metni boş bir satırda böler; bu da bir satır sonu, isteğe bağlı boşluk ve bir satır sonu daha demektir. Tek bir blok içindeki bir Enter tuşu paragraf oluşturmaz, ama Lines kartını artırır. Doğru bir paragraf sayımı için paragraflar arasında bir boş satır kullanın."
+        ],
+        [
+          "Taslağım kaydediliyor ya da bir yere gönderiliyor mu?",
+          "Hayır. Metin yalnızca sayfadaki metin alanında tutulur ve sayaçlar her girişte tarayıcınızda yeniden hesaplanır. Yükleme, hesap ve kaydetme adımı yoktur. Sayfayı yenilemek taslağı temizler; bu yüzden sekmeyi kapatmadan önce ihtiyacınız olan her şeyi kopyalayın."
+        ]
+      ]
+    }
+  }
+}
