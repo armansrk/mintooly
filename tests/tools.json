@@ -1590,6 +1590,15 @@
     "page": "tools/qr-code-generator/index.html"
   },
   {
+    "slug": "barcode-generator",
+    "name": "Barcode Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "barcode",
+    "params": {},
+    "page": "tools/barcode-generator/index.html"
+  },
+  {
     "slug": "lorem-ipsum-generator",
     "name": "Lorem Ipsum Generator",
     "category": "gen",

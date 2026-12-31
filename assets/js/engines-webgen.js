@@ -2,6 +2,43 @@
 (function () {
   const { h, ui, registerEngine } = Nivra;
 
+  /* ---------------- Code 128 ---------------- */
+  const CODE128_PATTERNS = [
+    '212222', '222122', '222221', '121223', '121322', '131222', '122213', '122312', '132212', '221213',
+    '221312', '231212', '112232', '122132', '122231', '113222', '123122', '123221', '223211', '221132',
+    '221231', '213212', '223112', '312131', '311222', '321122', '321221', '312212', '322112', '322211',
+    '212123', '212321', '232121', '111323', '131123', '131321', '112313', '132113', '132311', '211313',
+    '231113', '231311', '112133', '112331', '132131', '113123', '113321', '133121', '313121', '211331',
+    '231131', '213113', '213311', '213131', '311123', '311321', '331121', '312113', '312311', '332111',
+    '314111', '221411', '431111', '111224', '111422', '121124', '121421', '141122', '141221', '112214',
+    '112412', '122114', '122411', '142112', '142211', '241211', '221114', '413111', '241112', '134111',
+    '111242', '121142', '121241', '114212', '124112', '124211', '411212', '421112', '421211', '212141',
+    '214121', '412121', '111143', '111341', '131141', '114113', '114311', '411113', '411311', '113141',
+    '114131', '311141', '411131', '211412', '211214', '211232', '2331112'
+  ];
+
+  function encodeCode128B(text) {
+    if (typeof text !== 'string' || !text.length) throw new Error('Enter text or numbers to generate a barcode.');
+    if (text.length > 200) throw new Error('Keep the input to 200 characters or fewer.');
+    const codes = [104];
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code < 32 || code > 126) throw new Error('Code 128B cannot encode “' + text[i] + '” — use printable ASCII letters, numbers, spaces and punctuation only.');
+      codes.push(code - 32);
+    }
+    let sum = 104;
+    for (let i = 1; i < codes.length; i++) sum += i * codes[i];
+    const checksum = sum % 103;
+    codes.push(checksum, 106);
+    const runs = [];
+    for (const c of codes) {
+      const pattern = CODE128_PATTERNS[c];
+      for (let i = 0; i < pattern.length; i++) runs.push(Number(pattern[i]));
+    }
+    return { codes, checksum, runs, modules: runs.reduce((a, b) => a + b, 0) };
+  }
+  Nivra.code128 = { encode: encodeCode128B };
+
   /* ---------------- Slug ---------------- */
   registerEngine('slug', (mount) => {
     const input = ui.input({ placeholder: '10 Best Free Online PDF Tools in 2026!', value: '10 Best Free Online PDF Tools in 2026!' });
@@ -264,6 +301,98 @@
       holder);
 
     Nivra.loadScript(Nivra.asset('assets/vendor/qrcode.js')).then(render).catch(() => { status.textContent = 'QR library failed to load'; });
+  });
+
+  registerEngine('barcode', (mount) => {
+    const input = ui.input({ value: 'TOOLKITSMITH-128', placeholder: 'e.g. ORDER-2026-001', maxlength: 200 });
+    const barWidth = ui.select([['1', '1 px — thin'], ['2', '2 px — standard'], ['3', '3 px — wide'], ['4', '4 px — extra wide']]);
+    barWidth.value = '2';
+    const height = ui.input({ type: 'number', value: 100, min: 30, max: 300, step: 10 });
+    const showText = h('input', { type: 'checkbox', checked: true });
+    const holder = h('div', { class: 'tn-qr-holder' });
+    const status = h('span', { class: 'tn-badge', role: 'status', 'aria-live': 'polite' });
+    let svgEl = null;
+    let svgMarkup = '';
+    const esc = Nivra.escapeHtml;
+
+    const downloadSvg = ui.button('Download SVG', () => {
+      if (!svgMarkup) return;
+      Nivra.downloadText(svgMarkup, 'barcode.svg', 'image/svg+xml;charset=utf-8');
+    }, 'secondary');
+    const downloadPng = ui.button('Download PNG', () => {
+      if (!svgEl) return;
+      const xml = new XMLSerializer().serializeToString(svgEl);
+      const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+      const img = new Image();
+      img.onload = () => {
+        const w = Math.round(parseFloat(svgEl.getAttribute('width'))) * 2;
+        const hgt = Math.round(parseFloat(svgEl.getAttribute('height'))) * 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = hgt;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, hgt);
+        ctx.drawImage(img, 0, 0, w, hgt);
+        URL.revokeObjectURL(url);
+        canvas.toBlob((blob) => { if (blob) Nivra.downloadBlob(blob, 'barcode.png'); }, 'image/png');
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); Nivra.toast('Could not create the PNG — try the SVG download.'); };
+      img.src = url;
+    }, 'primary');
+
+    const draw = () => {
+      const value = input.value;
+      try {
+        const { runs, modules } = encodeCode128B(value);
+        const bw = Math.max(1, Math.min(4, parseInt(barWidth.value, 10) || 2));
+        const barH = Math.max(30, Math.min(300, parseInt(height.value, 10) || 100));
+        const quiet = 10, pad = 10;
+        const width = (modules + quiet * 2) * bw;
+        const font = Math.max(10, Math.min(20, Math.floor(width / (Math.max(1, value.length) * 0.62))));
+        const textArea = showText.checked ? Math.ceil(font * 1.6) : 0;
+        const hgt = pad * 2 + barH + textArea;
+        const label = esc('Code 128 barcode for ' + value);
+        const parts = [
+          `<svg xmlns="http://www.w3.org/2000/svg" class="tn-barcode-svg" width="${width}" height="${hgt}" viewBox="0 0 ${width} ${hgt}" role="img" aria-label="${label}">`,
+          `<title>${label}</title>`,
+          `<rect width="${width}" height="${hgt}" fill="#ffffff"/>`,
+          '<g fill="#000000" shape-rendering="crispEdges">'
+        ];
+        let x = quiet * bw;
+        runs.forEach((w, i) => {
+          if (i % 2 === 0) parts.push(`<rect x="${x}" y="${pad}" width="${w * bw}" height="${barH}"/>`);
+          x += w * bw;
+        });
+        parts.push('</g>');
+        if (showText.checked) {
+          parts.push(`<text x="${width / 2}" y="${pad + barH + Math.round(font * 1.15)}" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="${font}" fill="#000000">${esc(value)}</text>`);
+        }
+        parts.push('</svg>');
+        svgMarkup = parts.join('');
+        holder.innerHTML = svgMarkup;
+        svgEl = holder.querySelector('svg');
+        status.textContent = `Code 128B · ${value.length} char${value.length === 1 ? '' : 's'} · ${width} × ${hgt} px`;
+        status.className = 'tn-badge ok';
+        downloadSvg.disabled = false;
+        downloadPng.disabled = false;
+      } catch (err) {
+        svgMarkup = '';
+        svgEl = null;
+        holder.innerHTML = '';
+        holder.append(h('p', { class: 'tn-empty', text: err.message }));
+        status.textContent = 'Check the input';
+        status.className = 'tn-badge err';
+        downloadSvg.disabled = true;
+        downloadPng.disabled = true;
+      }
+    };
+
+    [input, height].forEach((el) => el.addEventListener('input', draw));
+    [barWidth, showText].forEach((el) => el.addEventListener('change', draw));
+    mount.append(ui.field('Text or number', input, 'Printable ASCII: letters, numbers, spaces and punctuation.'),
+      ui.row(ui.field('Bar width', barWidth), ui.field('Height (px)', height),
+        h('div', { class: 'tn-inline-options' }, h('label', { class: 'tn-check' }, showText, h('span', { text: 'Show text below' })))),
+      ui.actions(downloadSvg, downloadPng, status), holder);
+    draw();
   });
 
   registerEngine('lorem', (mount) => {
