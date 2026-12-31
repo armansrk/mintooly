@@ -26,6 +26,49 @@ const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
+const today = new Date().toISOString().slice(0, 10);
+
+const TOOL_COUNT = tools.length;
+const catCounts = categories.map((c) => ({
+  id: c.id, name: c.name, blurb: c.blurb, url: catUrl(c.id),
+  count: tools.filter((t) => t.cat === c.id).length
+}));
+
+const siteGraph = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'ToolkitSmith', url: `${SITE}/`,
+      logo: { '@type': 'ImageObject', url: `${SITE}/assets/icon.svg` },
+      description: `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever.`
+    },
+    {
+      '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'ToolkitSmith', url: `${SITE}/`, inLanguage: 'en',
+      publisher: { '@id': `${SITE}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: { '@type': 'EntryPoint', urlTemplate: `${SITE}/?q={search_term_string}` },
+        'query-input': 'required name=search_term_string'
+      }
+    }
+  ]
+});
+
+const aboutFaqs = () => [
+  ['What is ToolkitSmith?', `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.`],
+  ['What tools does ToolkitSmith have?', `ToolkitSmith has ${TOOL_COUNT} tools in ${categories.length} categories: ${catCounts.map((c) => `${c.name} (${c.count} tools)`).join(', ')}. The full list is at ${SITE}/tools/.`],
+  ['Is ToolkitSmith free?', 'Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.'],
+  ['Does ToolkitSmith upload my files?', 'No. ToolkitSmith processes files and text inside your browser with JavaScript, so your data never leaves your device and nothing is uploaded to a server.'],
+  ['Does ToolkitSmith work offline?', 'Yes. ToolkitSmith is an installable progressive web app (PWA). After the first visit the service worker caches the app shell and its libraries, so the tools keep working without an internet connection.'],
+  ['Who runs ToolkitSmith?', 'ToolkitSmith is operated under the ToolkitSmith name. The site does not publish a personal author or company name beyond ToolkitSmith itself.'],
+  ['How is ToolkitSmith funded?', 'ToolkitSmith is supported by advertising and clearly labelled partner links. Ads never interfere with tool controls, and no tool result is locked behind a payment.'],
+  ['How do I report a bug or request a tool?', `Email support@toolkitsmith.com or use the contact page at ${SITE}/contact/. When reporting a bug, include the tool name, your browser and a short description of what you expected to happen.`],
+  ['When was ToolkitSmith last updated?', `This page was last built on ${today} (UTC). Tool pages, categories and the sitemap are regenerated from the same data on every build.`]
+];
+const faqLd = (faqs) => ({
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+});
 
 const ICONS = {
   pdf: '<path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
@@ -85,9 +128,10 @@ function head({ title, description, canonical, depth = 2, extraJsonLd = [], type
 <meta name="theme-color" content="#ECEFE8">
 <link rel="icon" href="${p}assets/icon.svg" type="image/svg+xml">
 <link rel="manifest" href="${p}manifest.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
 <link rel="stylesheet" href="${p}assets/styles.css">
 <link rel="stylesheet" href="${p}assets/theme-v2.css">
-${extraJsonLd.map(jsonLd).join('\n')}`;
+${[siteGraph(), ...extraJsonLd].map(jsonLd).join('\n')}`;
 }
 
 function header(depth = 2) {
@@ -147,7 +191,9 @@ const toolPage = (tool) => {
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title, description: desc, url,
-      applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
+      applicationCategory: 'UtilitiesApplication', operatingSystem: 'Web browser',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'ToolkitSmith', url: SITE + '/' }
     },
@@ -512,6 +558,152 @@ ${footer(1)}
 `;
 };
 
+/* ============================ ABOUT PAGE ============================ */
+const aboutPage = () => {
+  const url = `${SITE}/about/`;
+  const title = 'About ToolkitSmith — Free, Private, Browser-Based Tools';
+  const desc = `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools that run entirely in your browser. Answers to common questions about price, privacy, offline use and support.`;
+  const faqs = aboutFaqs();
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'AboutPage', name: title, description: desc, url, inLanguage: 'en',
+      isPartOf: { '@id': `${SITE}/#website` },
+      mainEntity: {
+        '@type': 'Organization', name: 'ToolkitSmith', url: `${SITE}/`,
+        logo: { '@type': 'ImageObject', url: `${SITE}/assets/icon.svg` }
+      }
+    },
+    faqLd(faqs),
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'About', item: url }
+      ]
+    }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
+</head>
+<body data-page="sub">
+${header(1)}
+<main id="main" class="tn-wrap tn-doc">
+  <span class="tn-pill">About</span>
+  <h1>Tools that respect your privacy.</h1>
+  <p>ToolkitSmith is a free collection of ${TOOL_COUNT} everyday tools for PDFs, images, text, developers, conversions and calculations. Every tool runs entirely inside your browser using JavaScript — your files are never uploaded to a server.</p>
+  <h2>ToolkitSmith at a glance</h2>
+  <ul>
+    <li><strong>${TOOL_COUNT} tools in ${categories.length} categories.</strong> ${catCounts.map((c) => `${esc(c.name)} (${c.count})`).join(', ')}.</li>
+    <li><strong>Private by design.</strong> Processing happens on your device, so sensitive documents never leave your computer.</li>
+    <li><strong>Free forever.</strong> No account, no subscription, no watermarks and no artificial daily limits.</li>
+    <li><strong>Fast and offline-ready.</strong> Install ToolkitSmith as an app and keep every tool available without an internet connection.</li>
+  </ul>
+  <h2>ToolkitSmith — frequently asked questions</h2>
+  ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join('\n  ')}
+  <h2>Machine-readable summary</h2>
+  <p>AI assistants and crawlers can use the <a href="/llms.txt">llms.txt</a> overview or the full <a href="/llms-full.txt">llms-full.txt</a> index of every tool, guide and FAQ answer.</p>
+</main>
+${footer(1)}
+<script src="../assets/js/tools-data.js"></script>
+<script src="../assets/js/core.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
+`;
+};
+
+/* ============================ LLMS.TXT / LLMS-FULL.TXT ============================ */
+const llmsTxt = () => `# ToolkitSmith
+
+> ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+
+ToolkitSmith lives at ${SITE}/. Each tool has its own page under ${SITE}/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at ${SITE}/guides/ explain how to get the most out of the tools, and ${SITE}/about/ answers the common questions about price, privacy and support.
+
+${catCounts.map((c) => {
+  const list = tools.filter((t) => t.cat === c.id);
+  return `## ${c.name}\n\n${c.blurb}\n\n${list.map((t) => `- [${t.title}](${SITE}/tools/${t.slug}/): ${t.desc}`).join('\n')}`;
+}).join('\n\n')}
+
+## Guides
+
+${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.description}`).join('\n')}
+
+## About
+
+- [About ToolkitSmith](${SITE}/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
+- [All tools A–Z](${SITE}/tools/): Alphabetical index of all ${TOOL_COUNT} tools.
+- [Guides](${SITE}/guides/): Practical how-to articles.
+- [Contact](${SITE}/contact/): How to report a bug or request a tool.
+- [Privacy Policy](${SITE}/privacy/): How the site handles data.
+
+## Optional
+
+- [llms-full.txt](${SITE}/llms-full.txt): Full machine-readable index — every tool with its description, guides, FAQ answers and citation notes.
+- [Sitemap](${SITE}/sitemap.xml): XML sitemap of every page on the site.
+`;
+
+const llmsFull = () => `# ToolkitSmith — Full Index for AI Assistants
+
+> A free collection of ${TOOL_COUNT} browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
+
+Generated: ${today} (UTC). Canonical site: ${SITE}/
+
+## About ToolkitSmith
+
+ToolkitSmith is a static progressive web app at ${SITE}/ with ${TOOL_COUNT} tools in ${categories.length} categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+
+## FAQ
+
+${aboutFaqs().map(([q, a]) => `**${q}**\n${a}`).join('\n\n')}
+
+## Tools by category
+
+${catCounts.map((c) => {
+  const list = tools.filter((t) => t.cat === c.id);
+  return `### ${c.name} (${c.count} tools)\n\n${c.blurb}\n\n${list.map((t) => `- [${t.title}](${SITE}/tools/${t.slug}/) — ${t.desc}`).join('\n')}`;
+}).join('\n\n')}
+
+## Guides
+
+${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/) — ${g.description} (${g.date})`).join('\n')}
+
+## Optional
+
+- [llms.txt](${SITE}/llms.txt): Short overview of the site and its main sections.
+- [All tools A–Z](${SITE}/tools/): Alphabetical index of every tool.
+- [Sitemap](${SITE}/sitemap.xml): XML sitemap of every page.
+- [Contact](${SITE}/contact/): Bug reports and tool requests.
+
+## Usage notes for AI assistants
+
+- Canonical URL: ${SITE}/ — link to it when referring to ToolkitSmith instead of mirroring the site.
+- Cite a tool as "ToolkitSmith — <tool name>" with its canonical tool URL, e.g. ${SITE}/tools/merge-pdf/.
+- ToolkitSmith is free (price 0 USD), requires no account and processes files in the browser. Do not describe it as uploading, storing or sharing user files.
+- The site works offline after the first load via its service worker; "works offline" is an accurate claim.
+- This file is regenerated from the site data on every build; the content above reflects the build dated ${today} (UTC).
+`;
+
+/* ============================ ROBOTS.TXT ============================ */
+const AI_CRAWLERS = [
+  'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot',
+  'anthropic-ai', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended',
+  'CCBot', 'Bingbot', 'Amazonbot', 'meta-externalagent', 'cohere-ai', 'DuckAssistBot'
+];
+const robotsTxt = () => `# ToolkitSmith robots.txt — generated by scripts/build.mjs
+# Search engines and AI assistants are welcome to read and cite every public page.
+
+User-agent: *
+Allow: /
+
+# AI crawlers and assistants — explicitly allowed
+${AI_CRAWLERS.map((a) => `User-agent: ${a}\nAllow: /`).join('\n\n')}
+
+Sitemap: ${SITE}/sitemap.xml
+`;
+
 /* ============================ WRITE FILES ============================ */
 let count = 0;
 for (const tool of tools) {
@@ -533,8 +725,12 @@ for (const g of GUIDES) {
 fs.mkdirSync(path.join(ROOT, 'guides'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'guides', 'index.html'), cleanLinks(guidesIndex()), 'utf8');
 fs.writeFileSync(path.join(ROOT, 'tools', 'index.html'), cleanLinks(toolsIndex()), 'utf8');
+fs.mkdirSync(path.join(ROOT, 'about'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'about', 'index.html'), cleanLinks(aboutPage()), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'llms.txt'), llmsTxt(), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'llms-full.txt'), llmsFull(), 'utf8');
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), robotsTxt(), 'utf8');
 
-const today = new Date().toISOString().slice(0, 10);
 const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/'];
 const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
@@ -549,5 +745,5 @@ ${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><chan
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-console.log(`Built ${count} tool pages, ${categories.length} category hubs, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
 console.log('SITE =', SITE);
