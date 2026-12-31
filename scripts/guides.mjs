@@ -1680,5 +1680,95 @@ export const GUIDES = [
       ['What resolution should I choose?', 'Standard (1×) is 72 DPI and suits previews; High (1.5×) is 108 DPI and the best default for screens; Very high (2×) is 144 DPI for slides and zooming. None of them reaches the 300 DPI that professional print usually asks for.'],
       ['Is my PDF uploaded to a server?', 'No. Pages are rendered in your browser tab and the file never leaves your device. The page also works offline once it has loaded.']
     ]
+  },
+  {
+    slug: 'how-password-strength-is-measured',
+    title: 'How Password Strength Is Measured: Entropy, Crack Time and Breach Checks',
+    description: 'What a password meter is really estimating, how entropy and guess counts differ, and how to test whether your own passwords are already leaked.',
+    cat: 'gen',
+    tools: ['password-strength-checker', 'password-generator', 'random-number-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+<p>Every sign-up form now draws a coloured bar next to your password, and almost none of them explain what the bar measures. Some count character types, some estimate crack time, some just check length. Understanding the difference helps you pick a password that is actually hard to break — and stops you trusting a green bar that only means “has a number in it”.</p>
+<h2>Why “one uppercase, one symbol” is the wrong model</h2>
+<p>Composition rules were designed to make passwords harder to guess, but in practice they push people toward the same predictable patterns: <code>Password1!</code>, <code>Summer2026!</code>, <code>P@ssw0rd</code>. Crackers have dictionaries full of exactly those substitutions, so treating <code>@</code> as a stand-in for <code>a</code> adds almost nothing. NIST’s current guidance for memorised secrets drops mandatory composition rules in favour of length, allowing long passphrases, and screening new passwords against lists of known-breached ones.</p>
+<h2>Entropy: the honest starting point</h2>
+<p>Entropy measures how many guesses a password space would take, in bits. Each bit doubles the number of guesses. For a randomly generated password the maths is simple: <code>bits = length × log2(alphabet size)</code>. A random lowercase letter gives about 4.7 bits, the 10 digits give about 3.3 bits, and the 94 printable ASCII characters give about 6.5 bits per character. So:</p>
+<ul>
+<li>An 8-character string from the full printable set is roughly 52 bits.</li>
+<li>A 16-character random string is roughly 104 bits.</li>
+<li>A five-word passphrase from a 7,776-word list (the standard Diceware size) is about 5 × 12.9 ≈ 65 bits — strong, and far easier to type on a phone.</li>
+</ul>
+<p>The catch is that entropy assumes the characters were chosen at random. If you picked the words yourself, they came from your vocabulary, not from 7,776 equally likely options, so the real number is lower.</p>
+<h2>Crack time: what the meter is actually guessing</h2>
+<p>Strength checkers convert an estimated guess count into time at some assumed attack speed. Because that speed changes with hardware and with the hashing function a site uses — fast unsalted hashes fall quickly, slow memory-hard hashes such as bcrypt or Argon2 do not — treat the number as an order of magnitude, not a promise. Estimators such as zxcvbn, the algorithm behind many meters, look for patterns a real cracker would try first: names, dates, keyboard runs, repeated characters, dictionary words with digits appended. A password like <code>correcthorse2024</code> has decent raw entropy on paper, but the estimator correctly notices a year suffix and a common word pair.</p>
+<h2>Breach checks are the part that matters most</h2>
+<p>Most account takeovers do not involve cracking anything — the password was already in a leaked database. A strength meter cannot tell you that unless it checks a breach corpus. The safest way to do this is a range query: hash the password with SHA-1, send only the first five hexadecimal characters of the hash to the breach service, and compare the remaining characters locally against the returned list. The full password and even its full hash never leave the device.</p>
+<ol>
+<li>Open <a href="/tools/password-strength-checker/">Password Strength Checker</a> and type or paste the password you want to test.</li>
+<li>Read the entropy estimate, the pattern warnings and the breach check together — a long password with no warnings is only safe if it has not leaked.</li>
+<li>If anything it says sounds like your habit — a year at the end, a capitalised first name, a favourite team — change that habit, not just the character.</li>
+<li>For new passwords, generate one with <a href="/tools/password-generator/">Password Generator</a> instead of inventing it; the tool uses the browser’s <code>crypto.getRandomValues</code> source.</li>
+<li>Store it in a password manager so length costs you nothing at login time.</li>
+</ol>
+<h2>Randomness you can rely on</h2>
+<p>A generator is only as good as its random source. The browser’s <code>crypto.getRandomValues</code> is the same cryptographically secure API used for tokens and keys; <code>Math.random</code> is not. <a href="/tools/random-number-generator/">Random Number Generator</a> uses the secure source too, which matters if you ever draw a numeric PIN or a one-time code for something real. A UUID v4 is fine as an identifier but has only 122 random bits and no secrecy guarantee, so do not treat one as a token.</p>
+<h2>Beyond passwords</h2>
+<p>No password survives a phishing page that copies it in real time, so pair long unique passwords with two-factor authentication or a passkey where the site offers one. Both run entirely in your browser here — you can test a password offline after the page loads, and nothing is sent anywhere.</p>`,
+    faqs: [
+      ['Is it safe to paste my real password into a strength checker?', 'Only into one that runs locally. ToolkitSmith’s checker estimates strength in your browser, so the password is never uploaded, logged or stored. If a site needs to send your password anywhere to score it, close the tab.'],
+      ['Does a long password always beat a short complex one?', 'For random strings, yes — every extra character multiplies the search space, while one symbol adds only a small amount. A 16-character random password beats an 8-character one with every symbol class included.'],
+      ['What is the difference between entropy and crack time?', 'Entropy is a property of the password space in bits; crack time is that number divided by an assumed guesses-per-second rate. The rate depends on the hash a site uses, so crack time is only a rough signal.'],
+      ['Should I use a passphrase or random characters?', 'Both are fine when generated rather than invented. Random characters pack more entropy per character; a random passphrase is easier to type on a phone. Never build one yourself from words you chose.']
+    ]
+  },
+  {
+    slug: 'fair-random-picker-guide',
+    title: 'Random Picker Fairness: How to Pick Winners and Build Balanced Teams',
+    description: 'How to run a giveaway, pick a winner or split people into teams without bias — and the small mistakes that make a random draw anything but random.',
+    cat: 'gen',
+    tools: ['random-picker', 'random-team-generator', 'coin-flip', 'dice-roller', 'random-number-generator'],
+    date: '2026-12-31',
+    mins: 6,
+    body: `
+<p>“We’ll pick a winner at random” is easy to say and surprisingly easy to get wrong. Picking the name at the top of the list, re-running the draw because you did not like the result, or shaking a dice cup by hand all shift the odds. This guide covers how a fair draw actually works and how to run one in public so nobody has to take your word for it.</p>
+<h2>What “random” has to mean</h2>
+<p>A fair pick gives every eligible entry the same chance, and the process is decided before the result is known. That second half is what people forget: if you change the rules after the first name comes out — “let’s draw again, that person won last time” — the result is no longer random. Write the rule down first: which entries are eligible, how many winners, whether a winner can win twice, and when entries close.</p>
+<h2>Why picking from a list is harder than it looks</h2>
+<p>A naive shuffle has a subtle bug. The original Fisher–Yates shuffle swapped each item with any other item, including ones already placed, and that does not produce every ordering with equal probability. The corrected version walks backward from the end and swaps each item with a random position at or before its index. Good in-browser tools use that version with <code>crypto.getRandomValues</code> rather than <code>Math.random</code>, so the sequence is neither predictable nor skewed.</p>
+<p>There is a second, quieter bias: modulo bias. If you map a random number onto a range by taking a remainder, ranges that do not divide evenly get slightly more probability. Serious generators use rejection sampling to throw away the leftovers. It is a tiny effect, but for a giveaway you would like the answer to be “there is no bias” rather than “small enough”.</p>
+<h2>Run a transparent draw</h2>
+<ol>
+<li>Collect entries in one place and remove duplicates first — someone commenting twice should not double their odds.</li>
+<li>Open <a href="/tools/random-picker/">Random Picker</a>, paste the list, and set the number of winners.</li>
+<li>Set the picker to remove a winner from the pool if you are drawing several places, so nobody is picked twice.</li>
+<li>Record the screen while you press the button, or run it live on a call.</li>
+<li>Announce the result immediately and keep the entry list available for a short window afterwards.</li>
+</ol>
+<h2>Coins, dice and number ranges</h2>
+<p>Each tool fits a different job. A <a href="/tools/coin-flip/">Coin Flip</a> is fair for exactly two outcomes. For three or more, use <a href="/tools/dice-roller/">Dice Roller</a> or a <a href="/tools/random-number-generator/">Random Number Generator</a> instead of improvising with two coins. With a physical die, a 20-sided die can cover a range of 20 directly; for a list of 50 names you would need two rolls and a defined rule for re-rolling invalid results, which is more complexity than a browser draw needs.</p>
+<h2>Splitting people into balanced teams</h2>
+<p>Pure randomness balances team sizes, not team skill. If the group has a mix of experience, a uniform shuffle can land three strong players together. There are two honest ways to handle this:</p>
+<ul>
+<li><strong>Seeded snake draft.</strong> Rank by a skill you are willing to name in public, then deal in snake order — 1, 2, 3, 3, 2, 1 — so each team gets a mix. Assign the starting order randomly with the <a href="/tools/random-picker/">Random Picker</a>.</li>
+<li><strong>Bounded random.</strong> Generate teams at random, then swap only the minimum needed to break obvious clusters. List the swaps so the process stays auditable.</li>
+</ul>
+<p>For a plain random split — a classroom, a workshop, a five-a-side game — <a href="/tools/random-team-generator/">Random Team Generator</a> does the shuffle for you, sizes the teams evenly and handles the uneven remainder (four teams of three from thirteen names, for example). Decide in advance what happens to the extra person: sit out, join the smallest team, or shadow.</p>
+<h2>Mistakes that make a draw unfair</h2>
+<ul>
+<li><strong>Sorting the list first.</strong> No harm on its own, but never run a draw on a list that changed after you saw it.</li>
+<li><strong>Re-drawing “just because”.</strong> The only accepted re-draw is one announced beforehand, e.g. for a duplicate or an ineligible entry.</li>
+<li><strong>Letting winners win again</strong> when you never said they could.</li>
+<li><strong>Using <code>Math.random</code> in code you wrote yourself.</strong> For anything with a prize, use <code>crypto.getRandomValues</code> or a vetted tool.</li>
+</ul>
+<h2>Privacy</h2>
+<p>Every draw runs in your browser tab — the entry list, the names and the team split never leave your device, which matters when you are shuffling a class list or a list of customer emails. You can disconnect from the internet after the page loads and the draw still works.</p>`,
+    faqs: [
+      ['Can I trust an online random picker?', 'If it runs locally and uses a cryptographically secure random source, yes. ToolkitSmith’s picker uses the browser’s crypto API, so the draw is unbiased and the entries are never uploaded.'],
+      ['How do I split an odd number of people into teams?', 'Random Team Generator fills teams evenly and leaves at most one team with an extra person. Decide before the draw whether that extra person sits out or joins the smallest team.'],
+      ['Is a coin flip really 50/50?', 'A fair coin has two equally likely outcomes, so it covers two choices exactly. Three options need a dice roll or a random number, not two coins.'],
+      ['What is the fairest way to pick several winners from one list?', 'Draw without replacement — remove each winner before the next pick — and announce a cap on how many times one person can be picked, if any, before the draw.']
+    ]
   }
 ];
