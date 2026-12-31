@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Remove Duplicate Lines","description":"Delete repeated lines from a list while keeping the original order.","url":"https://toolkitsmith.com/tools/remove-duplicate-lines/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Remove Duplicate Lines","step":[{"@type":"HowToStep","position":1,"text":"Paste or type your text into the left box."},{"@type":"HowToStep","position":2,"text":"Choose the option or transformation you need."},{"@type":"HowToStep","position":3,"text":"Copy the result from the right box — you can press the copy button to grab it in one click."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Remove Duplicate Lines really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Remove Duplicate Lines is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Remove Duplicate Lines upload my data?","acceptedAnswer":{"@type":"Answer","text":"No. Remove Duplicate Lines runs entirely in your browser, so your input never leaves your device."}},{"@type":"Question","name":"Can I use Remove Duplicate Lines offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Remove Duplicate Lines used for?","acceptedAnswer":{"@type":"Answer","text":"Delete repeated lines from a list while keeping the original order. It is handy for clean up text quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Remove Duplicate Lines?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Remove Duplicate Lines","step":[{"@type":"HowToStep","position":1,"text":"Paste a list with one item per line into the Input box, replacing the placeholder text."},{"@type":"HowToStep","position":2,"text":"Leave Case sensitive checked when uppercase and lowercase entries mean different things, such as codes, paths or names."},{"@type":"HowToStep","position":3,"text":"Uncheck Case sensitive for emails, domains or ordinary word lists where casing is accidental; the duplicate check then ignores case and surrounding spaces."},{"@type":"HowToStep","position":4,"text":"Press Process to re-run the comparison after any edit, or rely on the automatic update that happens while you type."},{"@type":"HowToStep","position":5,"text":"Review the Result box to confirm the first occurrence of each value is the one you want to keep."},{"@type":"HowToStep","position":6,"text":"Click Copy to put the cleaned lines on the clipboard, or Download to save them as lines.txt."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does removing duplicates keep the original order?","acceptedAnswer":{"@type":"Answer","text":"Yes. The filter records the first occurrence of each line and drops later matches. The output therefore follows the order of the input with only repeats removed. It does not sort or reshuffle anything, so the first appearance of a line stays in its original position."}},{"@type":"Question","name":"What does the Case sensitive checkbox change?","acceptedAnswer":{"@type":"Answer","text":"When checked, lines are compared exactly, so Apple and apple are both kept. When unchecked, the comparison key is lowercased and trimmed, so those lines are treated as duplicates and only the first one is kept. The output still uses the original spelling of the first line."}},{"@type":"Question","name":"Are empty lines removed automatically?","acceptedAnswer":{"@type":"Answer","text":"No. Every blank line passes through the filter, including repeated blank lines, and is never treated as a duplicate entry. If you want to remove them as well, use the separate Remove Empty Lines tool after deduplicating, or strip them from the list before pasting it here."}},{"@type":"Question","name":"Will it catch lines that are almost the same?","acceptedAnswer":{"@type":"Answer","text":"No. There is no similarity scoring or fuzzy matching. Two lines count as duplicates only when they match exactly, or match after case and outer-space normalization when Case sensitive is off. Differences in internal spacing, punctuation or word order keep them separate."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Text Tools","item":"https://toolkitsmith.com/categories/text-tools/"},{"@type":"ListItem","position":3,"name":"Remove Duplicate Lines","item":"https://toolkitsmith.com/tools/remove-duplicate-lines/"}]}</script>
 </head>
 <body data-page="tool">
@@ -67,37 +67,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Remove Duplicate Lines?</h2>
-        <p>Remove Duplicate Lines is a free browser-based tool from ToolkitSmith. Delete repeated lines from a list while keeping the original order. It is also searched for as remove duplicate lines, unique lines. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. Nothing is sent over the network — you can disconnect from the internet after the page loads.</p>
+        <p>Remove Duplicate Lines takes a list with one item per line and deletes every repeat after the first occurrence while leaving the surviving lines in their original order. Paste the list into the Input box; the Result area fills in immediately. The Options section contains a single Case sensitive checkbox, which starts checked. With it enabled, Apple and apple are different entries. When you uncheck it, each line is compared after lowercasing and trimming its outer whitespace, so those two collapse into one and the first version is kept. Empty lines pass through untouched rather than being treated as duplicates, and the original line text is written to the result, not a normalized copy. The Process button re-runs the comparison, and Copy or Download (lines.txt) takes the cleaned list away. It is a straightforward way to deduplicate email lists, keyword exports, URL lists, inventory codes and CSV columns before importing or diffing.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as remove duplicate lines, unique lines, so it covers the same job under different names.</li>
-          <li>Nothing is sent over the network — you can disconnect from the internet after the page loads.</li>
+          <li>Keeps the first occurrence of every line and preserves the original list order.</li>
+          <li>A Case sensitive checkbox, checked by default, controls whether Apple and apple are treated as the same entry.</li>
+          <li>Unchecking Case sensitive compares lines after trimming leading and trailing whitespace, while keeping the first line as written.</li>
+          <li>Blank lines are preserved exactly as they appear instead of being removed or collapsed.</li>
+          <li>Result box with one-click Copy and a Download button producing lines.txt; Process re-runs the filter on demand.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Remove Duplicate Lines</h2>
         <ol>
-          <li>Paste or type your text into the left box.</li>
-          <li>Choose the option or transformation you need.</li>
-          <li>Copy the result from the right box — you can press the copy button to grab it in one click.</li>
+          <li>Paste a list with one item per line into the Input box, replacing the placeholder text.</li>
+          <li>Leave Case sensitive checked when uppercase and lowercase entries mean different things, such as codes, paths or names.</li>
+          <li>Uncheck Case sensitive for emails, domains or ordinary word lists where casing is accidental; the duplicate check then ignores case and surrounding spaces.</li>
+          <li>Press Process to re-run the comparison after any edit, or rely on the automatic update that happens while you type.</li>
+          <li>Review the Result box to confirm the first occurrence of each value is the one you want to keep.</li>
+          <li>Click Copy to put the cleaned lines on the clipboard, or Download to save them as lines.txt.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Remove Duplicate Lines: a real-world example</h2>
+        <p>A fundraiser has a pasted list of email sign-ups with several people entered twice under different capitalizations. The first pass with Case sensitive left in place produces duplicates such as Priya@Example.org and priya@example.org. Unchecking the option lowercases the comparison and trims the outer spaces, so those become one entry, and the first spelling stays in the output. A blank line between two groups remains in the Result box, which is useful when the list is later split into sections. If two lines differ only by an extra space in the middle, they stay separate because the comparison does not collapse internal whitespace.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Remove Duplicate Lines</h2>
         <ul>
-          <li>Work on a copy: keep the original text in a notes app until the output looks right.</li>
-          <li>For very large inputs (100k+ characters), trimming the text first makes the result easier to verify.</li>
+          <li>Order matters after unchecking Case sensitive: the first spelling encountered is the one that survives. Sort or arrange the preferred capitalization first if that matters for a directory or display list.</li>
+          <li>Blank lines are not counted as duplicates. Run the clean list through Remove Empty Lines if you need a continuous block with no blank separators.</li>
+          <li>The case-insensitive mode trims only the outer edges before comparing. New York and New  York, with two spaces in the middle, are still different entries, so tidy repeated internal spacing first if that variation exists.</li>
+          <li>There is no fuzzy matching: punctuation, Unicode lookalikes and swapped word order are all treated as different lines. Review the result for near-duplicates before importing it into a database or mail platform.</li>
         </ul>
         <p>Text work is repetitive: counting, de-duplicating, changing case, pulling out numbers. Doing it in a one-off tool beats writing a throwaway script — and because the text is processed locally, passwords, drafts and private notes stay private.</p>
         <p><a class="tn-btn secondary" href="../../guides/word-count-and-readability-guide/">Read the guide: Word Count, Character Count and Readability: A Practical Guide →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Remove Duplicate Lines: privacy and security</h2>
+        <ul>
+          <li>The list is processed entirely in your browser by splitting the textarea into lines and filtering them with a Set; nothing is transmitted to a server.</li>
+          <li>Download creates lines.txt locally from a Blob, so the saved result matches the content you can see in the Result box.</li>
+          <li>The text lives only in the open page and is not saved to an account or database; reloading the tab discards it.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Remove Duplicate Lines — frequently asked questions</h2>
-        <details><summary>Is Remove Duplicate Lines really free?</summary><p>Yes. Remove Duplicate Lines is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Remove Duplicate Lines upload my data?</summary><p>No. Remove Duplicate Lines runs entirely in your browser, so your input never leaves your device.</p></details>
-        <details><summary>Can I use Remove Duplicate Lines offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Remove Duplicate Lines used for?</summary><p>Delete repeated lines from a list while keeping the original order. It is handy for clean up text quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Remove Duplicate Lines?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Does removing duplicates keep the original order?</summary><p>Yes. The filter records the first occurrence of each line and drops later matches. The output therefore follows the order of the input with only repeats removed. It does not sort or reshuffle anything, so the first appearance of a line stays in its original position.</p></details>
+        <details><summary>What does the Case sensitive checkbox change?</summary><p>When checked, lines are compared exactly, so Apple and apple are both kept. When unchecked, the comparison key is lowercased and trimmed, so those lines are treated as duplicates and only the first one is kept. The output still uses the original spelling of the first line.</p></details>
+        <details><summary>Are empty lines removed automatically?</summary><p>No. Every blank line passes through the filter, including repeated blank lines, and is never treated as a duplicate entry. If you want to remove them as well, use the separate Remove Empty Lines tool after deduplicating, or strip them from the list before pasting it here.</p></details>
+        <details><summary>Will it catch lines that are almost the same?</summary><p>No. There is no similarity scoring or fuzzy matching. Two lines count as duplicates only when they match exactly, or match after case and outer-space normalization when Case sensitive is off. Differences in internal spacing, punctuation or word order keep them separate.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related text tools</h2>

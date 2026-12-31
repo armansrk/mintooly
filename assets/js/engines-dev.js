@@ -504,4 +504,424 @@
     mount.append(ui.field('URL', input), table);
     run();
   });
+/* ---------------- TOTP code generator (RFC 6238) ---------------- */
+  registerEngine('totp', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const b32decode = (s) => {
+      const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+      const clean = String(s).toUpperCase().replace(/[^A-Z2-7]/g, '');
+      let bits = 0, value = 0;
+      const out = [];
+      for (const ch of clean) {
+        value = (value << 5) | A.indexOf(ch);
+        bits += 5;
+        if (bits >= 8) { out.push((value >>> (bits - 8)) & 255); bits -= 8; }
+      }
+      return new Uint8Array(out);
+    };
+    const counterBytes = (n) => {
+      const b = new Uint8Array(8);
+      let v = BigInt(n);
+      for (let i = 7; i >= 0; i--) { b[i] = Number(v & 255n); v >>= 8n; }
+      return b;
+    };
+    const hotp = async (key, algo, count, digits) => {
+      const k = await crypto.subtle.importKey('raw', key, { name: 'HMAC', hash: { name: algo } }, false, ['sign']);
+      const mac = new Uint8Array(await crypto.subtle.sign('HMAC', k, counterBytes(count)));
+      const off = mac[mac.length - 1] & 0x0f;
+      const bin = (((mac[off] & 0x7f) << 24) | (mac[off + 1] << 16) | (mac[off + 2] << 8) | mac[off + 3]) >>> 0;
+      return String(bin % 10 ** digits).padStart(digits, '0');
+    };
+
+    const secret = ui.input({ placeholder: 'JBSWY3DPEHPK3PXP', value: 'JBSWY3DPEHPK3PXP' });
+    const algo = ui.select([['SHA-1', 'SHA-1 (standard)'], ['SHA-256', 'SHA-256'], ['SHA-512', 'SHA-512']]);
+    const digits = ui.select([['6', '6 digits'], ['8', '8 digits']]);
+    const period = ui.select([['30', '30 seconds'], ['60', '60 seconds']]);
+
+    const codeEl = h('div', { style: 'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(2rem,8vw,3.6rem);font-weight:700;letter-spacing:.12em;text-align:center;padding:.5rem 0', text: '••• •••' });
+    const barFill = h('span', { style: 'display:block;height:100%;width:100%;background:currentColor;border-radius:999px' });
+    const bar = h('div', { style: 'height:6px;border-radius:999px;background:rgba(120,120,120,.25);overflow:hidden;margin:.5rem 0 .8rem' }, barFill);
+    const meta = h('div', { class: 'tn-hint', text: '' });
+    const nextEl = h('div', { class: 'tn-hint', text: '' });
+
+    let timer = null;
+    const run = async () => {
+      const key = b32decode(secret.value);
+      if (key.length < 10) {
+        codeEl.textContent = '••• •••';
+        meta.textContent = 'Enter a Base32 secret — TOTP keys are usually 16–32 characters (A–Z, 2–7).';
+        nextEl.textContent = '';
+        barFill.style.width = '0%';
+        return;
+      }
+      const per = Number(period.value), dig = Number(digits.value);
+      const now = Date.now();
+      const count = Math.floor(now / 1000 / per);
+      const remain = per - (now / 1000) % per;
+      try {
+        const code = await hotp(key, algo.value, count, dig);
+        const next = await hotp(key, algo.value, count + 1, dig);
+        codeEl.textContent = dig === 6 ? code.slice(0, 3) + ' ' + code.slice(3) : code.slice(0, 4) + ' ' + code.slice(4);
+        barFill.style.width = ((remain / per) * 100).toFixed(1) + '%';
+        nextEl.textContent = `Next code: ${next} · refreshes in ${Math.ceil(remain)}s`;
+        meta.textContent = `Secret decoded to ${key.length} bytes · ${algo.value} · ${per}s period · ${dig} digits · computed locally with WebCrypto`;
+      } catch (err) {
+        meta.textContent = 'Could not compute the code: ' + err.message;
+      }
+    };
+    const copyBtn = ui.button('Copy code', () => Nivra.copy(codeEl.textContent.replace(/\s+/g, '')));
+    secret.addEventListener('input', run);
+    algo.addEventListener('change', run);
+    digits.addEventListener('change', run);
+    period.addEventListener('change', run);
+    timer = setInterval(() => {
+      if (!document.body.contains(codeEl)) { clearInterval(timer); return; }
+      run();
+    }, 500);
+
+    mount.append(
+      ui.field('Base32 secret key', secret, 'Paste the secret from your 2FA setup screen. It stays in this tab and is never sent anywhere.'),
+      ui.row(ui.field('Hash algorithm', algo), ui.field('Digits', digits), ui.field('Time step', period)),
+      h('div', { class: 'tn-panel', style: 'padding:1rem 1.25rem' }, codeEl, bar, nextEl, meta),
+      ui.actions(copyBtn, ui.button('Shuffle test secret', () => {
+        const A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+        const bytes = crypto.getRandomValues(new Uint8Array(20));
+        secret.value = Array.from(bytes).map((b) => A[b % 32]).join('');
+        run();
+      }, 'secondary'))
+    );
+    run();
+  });
+
+  /* ---------------- Cron expression explainer ---------------- */
+  registerEngine('cronExplain', (mount) => {
+    const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const MONTH_TOKENS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const DOW_TOKENS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const DOW_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    const toNum = (tok, tokens, offset) => {
+      const t = tok.trim().toUpperCase();
+      const i = tokens.indexOf(t);
+      if (i >= 0) return i + offset;
+      const n = Number(t);
+      if (!Number.isFinite(n) || !/^\d+$/.test(t)) throw new Error(`"${tok}" is not a valid value`);
+      return n;
+    };
+    const parseField = (raw, min, max, tokens, offset, isDow) => {
+      const set = new Set();
+      for (const part of raw.split(',')) {
+        const seg = part.trim();
+        if (!seg) throw new Error('Empty list item');
+        const [rangeRaw, stepRaw] = seg.split('/');
+        const step = stepRaw === undefined ? 1 : Number(stepRaw);
+        if (!Number.isInteger(step) || step <= 0) throw new Error(`Invalid step in "${seg}"`);
+        let lo, hi;
+        if (rangeRaw === '*' || rangeRaw === '?') { lo = min; hi = max; }
+        else if (rangeRaw.includes('-')) {
+          const [a, b] = rangeRaw.split('-');
+          lo = toNum(a, tokens, offset);
+          hi = toNum(b, tokens, offset);
+        } else {
+          lo = toNum(rangeRaw, tokens, offset);
+          hi = stepRaw !== undefined ? max : lo;
+        }
+        if (lo < min || hi > max || lo > hi) throw new Error(`"${seg}" is outside ${min}–${max}`);
+        for (let v = lo; v <= hi; v += step) set.add(isDow && v === 7 ? 0 : v);
+      }
+      return [...set].sort((a, b) => a - b);
+    };
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const fmt = (d) => `${DOW_NAMES[d.getDay()].slice(0, 3)} ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+    const run = () => {
+      const expr = (input.value || '').trim().replace(/\s+/g, ' ');
+      const parts = expr.split(' ');
+      if (parts.length !== 5) {
+        out.set(`Cron expressions need exactly 5 fields: minute hour day-of-month month day-of-week.\nGot ${parts.length} field(s): ${expr || '(empty)'}\n\nExample: 30 8 * * 1-5  →  08:30 at weekdays`);
+        return;
+      }
+      try {
+        const [mRaw, hRaw, domRaw, moRaw, dowRaw] = parts;
+        const mins = parseField(mRaw, 0, 59, [], 0);
+        const hours = parseField(hRaw, 0, 23, [], 0);
+        const doms = parseField(domRaw, 1, 31, [], 0);
+        const mons = parseField(moRaw, 1, 12, MONTH_TOKENS, 1);
+        const dows = parseField(dowRaw, 0, 7, DOW_TOKENS, 0, true);
+        const domRestricted = domRaw !== '*' && domRaw !== '?';
+        const dowRestricted = dowRaw !== '*' && dowRaw !== '?';
+
+        const lines = [];
+        const list = (arr, fmtFn) => arr.length > 8 ? `${fmtFn(arr[0])} … ${fmtFn(arr[arr.length - 1])} (${arr.length} values)` : arr.map(fmtFn).join(', ');
+        lines.push('EXPRESSION: ' + expr);
+        lines.push('');
+        lines.push('Minute      : ' + list(mins, (v) => pad(v)));
+        lines.push('Hour        : ' + list(hours, (v) => pad(v)));
+        lines.push('Day of month: ' + (domRestricted ? list(doms, (v) => String(v)) : 'every day'));
+        lines.push('Month       : ' + list(mons, (v) => MONTHS[v - 1]));
+        lines.push('Day of week : ' + (dowRestricted ? list(dows, (v) => DOW_NAMES[v]) : 'every weekday'));
+
+        const everyMin = mins.length === 60;
+        const everyHour = hours.length === 24;
+        let summary;
+        if (everyMin && everyHour) summary = 'Runs every minute.';
+        else if (everyMin) summary = `Runs every minute during ${hours.map((h) => pad(h)).join(', ')} hours.`;
+        else summary = `Runs at ${mins.length === 1 ? 'minute ' + pad(mins[0]) : 'minutes ' + list(mins, (v) => pad(v))} ${everyHour ? 'of every hour' : 'during hour' + (hours.length > 1 ? 's ' : ' ') + list(hours, (v) => pad(v))}.`;
+        if (domRestricted || dowRestricted) {
+          const dayBits = [];
+          if (domRestricted) dayBits.push(`on day${doms.length > 1 ? 's' : ''} ${list(doms, (v) => String(v))} of the month`);
+          if (dowRestricted) dayBits.push(`on ${list(dows, (v) => DOW_NAMES[v])}`);
+          summary += ' ' + (domRestricted && dowRestricted ? 'It runs when either condition matches (standard cron OR rule): ' : '') + dayBits.join(', ') + '.';
+        }
+        if (mons.length < 12) summary += ` Only in ${list(mons, (v) => MONTHS[v - 1])}.`;
+        lines.push('');
+        lines.push('SUMMARY: ' + summary);
+        lines.push('');
+        lines.push('NEXT RUNS (in this device\'s timezone):');
+
+        const start = new Date();
+        start.setSeconds(0, 0);
+        start.setMinutes(start.getMinutes() + 1);
+        const results = [];
+        const limitYear = start.getFullYear() + 5;
+        const day = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+        for (; day.getFullYear() <= limitYear && results.length < 10; day.setDate(day.getDate() + 1)) {
+          if (!mons.includes(day.getMonth() + 1)) continue;
+          const domOk = doms.includes(day.getDate());
+          const dowOk = dows.includes(day.getDay());
+          if (!(domRestricted && dowRestricted ? domOk || dowOk : domOk && dowOk)) continue;
+          for (const hh of hours) {
+            for (const mm of mins) {
+              const cand = new Date(day.getFullYear(), day.getMonth(), day.getDate(), hh, mm);
+              if (cand >= start) {
+                results.push(fmt(cand));
+                if (results.length >= 10) break;
+              }
+            }
+            if (results.length >= 10) break;
+          }
+        }
+        lines.push(results.length ? results.map((r, i) => `${String(i + 1).padStart(2, ' ')}. ${r}`).join('\n') : 'No run time found in the next 5 years — check the day-of-month/month combination.');
+        out.set(lines.join('\n'));
+      } catch (err) {
+        out.set('Invalid cron expression: ' + err.message);
+      }
+    };
+
+    const input = ui.input({ value: '*/15 * * * *', placeholder: '*/15 * * * *' });
+    const out = ui.resultText('Explanation and next run times', 'cron-schedule.txt', { rows: 20 });
+    const presets = ['*/15 * * * *', '0 * * * *', '30 8 * * 1-5', '0 0 1 * *', '0 9-17 * * MON-FRI'];
+    input.addEventListener('input', run);
+    mount.append(
+      ui.field('Cron expression (5 fields: minute hour day month weekday)', input, 'Supports *, ranges (5-10), lists (1,15,30), steps (*/5) and names (MON-FRI, JAN-DEC).'),
+      ui.actions(...presets.map((p) => ui.button(p, () => { input.value = p; run(); }, 'secondary'))),
+      out.node
+    );
+    run();
+  });
+
+  /* ---------------- IBAN validator ---------------- */
+  registerEngine('iban', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const LENGTHS = {
+      AD: 24, AE: 23, AL: 28, AT: 20, AZ: 28, BA: 20, BE: 16, BG: 22, BH: 22, BI: 27, BR: 29, BY: 28, CH: 21, CR: 22, CY: 28, CZ: 24,
+      DE: 22, DJ: 27, DK: 18, DO: 28, EE: 20, EG: 29, ES: 24, FI: 18, FO: 18, FR: 27, GB: 22, GE: 22, GI: 23, GL: 18, GR: 27, GT: 28,
+      HR: 21, HU: 28, IE: 22, IL: 23, IQ: 23, IS: 26, IT: 27, JO: 30, KW: 30, KZ: 20, LB: 28, LC: 32, LI: 21, LT: 20, LU: 20, LV: 21,
+      LY: 25, MC: 27, MD: 24, ME: 22, MK: 19, MN: 20, MR: 27, MT: 31, MU: 30, NI: 28, NL: 18, NO: 15, OM: 23, PK: 24, PL: 28, PS: 29,
+      PT: 25, QA: 29, RO: 24, RS: 22, RU: 33, SA: 24, SC: 31, SD: 18, SE: 24, SI: 19, SK: 24, SM: 27, SO: 23, ST: 25, SV: 28, TL: 23,
+      TN: 24, TR: 26, UA: 29, VA: 22, VG: 24, XK: 20, YE: 30
+    };
+    const mod97 = (str) => {
+      let rem = 0;
+      for (const ch of str) {
+        if (ch >= '0' && ch <= '9') { rem = (rem * 10 + Number(ch)) % 97; continue; }
+        const v = ch.charCodeAt(0) - 55;
+        rem = (rem * 10 + Math.floor(v / 10)) % 97;
+        rem = (rem * 10 + (v % 10)) % 97;
+      }
+      return rem;
+    };
+    const check = (raw) => {
+      const iban = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (iban.length < 5) return { iban, ok: false, note: 'Too short' };
+      const country = iban.slice(0, 2);
+      if (!/^[A-Z]{2}$/.test(country)) return { iban, ok: false, note: 'Country code must be two letters' };
+      if (!/^\d{2}$/.test(iban.slice(2, 4))) return { iban, ok: false, note: 'Check digits must be two numbers' };
+      if (!(country in LENGTHS)) return { iban, ok: false, note: `Country ${country} is not in the ISO 13616 IBAN registry` };
+      if (iban.length !== LENGTHS[country]) return { iban, ok: false, note: `${country} IBANs have ${LENGTHS[country]} characters, this one has ${iban.length}` };
+      const rearranged = iban.slice(4) + iban.slice(0, 4);
+      if (mod97(rearranged) !== 1) return { iban, ok: false, note: 'Checksum failed (mod 97 ≠ 1)' };
+      return { iban, ok: true, note: `${country} · ${iban.length} characters` };
+    };
+    const spaced = (s) => s.replace(/(.{4})/g, '$1 ').trim();
+
+    const input = ui.textarea({ rows: 8, placeholder: 'GB82 WEST 1234 5698 7654 32\nDE89 3704 0044 0532 0130 00' });
+    const out = h('div', { class: 'tn-table-wrap' });
+    const run = () => {
+      const rows = input.value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (!rows.length) { out.innerHTML = '<p class="tn-empty">Paste one IBAN per line.</p>'; return; }
+      const results = rows.map(check);
+      const valid = results.filter((r) => r.ok).length;
+      out.innerHTML = `<p class="tn-hint">${valid} of ${results.length} valid</p><table class="tn-table"><thead><tr><th>IBAN</th><th>Status</th><th>Details</th></tr></thead><tbody>` +
+        results.map((r) => `<tr><td><code>${esc(r.iban ? spaced(r.iban) : '—')}</code></td><td>${r.ok ? '✅ Valid' : '❌ Invalid'}</td><td>${esc(r.note)}</td></tr>`).join('') +
+        '</tbody></table>';
+    };
+    input.addEventListener('input', run);
+    mount.append(
+      ui.field('IBANs to validate (one per line)', input, 'Checks the country code, length from the ISO 13616 registry and the mod-97 checksum. Runs entirely offline.'),
+      out
+    );
+    run();
+  });
+
+  /* ---------------- VIN validator ---------------- */
+  registerEngine('vin', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const TRANSLIT = { A: 1, B: 2, C: 3, D: 4, E: 5, F: 6, G: 7, H: 8, J: 1, K: 2, L: 3, M: 4, N: 5, P: 7, R: 9, S: 2, T: 3, U: 4, V: 5, W: 6, X: 7, Y: 8, Z: 9 };
+    const WEIGHTS = [8, 7, 6, 5, 4, 3, 2, 10, 0, 9, 8, 7, 6, 5, 4, 3, 2];
+    const REGIONS = [
+      ['1', 'United States'], ['2', 'Canada'], ['3', 'Mexico'], ['4', 'United States'], ['5', 'United States'],
+      ['6', 'Australia'], ['7', 'New Zealand'], ['8', 'Argentina / Chile / Ecuador / Peru / Venezuela'], ['9', 'Brazil'],
+      ['J', 'Japan'], ['K', 'South Korea'], ['L', 'China'], ['M', 'India / Indonesia / Thailand'], ['N', 'Turkey / Pakistan'],
+      ['P', 'Philippines / Malaysia'], ['R', 'UAE / Taiwan'], ['S', 'United Kingdom / Poland / Sweden'], ['T', 'Switzerland / Czechia / Hungary'],
+      ['V', 'France / Spain'], ['W', 'Germany'], ['X', 'Russia / Netherlands / Sweden'], ['Y', 'Belgium / Finland / Greece'], ['Z', 'Italy / Slovenia']
+    ];
+    const YEAR_CODES = { A: 2010, B: 2011, C: 2012, D: 2013, E: 2014, F: 2015, G: 2016, H: 2017, J: 2018, K: 2019, L: 2020, M: 2021, N: 2022, P: 2023, R: 2024, S: 2025, T: 2026, V: 2027, W: 2028, X: 2029, Y: 2030 };
+    const decodeYear = (ch) => {
+      if (/[1-9]/.test(ch)) return 2030 + Number(ch);
+      const y = YEAR_CODES[ch];
+      if (!y) return null;
+      const nowYear = new Date().getFullYear();
+      return y > nowYear + 1 ? y - 30 : y;
+    };
+    const decode = (raw) => {
+      const vin = String(raw).toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const notes = [];
+      if (vin.length !== 17) return { vin, ok: false, notes: [`A VIN must be exactly 17 characters — this one has ${vin.length}.`] };
+      if (/[IOQ]/.test(vin)) return { vin, ok: false, notes: ['VINs never contain the letters I, O or Q (they look like 1 and 0).'] };
+      let sum = 0;
+      for (let i = 0; i < 17; i++) {
+        const ch = vin[i];
+        const val = /[0-9]/.test(ch) ? Number(ch) : TRANSLIT[ch];
+        if (val === undefined) return { vin, ok: false, notes: [`Character "${ch}" is not valid in a VIN.`] };
+        sum += val * WEIGHTS[i];
+      }
+      const expected = '0123456789X'[sum % 11];
+      const actual = vin[8];
+      const checkOk = expected === actual;
+      notes.push(checkOk ? `Check digit ${actual} is correct (ISO 3779, mod 11).` : `Check digit mismatch — the 9th character should be ${expected}, not ${actual}. VINs outside North America often skip the check digit, or the VIN has a typo.`);
+      const first = vin[0];
+      const region = REGIONS.find(([c]) => c === first);
+      const year = decodeYear(vin[9]);
+      return {
+        vin, ok: checkOk, expected, actual,
+        country: region ? region[1] : 'Unknown region',
+        wmi: vin.slice(0, 3),
+        year,
+        plant: vin[10],
+        serial: vin.slice(11),
+        notes
+      };
+    };
+
+    const input = ui.input({ placeholder: '1HGCM82633A004352', value: '1HGCM82633A004352' });
+    const out = h('div', { class: 'tn-table-wrap' });
+    const run = () => {
+      const r = decode(input.value);
+      const rows = [
+        ['VIN', r.vin || '—'],
+        ['Status', r.ok ? '✅ Valid' : '⚠️ Not valid / needs a look'],
+        ['World manufacturer', r.wmi || '—'],
+        ['Region', r.country || '—'],
+        ['Model year', r.year ? String(r.year) : '—'],
+        ['Plant code', r.plant || '—'],
+        ['Serial number', r.serial || '—']
+      ];
+      out.innerHTML = '<table class="tn-table"><tbody>' + rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('') + '</tbody></table>' +
+        '<ul class="tn-hint">' + r.notes.map((n) => `<li>${esc(n)}</li>`).join('') + '</ul>';
+    };
+    input.addEventListener('input', run);
+    mount.append(
+      ui.field('Vehicle Identification Number', input, 'Validates the 17-character VIN, recomputes the ISO 3779 check digit and reads the region and model-year code.'),
+      out
+    );
+    run();
+  });
+
+  /* ---------------- JSON to TypeScript ---------------- */
+  registerEngine('jsonToTs', (mount) => {
+    const input = ui.textarea({ rows: 10, placeholder: '{"id": 42, "name": "Ada", "tags": ["math"], "address": {"city": "London"}}' });
+    const out = ui.resultText('TypeScript interfaces', 'types.ts', { rows: 14 });
+    const rootNameInput = ui.input({ value: 'Root' });
+    const pascal = (s) => String(s).replace(/[^A-Za-z0-9]+(.)/g, (_, c) => c.toUpperCase()).replace(/^[a-z]/, (c) => c.toUpperCase()).replace(/[^A-Za-z0-9]/g, '') || 'Item';
+    const keyName = (k) => (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(k) ? k : JSON.stringify(k));
+
+    const run = () => {
+      const text = input.value.trim();
+      if (!text) { out.set('Paste a JSON object or array to generate TypeScript interfaces.'); return; }
+      let data;
+      try { data = JSON.parse(text); } catch (err) { out.set('Invalid JSON: ' + err.message); return; }
+      const interfaces = new Map();
+      const nameCount = new Map();
+      const uniqueName = (base) => {
+        const n = nameCount.get(base) || 0;
+        nameCount.set(base, n + 1);
+        return n ? base + n : base;
+      };
+      const typeOf = (value, hint) => {
+        if (value === null) return 'null';
+        if (Array.isArray(value)) {
+          if (!value.length) return 'unknown[]';
+          const parts = [...new Set(value.map((v) => typeOf(v, hint + 'Item')))];
+          const t = parts.length === 1 ? parts[0] : '(' + parts.join(' | ') + ')';
+          return /[|&]/.test(t) && !t.startsWith('(') ? '(' + t + ')[]' : t.length > 60 ? 'Array<unknown>' : t + '[]';
+        }
+        const t = typeof value;
+        if (t === 'object') return interfaceFor(value, hint);
+        if (t === 'string') return 'string';
+        if (t === 'number') return 'number';
+        if (t === 'boolean') return 'boolean';
+        return 'unknown';
+      };
+      const interfaceFor = (obj, hint) => {
+        const name = uniqueName(pascal(hint));
+        const lines = [];
+        interfaces.set(name, null);
+        for (const [k, v] of Object.entries(obj)) {
+          lines.push(`  ${keyName(k)}: ${typeOf(v, k)};`);
+        }
+        interfaces.set(name, `export interface ${name} {\n${lines.join('\n')}\n}`);
+        return name;
+      };
+      if (Array.isArray(data)) {
+        if (!data.length) { out.set('The array is empty — add at least one sample object.'); return; }
+        const sample = data.find((x) => x && typeof x === 'object' && !Array.isArray(x));
+        if (!sample) { out.set('export type ' + pascal(rootNameInput.value) + ' = ' + typeOf(data[0], rootNameInput.value) + '[];'); return; }
+        const merged = {};
+        const allKeys = new Set(data.flatMap((x) => (x && typeof x === 'object' ? Object.keys(x) : [])));
+        for (const k of allKeys) {
+          const values = data.map((x) => (x && typeof x === 'object' ? x[k] : undefined));
+          merged[k] = values.find((v) => v !== undefined);
+        }
+        const root = interfaceFor(merged, rootNameInput.value);
+        out.set([...interfaces.values()].join('\n\n') + `\n\nexport type ${pascal(rootNameInput.value)}List = ${root}[];\n`);
+        return;
+      }
+      if (data === null || typeof data !== 'object') {
+        out.set('export type ' + pascal(rootNameInput.value) + ' = ' + typeOf(data, rootNameInput.value) + ';');
+        return;
+      }
+      const root = interfaceFor(data, rootNameInput.value);
+      out.set([...interfaces.values()].join('\n\n') + '\n');
+    };
+    input.addEventListener('input', run);
+    rootNameInput.addEventListener('input', run);
+    mount.append(
+      ui.field('JSON sample', input, 'Generates nested TypeScript interfaces from a real payload. Arrays of objects are merged into one interface.'),
+      ui.field('Root type name', rootNameInput),
+      out.node
+    );
+    run();
+  });
 })();

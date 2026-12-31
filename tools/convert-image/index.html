@@ -25,8 +25,8 @@
 <link rel="stylesheet" href="../../assets/styles.css">
 <link rel="stylesheet" href="../../assets/theme-v2.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image Converter","description":"Convert images between PNG, JPG and WebP in one click, right in your browser.","url":"https://toolkitsmith.com/tools/convert-image/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Image Converter","step":[{"@type":"HowToStep","position":1,"text":"Drop an image (PNG, JPG, WebP or GIF) into the tool."},{"@type":"HowToStep","position":2,"text":"Adjust the settings — quality, dimensions, rotation or format."},{"@type":"HowToStep","position":3,"text":"Download the result and preview it side-by-side with the original."}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Image Converter really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Image Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."}},{"@type":"Question","name":"Does Image Converter upload my file?","acceptedAnswer":{"@type":"Answer","text":"No. Image Converter runs entirely in your browser, so your files never leaves your device."}},{"@type":"Question","name":"Can I use Image Converter offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."}},{"@type":"Question","name":"What is Image Converter used for?","acceptedAnswer":{"@type":"Answer","text":"Convert images between PNG, JPG and WebP in one click, right in your browser. It is handy for prepare images quickly without installing software."}},{"@type":"Question","name":"Is there a limit on Image Converter?","acceptedAnswer":{"@type":"Answer","text":"No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Image Converter","step":[{"@type":"HowToStep","position":1,"text":"Drop an image into the Choose a file or drop it here area, or click it to browse for a PNG, JPG or WebP file."},{"@type":"HowToStep","position":2,"text":"Confirm the source dimensions and size in the badge above the preview."},{"@type":"HowToStep","position":3,"text":"Choose the target from the Convert to menu: PNG, JPG or WebP."},{"@type":"HowToStep","position":4,"text":"Adjust Quality (JPG / WebP) if you want a smaller or higher-fidelity JPG or WebP; PNG ignores this setting."},{"@type":"HowToStep","position":5,"text":"Wait for the preview and result card to refresh automatically after each change."},{"@type":"HowToStep","position":6,"text":"Check the reported file size and format, then click Download to save the converted file."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does converting change the image dimensions?","acceptedAnswer":{"@type":"Answer","text":"No. The converter draws the picture at its natural width and height and only changes the encoding format and compression. A 1200 by 800 image remains 1200 by 800 in the output. If you need different pixel dimensions, resize or crop the image separately; this page is strictly a format conversion."}},{"@type":"Question","name":"Why does the quality slider seem to do nothing for PNG?","acceptedAnswer":{"@type":"Answer","text":"PNG is a lossless format, so the browser encoder does not use a quality percentage. The slider only affects the JPG and WebP encoders. With PNG selected, the result is a full-quality lossless file, which may be larger than the source JPG or WebP it came from."}},{"@type":"Question","name":"Why did my transparent background turn white?","acceptedAnswer":{"@type":"Answer","text":"JPG has no alpha channel, so the tool fills the canvas with white before drawing the image. To keep transparency, choose PNG or WebP as the target. If a JPG is required by another service, keep the PNG original and accept the white background only on the copy you send."}},{"@type":"Question","name":"Can I convert several images at once?","acceptedAnswer":{"@type":"Answer","text":"No, this page handles one file per drop. After converting an image, drop the next file into the same box and the preview and result card are replaced. The whole operation is quick for individual assets, but bulk folders need to be processed one file at a time."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Image Tools","item":"https://toolkitsmith.com/categories/image-tools/"},{"@type":"ListItem","position":3,"name":"Image Converter","item":"https://toolkitsmith.com/tools/convert-image/"}]}</script>
 </head>
 <body data-page="tool">
@@ -67,37 +67,55 @@
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is Image Converter?</h2>
-        <p>Image Converter is a free browser-based tool from ToolkitSmith. Convert images between PNG, JPG and WebP in one click, right in your browser. It is also searched for as convert image, png to jpg, jpg to png. It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. EXIF metadata (including GPS coordinates) is never uploaded anywhere.</p>
+        <p>Image Converter rewrites a picture in PNG, JPG or WebP while keeping its pixel dimensions unchanged. Pick the target in the Convert to menu, set Quality (JPG / WebP), and the tool immediately draws the image onto a canvas, encodes it with the chosen browser format, and presents a preview and download card. The slider runs from 10 to 100 and starts at 90; it changes the JPG and WebP encoders, while PNG remains lossless. Choosing JPG fills a white background first because the format has no transparency channel, whereas PNG and WebP keep alpha. The file name keeps its original stem and takes the new extension, so hero-final.png becomes hero-final.webp. This is the page to reach for when a partner portal rejects WebP, an upload form insists on JPG, or a screenshot needs to become a pure PNG. No upload server or install is involved, and changing the format or quality reruns the conversion automatically.</p>
         <ul>
-          <li>Works on desktop, tablet and phone — no app, install or account required.</li>
-          <li>People also search for it as convert image, png to jpg, jpg to png, so it covers the same job under different names.</li>
-          <li>EXIF metadata (including GPS coordinates) is never uploaded anywhere.</li>
+          <li>Three output formats in the Convert to menu: PNG, JPG and WebP, with the original width and height preserved.</li>
+          <li>A Quality (JPG / WebP) slider from 10 to 100, starting at 90, that re-encodes the image when moved.</li>
+          <li>Transparency survives in PNG and WebP; JPG output is composited onto white before encoding.</li>
+          <li>Changing the format menu reruns the conversion automatically, with no separate submit step.</li>
+          <li>The result card shows the new file name, encoded size and format, with one-click Download.</li>
         </ul>
       </section>
       <section class="tn-panel">
         <h2>How to use Image Converter</h2>
         <ol>
-          <li>Drop an image (PNG, JPG, WebP or GIF) into the tool.</li>
-          <li>Adjust the settings — quality, dimensions, rotation or format.</li>
-          <li>Download the result and preview it side-by-side with the original.</li>
+          <li>Drop an image into the Choose a file or drop it here area, or click it to browse for a PNG, JPG or WebP file.</li>
+          <li>Confirm the source dimensions and size in the badge above the preview.</li>
+          <li>Choose the target from the Convert to menu: PNG, JPG or WebP.</li>
+          <li>Adjust Quality (JPG / WebP) if you want a smaller or higher-fidelity JPG or WebP; PNG ignores this setting.</li>
+          <li>Wait for the preview and result card to refresh automatically after each change.</li>
+          <li>Check the reported file size and format, then click Download to save the converted file.</li>
         </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Image Converter: a real-world example</h2>
+        <p>A designer exports a 2400-pixel-wide product shot from a design tool as hero-final.png because the scene uses transparent overlays. The page needs a WebP, so the file is dropped into the tool, Convert to is set to WebP, and Quality is pulled back to 82 for a smaller delivery file. The preview keeps the transparent edge, the card shows the encoded size and WEBP label, and the download is named hero-final.webp. If the same image is switched to JPG to satisfy an upload form, the transparent area turns white and the name becomes hero-final.jpg. Dimension checks on both results show the same 2400 pixel width.</p>
       </section>
       <section class="tn-panel">
         <h2>Tips for Image Converter</h2>
         <ul>
-          <li>For the web, aim for a target file size instead of a fixed quality slider: most product images look great under 150 KB.</li>
-          <li>WebP usually beats PNG for photos by 25–40% at the same visual quality.</li>
+          <li>Quality affects only JPG and WebP. Moving the slider while PNG is selected re-encodes the picture but does not trade quality for size, because PNG is lossless.</li>
+          <li>When converting a logo or icon with a transparent background, avoid JPG unless a white box is acceptable. Use PNG for crisp flat artwork and WebP for a compact web asset that still supports alpha.</li>
+          <li>For a demanding photo, compare sizes at 85 and 90 before going lower. Text and thin lines show JPG blocking first, while WebP usually tolerates a lower setting with fewer obvious artefacts.</li>
+          <li>A conversion does not resize the image. If the result needs to be smaller in pixels, use Resize Image or Crop Image as a separate step before or after converting.</li>
         </ul>
         <p>Images are the heaviest part of most pages — and the easiest place to give away privacy or performance. These tools read the pixels directly in your browser with the Canvas API, so photos never have to leave your device.</p>
         <p><a class="tn-btn secondary" href="../../guides/compress-images-without-losing-quality/">Read the guide: How to Compress Images Without Losing Quality (2026 Guide) →</a></p>
       </section>
+      <section class="tn-panel">
+        <h2>Image Converter: privacy and security</h2>
+        <ul>
+          <li>Conversion happens entirely in the browser: the image is read from disk, painted on a canvas and encoded into a Blob without being sent to a server.</li>
+          <li>The downloaded file is generated locally with the new format and extension, and the original remains unchanged in its folder.</li>
+          <li>Canvas re-encoding strips EXIF metadata from the converted copy, so GPS coordinates and camera notes in the original do not travel with the output.</li>
+        </ul>
+      </section>
       <section class="tn-panel tn-faq">
         <h2>Image Converter — frequently asked questions</h2>
-        <details><summary>Is Image Converter really free?</summary><p>Yes. Image Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running.</p></details>
-        <details><summary>Does Image Converter upload my file?</summary><p>No. Image Converter runs entirely in your browser, so your files never leaves your device.</p></details>
-        <details><summary>Can I use Image Converter offline?</summary><p>Yes. After the first load the page is cached by the service worker and keeps working without an internet connection.</p></details>
-        <details><summary>What is Image Converter used for?</summary><p>Convert images between PNG, JPG and WebP in one click, right in your browser. It is handy for prepare images quickly without installing software.</p></details>
-        <details><summary>Is there a limit on Image Converter?</summary><p>No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.</p></details>
+        <details><summary>Does converting change the image dimensions?</summary><p>No. The converter draws the picture at its natural width and height and only changes the encoding format and compression. A 1200 by 800 image remains 1200 by 800 in the output. If you need different pixel dimensions, resize or crop the image separately; this page is strictly a format conversion.</p></details>
+        <details><summary>Why does the quality slider seem to do nothing for PNG?</summary><p>PNG is a lossless format, so the browser encoder does not use a quality percentage. The slider only affects the JPG and WebP encoders. With PNG selected, the result is a full-quality lossless file, which may be larger than the source JPG or WebP it came from.</p></details>
+        <details><summary>Why did my transparent background turn white?</summary><p>JPG has no alpha channel, so the tool fills the canvas with white before drawing the image. To keep transparency, choose PNG or WebP as the target. If a JPG is required by another service, keep the PNG original and accept the white background only on the copy you send.</p></details>
+        <details><summary>Can I convert several images at once?</summary><p>No, this page handles one file per drop. After converting an image, drop the next file into the same box and the preview and result card are replaced. The whole operation is quick for individual assets, but bulk folders need to be processed one file at a time.</p></details>
       </section>
       <section class="tn-panel">
         <h2>Related image tools</h2>
