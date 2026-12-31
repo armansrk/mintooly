@@ -604,7 +604,10 @@ export default {
 
     await page.locator('#tool-mount label.tn-check:has-text("64×64") input').check();
     await page.locator('#tool-mount label.tn-check:has-text("256×256") input').uncheck();
-    await page.waitForFunction(() => document.querySelectorAll('#tool-mount .tn-ico-frame').length === 4, null, { timeout: 20000 });
+    await page.waitForFunction(() => {
+      const frames = [...document.querySelectorAll('#tool-mount .tn-ico-frame span')].map((n) => n.textContent);
+      return frames.length === 4 && frames.includes('64×64') && !frames.includes('256×256');
+    }, null, { timeout: 20000 });
     const { buf: custom } = await downloadCard(page, 'favicon.ico');
     checkIco(custom, [16, 32, 48, 64]);
   },
