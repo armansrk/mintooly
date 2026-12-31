@@ -6,30 +6,30 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/average-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Average Calculator; the Numbers (comma separated) field is pre-filled with 10, 20, 30, 40, 50.",
+    "Replace that list with your own values, keeping a comma, space or semicolon between them.",
+    "Read the large number in the result box: it is the average, and the label beneath confirms Average (mean).",
+    "Scan the table for Count and Sum to check the list was split the way you expected.",
+    "Use Median for the middle of the sorted values and Mode to see which values repeat most often.",
+    "Check Min and Max to spot an out-of-range entry before trusting the mean.",
+    "Clear the field to hide the results while you gather the next set of numbers; nothing is submitted."
   ],
   "faq": [
     {
-      "question": "Is Average Calculator really free?",
-      "answer": "Yes. Average Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How do I calculate the average of a list of numbers?",
+      "answer": "Type the numbers into Numbers (comma separated) with any mix of commas, spaces or semicolons, and the result box prints the arithmetic mean: the sum of the values divided by how many values there are. The Sum and Count rows beneath it let you confirm that division, and the list 10, 20, 30, 40, 50 gives 150 divided by 5, so 30."
     },
     {
-      "question": "Does Average Calculator upload my data?",
-      "answer": "No. Average Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "What is the difference between median and mode here?",
+      "answer": "Median takes the sorted list and picks the middle value, or averages the two middle values when Count is even; for 4, 8, 15, 16, 23, 42 it reports 15.5. Mode looks at repetition instead and lists every value tied for the highest frequency, or prints No mode when each number appears exactly once."
     },
     {
-      "question": "Can I use Average Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Why does the Mode row say No mode?",
+      "answer": "The mode only prints a value when at least one number repeats. In a list where every number is distinct there is no most frequent value, so the row reads No mode rather than picking an arbitrary entry. When two or more numbers tie for the top frequency, all of them appear separated by commas."
     },
     {
-      "question": "What is Average Calculator used for?",
-      "answer": "Calculate average, median, mode, sum and count for a list of numbers. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Average Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Can I paste a column copied from a spreadsheet?",
+      "answer": "Yes. The field splits on commas, spaces and semicolons, which covers spreadsheet cells copied side by side as well as pasted text columns. Check the Count row afterwards, though, because anything that does not parse as a number is quietly skipped and would lower the total without an error message."
     }
   ]
 }

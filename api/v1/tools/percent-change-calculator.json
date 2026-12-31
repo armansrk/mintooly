@@ -6,30 +6,30 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/percent-change-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Percentage Change Calculator: the form starts with Original value 100 and New value 125, so the result box already shows +25%.",
+    "Replace Original value with the figure you are starting from — the earlier price, measurement or count.",
+    "Replace New value with the later figure from the same series.",
+    "Read the main answer: a plus sign marks an increase and a minus sign marks a decrease.",
+    "Check the subtitle, Percentage increase or Percentage decrease, to confirm the direction you expected.",
+    "Read the Absolute difference row for the change in the original units.",
+    "Clear either field to blank the result while you think; a zero in Original value prints Original value cannot be zero."
   ],
   "faq": [
     {
-      "question": "Is Percentage Change Calculator really free?",
-      "answer": "Yes. Percentage Change Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "Why is the result a negative percentage?",
+      "answer": "The formula subtracts the original value from the new one, so a lower New value produces a negative number and the subtitle switches to Percentage decrease. Enter 80 and then 100 and the result becomes +25% with Percentage increase. The Absolute difference row carries the same sign, so you can check at a glance that the direction is right."
     },
     {
-      "question": "Does Percentage Change Calculator upload my data?",
-      "answer": "No. Percentage Change Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "What happens when the original value is zero?",
+      "answer": "A percentage change from zero has no defined answer because the formula divides by the original value, so the page prints a dash and the note Original value cannot be zero instead of a meaningless figure. A zero in New value is fine and produces -100% from any positive starting point. Raise the baseline above zero and the calculation resumes immediately."
     },
     {
-      "question": "Can I use Percentage Change Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "How do I read a drop from 125 back to 100?",
+      "answer": "Put 125 in Original value and 100 in New value: the result is -20%, not -25%, because the original 125 is the denominator. The earlier 25% rise and this 20% fall do not cancel out, which is why the page reports an Absolute difference of -25 alongside the rate. Compare each move against its own starting figure when a round trip matters."
     },
     {
-      "question": "What is Percentage Change Calculator used for?",
-      "answer": "Calculate the percentage increase or decrease between two values. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Percentage Change Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Does it handle increases and decreases differently?",
+      "answer": "No, one formula covers both directions: (New value − Original value) ÷ |Original value| × 100. A positive result prints with a plus sign and the Percentage increase subtitle, a negative one with a minus sign and Percentage decrease, so there is no mode to switch between. When the two values are identical the result is +0% rather than an error."
     }
   ]
 }

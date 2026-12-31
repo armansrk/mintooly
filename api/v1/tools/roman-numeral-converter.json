@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/roman-numeral-converter/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the tool: the single field Number (1–3999) or Roman numeral already contains 2026 and the result reads MMXXVI.",
+    "To encode, clear the field and type a whole number from 1 to 3999.",
+    "Read the Roman numeral in the main result and check the Decimal row matches what you typed.",
+    "To decode, replace the number with a Roman numeral such as MCMXCIV; lowercase letters work too.",
+    "Read the decimal value under the caption Decimal value and confirm the Roman numeral row repeats the string in uppercase.",
+    "Edit the field to convert again; a number above 3999 or a stray letter shows a dash with an explanatory message."
   ],
   "faq": [
     {
-      "question": "Is Roman Numeral Converter really free?",
-      "answer": "Yes. Roman Numeral Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "What Roman numeral is 2026?",
+      "answer": "Type 2026 into the field and the main result reads MMXXVI: two M symbols for 2000, then XX for 20 and VI for 6. The Decimal row echoes 2026, so you can confirm the converter chose the encode direction."
     },
     {
-      "question": "Does Roman Numeral Converter upload my data?",
-      "answer": "No. Roman Numeral Converter runs entirely in your browser, so your input never leaves your device."
+      "question": "How is the year 1994 written in Roman numerals?",
+      "answer": "1994 is MCMXCIV. The converter builds it from the subtractive pairs in its table: M for 1000, CM for 900, XC for 90 and IV for 4. Paste MCMXCIV back into the field and the decoder returns 1994."
     },
     {
-      "question": "Can I use Roman Numeral Converter offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Why does the tool reject 4000 or the letter Z?",
+      "answer": "Numbers outside 1 to 3999 are not covered by the standard table, so the converter prints a dash and Enter a number between 1 and 3999. Characters outside M, D, C, L, X, V and I trigger Enter a number or a valid Roman numeral."
     },
     {
-      "question": "What is Roman Numeral Converter used for?",
-      "answer": "Convert numbers to Roman numerals and Roman numerals back to numbers. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Roman Numeral Converter?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Does lowercase Roman numeral input work?",
+      "answer": "Yes. The field is trimmed and converted to uppercase before decoding, so mcmxciv gives 1994 just like MCMXCIV. The Roman numeral row in the table always shows the uppercase form the decoder actually used."
     }
   ]
 }

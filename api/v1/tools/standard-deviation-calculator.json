@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/standard-deviation-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Standard Deviation Calculator; Numbers (comma separated) starts with the example set 4, 9, 11, 15, 20.",
+    "Paste or type your own values, keeping commas, spaces or semicolons between them.",
+    "Read the large result — it is the Sample standard deviation, the figure to quote when your numbers are a sample of a bigger group.",
+    "Compare it with the Population SD row if your list is the entire population you are describing.",
+    "Use the Mean row to sanity-check the centre, and Count to confirm no entry was dropped while pasting.",
+    "Edit any number and both deviations and the mean refresh straight away; empty the field to hide the table."
   ],
   "faq": [
     {
-      "question": "Is Standard Deviation Calculator really free?",
-      "answer": "Yes. Standard Deviation Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "Should I use the sample or population standard deviation?",
+      "answer": "Use Sample standard deviation, the headline figure, when your numbers are a subset drawn from a larger group — survey responses, production samples, measurements you intend to generalise from. Use the Population SD row when the list is every member of the group you care about, such as all twelve monthly totals for one finished year. The only difference is the denominator: Count minus one for the sample, Count for the population."
     },
     {
-      "question": "Does Standard Deviation Calculator upload my data?",
-      "answer": "No. Standard Deviation Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "Why is the population SD smaller than the sample result?",
+      "answer": "Both figures share the same sum of squared deviations from the Mean, but the sample calculation divides by Count minus one while the population calculation divides by Count. Dividing by the smaller number produces a larger square root, so the sample figure is always the bigger of the two for any list of two or more values. The gap narrows as Count grows."
     },
     {
-      "question": "Can I use Standard Deviation Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "What happens if I enter only one number?",
+      "answer": "The tool needs at least two values, so a single number leaves the result box showing its fill-in prompt rather than an answer. With one reading there is nothing to measure variation against, and dividing by Count minus one would mean division by zero. Add a second value and the Mean, Population SD and Sample standard deviation appear immediately."
     },
     {
-      "question": "What is Standard Deviation Calculator used for?",
-      "answer": "Calculate sample and population standard deviation for a dataset. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Standard Deviation Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Does the order of the numbers matter?",
+      "answer": "No. The mean is computed over the whole list and each value is compared with that mean using its squared distance, so shuffling or reversing the entries changes nothing. Only the values themselves and the Count matter. Separators behave the same way — commas, spaces and semicolons are all treated as boundaries between numbers."
     }
   ]
 }

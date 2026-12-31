@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/fraction-to-decimal-converter/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the tool: Numerator holds 3 and Denominator holds 8, and the result box already shows 0.375 with the caption 3/8 as a decimal.",
+    "Replace Numerator with the top number of your fraction.",
+    "Replace Denominator with the bottom number; keep the sign on the top value so the fraction reads naturally.",
+    "Read the main result for the decimal value, rounded to at most eight decimal places.",
+    "Check the Percentage row for the same value multiplied by 100, and the Simplified fraction row for the reduced form.",
+    "Edit either field to update all three outputs immediately; a zero denominator blanks the result box."
   ],
   "faq": [
     {
-      "question": "Is Fraction to Decimal Converter really free?",
-      "answer": "Yes. Fraction to Decimal Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "What does the Simplified fraction row show for 9/24?",
+      "answer": "It divides both parts by the greatest common divisor of 9 and 24, which is 3, and prints 3/8. The main decimal stays 0.375 because reducing a fraction does not change its value, so that row is a readability aid rather than a different answer."
     },
     {
-      "question": "Does Fraction to Decimal Converter upload my data?",
-      "answer": "No. Fraction to Decimal Converter runs entirely in your browser, so your input never leaves your device."
+      "question": "Why does my answer show 0.33333333 instead of 1/3?",
+      "answer": "The converter prints at most eight decimal places, so one third appears as 0.33333333. The Simplified fraction row still shows 1/3 exactly, which is the form to quote when you need a true fraction rather than a decimal approximation."
     },
     {
-      "question": "Can I use Fraction to Decimal Converter offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Can I enter a negative fraction or a value greater than 1?",
+      "answer": "Yes. Both fields accept any number with a decimal point, so -3/8 gives -0.375 and 5/4 gives 1.25. The Percentage row follows the sign and the magnitude, which is handy for spotting results such as 125% for 5/4."
     },
     {
-      "question": "What is Fraction to Decimal Converter used for?",
-      "answer": "Convert a fraction into a decimal and a percentage. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Fraction to Decimal Converter?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "What happens when the Denominator is empty or zero?",
+      "answer": "The result box shows the placeholder Fill in the fields to see the result instead of a number, because division by zero has no finite value. Put a positive number in Denominator and the decimal, percentage and simplified fraction all return straight away."
     }
   ]
 }

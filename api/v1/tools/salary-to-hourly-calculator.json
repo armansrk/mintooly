@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/salary-to-hourly-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Start with the defaults — Pay amount 60000, Paid per Year and Hours worked per week 40 — or type the figure from your offer letter.",
+    "Set Paid per to the period the figure refers to: Year, Month, Week, Day or Hour.",
+    "Enter weekly hours in Hours worked per week: 40 for a standard full-time contract, 20 for part-time.",
+    "Read the headline: it is the Equivalent hourly rate for those hours.",
+    "Use the rows below to see the same pay as Per day (8 h), Per week, Per month and Per year.",
+    "Compare a salary with an hourly contract by entering the same weekly hours for both and checking their hourly figures side by side."
   ],
   "faq": [
     {
-      "question": "Is Salary to Hourly Calculator really free?",
-      "answer": "Yes. Salary to Hourly Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How do I convert a 60,000 salary to an hourly rate?",
+      "answer": "Leave Pay amount at 60000 and Paid per on Year, then enter 40 in Hours worked per week. Dividing by 52 gives 1,153.85 a week and dividing again by 40 gives an Equivalent hourly rate of 28.85. The rows below show 230.77 Per day (8 h), 1,153.85 Per week, 5,000.00 Per month and 60,000.00 Per year."
     },
     {
-      "question": "Does Salary to Hourly Calculator upload my data?",
-      "answer": "No. Salary to Hourly Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "Does the calculator account for holidays or unpaid leave?",
+      "answer": "No. It assumes you are paid for a full 52-week year at the weekly hours you enter, with no deduction for unpaid leave or extra payment for public holidays. If you take substantial unpaid time off, lower Pay amount or raise the effective hours to reflect what you actually work."
     },
     {
-      "question": "Can I use Salary to Hourly Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Can I enter an hourly wage and see the yearly figure?",
+      "answer": "Yes. Set Paid per to Hour, type the wage in Pay amount and enter your weekly hours. A 25 an hour job at 40 hours returns 25.00 hourly, 200.00 Per day (8 h), 1,000.00 Per week, 4,333.33 Per month and 52,000.00 Per year, which is the number to compare against a salaried offer."
     },
     {
-      "question": "What is Salary to Hourly Calculator used for?",
-      "answer": "Convert a yearly, monthly or weekly salary into an hourly rate and back. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Salary to Hourly Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Why does Per day (8 h) differ from the day rate I typed?",
+      "answer": "Because the row always projects eight hours from the hourly rate, while a day-paid figure is assumed to cover a five-day week totalling your stated hours. Enter 200 with Paid per on Day and 50 weekly hours and the headline is 20.00 hourly, so Per day (8 h) reads 160.00 even though you typed 200 per day. Use 40 hours for an eight-hour day to make the two agree."
     }
   ]
 }

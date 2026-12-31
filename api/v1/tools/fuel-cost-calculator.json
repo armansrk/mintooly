@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/fuel-cost-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the page: Distance (km) shows 500, Consumption (L / 100 km) shows 7 and Fuel price per liter shows 1.5.",
+    "Replace Distance (km) with the length of the trip or leg you are budgeting for.",
+    "Enter your car’s average consumption in Consumption (L / 100 km) — the combined figure from its trip computer is a fine starting point.",
+    "Type the pump price in Fuel price per liter, using the currency you want the answer in.",
+    "Read the large number above the table: it is the estimated trip fuel cost, and Fuel needed underneath shows the litres.",
+    "Check Cost per 100 km to see what each 100 km costs at that price, then tweak the numbers to compare routes or vehicles."
   ],
   "faq": [
     {
-      "question": "Is Fuel Cost Calculator really free?",
-      "answer": "Yes. Fuel Cost Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How do I work out the fuel for a 500 km trip?",
+      "answer": "Put 500 in Distance (km), your car’s figure in Consumption (L / 100 km) and the pump price in Fuel price per liter. With the defaults of 7 and 1.5 the result is 35 litres and a cost of 52.50, shown as Fuel needed 35 L and Cost per 100 km 10.50. Nothing needs submitting; the numbers follow each edit."
     },
     {
-      "question": "Does Fuel Cost Calculator upload my data?",
-      "answer": "No. Fuel Cost Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "Can I enter miles per gallon or kilometres per litre?",
+      "answer": "Not directly. Both the consumption field and the price field are tied to litres and kilometres, so an mpg figure would produce nonsense. Convert your economy to L / 100 km with the Fuel Economy Converter first, and use a price per litre rather than a price per gallon."
     },
     {
-      "question": "Can I use Fuel Cost Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Why is there no currency symbol on the result?",
+      "answer": "The calculator prints plain numbers grouped with commas and two decimals, such as 52.50, so it works unchanged in dollars, euros, pounds or any other currency. Whatever currency you type into Fuel price per liter is the currency the cost is expressed in."
     },
     {
-      "question": "What is Fuel Cost Calculator used for?",
-      "answer": "Estimate the fuel and cost needed for a trip. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Fuel Cost Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Does the result include a return journey or road tolls?",
+      "answer": "No. Distance (km) is treated as one straight figure for the fuel calculation, so a round trip needs double the distance or two separate runs added together. Tolls, ferry fares and parking are not part of the formula, so budget for them separately."
     }
   ]
 }

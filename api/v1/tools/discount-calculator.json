@@ -6,30 +6,30 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/discount-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Discount Calculator: the form begins at Original price 100 and Discount (%) 20, showing a final price of 80.00.",
+    "Type the pre-sale price into Original price.",
+    "Type the percentage reduction into Discount (%), for example 15 for 15% off.",
+    "Read the large number in the result box — that is the final price you pay.",
+    "Check the line beneath it, which spells out You save … (% off).",
+    "Use the table to confirm Original price, Discount amount and Final price before quoting the figure.",
+    "Change either field and all four numbers refresh immediately."
   ],
   "faq": [
     {
-      "question": "Is Discount Calculator really free?",
-      "answer": "Yes. Discount Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How do I work out 30% off a price?",
+      "answer": "Put the full price in Original price and 30 in Discount (%). The calculator multiplies the price by 30, divides by 100 to get the saving, subtracts that from the original, and prints the final price in the result box. On a 60.00 item that gives a Discount amount of 18.00 and a Final price of 42.00."
     },
     {
-      "question": "Does Discount Calculator upload my data?",
-      "answer": "No. Discount Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "Why do the results show two decimals and commas?",
+      "answer": "The outputs use the en-US format with exactly two decimal places and thousands separators, so 1200 renders as 1,200.00 and 37.4985 becomes 37.50. Rounding happens only when a value is displayed while the maths keeps full precision, which is why the Final price is taken from the unrounded saving and can differ by a cent from hand subtraction of the rounded Discount amount."
     },
     {
-      "question": "Can I use Discount Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Can I chain two discounts together?",
+      "answer": "The form holds one percentage, so two successive reductions have to be combined first. 20% off then a further 10% off equals 28% off, because the second reduction applies to the already-reduced price, and 30% then 20% equals 44% off, not 50%. Enter that combined rate in Discount (%) to see the final price and the total saving."
     },
     {
-      "question": "What is Discount Calculator used for?",
-      "answer": "Work out the sale price and the amount you save. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Discount Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Does it apply tax or stacked coupons?",
+      "answer": "No, the page applies the single Discount (%) you enter and nothing else. Many prices have tax added after the reduction, so take the Final price printed here into the VAT Calculator to add or remove tax on top. If you instead know the original and the sale price and want the percentage saved, the Percentage Calculator gives that share."
     }
   ]
 }

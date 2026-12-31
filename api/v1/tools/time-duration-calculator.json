@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/time-duration-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the tool: Start time shows 09:00 and End time shows 17:30, and the result already reads 8 h 30 min.",
+    "Set Start time to when the activity begins, using the time picker or typing the hours and minutes.",
+    "Set End time to when it finishes; for work that runs past midnight, enter the morning clock time.",
+    "Read the Duration line for the hours-and-minutes answer.",
+    "Check the Total minutes and Decimal hours rows when you need a single number for billing or payroll.",
+    "Clear a field to blank the result while you look up the second time, then enter it to recalculate."
   ],
   "faq": [
     {
-      "question": "Is Time Duration Calculator really free?",
-      "answer": "Yes. Time Duration Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How many hours is 09:00 to 17:30?",
+      "answer": "Enter 09:00 in Start time and 17:30 in End time, the values the page already shows. The Duration line reads 8 h 30 min, while the rows below report 510 Total minutes and 8.50 Decimal hours. If an unpaid lunch break comes out of that shift, subtract the break from the decimal figure before multiplying by the pay rate."
     },
     {
-      "question": "Does Time Duration Calculator upload my data?",
-      "answer": "No. Time Duration Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "What happens if the end time is earlier than the start time?",
+      "answer": "The tool treats it as an overnight span and adds 1440 minutes before subtracting, so a start of 22:00 with an end of 01:30 gives 3 h 30 min instead of a negative figure. That is correct for night shifts, but it also means a typo such as 08:00 to 07:00 reads as 23 h 0 min rather than an error."
     },
     {
-      "question": "Can I use Time Duration Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "How is Decimal hours different from hours and minutes?",
+      "answer": "Decimal hours express the whole duration as one number instead of 8 h 30 min, so 510 minutes becomes 8.50, which you can multiply straight by an hourly rate or type into a payroll sheet. People planning a shift prefer hours and minutes, while billing systems usually want the decimal figure."
     },
     {
-      "question": "What is Time Duration Calculator used for?",
-      "answer": "Calculate how long an activity lasts between a start and end time. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Time Duration Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Can I total several short tasks in one run?",
+      "answer": "No, each calculation measures a single start and end pair. To add up several tasks, note the Total minutes from each shift or session, add them together and divide by 60 for hours. If you also want the average length of those sessions, the Average Calculator in the same category can take the list."
     }
   ]
 }

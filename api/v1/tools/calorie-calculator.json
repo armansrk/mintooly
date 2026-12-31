@@ -6,30 +6,30 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/calorie-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Calorie Calculator: the fields start filled with 30 years, Male, 175 cm, 75 kg and Moderate (3–5 days/week), so a worked result appears at once.",
+    "Type your own figures into Age (years), Height (cm) and Weight (kg), all in metric units.",
+    "Choose Male or Female under Gender — the equation adds 5 for men and subtracts 161 for women.",
+    "Set Activity level to the option that matches your typical week, from Sedentary (little exercise) up to Very active.",
+    "Read the headline number with the Estimated daily calories caption beneath it as your maintenance target.",
+    "Use the table rows below for BMR, the Lose weight figure and the Gain weight figure.",
+    "Clear any of the three number fields and the box falls back to Fill in the fields to see the result until all values are present."
   ],
   "faq": [
     {
-      "question": "Is Calorie Calculator really free?",
-      "answer": "Yes. Calorie Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How does the Calorie Calculator turn BMR into daily calories?",
+      "answer": "BMR comes from the Mifflin-St Jeor equation in metric units: 10 × weight in kg plus 6.25 × height in cm minus 5 × age, then either plus 5 for men or minus 161 for women. That resting figure is multiplied by the factor behind your Activity level choice, so the default 30-year-old male burns 2039 kcal at Sedentary (1.2) and 3228 kcal at Very active (1.9)."
     },
     {
-      "question": "Does Calorie Calculator upload my data?",
-      "answer": "No. Calorie Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "Why do my Lose weight and Gain weight targets differ by 1,000 kcal?",
+      "answer": "Both rows are derived from the same maintenance total: Lose weight subtracts 500 kcal from it and Gain weight adds 500 kcal, which is why they are always exactly 1,000 kcal apart. These are fixed offsets, not percentages of the total, and they say nothing about how quickly you would actually lose or gain."
     },
     {
-      "question": "Can I use Calorie Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Is the daily calorie figure exact or just an estimate?",
+      "answer": "It is an estimate: the page multiplies a textbook resting-metabolism formula by a generic activity multiplier and ignores body-fat percentage, muscle mass or what you actually eat. Individual expenditure can easily drift a few hundred calories either way, so use the number as a starting target and judge it against your weight trend over two or three weeks."
     },
     {
-      "question": "What is Calorie Calculator used for?",
-      "answer": "Estimate daily calories needed based on your age, height, weight and activity. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Calorie Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Can this calculator be used for a child or teenager?",
+      "answer": "The formula implemented here is the adult Mifflin-St Jeor equation and the page put no bounds on Age (years), so a young person’s result should not be treated as a reliable target. Energy needs during growth depend on age-appropriate charts and are best set with a clinician or dietitian rather than this tool."
     }
   ]
 }

@@ -6,30 +6,30 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/tip-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Tip Calculator: Bill amount 50, Tip (%) 15 and Number of people 2 are filled in, so the result already shows 28.75.",
+    "Enter the amount before tip in Bill amount.",
+    "Enter the tip rate you want in Tip (%); decimals such as 17.5 work without changes.",
+    "Set Number of people to the size of your group, keeping it at 1 or more.",
+    "Read the big number in the result box — the Total per person.",
+    "Check the table for Tip amount, Total bill and Per person to see how that figure was built.",
+    "Round the per-person share up to the next cent yourself when you are collecting cash."
   ],
   "faq": [
     {
-      "question": "Is Tip Calculator really free?",
-      "answer": "Yes. Tip Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How much do I tip on a 50 dollar bill?",
+      "answer": "With the default 15% Tip (%), a 50.00 Bill amount produces a Tip amount of 7.50 and a Total bill of 57.50. Switch Tip (%) to 20 and the same bill gives a tip of 10.00 and a total of 60.00. The tip rate applies to the bill itself, so the Tip amount row is the figure to write on the receipt before dividing."
     },
     {
-      "question": "Does Tip Calculator upload my data?",
-      "answer": "No. Tip Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "How do I split the bill between a different number of people?",
+      "answer": "Change Number of people to your group size and the Total per person in the result box updates straight away, while the table repeats that share in the Per person row next to the Total bill it came from. Values below 1 are ignored and the box asks for fields to be filled, so keep the count at 1 or more; a single diner simply receives the whole total."
     },
     {
-      "question": "Can I use Tip Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "Should I tip on the tax?",
+      "answer": "The calculator applies Tip (%) to whatever you enter in Bill amount, so the answer depends entirely on that number. Many people tip on the pre-tax subtotal and enter that subtotal instead of the printed total; others tip on the total including tax, and both are valid as long as the amount you enter is the one you intend to tip on. The page does not split tax out of the bill."
     },
     {
-      "question": "What is Tip Calculator used for?",
-      "answer": "Split a bill and calculate tips per person. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Tip Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Why does the per-person amount not add up exactly?",
+      "answer": "All three rows are rounded to two decimals only when displayed, while the arithmetic behind them keeps full precision. With an 86.40 bill at 18% for three people, 33.98 multiplied by three is 101.94 while the Total bill row reads 101.95. Collect the extra cent from one diner, or round the Per person figure up to the next cent before sharing."
     }
   ]
 }

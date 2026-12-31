@@ -1,7 +1,7 @@
 {
   "site": "https://toolkitsmith.com",
   "updated": "2026-12-31",
-  "count": 180,
+  "count": 181,
   "tools": [
     {
       "slug": "add-line-numbers",
@@ -914,6 +914,14 @@
       "category": "Calculators",
       "categorySlug": "calculators",
       "url": "https://toolkitsmith.com/tools/jalali-date-converter/"
+    },
+    {
+      "slug": "png-to-ico",
+      "title": "PNG to ICO",
+      "description": "Convert a PNG or JPG image into a Windows .ico favicon with 16, 32, 48, 64 and 256 px frames, packed in your browser.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/png-to-ico/"
     },
     {
       "slug": "power-converter",

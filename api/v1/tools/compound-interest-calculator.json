@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/compound-interest-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the Compound Interest Calculator; the defaults 10000, 7, 10 and 0 already render a complete result.",
+    "Put your starting balance in Initial amount.",
+    "Enter the yearly rate as a percentage in Annual interest rate (%) — type 7 for 7%, never the pre-divided monthly figure.",
+    "Set Years to the full term; the calculator converts it to months internally.",
+    "If you add the same amount every month, type it in Monthly contribution; otherwise leave the field at 0.",
+    "Read the Future value at the top, then compare it with Total contributed and Interest earned to see how much of the balance is growth."
   ],
   "faq": [
     {
-      "question": "Is Compound Interest Calculator really free?",
-      "answer": "Yes. Compound Interest Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How much will 2000 grow to at 5% for 20 years with no extra deposits?",
+      "answer": "Enter 2000 in Initial amount, 5 in Annual interest rate (%), 20 in Years and leave Monthly contribution at 0. The result box shows a Future value of 5,425.28, the table confirms Total contributed of 2,000.00 and Interest earned of 3,425.28. That gap is the whole effect of compounding monthly at the same rate over two decades."
     },
     {
-      "question": "Does Compound Interest Calculator upload my data?",
-      "answer": "No. Compound Interest Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "How is Total contributed calculated when I add a monthly contribution?",
+      "answer": "Total contributed is the Initial amount plus the Monthly contribution multiplied by Years × 12, with no interest counted in it. In the 5,000 example with 100 a month for 15 years the row reads 23,000.00, which is 5,000 plus 180 deposits of 100. Subtracting that row from the Future value gives Interest earned."
     },
     {
-      "question": "Can I use Compound Interest Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "What does the calculator do when the interest rate is 0%?",
+      "answer": "It skips the compounding branch and simply adds Monthly contribution × number of months to the Initial amount, so no division by zero occurs. For example 2,000 at 0% over 10 years with 50 a month returns a Future value of 8,000.00, and Interest earned is 0.00. It is a quick way to check how much of a target balance comes from deposits alone."
     },
     {
-      "question": "What is Compound Interest Calculator used for?",
-      "answer": "See how an investment grows with compound interest and monthly contributions. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Compound Interest Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Does it compound monthly or yearly, and can I change that?",
+      "answer": "Compounding is always monthly: the annual rate is divided by 12, the term is multiplied by 12 and the growth factor is raised to that number of months. There is no selector for annual, quarterly or daily compounding on this page, so for those conventions you would need a different calculator or a spreadsheet."
     }
   ]
 }

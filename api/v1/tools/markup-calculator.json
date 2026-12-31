@@ -6,30 +6,29 @@
   "categorySlug": "calculators",
   "url": "https://toolkitsmith.com/tools/markup-calculator/",
   "howTo": [
-    "Fill in the fields with your numbers.",
-    "The result updates as you type — the formula and a breakdown appear underneath.",
-    "Copy or note the result; adjust a field to explore scenarios."
+    "Open the tool: the fields come pre-filled with 100 in Cost price and 30 in Markup (%).",
+    "Replace Cost price with what the item costs you — the purchase price or unit cost, not the retail price.",
+    "Enter the percentage you want to add in Markup (%), for example 25 for a quarter above cost.",
+    "Read the large number above the table: that is the Selling price.",
+    "Check the Profit row for the amount you earn, and the Selling price row, which repeats the headline figure.",
+    "Change either field to test a few price points; the panel updates the moment a digit changes."
   ],
   "faq": [
     {
-      "question": "Is Markup Calculator really free?",
-      "answer": "Yes. Markup Calculator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+      "question": "How do I price a product with a 40% markup on a 12.50 cost?",
+      "answer": "Put 12.50 in Cost price and 40 in Markup (%). The Profit row shows 5.00 and the Selling price reads 17.50, because 12.50 × 0.40 = 5.00 is added back to the cost. Nothing needs doing by hand, and decimals or negative values are accepted in both fields."
     },
     {
-      "question": "Does Markup Calculator upload my data?",
-      "answer": "No. Markup Calculator runs entirely in your browser, so your input never leaves your device."
+      "question": "Is markup the same as profit margin?",
+      "answer": "No. Markup is measured against cost while margin is measured against the selling price. A 100% markup doubles the cost and produces a 50% margin, so the two percentages always differ; the Margin Calculator on the same site converts between them by printing both for one cost and revenue pair."
     },
     {
-      "question": "Can I use Markup Calculator offline?",
-      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+      "question": "What happens if I enter a negative markup?",
+      "answer": "The tool accepts it. A negative Markup (%) produces a negative Profit row and a Selling price below your cost, which is how clearance or loss-leader pricing is entered. There is no warning, so double-check the sign in the Markup (%) field before trusting the price."
     },
     {
-      "question": "What is Markup Calculator used for?",
-      "answer": "Calculate selling price, profit and markup percentage from cost. It is handy for calculate calculations quickly without installing software."
-    },
-    {
-      "question": "Is there a limit on Markup Calculator?",
-      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+      "question": "Can I work out a selling price that already includes VAT?",
+      "answer": "Not directly. The Selling price here is a cost-plus figure before any tax; if the shelf price must include VAT, take the Selling price into the VAT Calculator, enter your rate and pick Add VAT (exclusive → inclusive) to gross it up."
     }
   ]
 }
