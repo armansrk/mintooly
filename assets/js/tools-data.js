@@ -430,7 +430,31 @@
       'jalali date converter, persian date converter, shamsi date, solar hijri calendar'),
     T('csv-to-markdown-table', 'CSV to Markdown Table', 'text', 'csvToMd', {},
       'Turn CSV, TSV or pipe-separated rows into a clean GitHub-flavoured Markdown table with automatic column alignment.',
-      'csv to markdown, markdown table generator, tsv to markdown, csv table converter')
+      'csv to markdown, markdown table generator, tsv to markdown, csv table converter'),
+    T('subtitle-converter', 'Subtitle Converter (SRT ⇄ VTT)', 'text', 'subtitle', {},
+      'Convert SRT to WebVTT and back, shift every cue by a number of seconds and fix timing after a frame-rate change.',
+      'srt to vtt, vtt to srt, subtitle converter, shift subtitles, subtitle time offset'),
+    T('invoice-generator', 'Invoice Generator', 'web', 'invoice', {},
+      'Build a clean invoice with line items, tax and totals, then print it or save it as a PDF — nothing is uploaded.',
+      'invoice generator, free invoice template, invoice maker, printable invoice'),
+    T('remove-exif-metadata', 'EXIF Viewer & Metadata Remover', 'image', 'exifClean', {},
+      'See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.',
+      'remove exif, exif viewer, strip metadata from photo, remove gps from photo'),
+    T('resize-image-to-kb', 'Resize Image to KB', 'image', 'imageToKb', {},
+      'Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.',
+      'compress image to 100kb, resize image to kb, reduce photo size, image size reducer'),
+    T('passport-photo-maker', 'Passport Photo Maker', 'image', 'passportPhoto', {},
+      'Crop a photo to official passport or visa sizes (US 2×2 in, EU 35×45 mm and more) and get a printable 6×4 sheet.',
+      'passport photo maker, id photo size, 2x2 photo, 35x45 photo, visa photo'),
+    T('redact-pdf', 'Redact PDF', 'pdf', 'redactPdf', {},
+      'Black out private text in a PDF and flatten the page, so the hidden content is truly removed instead of covered up.',
+      'redact pdf, black out text in pdf, remove sensitive text pdf, pdf redaction'),
+    T('compress-pdf', 'Compress PDF', 'pdf', 'compressPdf', {},
+      'Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.',
+      'compress pdf, reduce pdf size, pdf compressor, shrink pdf to 500kb'),
+    T('sign-pdf', 'Sign PDF', 'pdf', 'signPdf', {},
+      'Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.',
+      'sign pdf, add signature to pdf, pdf signature generator, sign document online')
   ];
 
   global.ToolkitSmithData = { categories: CATEGORIES, tools: TOOLS };

@@ -430,4 +430,78 @@
     );
     run();
   });
+/* ---------------- Subtitle converter (SRT / WebVTT) ---------------- */
+  registerEngine('subtitle', (mount) => {
+    const parseTime = (s) => {
+      const m = String(s).trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})$/);
+      if (!m) return null;
+      const h = Number(m[1] || 0), mi = Number(m[2]), se = Number(m[3]);
+      const ms = Number((m[4] + '00').slice(0, 3));
+      return ((h * 60 + mi) * 60 + se) * 1000 + ms;
+    };
+    const fmt = (ms, sep) => {
+      ms = Math.max(0, Math.round(ms));
+      const h = Math.floor(ms / 3600000); ms -= h * 3600000;
+      const m = Math.floor(ms / 60000); ms -= m * 60000;
+      const s = Math.floor(ms / 1000); ms -= s * 1000;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}${sep}${String(ms).padStart(3, '0')}`;
+    };
+    const parseCues = (text) => {
+      const lines = text.replace(/\r/g, '').split('\n');
+      const cues = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i].trim();
+        const m = line.match(/^(.+?)\s*-->\s*(.+?)$/);
+        if (m) {
+          const start = parseTime(m[1].trim().split(/\s+/)[0]);
+          const end = parseTime(m[2].trim().split(/\s+/)[0]);
+          if (start !== null && end !== null) {
+            i++;
+            const body = [];
+            while (i < lines.length && lines[i].trim() !== '') { body.push(lines[i]); i++; }
+            cues.push({ start, end, text: body.join('\n') });
+            continue;
+          }
+        }
+        i++;
+      }
+      return cues;
+    };
+
+    const input = ui.textarea({ rows: 10, placeholder: '1\n00:00:01,000 --> 00:00:04,000\nHello, world!\n\n2\n00:00:05,500 --> 00:00:08,000\nSubtitles shift cleanly.' });
+    const outFormat = ui.select([['srt', 'SubRip (.srt)'], ['vtt', 'WebVTT (.vtt)']]);
+    const shift = ui.input({ type: 'number', value: 0, step: 0.1, placeholder: 'seconds' });
+    const rate = ui.select([['1', 'Keep timing'], ['23.976/25', 'Frame rate 23.976 → 25 fps'], ['25/23.976', 'Frame rate 25 → 23.976 fps'], ['24/25', 'Frame rate 24 → 25 fps'], ['25/24', 'Frame rate 25 → 24 fps']]);
+    const out = ui.resultText('Converted subtitles', 'subtitles.srt', { rows: 12 });
+    const status = h('p', { class: 'tn-hint' });
+
+    const run = () => {
+      const text = input.value;
+      if (!text.trim()) { out.set(''); status.textContent = 'Paste an SRT or WebVTT file to convert it.'; return; }
+      const cues = parseCues(text);
+      if (!cues.length) { status.textContent = 'No cues found — make sure the file has SRT or WebVTT timecodes (00:00:01,000 --> 00:00:04,000).'; return; }
+      const factor = rate.value === '1' ? 1 : rate.value.split('/').map(Number).reduce((a, b) => a / b);
+      const delta = (Number(shift.value) || 0) * 1000;
+      const sep = outFormat.value === 'srt' ? ',' : '.';
+      const lines = [];
+      if (outFormat.value === 'vtt') lines.push('WEBVTT', '');
+      cues.forEach((cue, i) => {
+        const start = cue.start * factor + delta;
+        const end = cue.end * factor + delta;
+        if (outFormat.value === 'srt') lines.push(String(i + 1));
+        lines.push(`${fmt(start, sep)} --> ${fmt(end, sep)}`, cue.text, '');
+      });
+      out.set(lines.join('\n').trim() + '\n');
+      status.textContent = `${cues.length} cue${cues.length === 1 ? '' : 's'} converted to ${outFormat.value === 'srt' ? 'SubRip' : 'WebVTT'}${delta ? `, shifted by ${delta > 0 ? '+' : ''}${delta / 1000}s` : ''}${factor !== 1 ? `, frame rate ×${factor.toFixed(4)}` : ''}.`;
+    };
+    [input, outFormat, shift, rate].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+
+    mount.append(
+      ui.field('SRT or WebVTT content', input, 'Paste the subtitle file here — it never leaves your browser.'),
+      ui.row(ui.field('Output format', outFormat), ui.field('Shift by (seconds)', shift), ui.field('Frame rate conversion', rate)),
+      out.node, status
+    );
+    run();
+  });
 })();

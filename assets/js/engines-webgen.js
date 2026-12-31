@@ -752,4 +752,117 @@
     );
     run();
   });
+/* ---------------- Invoice generator ---------------- */
+  registerEngine('invoice', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const CURRENCIES = { USD: '$', EUR: '€', GBP: '£', IRR: '﷼', AED: 'AED ', CAD: 'C$', AUD: 'A$', INR: '₹' };
+    const today = new Date();
+    const iso = (d) => d.toISOString().slice(0, 10);
+    const due = new Date(today.getTime() + 14 * 86400000);
+
+    const bizName = ui.input({ value: 'Acme Studio', placeholder: 'Your business name' });
+    const bizDetails = ui.textarea({ rows: 3, placeholder: '123 Main Street\nCity, Country\nhello@example.com' });
+    const cliName = ui.input({ placeholder: 'Client name' });
+    const cliDetails = ui.textarea({ rows: 3, placeholder: 'Client address\nclient@example.com' });
+    const invNo = ui.input({ value: 'INV-0001' });
+    const issueDate = ui.input({ type: 'date', value: iso(today) });
+    const dueDate = ui.input({ type: 'date', value: iso(due) });
+    const currency = ui.select(Object.keys(CURRENCIES).map((c) => [c, c]));
+    const taxRate = ui.input({ type: 'number', value: 0, min: 0, max: 100, step: 0.1 });
+    const notes = ui.textarea({ rows: 2, placeholder: 'Payment terms, thank-you note or bank details…' });
+
+    const itemsBox = h('div', { class: 'tn-invoice-items' });
+    const items = [{ desc: '', qty: 1, rate: 0 }];
+
+    const preview = h('div', { id: 'tn-invoice-print', class: 'tn-invoice-preview' });
+    const totalLine = h('p', { class: 'tn-hint' });
+
+    if (!document.getElementById('tn-invoice-print-style')) {
+      const st = document.createElement('style');
+      st.id = 'tn-invoice-print-style';
+      st.textContent = '@media print{body *{visibility:hidden}#tn-invoice-print,#tn-invoice-print *{visibility:visible}#tn-invoice-print{position:absolute;left:0;top:0;width:100%;padding:24px;background:#fff;color:#111}}';
+      document.head.append(st);
+    }
+
+    const money = (n) => {
+      const sym = CURRENCIES[currency.value] || '';
+      return sym + (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    };
+
+    const callLine = (item) => item.qty * item.rate;
+
+    const renderItems = () => {
+      itemsBox.innerHTML = '';
+      items.forEach((item, idx) => {
+        const row = h('div', { class: 'tn-invoice-row', style: 'display:flex;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap' });
+        const desc = ui.input({ placeholder: 'Service or product', value: item.desc });
+        desc.style.flex = '1 1 200px';
+        const qty = ui.input({ type: 'number', value: item.qty, min: 0, step: 0.5 });
+        qty.style.width = '5rem';
+        const rate = ui.input({ type: 'number', value: item.rate, min: 0, step: 0.01 });
+        rate.style.width = '7rem';
+        const del = ui.button('×', () => { items.splice(idx, 1); if (!items.length) items.push({ desc: '', qty: 1, rate: 0 }); renderItems(); draw(); }, 'secondary');
+        desc.addEventListener('input', () => { item.desc = desc.value; draw(); });
+        qty.addEventListener('input', () => { item.qty = Number(qty.value) || 0; draw(); });
+        rate.addEventListener('input', () => { item.rate = Number(rate.value) || 0; draw(); });
+        row.append(desc, qty, rate, del);
+        itemsBox.append(row);
+      });
+    };
+
+    const draw = () => {
+      const subtotal = items.reduce((s, it) => s + callLine(it), 0);
+      const tax = subtotal * ((Number(taxRate.value) || 0) / 100);
+      const total = subtotal + tax;
+      const rows = items.filter((it) => it.desc.trim() || callLine(it)).map((it) =>
+        `<tr><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2">${esc(it.desc || '(item)')}</td><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2;text-align:right">${esc(String(it.qty))}</td><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2;text-align:right">${esc(money(it.rate))}</td><td style="padding:6px 8px;border-bottom:1px solid #e2e2e2;text-align:right">${esc(money(callLine(it)))}</td></tr>`
+      ).join('');
+      preview.innerHTML = `
+        <div style="font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#111;background:#fff;padding:24px;border:1px solid #e2e2e2;border-radius:10px">
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px">
+            <div><strong style="font-size:1.15rem">${esc(bizName.value || 'Your business')}</strong>${bizDetails.value ? `<div style="white-space:pre-line;color:#555;font-size:.9rem;margin-top:4px">${esc(bizDetails.value)}</div>` : ''}</div>
+            <div style="text-align:right"><div style="font-size:1.35rem;font-weight:700;letter-spacing:.02em">INVOICE</div><div style="color:#555;font-size:.9rem">${esc(invNo.value || 'INV-0001')}</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px;font-size:.9rem">
+            <div><div style="text-transform:uppercase;font-size:.7rem;letter-spacing:.08em;color:#888">Bill to</div><strong>${esc(cliName.value || 'Client name')}</strong>${cliDetails.value ? `<div style="white-space:pre-line;color:#555">${esc(cliDetails.value)}</div>` : ''}</div>
+            <div style="text-align:right"><div>Issued: ${esc(issueDate.value || '—')}</div><div>Due: ${esc(dueDate.value || '—')}</div></div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:.92rem">
+            <thead><tr style="text-align:left;border-bottom:2px solid #111">
+              <th style="padding:6px 8px">Description</th><th style="padding:6px 8px;text-align:right">Qty</th><th style="padding:6px 8px;text-align:right">Rate</th><th style="padding:6px 8px;text-align:right">Amount</th>
+            </tr></thead>
+            <tbody>${rows || '<tr><td colspan="4" style="padding:10px 8px;color:#888">Add a line item…</td></tr>'}</tbody>
+          </table>
+          <div style="margin-top:16px;margin-left:auto;width:min(280px,100%);font-size:.95rem">
+            <div style="display:flex;justify-content:space-between;padding:4px 0"><span>Subtotal</span><span>${esc(money(subtotal))}</span></div>
+            ${tax ? `<div style="display:flex;justify-content:space-between;padding:4px 0"><span>Tax (${esc(String(taxRate.value || 0))}%)</span><span>${esc(money(tax))}</span></div>` : ''}
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-top:2px solid #111;font-weight:700"><span>Total</span><span>${esc(money(total))}</span></div>
+          </div>
+          ${notes.value.trim() ? `<div style="margin-top:18px;padding-top:12px;border-top:1px solid #e2e2e2;white-space:pre-line;color:#555;font-size:.88rem">${esc(notes.value)}</div>` : ''}
+        </div>`;
+      totalLine.textContent = `Total: ${money(total)}`;
+    };
+
+    [bizName, bizDetails, cliName, cliDetails, invNo, issueDate, dueDate, currency, taxRate, notes].forEach((el) => {
+      el.addEventListener('input', draw);
+      el.addEventListener('change', draw);
+    });
+
+    mount.append(
+      ui.field('Your business', bizName),
+      ui.field('Business address & contact', bizDetails),
+      ui.row(ui.field('Client name', cliName), ui.field('Invoice number', invNo)),
+      ui.field('Client address & contact', cliDetails),
+      ui.row(ui.field('Issue date', issueDate), ui.field('Due date', dueDate), ui.field('Currency', currency), ui.field('Tax %', taxRate)),
+      h('div', { class: 'tn-panel' }, h('h3', { text: 'Line items' }), itemsBox, ui.actions(ui.button('Add line item', () => { items.push({ desc: '', qty: 1, rate: 0 }); renderItems(); draw(); }, 'secondary'))),
+      ui.field('Notes / payment terms', notes),
+      h('div', { class: 'tn-panel' }, preview),
+      ui.actions(ui.button('Print or save as PDF', () => window.print()), ui.button('Download HTML', () => {
+        const html = `<!doctype html><meta charset="utf-8"><title>${esc(invNo.value || 'Invoice')}</title>${preview.innerHTML}`;
+        Nivra.downloadText(html, `${(invNo.value || 'invoice').replace(/[^\w-]+/g, '-')}.html`, 'text/html;charset=utf-8');
+      }, 'secondary'))
+    );
+    renderItems();
+    draw();
+  });
 })();
