@@ -213,7 +213,7 @@
       out.set(lines.map((line) => {
         if (/^<\/[^>]+>/.test(line)) pad = Math.max(0, pad - 1);
         const res = '  '.repeat(pad) + line;
-        if (/^<[^!?/][^>]*[^/]>$/.test(line) && !/^<.*<\/.*>$/.test(line)) pad++;
+        if (/^<[^!?/][^>]*>$/.test(line) && !/\/>$/.test(line) && !/^<.*<\/.*>$/.test(line)) pad++;
         return res;
       }).join('\n'));
     };

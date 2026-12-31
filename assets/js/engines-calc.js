@@ -301,7 +301,8 @@
       d.setDate(d.getDate() + Math.round(v.days));
       d.setMonth(d.getMonth() + Math.round(v.months));
       d.setFullYear(d.getFullYear() + Math.round(v.years));
-      return { main: d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }), sub: 'Resulting date', rows: [['ISO date', d.toISOString().slice(0, 10)]] };
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      return { main: d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }), sub: 'Resulting date', rows: [['ISO date', iso]] };
     }),
     timeDuration: (m) => calcForm(m, [
       { id: 'start', label: 'Start time', type: 'time', value: '09:00' },
@@ -365,7 +366,7 @@
       const raw = v.value.trim().toUpperCase();
       if (!raw) return null;
       if (/^\d+$/.test(raw)) {
-        const n = parseInt(raw, 10);
+        let n = parseInt(raw, 10);
         if (n < 1 || n > 3999) return { main: '—', sub: 'Enter a number between 1 and 3999' };
         const map = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
         let out = '';

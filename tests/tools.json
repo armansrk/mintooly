@@ -1,0 +1,1715 @@
+[
+  {
+    "slug": "merge-pdf",
+    "name": "Merge PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "merge"
+    },
+    "page": "tools/merge-pdf/index.html"
+  },
+  {
+    "slug": "split-pdf",
+    "name": "Split PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "split"
+    },
+    "page": "tools/split-pdf/index.html"
+  },
+  {
+    "slug": "extract-pdf-pages",
+    "name": "Extract PDF Pages",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "extract"
+    },
+    "page": "tools/extract-pdf-pages/index.html"
+  },
+  {
+    "slug": "delete-pdf-pages",
+    "name": "Delete PDF Pages",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "delete"
+    },
+    "page": "tools/delete-pdf-pages/index.html"
+  },
+  {
+    "slug": "rotate-pdf",
+    "name": "Rotate PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "rotate"
+    },
+    "page": "tools/rotate-pdf/index.html"
+  },
+  {
+    "slug": "images-to-pdf",
+    "name": "Images to PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "imagesToPdf"
+    },
+    "page": "tools/images-to-pdf/index.html"
+  },
+  {
+    "slug": "pdf-to-jpg",
+    "name": "PDF to JPG",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "toImages"
+    },
+    "page": "tools/pdf-to-jpg/index.html"
+  },
+  {
+    "slug": "pdf-to-text",
+    "name": "PDF to Text",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "toText"
+    },
+    "page": "tools/pdf-to-text/index.html"
+  },
+  {
+    "slug": "add-page-numbers-pdf",
+    "name": "Add Page Numbers to PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "pageNumbers"
+    },
+    "page": "tools/add-page-numbers-pdf/index.html"
+  },
+  {
+    "slug": "watermark-pdf",
+    "name": "Watermark PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "watermark"
+    },
+    "page": "tools/watermark-pdf/index.html"
+  },
+  {
+    "slug": "pdf-info",
+    "name": "PDF Info",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdf",
+    "params": {
+      "op": "info"
+    },
+    "page": "tools/pdf-info/index.html"
+  },
+  {
+    "slug": "compress-image",
+    "name": "Compress Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "compress"
+    },
+    "page": "tools/compress-image/index.html"
+  },
+  {
+    "slug": "resize-image",
+    "name": "Resize Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "resize"
+    },
+    "page": "tools/resize-image/index.html"
+  },
+  {
+    "slug": "convert-image",
+    "name": "Image Converter",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "convert"
+    },
+    "page": "tools/convert-image/index.html"
+  },
+  {
+    "slug": "rotate-image",
+    "name": "Rotate Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "rotate"
+    },
+    "page": "tools/rotate-image/index.html"
+  },
+  {
+    "slug": "flip-image",
+    "name": "Flip Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "flip"
+    },
+    "page": "tools/flip-image/index.html"
+  },
+  {
+    "slug": "grayscale-image",
+    "name": "Grayscale Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "grayscale"
+    },
+    "page": "tools/grayscale-image/index.html"
+  },
+  {
+    "slug": "blur-image",
+    "name": "Blur Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "blur"
+    },
+    "page": "tools/blur-image/index.html"
+  },
+  {
+    "slug": "watermark-image",
+    "name": "Watermark Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "watermark"
+    },
+    "page": "tools/watermark-image/index.html"
+  },
+  {
+    "slug": "crop-image",
+    "name": "Crop Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "crop"
+    },
+    "page": "tools/crop-image/index.html"
+  },
+  {
+    "slug": "favicon-generator",
+    "name": "Favicon Generator",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "favicon"
+    },
+    "page": "tools/favicon-generator/index.html"
+  },
+  {
+    "slug": "circle-crop-image",
+    "name": "Circle Crop Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "circle"
+    },
+    "page": "tools/circle-crop-image/index.html"
+  },
+  {
+    "slug": "color-picker-image",
+    "name": "Image Color Picker",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "picker"
+    },
+    "page": "tools/color-picker-image/index.html"
+  },
+  {
+    "slug": "image-to-base64",
+    "name": "Image to Base64",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "toBase64"
+    },
+    "page": "tools/image-to-base64/index.html"
+  },
+  {
+    "slug": "base64-to-image",
+    "name": "Base64 to Image",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "base64Image",
+    "params": {},
+    "page": "tools/base64-to-image/index.html"
+  },
+  {
+    "slug": "uppercase-converter",
+    "name": "Uppercase Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "upper"
+    },
+    "page": "tools/uppercase-converter/index.html"
+  },
+  {
+    "slug": "lowercase-converter",
+    "name": "Lowercase Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "lower"
+    },
+    "page": "tools/lowercase-converter/index.html"
+  },
+  {
+    "slug": "title-case-converter",
+    "name": "Title Case Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "title"
+    },
+    "page": "tools/title-case-converter/index.html"
+  },
+  {
+    "slug": "sentence-case-converter",
+    "name": "Sentence Case Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "sentence"
+    },
+    "page": "tools/sentence-case-converter/index.html"
+  },
+  {
+    "slug": "camel-case-converter",
+    "name": "camelCase Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "camel"
+    },
+    "page": "tools/camel-case-converter/index.html"
+  },
+  {
+    "slug": "pascal-case-converter",
+    "name": "PascalCase Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "pascal"
+    },
+    "page": "tools/pascal-case-converter/index.html"
+  },
+  {
+    "slug": "snake-case-converter",
+    "name": "snake_case Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "snake"
+    },
+    "page": "tools/snake-case-converter/index.html"
+  },
+  {
+    "slug": "kebab-case-converter",
+    "name": "kebab-case Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "kebab"
+    },
+    "page": "tools/kebab-case-converter/index.html"
+  },
+  {
+    "slug": "constant-case-converter",
+    "name": "CONSTANT_CASE Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "constant"
+    },
+    "page": "tools/constant-case-converter/index.html"
+  },
+  {
+    "slug": "alternating-case-converter",
+    "name": "Alternating Case Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "alternate"
+    },
+    "page": "tools/alternating-case-converter/index.html"
+  },
+  {
+    "slug": "inverse-case-converter",
+    "name": "Inverse Case Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "inverse"
+    },
+    "page": "tools/inverse-case-converter/index.html"
+  },
+  {
+    "slug": "reverse-text",
+    "name": "Reverse Text",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textTransform",
+    "params": {
+      "mode": "reverse"
+    },
+    "page": "tools/reverse-text/index.html"
+  },
+  {
+    "slug": "word-counter",
+    "name": "Word Counter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textStats",
+    "params": {
+      "metric": "words"
+    },
+    "page": "tools/word-counter/index.html"
+  },
+  {
+    "slug": "character-counter",
+    "name": "Character Counter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textStats",
+    "params": {
+      "metric": "chars"
+    },
+    "page": "tools/character-counter/index.html"
+  },
+  {
+    "slug": "remove-duplicate-lines",
+    "name": "Remove Duplicate Lines",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "dedupe"
+    },
+    "page": "tools/remove-duplicate-lines/index.html"
+  },
+  {
+    "slug": "sort-lines",
+    "name": "Sort Lines",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "sort"
+    },
+    "page": "tools/sort-lines/index.html"
+  },
+  {
+    "slug": "remove-empty-lines",
+    "name": "Remove Empty Lines",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "removeEmpty"
+    },
+    "page": "tools/remove-empty-lines/index.html"
+  },
+  {
+    "slug": "reverse-lines",
+    "name": "Reverse Lines",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "reverse"
+    },
+    "page": "tools/reverse-lines/index.html"
+  },
+  {
+    "slug": "shuffle-lines",
+    "name": "Shuffle Lines",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "shuffle"
+    },
+    "page": "tools/shuffle-lines/index.html"
+  },
+  {
+    "slug": "add-line-numbers",
+    "name": "Add Line Numbers",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "number"
+    },
+    "page": "tools/add-line-numbers/index.html"
+  },
+  {
+    "slug": "remove-line-breaks",
+    "name": "Remove Line Breaks",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "noBreaks"
+    },
+    "page": "tools/remove-line-breaks/index.html"
+  },
+  {
+    "slug": "remove-extra-spaces",
+    "name": "Remove Extra Spaces",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "spaces"
+    },
+    "page": "tools/remove-extra-spaces/index.html"
+  },
+  {
+    "slug": "remove-punctuation",
+    "name": "Remove Punctuation",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textLines",
+    "params": {
+      "op": "punctuation"
+    },
+    "page": "tools/remove-punctuation/index.html"
+  },
+  {
+    "slug": "find-and-replace",
+    "name": "Find and Replace Text",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textReplace",
+    "params": {},
+    "page": "tools/find-and-replace/index.html"
+  },
+  {
+    "slug": "extract-emails",
+    "name": "Extract Emails",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textExtract",
+    "params": {
+      "what": "emails"
+    },
+    "page": "tools/extract-emails/index.html"
+  },
+  {
+    "slug": "extract-urls",
+    "name": "Extract URLs",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textExtract",
+    "params": {
+      "what": "urls"
+    },
+    "page": "tools/extract-urls/index.html"
+  },
+  {
+    "slug": "extract-numbers",
+    "name": "Extract Numbers",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "textExtract",
+    "params": {
+      "what": "numbers"
+    },
+    "page": "tools/extract-numbers/index.html"
+  },
+  {
+    "slug": "word-frequency",
+    "name": "Word Frequency Counter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "wordFrequency",
+    "params": {},
+    "page": "tools/word-frequency/index.html"
+  },
+  {
+    "slug": "text-diff",
+    "name": "Text Diff Checker",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "diff",
+    "params": {},
+    "page": "tools/text-diff/index.html"
+  },
+  {
+    "slug": "palindrome-checker",
+    "name": "Palindrome Checker",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "palindrome",
+    "params": {},
+    "page": "tools/palindrome-checker/index.html"
+  },
+  {
+    "slug": "json-formatter",
+    "name": "JSON Formatter",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "jsonTool",
+    "params": {
+      "op": "format"
+    },
+    "page": "tools/json-formatter/index.html"
+  },
+  {
+    "slug": "json-minifier",
+    "name": "JSON Minifier",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "jsonTool",
+    "params": {
+      "op": "minify"
+    },
+    "page": "tools/json-minifier/index.html"
+  },
+  {
+    "slug": "json-to-csv",
+    "name": "JSON to CSV",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "jsonTool",
+    "params": {
+      "op": "toCsv"
+    },
+    "page": "tools/json-to-csv/index.html"
+  },
+  {
+    "slug": "csv-to-json",
+    "name": "CSV to JSON",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "csvToJson",
+    "params": {},
+    "page": "tools/csv-to-json/index.html"
+  },
+  {
+    "slug": "xml-formatter",
+    "name": "XML Formatter",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "xmlFormat",
+    "params": {},
+    "page": "tools/xml-formatter/index.html"
+  },
+  {
+    "slug": "html-minifier",
+    "name": "HTML Minifier",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "minify",
+    "params": {
+      "lang": "html"
+    },
+    "page": "tools/html-minifier/index.html"
+  },
+  {
+    "slug": "css-minifier",
+    "name": "CSS Minifier",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "minify",
+    "params": {
+      "lang": "css"
+    },
+    "page": "tools/css-minifier/index.html"
+  },
+  {
+    "slug": "js-minifier",
+    "name": "JS Minifier",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "minify",
+    "params": {
+      "lang": "js"
+    },
+    "page": "tools/js-minifier/index.html"
+  },
+  {
+    "slug": "base64-encoder",
+    "name": "Base64 Encoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "base64e"
+    },
+    "page": "tools/base64-encoder/index.html"
+  },
+  {
+    "slug": "base64-decoder",
+    "name": "Base64 Decoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "base64d"
+    },
+    "page": "tools/base64-decoder/index.html"
+  },
+  {
+    "slug": "url-encoder",
+    "name": "URL Encoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "urle"
+    },
+    "page": "tools/url-encoder/index.html"
+  },
+  {
+    "slug": "url-decoder",
+    "name": "URL Decoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "urld"
+    },
+    "page": "tools/url-decoder/index.html"
+  },
+  {
+    "slug": "html-escape",
+    "name": "HTML Escape",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "htmlesc"
+    },
+    "page": "tools/html-escape/index.html"
+  },
+  {
+    "slug": "html-unescape",
+    "name": "HTML Unescape",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "htmlun"
+    },
+    "page": "tools/html-unescape/index.html"
+  },
+  {
+    "slug": "hex-encoder",
+    "name": "Hex Encoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "hexe"
+    },
+    "page": "tools/hex-encoder/index.html"
+  },
+  {
+    "slug": "hex-decoder",
+    "name": "Hex Decoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "hexd"
+    },
+    "page": "tools/hex-decoder/index.html"
+  },
+  {
+    "slug": "binary-encoder",
+    "name": "Binary Encoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "bine"
+    },
+    "page": "tools/binary-encoder/index.html"
+  },
+  {
+    "slug": "binary-decoder",
+    "name": "Binary Decoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "bind"
+    },
+    "page": "tools/binary-decoder/index.html"
+  },
+  {
+    "slug": "rot13-converter",
+    "name": "ROT13 Converter",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "rot13"
+    },
+    "page": "tools/rot13-converter/index.html"
+  },
+  {
+    "slug": "caesar-cipher",
+    "name": "Caesar Cipher",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "caesar"
+    },
+    "page": "tools/caesar-cipher/index.html"
+  },
+  {
+    "slug": "morse-code-converter",
+    "name": "Morse Code Converter",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "encode",
+    "params": {
+      "mode": "morse"
+    },
+    "page": "tools/morse-code-converter/index.html"
+  },
+  {
+    "slug": "md5-generator",
+    "name": "MD5 Hash Generator",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "hash",
+    "params": {
+      "algo": "md5"
+    },
+    "page": "tools/md5-generator/index.html"
+  },
+  {
+    "slug": "sha1-generator",
+    "name": "SHA-1 Hash Generator",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "hash",
+    "params": {
+      "algo": "sha1"
+    },
+    "page": "tools/sha1-generator/index.html"
+  },
+  {
+    "slug": "sha256-generator",
+    "name": "SHA-256 Hash Generator",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "hash",
+    "params": {
+      "algo": "sha256"
+    },
+    "page": "tools/sha256-generator/index.html"
+  },
+  {
+    "slug": "sha512-generator",
+    "name": "SHA-512 Hash Generator",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "hash",
+    "params": {
+      "algo": "sha512"
+    },
+    "page": "tools/sha512-generator/index.html"
+  },
+  {
+    "slug": "regex-tester",
+    "name": "Regex Tester",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "regexTest",
+    "params": {},
+    "page": "tools/regex-tester/index.html"
+  },
+  {
+    "slug": "jwt-decoder",
+    "name": "JWT Decoder",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "jwtDecode",
+    "params": {},
+    "page": "tools/jwt-decoder/index.html"
+  },
+  {
+    "slug": "unix-timestamp-converter",
+    "name": "Unix Timestamp Converter",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "timestamp",
+    "params": {},
+    "page": "tools/unix-timestamp-converter/index.html"
+  },
+  {
+    "slug": "color-converter",
+    "name": "Color Converter",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "colorConvert",
+    "params": {},
+    "page": "tools/color-converter/index.html"
+  },
+  {
+    "slug": "contrast-checker",
+    "name": "Contrast Checker",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "contrast",
+    "params": {},
+    "page": "tools/contrast-checker/index.html"
+  },
+  {
+    "slug": "markdown-preview",
+    "name": "Markdown Preview",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "markdown",
+    "params": {},
+    "page": "tools/markdown-preview/index.html"
+  },
+  {
+    "slug": "file-to-base64",
+    "name": "File to Base64",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "fileToBase64",
+    "params": {},
+    "page": "tools/file-to-base64/index.html"
+  },
+  {
+    "slug": "url-parser",
+    "name": "URL Parser",
+    "category": "dev",
+    "categoryName": "Developer Tools",
+    "engine": "urlParse",
+    "params": {},
+    "page": "tools/url-parser/index.html"
+  },
+  {
+    "slug": "length-converter",
+    "name": "Length Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "length"
+    },
+    "page": "tools/length-converter/index.html"
+  },
+  {
+    "slug": "weight-converter",
+    "name": "Weight Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "weight"
+    },
+    "page": "tools/weight-converter/index.html"
+  },
+  {
+    "slug": "temperature-converter",
+    "name": "Temperature Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "temperature"
+    },
+    "page": "tools/temperature-converter/index.html"
+  },
+  {
+    "slug": "area-converter",
+    "name": "Area Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "area"
+    },
+    "page": "tools/area-converter/index.html"
+  },
+  {
+    "slug": "volume-converter",
+    "name": "Volume Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "volume"
+    },
+    "page": "tools/volume-converter/index.html"
+  },
+  {
+    "slug": "speed-converter",
+    "name": "Speed Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "speed"
+    },
+    "page": "tools/speed-converter/index.html"
+  },
+  {
+    "slug": "time-converter",
+    "name": "Time Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "time"
+    },
+    "page": "tools/time-converter/index.html"
+  },
+  {
+    "slug": "data-storage-converter",
+    "name": "Data Storage Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "data"
+    },
+    "page": "tools/data-storage-converter/index.html"
+  },
+  {
+    "slug": "pressure-converter",
+    "name": "Pressure Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "pressure"
+    },
+    "page": "tools/pressure-converter/index.html"
+  },
+  {
+    "slug": "energy-converter",
+    "name": "Energy Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "energy"
+    },
+    "page": "tools/energy-converter/index.html"
+  },
+  {
+    "slug": "power-converter",
+    "name": "Power Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "power"
+    },
+    "page": "tools/power-converter/index.html"
+  },
+  {
+    "slug": "angle-converter",
+    "name": "Angle Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "angle"
+    },
+    "page": "tools/angle-converter/index.html"
+  },
+  {
+    "slug": "frequency-converter",
+    "name": "Frequency Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "frequency"
+    },
+    "page": "tools/frequency-converter/index.html"
+  },
+  {
+    "slug": "fuel-economy-converter",
+    "name": "Fuel Economy Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "fuel"
+    },
+    "page": "tools/fuel-economy-converter/index.html"
+  },
+  {
+    "slug": "number-base-converter",
+    "name": "Number Base Converter",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unit",
+    "params": {
+      "kind": "base"
+    },
+    "page": "tools/number-base-converter/index.html"
+  },
+  {
+    "slug": "kg-to-lbs",
+    "name": "kg to lbs",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "weight",
+      "from": "Kilogram",
+      "to": "Pound"
+    },
+    "page": "tools/kg-to-lbs/index.html"
+  },
+  {
+    "slug": "lbs-to-kg",
+    "name": "lbs to kg",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "weight",
+      "from": "Pound",
+      "to": "Kilogram"
+    },
+    "page": "tools/lbs-to-kg/index.html"
+  },
+  {
+    "slug": "cm-to-inches",
+    "name": "cm to inches",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "length",
+      "from": "Centimeter",
+      "to": "Inch"
+    },
+    "page": "tools/cm-to-inches/index.html"
+  },
+  {
+    "slug": "inches-to-cm",
+    "name": "inches to cm",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "length",
+      "from": "Inch",
+      "to": "Centimeter"
+    },
+    "page": "tools/inches-to-cm/index.html"
+  },
+  {
+    "slug": "km-to-miles",
+    "name": "km to miles",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "length",
+      "from": "Kilometer",
+      "to": "Mile"
+    },
+    "page": "tools/km-to-miles/index.html"
+  },
+  {
+    "slug": "miles-to-km",
+    "name": "miles to km",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "length",
+      "from": "Mile",
+      "to": "Kilometer"
+    },
+    "page": "tools/miles-to-km/index.html"
+  },
+  {
+    "slug": "celsius-to-fahrenheit",
+    "name": "Celsius to Fahrenheit",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "temperature",
+      "from": "Celsius",
+      "to": "Fahrenheit"
+    },
+    "page": "tools/celsius-to-fahrenheit/index.html"
+  },
+  {
+    "slug": "fahrenheit-to-celsius",
+    "name": "Fahrenheit to Celsius",
+    "category": "convert",
+    "categoryName": "Unit Converters",
+    "engine": "unitPair",
+    "params": {
+      "kind": "temperature",
+      "from": "Fahrenheit",
+      "to": "Celsius"
+    },
+    "page": "tools/fahrenheit-to-celsius/index.html"
+  },
+  {
+    "slug": "percentage-calculator",
+    "name": "Percentage Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "percentage"
+    },
+    "page": "tools/percentage-calculator/index.html"
+  },
+  {
+    "slug": "percent-change-calculator",
+    "name": "Percentage Change Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "percentChange"
+    },
+    "page": "tools/percent-change-calculator/index.html"
+  },
+  {
+    "slug": "discount-calculator",
+    "name": "Discount Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "discount"
+    },
+    "page": "tools/discount-calculator/index.html"
+  },
+  {
+    "slug": "tip-calculator",
+    "name": "Tip Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "tip"
+    },
+    "page": "tools/tip-calculator/index.html"
+  },
+  {
+    "slug": "vat-calculator",
+    "name": "VAT Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "vat"
+    },
+    "page": "tools/vat-calculator/index.html"
+  },
+  {
+    "slug": "markup-calculator",
+    "name": "Markup Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "markup"
+    },
+    "page": "tools/markup-calculator/index.html"
+  },
+  {
+    "slug": "margin-calculator",
+    "name": "Margin Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "margin"
+    },
+    "page": "tools/margin-calculator/index.html"
+  },
+  {
+    "slug": "simple-interest-calculator",
+    "name": "Simple Interest Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "simpleInterest"
+    },
+    "page": "tools/simple-interest-calculator/index.html"
+  },
+  {
+    "slug": "compound-interest-calculator",
+    "name": "Compound Interest Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "compoundInterest"
+    },
+    "page": "tools/compound-interest-calculator/index.html"
+  },
+  {
+    "slug": "loan-emi-calculator",
+    "name": "Loan EMI Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "loan"
+    },
+    "page": "tools/loan-emi-calculator/index.html"
+  },
+  {
+    "slug": "bmi-calculator",
+    "name": "BMI Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "bmi"
+    },
+    "page": "tools/bmi-calculator/index.html"
+  },
+  {
+    "slug": "calorie-calculator",
+    "name": "Calorie Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "calorie"
+    },
+    "page": "tools/calorie-calculator/index.html"
+  },
+  {
+    "slug": "age-calculator",
+    "name": "Age Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "age"
+    },
+    "page": "tools/age-calculator/index.html"
+  },
+  {
+    "slug": "date-difference-calculator",
+    "name": "Date Difference Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "dateDiff"
+    },
+    "page": "tools/date-difference-calculator/index.html"
+  },
+  {
+    "slug": "date-add-calculator",
+    "name": "Date Add Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "dateAdd"
+    },
+    "page": "tools/date-add-calculator/index.html"
+  },
+  {
+    "slug": "time-duration-calculator",
+    "name": "Time Duration Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "timeDuration"
+    },
+    "page": "tools/time-duration-calculator/index.html"
+  },
+  {
+    "slug": "aspect-ratio-calculator",
+    "name": "Aspect Ratio Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "aspectRatio"
+    },
+    "page": "tools/aspect-ratio-calculator/index.html"
+  },
+  {
+    "slug": "average-calculator",
+    "name": "Average Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "average"
+    },
+    "page": "tools/average-calculator/index.html"
+  },
+  {
+    "slug": "standard-deviation-calculator",
+    "name": "Standard Deviation Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "stddev"
+    },
+    "page": "tools/standard-deviation-calculator/index.html"
+  },
+  {
+    "slug": "fraction-to-decimal-converter",
+    "name": "Fraction to Decimal Converter",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "fraction"
+    },
+    "page": "tools/fraction-to-decimal-converter/index.html"
+  },
+  {
+    "slug": "roman-numeral-converter",
+    "name": "Roman Numeral Converter",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "roman"
+    },
+    "page": "tools/roman-numeral-converter/index.html"
+  },
+  {
+    "slug": "electricity-cost-calculator",
+    "name": "Electricity Cost Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "electricity"
+    },
+    "page": "tools/electricity-cost-calculator/index.html"
+  },
+  {
+    "slug": "fuel-cost-calculator",
+    "name": "Fuel Cost Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "fuel"
+    },
+    "page": "tools/fuel-cost-calculator/index.html"
+  },
+  {
+    "slug": "square-root-calculator",
+    "name": "Square Root Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "sqrt"
+    },
+    "page": "tools/square-root-calculator/index.html"
+  },
+  {
+    "slug": "slug-generator",
+    "name": "Slug Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "slug",
+    "params": {},
+    "page": "tools/slug-generator/index.html"
+  },
+  {
+    "slug": "meta-tag-generator",
+    "name": "Meta Tag Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "metaTags",
+    "params": {},
+    "page": "tools/meta-tag-generator/index.html"
+  },
+  {
+    "slug": "open-graph-generator",
+    "name": "Open Graph Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "openGraph",
+    "params": {},
+    "page": "tools/open-graph-generator/index.html"
+  },
+  {
+    "slug": "robots-txt-generator",
+    "name": "Robots.txt Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "robotsTxt",
+    "params": {},
+    "page": "tools/robots-txt-generator/index.html"
+  },
+  {
+    "slug": "sitemap-generator",
+    "name": "XML Sitemap Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "sitemapXml",
+    "params": {},
+    "page": "tools/sitemap-generator/index.html"
+  },
+  {
+    "slug": "utm-builder",
+    "name": "UTM Builder",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "utm",
+    "params": {},
+    "page": "tools/utm-builder/index.html"
+  },
+  {
+    "slug": "htaccess-redirect-generator",
+    "name": "Htaccess Redirect Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "htaccess",
+    "params": {},
+    "page": "tools/htaccess-redirect-generator/index.html"
+  },
+  {
+    "slug": "password-generator",
+    "name": "Password Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "password",
+    "params": {},
+    "page": "tools/password-generator/index.html"
+  },
+  {
+    "slug": "uuid-generator",
+    "name": "UUID Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "uuid",
+    "params": {},
+    "page": "tools/uuid-generator/index.html"
+  },
+  {
+    "slug": "qr-code-generator",
+    "name": "QR Code Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "qr",
+    "params": {},
+    "page": "tools/qr-code-generator/index.html"
+  },
+  {
+    "slug": "lorem-ipsum-generator",
+    "name": "Lorem Ipsum Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "lorem",
+    "params": {},
+    "page": "tools/lorem-ipsum-generator/index.html"
+  },
+  {
+    "slug": "random-number-generator",
+    "name": "Random Number Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "randomNumber",
+    "params": {},
+    "page": "tools/random-number-generator/index.html"
+  },
+  {
+    "slug": "coin-flip",
+    "name": "Coin Flip",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "randomPick",
+    "params": {
+      "kind": "coin"
+    },
+    "page": "tools/coin-flip/index.html"
+  },
+  {
+    "slug": "dice-roller",
+    "name": "Dice Roller",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "randomPick",
+    "params": {
+      "kind": "dice"
+    },
+    "page": "tools/dice-roller/index.html"
+  },
+  {
+    "slug": "random-picker",
+    "name": "Random Picker",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "randomPick",
+    "params": {
+      "kind": "pick"
+    },
+    "page": "tools/random-picker/index.html"
+  },
+  {
+    "slug": "fancy-text-generator",
+    "name": "Fancy Text Generator",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "fancyText",
+    "params": {},
+    "page": "tools/fancy-text-generator/index.html"
+  },
+  {
+    "slug": "emoji-remover",
+    "name": "Emoji Remover",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "emojiRemover",
+    "params": {},
+    "page": "tools/emoji-remover/index.html"
+  },
+  {
+    "slug": "reading-time-calculator",
+    "name": "Reading Time Calculator",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "readingTime",
+    "params": {},
+    "page": "tools/reading-time-calculator/index.html"
+  },
+  {
+    "slug": "numbers-to-words",
+    "name": "Numbers to Words Converter",
+    "category": "text",
+    "categoryName": "Text Tools",
+    "engine": "numberToWords",
+    "params": {},
+    "page": "tools/numbers-to-words/index.html"
+  },
+  {
+    "slug": "random-team-generator",
+    "name": "Random Team Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "teamGen",
+    "params": {},
+    "page": "tools/random-team-generator/index.html"
+  },
+  {
+    "slug": "password-strength-checker",
+    "name": "Password Strength Checker",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "pwStrength",
+    "params": {},
+    "page": "tools/password-strength-checker/index.html"
+  },
+  {
+    "slug": "gpa-calculator",
+    "name": "GPA Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "gpa",
+    "params": {},
+    "page": "tools/gpa-calculator/index.html"
+  },
+  {
+    "slug": "salary-to-hourly-calculator",
+    "name": "Salary to Hourly Calculator",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "calc",
+    "params": {
+      "kind": "salary"
+    },
+    "page": "tools/salary-to-hourly-calculator/index.html"
+  },
+  {
+    "slug": "design-system-generator",
+    "name": "Design System Generator",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "designTokens",
+    "params": {},
+    "page": "tools/design-system-generator/index.html"
+  },
+  {
+    "slug": "web-design-checklist",
+    "name": "Web Design Checklist",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "designAudit",
+    "params": {},
+    "page": "tools/web-design-checklist/index.html"
+  },
+  {
+    "slug": "image-palette-generator",
+    "name": "Image Palette Extractor",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "imagePalette",
+    "params": {},
+    "page": "tools/image-palette-generator/index.html"
+  }
+]
