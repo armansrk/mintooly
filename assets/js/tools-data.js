@@ -102,6 +102,9 @@
     T('base64-to-image', 'Base64 to Image', 'image', 'base64Image', {},
       'Paste a Base64 string or data URI and preview or download the decoded image.',
       'base64 to image, decode base64 image'),
+    T('svg-optimizer', 'SVG Optimizer', 'image', 'svgOptimize', {},
+      'Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.',
+      'svg optimizer, svg minifier, clean svg, optimize svg, compress svg'),
 
     /* ------------------------------- TEXT ------------------------------ */
     T('uppercase-converter', 'Uppercase Converter', 'text', 'textTransform', { mode: 'upper' },

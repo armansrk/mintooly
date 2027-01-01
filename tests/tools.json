@@ -302,6 +302,15 @@
     "page": "tools/base64-to-image/index.html"
   },
   {
+    "slug": "svg-optimizer",
+    "name": "SVG Optimizer",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "svgOptimize",
+    "params": {},
+    "page": "tools/svg-optimizer/index.html"
+  },
+  {
     "slug": "uppercase-converter",
     "name": "Uppercase Converter",
     "category": "text",

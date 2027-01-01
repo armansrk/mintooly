@@ -1648,4 +1648,197 @@
       status, result
     );
   });
+
+  /* ============================== SVG OPTIMIZER ============================== */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const XMLNS_NS = 'http://www.w3.org/2000/xmlns/';
+  const SVG_EDITOR_NS = new Set([
+    'http://www.inkscape.org/namespaces/inkscape',
+    'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd',
+    'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+    'http://creativecommons.org/ns#',
+    'http://purl.org/dc/elements/1.1/',
+    'http://purl.org/dc/terms/',
+    'http://www.bohemiancoding.com/sketch/ns',
+    'http://www.figma.com/figma/ns',
+    'http://ns.adobe.com/AdobeIllustrator/10.0/',
+    'http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/'
+  ]);
+  const SVG_EDITOR_XMLNS = /^xmlns:(inkscape|sodipodi|rdf|cc|dc|dcterms|sketch|figma|i|a|serif|vectornator|graph)$/i;
+  const SVG_TEXT_TAGS = new Set(['text', 'tspan', 'textpath', 'style', 'script', 'title', 'desc', 'foreignobject']);
+  const SVG_DEF_TAGS = new Set(['defs', 'symbol', 'marker', 'pattern', 'clippath', 'mask', 'lineargradient', 'radialgradient', 'filter']);
+  const SVG_WS_ATTRS = new Set([
+    'd', 'points', 'viewbox', 'transform', 'gradienttransform', 'patterntransform', 'stroke-dasharray', 'stddeviation',
+    'values', 'keytimes', 'keysplines', 'x', 'y', 'dx', 'dy', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry',
+    'x1', 'y1', 'x2', 'y2', 'fx', 'fy', 'offset', 'opacity', 'fill-opacity', 'stroke-opacity', 'stroke-width',
+    'stroke-miterlimit', 'stroke-dashoffset', 'font-size', 'letter-spacing', 'word-spacing', 'spreadmethod'
+  ]);
+
+  function optimizeSvg(source, mode = 'compact') {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    const parseErr = doc.getElementsByTagName('parsererror')[0];
+    if (parseErr) throw new Error((parseErr.textContent || 'Invalid XML').replace(/\s+/g, ' ').trim());
+    const root = doc.documentElement;
+    if (!root || (root.localName || '').toLowerCase() !== 'svg') throw new Error('Not an SVG document — the root element is <' + (root ? root.nodeName : '?') + '>.');
+    if (doc.doctype) doc.removeChild(doc.doctype);
+
+    const localOf = (el) => (el.localName || el.nodeName).toLowerCase();
+    const collapse = (s) => s.replace(/\s+/g, ' ').trim();
+
+    const clean = (node) => {
+      for (let child = node.firstChild; child;) {
+        const next = child.nextSibling;
+        if (child.nodeType === 8 || child.nodeType === 7) node.removeChild(child);
+        else if (child.nodeType === 1) {
+          if (localOf(child) === 'metadata' || SVG_EDITOR_NS.has(child.namespaceURI)) node.removeChild(child);
+          else clean(child);
+        }
+        child = next;
+      }
+    };
+    clean(root);
+
+    const stripEditorAttrs = (el) => {
+      for (const attr of Array.from(el.attributes)) {
+        if (attr.namespaceURI === XMLNS_NS && SVG_EDITOR_XMLNS.test(attr.name)) el.removeAttributeNode(attr);
+        else if (attr.namespaceURI && SVG_EDITOR_NS.has(attr.namespaceURI)) el.removeAttributeNode(attr);
+      }
+      for (const child of Array.from(el.children)) stripEditorAttrs(child);
+    };
+    stripEditorAttrs(root);
+
+    const normalizeAttrs = (el) => {
+      for (const attr of Array.from(el.attributes)) {
+        if (attr.namespaceURI === XMLNS_NS) continue;
+        const name = attr.name.toLowerCase();
+        if (name === 'style') attr.value = attr.value.replace(/\s+/g, ' ').replace(/\s*([:;,])\s*/g, '$1').replace(/;+$/, '').trim();
+        else if (SVG_WS_ATTRS.has(name)) attr.value = collapse(attr.value);
+      }
+      for (const child of Array.from(el.children)) normalizeAttrs(child);
+    };
+    normalizeAttrs(root);
+
+    const hasStyleEl = !!root.getElementsByTagName('style').length;
+    const insideDefs = (el) => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (SVG_DEF_TAGS.has(localOf(p))) return true;
+      return false;
+    };
+    const ancestorHas = (el, name) => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (p.hasAttribute(name)) return true;
+      return false;
+    };
+    const stripDefaults = (el) => {
+      if (el !== root && !hasStyleEl && !el.getAttribute('id') && !insideDefs(el)) {
+        const style = (el.getAttribute('style') || '').toLowerCase();
+        if (el.hasAttribute('fill') && /^(black|#000|#000000)$/i.test(el.getAttribute('fill').trim()) && !style.includes('fill') && !ancestorHas(el, 'fill')) el.removeAttribute('fill');
+        if (el.hasAttribute('stroke') && el.getAttribute('stroke').trim().toLowerCase() === 'none' && !style.includes('stroke') && !ancestorHas(el, 'stroke')) el.removeAttribute('stroke');
+      }
+      for (const child of Array.from(el.children)) stripDefaults(child);
+    };
+    stripDefaults(root);
+
+    const tidy = (el, inText) => {
+      const texty = inText || SVG_TEXT_TAGS.has(localOf(el));
+      for (let child = el.firstChild; child;) {
+        const next = child.nextSibling;
+        if (child.nodeType === 3) {
+          if (!texty) {
+            if (!child.nodeValue.trim()) el.removeChild(child);
+            else child.nodeValue = collapse(child.nodeValue);
+          }
+        } else if (child.nodeType === 1) tidy(child, texty);
+        child = next;
+      }
+    };
+    tidy(root, false);
+
+    const pruneEmpty = (el) => {
+      for (const child of Array.from(el.children)) pruneEmpty(child);
+      if (el !== root && !el.childNodes.length && !el.getAttribute('id')) {
+        const ln = localOf(el);
+        if (ln === 'g' || ln === 'defs') el.parentNode.removeChild(el);
+      }
+    };
+    pruneEmpty(root);
+
+    const nsDecls = new Map();
+    const collectNs = (el) => {
+      const ti = el.tagName.indexOf(':');
+      if (ti > 0) nsDecls.set(el.tagName.slice(0, ti), el.namespaceURI);
+      for (const attr of el.attributes) {
+        if (attr.namespaceURI === XMLNS_NS || !attr.namespaceURI) continue;
+        const ai = attr.name.indexOf(':');
+        if (ai > 0 && attr.name.slice(0, ai) !== 'xml') nsDecls.set(attr.name.slice(0, ai), attr.namespaceURI);
+      }
+      for (const child of Array.from(el.children)) collectNs(child);
+    };
+    collectNs(root);
+    let rootDecls = root.tagName.includes(':') ? '' : ' xmlns="' + (root.namespaceURI || SVG_NS) + '"';
+    for (const [prefix, uri] of nsDecls) rootDecls += ' xmlns:' + prefix + '="' + uri + '"';
+
+    const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/\t/g, '&#9;').replace(/\n/g, '&#10;').replace(/\r/g, '&#13;');
+    const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const attrsOf = (el) => {
+      let out = '';
+      for (const attr of el.attributes) {
+        if (attr.namespaceURI === XMLNS_NS) continue;
+        out += ' ' + attr.name + '="' + escAttr(attr.value) + '"';
+      }
+      return out;
+    };
+    const pretty = mode === 'pretty';
+    const serialize = (node, depth) => {
+      if (node.nodeType === 3) return escText(node.nodeValue);
+      if (node.nodeType !== 1) return '';
+      const tag = node.tagName;
+      const open = '<' + tag + (depth === 0 ? rootDecls : '') + attrsOf(node);
+      const kids = Array.from(node.childNodes);
+      if (!kids.length) return open + '/>';
+      const texty = SVG_TEXT_TAGS.has(localOf(node)) || kids.some((k) => k.nodeType === 3 && k.nodeValue.trim());
+      if (!pretty || texty) return open + '>' + kids.map((k) => serialize(k, depth + 1)).join('') + '</' + tag + '>';
+      const pad = '\n' + '  '.repeat(depth + 1);
+      return open + '>' + kids.map((k) => pad + serialize(k, depth + 1)).join('') + '\n' + '  '.repeat(depth) + '</' + tag + '>';
+    };
+    return serialize(root, 0);
+  }
+  Nivra.svgOptimize = optimizeSvg;
+
+  registerEngine('svgOptimize', (mount) => {
+    const input = ui.textarea({ placeholder: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">\n  <rect width="24" height="24"/>\n</svg>', rows: 9 });
+    const mode = ui.select([['compact', 'Compact (minified)'], ['pretty', 'Pretty (indented)']]);
+    const status = h('span', { class: 'tn-badge', text: 'Waiting for SVG…', role: 'status', 'aria-live': 'polite' });
+    const out = ui.resultText('Optimized SVG', 'optimized.svg', { rows: 9, mime: 'image/svg+xml' });
+    const encoder = new TextEncoder();
+    const run = () => {
+      const src = input.value;
+      if (!src.trim()) { status.textContent = 'Waiting for SVG…'; status.className = 'tn-badge'; out.set(''); return; }
+      let result;
+      try { result = optimizeSvg(src, mode.value); }
+      catch (err) {
+        status.textContent = 'Invalid SVG: ' + err.message;
+        status.className = 'tn-badge err';
+        out.set('');
+        return;
+      }
+      out.set(result);
+      const before = encoder.encode(src).length;
+      const after = encoder.encode(result).length;
+      const saved = before ? Math.round((1 - after / before) * 100) : 0;
+      status.textContent = `Valid SVG · ${Nivra.formatBytes(before)} → ${Nivra.formatBytes(after)} (${saved > 0 ? saved + '% smaller' : 'no smaller'})`;
+      status.className = 'tn-badge ok';
+    };
+    const fileDrop = ui.fileDrop('image/svg+xml,.svg', false, async (files) => {
+      const file = files[0];
+      if (!file) return;
+      input.value = await Nivra.readFile(file, 'text');
+      run();
+    });
+    input.addEventListener('input', run);
+    mode.addEventListener('change', run);
+    mount.append(
+      ui.field('SVG code', input),
+      ui.row(ui.field('Output mode', mode), h('div', { class: 'tn-field' }, h('span', { class: 'tn-field-label', text: 'Or open an .svg file' }), fileDrop)),
+      ui.actions(status, ui.button('Optimize SVG', run, 'secondary')),
+    );
+  });
 })();
