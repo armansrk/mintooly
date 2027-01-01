@@ -1628,6 +1628,69 @@
       status, result
     );
   });
+
+  /* =========================== PROTECT PDF =========================== */
+  const PDFEncryptLib = () => {
+    if (window.PDFLib && window.PDFLib.PDFDocument && typeof window.PDFLib.PDFDocument.prototype.encrypt === 'function') return Promise.resolve(window.PDFLib);
+    return Nivra.loadScript(Nivra.asset('assets/vendor/pdf-lib-encrypt.min.js')).then(() => window.PDFLib);
+  };
+
+  registerEngine('protectPdf', (mount) => {
+    const status = h('p', { class: 'tn-status' });
+    const result = h('div', { class: 'tn-result-area' });
+    let file = null;
+    const password = ui.input({ type: 'password', autocomplete: 'new-password', spellcheck: 'false' });
+    const confirm = ui.input({ type: 'password', autocomplete: 'new-password', spellcheck: 'false' });
+    const setStatus = (text, isError) => { status.textContent = text; status.classList.toggle('err', !!isError); };
+
+    const protect = async () => {
+      if (!file) { setStatus('Choose a PDF first.', true); return; }
+      const pw = password.value;
+      if (!pw) { setStatus('Enter a password first — an empty password cannot protect the PDF.', true); return; }
+      if (pw !== confirm.value) { setStatus('The two passwords do not match. Type the same password in both fields.', true); return; }
+      setStatus('Encrypting your PDF…');
+      result.innerHTML = '';
+      try {
+        const { PDFDocument } = await PDFEncryptLib();
+        let doc;
+        try {
+          doc = await PDFDocument.load(await bytesOf(file));
+        } catch (err) {
+          const msg = String((err && err.message) || err);
+          if (/encrypt/i.test(msg)) throw new Error('This PDF is already password-protected. Open it with its password and save an unlocked copy first.');
+          throw err;
+        }
+        doc.encrypt({
+          userPassword: pw,
+          ownerPassword: pw,
+          permissions: { printing: 'highResolution', modifying: true, copying: true, annotating: true, fillingForms: true, contentAccessibility: true, documentAssembly: true }
+        });
+        const bytes = await doc.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        result.innerHTML = '';
+        result.append(ui.fileCard(baseName(file.name) + '-protected.pdf', blob, `${Nivra.formatBytes(blob.size)} · AES-256 encrypted`));
+        const pages = doc.getPageCount();
+        setStatus(`Protected ${pages} page${pages === 1 ? '' : 's'} with AES-256 encryption.`);
+      } catch (err) {
+        setStatus('Could not protect this PDF: ' + (err && err.message ? err.message : err), true);
+      }
+    };
+
+    mount.append(
+      ui.fileDrop('application/pdf,.pdf', false, (files) => {
+        file = files[0];
+        result.innerHTML = '';
+        setStatus('PDF loaded — enter a password and press “Protect PDF”.');
+      }),
+      ui.row(
+        ui.field('Password', password, 'Required to open the protected file.'),
+        ui.field('Confirm password', confirm, 'Type the same password again.')
+      ),
+      ui.actions(ui.button('Protect PDF', protect)),
+      status, result
+    );
+  });
+
   /* ============================== SVG OPTIMIZER ============================== */
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const XMLNS_NS = 'http://www.w3.org/2000/xmlns/';
