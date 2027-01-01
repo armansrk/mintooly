@@ -720,6 +720,60 @@ export default {
     assert.deepEqual(dims, [200, 100]);
   },
 
+  'svg-optimizer': async (page) => {
+    const messy = `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Generator: Adobe Illustrator 27.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 100 100" inkscape:version="1.2">
+  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"></rdf:RDF></metadata>
+  <g></g>
+  <g id="layer" inkscape:label="Layer 1">
+    <rect x="10" y="10" width="80" height="80" fill="#ff0000"/>
+  </g>
+</svg>`;
+    const input = page.locator('#tool-mount textarea.tn-input:not(.tn-output)');
+    await input.fill(messy);
+    await page.locator('#tool-mount .tn-badge.ok', { hasText: 'Valid SVG' }).waitFor({ timeout: 20000 });
+    let text = await outputText(page);
+    assert.ok(text.startsWith('<svg '), 'starts with the root svg element');
+    assert.ok(!text.includes('<!--'), 'comments removed');
+    assert.ok(!text.includes('metadata') && !text.includes('rdf'), 'metadata removed');
+    assert.ok(!text.includes('inkscape'), 'inkscape attributes and namespace removed');
+    assert.ok(!text.includes('<?xml'), 'XML declaration removed');
+    assert.ok(!text.includes('<g></g>') && !text.includes('<g/>'), 'empty group removed');
+    assert.ok(text.includes('viewBox="0 0 100 100"'), 'viewBox preserved');
+    assert.ok(text.includes('<rect x="10" y="10" width="80" height="80" fill="#ff0000"/>'), 'shape preserved');
+    assert.ok(!text.includes('\n'), 'compact mode is a single line');
+    assert.ok((await page.locator('#tool-mount .tn-badge').first().textContent()).includes('smaller'), 'reports bytes saved');
+
+    const reparses = () => page.evaluate((svg) => {
+      const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+      const err = doc.getElementsByTagName('parsererror')[0];
+      return { ok: !err, rects: doc.getElementsByTagName('rect').length, gs: doc.getElementsByTagName('g').length };
+    }, text);
+    assert.deepEqual(await reparses(), { ok: true, rects: 1, gs: 1 }, 'optimized compact SVG still parses');
+
+    await page.locator('#tool-mount select').selectOption('pretty');
+    await page.locator('#tool-mount .tn-badge.ok').waitFor({ timeout: 20000 });
+    text = await outputText(page);
+    assert.ok(text.includes('\n  <g id="layer">'), 'pretty mode indents child elements');
+    const pretty = await page.evaluate((svg) => {
+      const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+      return { ok: !doc.getElementsByTagName('parsererror')[0], rects: doc.getElementsByTagName('rect').length };
+    }, text);
+    assert.deepEqual(pretty, { ok: true, rects: 1 }, 'optimized pretty SVG still parses');
+
+    const [d] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#tool-mount .tn-output-wrap button:has-text("Download")').click(),
+    ]);
+    assert.equal(d.suggestedFilename(), 'optimized.svg');
+    assert.equal(await readFile(await d.path(), 'utf8'), text, 'download matches the textarea');
+
+    await input.fill('<svg xmlns="http://www.w3.org/2000/svg"><g></svg>');
+    await page.locator('#tool-mount .tn-badge.err', { hasText: 'Invalid SVG' }).waitFor({ timeout: 20000 });
+    assert.equal(await outputText(page), '', 'invalid SVG clears the output');
+  },
+
   'image-palette-generator': async (page) => {
     await upload(page, 'red-100x80.png');
     await page.locator('#tool-mount .tn-swatch').first().waitFor({ timeout: 20000 });
