@@ -86,7 +86,7 @@
 
   var buildPalette = function () {
     palette = document.createElement('div');
-    palette.className = 'tn-cmdk';
+    palette.className = 'tn-palette';
     palette.hidden = true;
     palette.innerHTML =
       '<div class="tn-cmdk-panel" role="dialog" aria-modal="true" aria-label="Search ToolkitSmith">' +

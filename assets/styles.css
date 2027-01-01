@@ -268,7 +268,7 @@ p { margin: 0; }
 }
 
 /* ---------- Command palette ---------- */
-.tn-cmdk {
+.tn-palette {
   position: fixed; inset: 0; z-index: 150;
   display: flex; justify-content: center; align-items: flex-start;
   padding: 12vh 16px 24px;
