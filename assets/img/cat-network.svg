@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Network Tools">
+  <defs>
+    <radialGradient id="g1-network" cx="16%" cy="8%" r="80%"><stop offset="0" stop-color="#1D4ED8" stop-opacity=".3"/><stop offset="1" stop-color="#1D4ED8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2-network" cx="90%" cy="96%" r="74%"><stop offset="0" stop-color="#38BDF8" stop-opacity=".26"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glyph-network" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+    <pattern id="dots-network" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.15" fill="#0C1410" fill-opacity=".1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" rx="26" fill="#F7F8F4"/>
+  <rect width="1200" height="420" rx="26" fill="url(#dots-network)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#g1-network)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#g2-network)"/>
+  <g fill="none" stroke="url(#glyph-network)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="300" cy="120" r="42"/>
+    <circle cx="170" cy="300" r="42"/>
+    <circle cx="430" cy="300" r="42"/>
+    <path d="M300 162v60M174 258l80-48M426 258l-80-48"/>
+  </g>
+  <text x="600" y="210" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="64" font-weight="700" fill="#0C1410">Network Tools</text>
+  <text x="600" y="266" font-family="system-ui,Segoe UI,Arial,sans-serif" font-size="26" fill="#4B5563">Speed · Ping · IP · DNS · WHOIS · HTTP headers · Ports</text>
+</svg>

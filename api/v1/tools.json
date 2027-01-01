@@ -1,7 +1,7 @@
 {
   "site": "https://toolkitsmith.com",
   "updated": "2027-01-01",
-  "count": 185,
+  "count": 186,
   "tools": [
     {
       "slug": "add-line-numbers",
@@ -1266,6 +1266,14 @@
       "category": "Text Tools",
       "categorySlug": "text-tools",
       "url": "https://toolkitsmith.com/tools/subtitle-converter/"
+    },
+    {
+      "slug": "svg-optimizer",
+      "title": "SVG Optimizer",
+      "description": "Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/svg-optimizer/"
     },
     {
       "slug": "technical-analysis-chart",

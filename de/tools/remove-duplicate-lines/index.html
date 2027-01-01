@@ -35,7 +35,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith ist eine kostenlose Sammlung von 185 browserbasierten Tools, die vollständig in Ihrem Browser laufen – ohne Uploads, ohne Anmeldung, für immer kostenlos."},{"@type":"WebSite","@id":"https://toolkitsmith.com/de/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/de/","inLanguage":"de","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith ist eine kostenlose Sammlung von 186 browserbasierten Tools, die vollständig in Ihrem Browser laufen – ohne Uploads, ohne Anmeldung, für immer kostenlos."},{"@type":"WebSite","@id":"https://toolkitsmith.com/de/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/de/","inLanguage":"de","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Duplikate entfernen","description":"Wiederholte Zeilen aus einer Liste löschen und dabei die Originalreihenfolge behalten.","url":"https://toolkitsmith.com/de/tools/remove-duplicate-lines/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"So verwenden Sie Duplikate entfernen","inLanguage":"de","step":[{"@type":"HowToStep","position":1,"text":"Fügen Sie eine Liste mit einem Eintrag pro Zeile in das Feld „Eingabe“ ein und ersetzen Sie den Platzhaltertext."},{"@type":"HowToStep","position":2,"text":"Lassen Sie „Groß-/Kleinschreibung beachten“ aktiv, wenn Groß- und Kleinschreibung unterschiedliche Bedeutungen hat, etwa bei Codes, Pfaden oder Namen."},{"@type":"HowToStep","position":3,"text":"Deaktivieren Sie „Groß-/Kleinschreibung beachten“ für E-Mails, Domains oder gewöhnliche Wortlisten, bei denen die Schreibung zufällig ist; die Duplikatprüfung ignoriert dann Schreibung und umgebenden Leerraum."},{"@type":"HowToStep","position":4,"text":"Drücken Sie „Verarbeiten“, um den Vergleich nach jeder Änderung erneut auszuführen, oder verlassen Sie sich auf die automatische Aktualisierung beim Tippen."},{"@type":"HowToStep","position":5,"text":"Prüfen Sie die Ergebnisbox, um zu bestätigen, dass das erste Vorkommen jedes Werts das ist, was Sie behalten wollen."},{"@type":"HowToStep","position":6,"text":"Klicken Sie auf „Kopieren“, um die bereinigten Zeilen in die Zwischenablage zu legen, oder auf „Herunterladen“, um sie als lines.txt zu speichern."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Behält das Entfernen von Duplikaten die Originalreihenfolge?","acceptedAnswer":{"@type":"Answer","text":"Ja. Der Filter merkt sich das erste Vorkommen jeder Zeile und verwirft spätere Treffer. Die Ausgabe folgt daher der Eingabereihenfolge, nur ohne Wiederholungen. Es wird nichts sortiert oder umgeworfen, sodass das erste Erscheinen einer Zeile an seiner ursprünglichen Stelle bleibt."}},{"@type":"Question","name":"Was ändert das Kästchen „Groß-/Kleinschreibung beachten“?","acceptedAnswer":{"@type":"Answer","text":"Wenn es aktiv ist, werden Zeilen exakt verglichen, sodass Apple und apple beide bleiben. Wenn es deaktiviert ist, wird der Vergleichsschlüssel kleingeschrieben und getrimmt, sodass diese Zeilen als Duplikate gelten und nur die erste bleibt. Die Ausgabe verwendet weiterhin die Originalschreibweise der ersten Zeile."}},{"@type":"Question","name":"Werden leere Zeilen automatisch entfernt?","acceptedAnswer":{"@type":"Answer","text":"Nein. Jede Leerzeile läuft durch den Filter, auch wiederholte Leerzeilen, und gilt niemals als Duplikat. Wenn Sie sie ebenfalls entfernen wollen, nutzen Sie nach dem Deduplizieren das separate Tool „Leere Zeilen entfernen“ oder streichen Sie sie vor dem Einfügen aus der Liste."}},{"@type":"Question","name":"Erkennt es Zeilen, die fast gleich sind?","acceptedAnswer":{"@type":"Answer","text":"Nein. Es gibt keine Ähnlichkeitsbewertung und kein Fuzzy-Matching. Zwei Zeilen gelten nur dann als Duplikate, wenn sie exakt übereinstimmen oder – bei deaktiviertem „Groß-/Kleinschreibung beachten“ – nach Normalisierung von Schreibung und äußerem Leerraum. Unterschiede in innerem Abstand, Satzzeichen oder Wortreihenfolge halten sie getrennt."}}]}</script>
@@ -167,7 +167,7 @@
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="/de/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>185+ kostenlose Online-Tools für PDF, Bilder, Text und mehr. Auf Datenschutz ausgelegt – alles läuft in Ihrem Browser und funktioniert offline.</p>
+        <p>186+ kostenlose Online-Tools für PDF, Bilder, Text und mehr. Auf Datenschutz ausgelegt – alles läuft in Ihrem Browser und funktioniert offline.</p>
       </div>
       <div><h3>Beliebt</h3><a href="/de/tools/merge-pdf/">PDF zusammenführen</a><a href="/de/tools/compress-image/">Bild komprimieren</a><a href="/de/tools/word-counter/">Wortzähler</a><a href="/de/tools/qr-code-generator/">QR-Code-Generator</a></div>
       <div><h3>Kategorien</h3><a href="/de/categories/pdf-tools/">PDF-Tools</a><a href="/de/categories/image-tools/">Bild-Tools</a><a href="/de/categories/text-tools/">Text-Tools</a><a href="/de/categories/developer-tools/">Entwickler-Tools</a><a href="/de/categories/unit-converters/">Einheitenrechner</a><a href="/de/categories/calculators/">Rechner</a></div>
@@ -178,11 +178,20 @@
 </footer>
 <script src="/assets/js/consent.js" defer></script>
 <script src="/assets/js/tools-data.js"></script>
+<script src="/assets/js/data-cooking.js"></script>
+<script src="/assets/js/data-finance.js"></script>
+<script src="/assets/js/data-health.js"></script>
+<script src="/assets/js/data-home.js"></script>
 <script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-calc.js"></script>
+<script src="/assets/js/engines-chart.js"></script>
+<script src="/assets/js/engines-cooking.js"></script>
+<script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-file.js"></script>
+<script src="/assets/js/engines-finance.js"></script>
+<script src="/assets/js/engines-health.js"></script>
+<script src="/assets/js/engines-home.js"></script>
+<script src="/assets/js/engines-text.js"></script>
 <script src="/assets/js/engines-webgen.js"></script>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>
