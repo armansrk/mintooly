@@ -1,7 +1,7 @@
 {
   "site": "https://toolkitsmith.com",
   "updated": "2027-01-01",
-  "count": 186,
+  "count": 194,
   "tools": [
     {
       "slug": "add-line-numbers",
@@ -348,6 +348,14 @@
       "url": "https://toolkitsmith.com/tools/dmarc-record-generator/"
     },
     {
+      "slug": "dns-lookup",
+      "title": "DNS Lookup",
+      "description": "Look up A, AAAA, MX, TXT, NS, CNAME, SOA and PTR records over DNS-over-HTTPS straight from your browser.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/dns-lookup/"
+    },
+    {
       "slug": "electricity-cost-calculator",
       "title": "Electricity Cost Calculator",
       "description": "Estimate the running cost of an appliance from its wattage and usage hours.",
@@ -556,6 +564,14 @@
       "url": "https://toolkitsmith.com/tools/html-unescape/"
     },
     {
+      "slug": "http-header-checker",
+      "title": "HTTP Header Checker",
+      "description": "Inspect a URL’s HTTP status, redirects, timing and readable response headers — with a clear CORS caveat.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/http-header-checker/"
+    },
+    {
       "slug": "iban-validator",
       "title": "IBAN Validator",
       "description": "Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four.",
@@ -610,6 +626,14 @@
       "category": "Unit Converters",
       "categorySlug": "unit-converters",
       "url": "https://toolkitsmith.com/tools/inches-to-cm/"
+    },
+    {
+      "slug": "internet-speed-test",
+      "title": "Internet Speed Test",
+      "description": "Measure download speed, upload speed and latency against Cloudflare speed endpoints, live in your browser.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/internet-speed-test/"
     },
     {
       "slug": "inverse-case-converter",
@@ -940,12 +964,28 @@
       "url": "https://toolkitsmith.com/tools/jalali-date-converter/"
     },
     {
+      "slug": "ping-test",
+      "title": "Ping Test & Jitter",
+      "description": "Measure HTTP round-trip time, jitter and packet loss to six public hosts from your browser — no install needed.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/ping-test/"
+    },
+    {
       "slug": "png-to-ico",
       "title": "PNG to ICO",
       "description": "Convert a PNG or JPG image into a Windows .ico favicon with 16, 32, 48, 64 and 256 px frames, packed in your browser.",
       "category": "Image Tools",
       "categorySlug": "image-tools",
       "url": "https://toolkitsmith.com/tools/png-to-ico/"
+    },
+    {
+      "slug": "port-checker",
+      "title": "Port Checker",
+      "description": "Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/port-checker/"
     },
     {
       "slug": "power-converter",
@@ -1444,12 +1484,36 @@
       "url": "https://toolkitsmith.com/tools/web-design-checklist/"
     },
     {
+      "slug": "webrtc-leak-test",
+      "title": "WebRTC Leak Test",
+      "description": "Check whether WebRTC exposes your local or public IP address, with a clear verdict and STUN candidate list.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/webrtc-leak-test/"
+    },
+    {
       "slug": "weight-converter",
       "title": "Weight Converter",
       "description": "Convert kilograms, grams, milligrams, pounds, ounces and tons.",
       "category": "Unit Converters",
       "categorySlug": "unit-converters",
       "url": "https://toolkitsmith.com/tools/weight-converter/"
+    },
+    {
+      "slug": "what-is-my-ip",
+      "title": "What Is My IP?",
+      "description": "See your public IP address, country, city and ISP straight from your browser, with automatic provider fallbacks.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/what-is-my-ip/"
+    },
+    {
+      "slug": "whois-lookup",
+      "title": "WHOIS Lookup",
+      "description": "Look up domain registration data — registrar, status, dates, nameservers, DNSSEC and abuse contact — via RDAP.",
+      "category": "Web & SEO",
+      "categorySlug": "web-seo-tools",
+      "url": "https://toolkitsmith.com/tools/whois-lookup/"
     },
     {
       "slug": "word-counter",

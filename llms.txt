@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 186 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 194 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -213,6 +213,14 @@ Generate meta tags, robots.txt, slugs and campaign links.
 - [SPF Record Validator](https://toolkitsmith.com/tools/spf-validator/): Analyse an SPF record offline: check every mechanism, count DNS lookups against the limit of 10 and flag weak qualifiers.
 - [DMARC Record Generator](https://toolkitsmith.com/tools/dmarc-record-generator/): Build a valid DMARC record with policy, subdomain policy, reporting addresses and alignment tags — plus the exact DNS host for it.
 - [Invoice Generator](https://toolkitsmith.com/tools/invoice-generator/): Build a clean invoice with line items, tax and totals, then print it or save it as a PDF — nothing is uploaded.
+- [Internet Speed Test](https://toolkitsmith.com/tools/internet-speed-test/): Measure download speed, upload speed and latency against Cloudflare speed endpoints, live in your browser.
+- [Ping Test & Jitter](https://toolkitsmith.com/tools/ping-test/): Measure HTTP round-trip time, jitter and packet loss to six public hosts from your browser — no install needed.
+- [What Is My IP?](https://toolkitsmith.com/tools/what-is-my-ip/): See your public IP address, country, city and ISP straight from your browser, with automatic provider fallbacks.
+- [WebRTC Leak Test](https://toolkitsmith.com/tools/webrtc-leak-test/): Check whether WebRTC exposes your local or public IP address, with a clear verdict and STUN candidate list.
+- [DNS Lookup](https://toolkitsmith.com/tools/dns-lookup/): Look up A, AAAA, MX, TXT, NS, CNAME, SOA and PTR records over DNS-over-HTTPS straight from your browser.
+- [WHOIS Lookup](https://toolkitsmith.com/tools/whois-lookup/): Look up domain registration data — registrar, status, dates, nameservers, DNSSEC and abuse contact — via RDAP.
+- [HTTP Header Checker](https://toolkitsmith.com/tools/http-header-checker/): Inspect a URL’s HTTP status, redirects, timing and readable response headers — with a clear CORS caveat.
+- [Port Checker](https://toolkitsmith.com/tools/port-checker/): Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports.
 
 ## Generators
 
@@ -298,7 +306,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 ## About
 
 - [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
-- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 186 tools.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 194 tools.
 - [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
 - [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
 - [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.

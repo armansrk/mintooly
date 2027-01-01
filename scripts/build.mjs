@@ -66,7 +66,7 @@ const aboutFaqs = () => [
   ['What tools does ToolkitSmith have?', `ToolkitSmith has ${TOOL_COUNT} tools in ${categories.length} categories: ${catCounts.map((c) => `${c.name} (${c.count} tools)`).join(', ')}. The full list is at ${SITE}/tools/.`],
   ['Is ToolkitSmith free?', 'Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.'],
   ['Does ToolkitSmith upload my files?', 'No. ToolkitSmith processes files and text inside your browser with JavaScript, so your data never leaves your device and nothing is uploaded to a server.'],
-  ['Does ToolkitSmith work offline?', 'Yes. ToolkitSmith is an installable progressive web app (PWA). After the first visit the service worker caches the app shell and its libraries, so the tools keep working without an internet connection.'],
+  ['Does ToolkitSmith work offline?', 'Yes for file, text, image and calculator tools — ToolkitSmith is an installable progressive web app (PWA), and after the first visit the service worker caches the app shell and its libraries. Network Tools are the exception: they query public servers from your browser and need an internet connection.'],
   ['Who runs ToolkitSmith?', 'ToolkitSmith is operated under the ToolkitSmith name. The site does not publish a personal author or company name beyond ToolkitSmith itself.'],
   ['How is ToolkitSmith funded?', 'ToolkitSmith is supported by advertising and clearly labelled partner links. Ads never interfere with tool controls, and no tool result is locked behind a payment.'],
   ['How do I report a bug or request a tool?', `Email support@toolkitsmith.com or use the contact page at ${SITE}/contact/. When reporting a bug, include the tool name, your browser and a short description of what you expected to happen.`],
@@ -182,7 +182,7 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
 function engineScripts(depth = 2, tool = null) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
   const chart = tool && tool.engine === 'chart' ? `\n<link rel="stylesheet" href="${p}assets/chart.css"><script src="${p}assets/js/engines-chart.js"></script>` : '';
-  return ['tools-data.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js']
+  return ['tools-data.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js', 'engines-network.js']
     .map((f) => `<script src="${p}assets/js/${f}"></script>`).join('\n') + chart + `\n<script src="${p}assets/js/config.js"></script>\n<script src="${p}assets/js/app.js"></script>`;
 }
 

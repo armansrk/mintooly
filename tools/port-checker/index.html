@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port Checker — Free Online Tool | ToolkitSmith</title>
+<meta name="description" content="Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports. Free browser-based tool that runs entirely on…">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
+<link rel="canonical" href="https://toolkitsmith.com/tools/port-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolkitSmith">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Port Checker — Free Online Tool | ToolkitSmith">
+<meta property="og:description" content="Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports. Free browser-based tool that runs entirely on…">
+<meta property="og:url" content="https://toolkitsmith.com/tools/port-checker/">
+<meta property="og:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Port Checker — Free Online Tool | ToolkitSmith">
+<meta name="twitter:description" content="Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports. Free browser-based tool that runs entirely on…">
+<meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="theme-color" content="#ECEFE8">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/theme-v2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 194 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Port Checker","description":"Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports.","url":"https://toolkitsmith.com/tools/port-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Port Checker","step":[{"@type":"HowToStep","position":1,"text":"Enter a host name or IP address in the Host field and a port number in the Port field (443 is the default)."},{"@type":"HowToStep","position":2,"text":"Press Check port or hit Enter; the status line shows Running and then Done."},{"@type":"HowToStep","position":3,"text":"Read the result: Open / reachable means an HTTP request completed; Unknown means no HTTP answer inside six seconds, with the possible reasons listed."},{"@type":"HowToStep","position":4,"text":"Try a known HTTP port such as 443 or 80 to confirm the host is up before testing other ports."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this port checker work offline?","acceptedAnswer":{"@type":"Answer","text":"No. It needs an internet connection to send the HTTP test request to the host and port you enter."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No files or account data are uploaded. Your browser sends one anonymous HTTP request to the host and port you enter; only that host sees your IP and the request."}},{"@type":"Question","name":"Why does it say Unknown instead of Closed?","acceptedAnswer":{"@type":"Answer","text":"Because a browser cannot open raw TCP connections. A failed HTTP request could mean the port is closed, blocked by a firewall, or running a non-HTTP service — the tool reports all three possibilities instead of guessing."}},{"@type":"Question","name":"Can I check whether SSH (port 22) or a database port is open?","acceptedAnswer":{"@type":"Answer","text":"Not reliably. Those services do not speak HTTP and browsers cannot open raw TCP sockets, so the check will usually read Unknown. Use a command-line tool like nc or telnet for non-HTTP ports."}},{"@type":"Question","name":"What does Open mean exactly?","acceptedAnswer":{"@type":"Answer","text":"It means the browser’s HTTP(S) request completed within six seconds — an opaque response was received. A web server, proxy or filter on that port answered; the tool cannot read which."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Web & SEO","item":"https://toolkitsmith.com/categories/web-seo-tools/"},{"@type":"ListItem","position":3,"name":"Port Checker","item":"https://toolkitsmith.com/tools/port-checker/"}]}</script>
+</head>
+<body data-page="tool">
+<a class="wb-skip" href="#main">Skip to content</a>
+<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+    <nav class="tn-nav" aria-label="Categories">
+      <a href="../../categories/pdf-tools/">PDF</a><a href="../../categories/image-tools/">Image</a><a href="../../categories/text-tools/">Text</a><a href="../../categories/developer-tools/">Developer</a><a href="../../categories/calculators/">Calculators</a><a href="../../guides/">Guides</a>
+    </nav>
+    <div class="tn-header-actions">
+      <a class="tn-icon-btn" href="../../#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <details class="tn-lang">
+<summary aria-label="Language: English" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg><span class="tn-lang-code">EN</span></summary>
+<ul class="tn-lang-menu"><li><a href="/tools/port-checker/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+</details>
+      <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a><span>/</span><a href="../../categories/web-seo-tools/">Web &amp; SEO</a><span>/</span><span>Port Checker</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Web &amp; SEO</span>
+    <h1>Port Checker</h1>
+    <p class="tn-lead">Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports.</p>
+  </header>
+  <section class="tn-tool-card" aria-label="Port Checker">
+    <div id="tool-mount" data-tool="port-checker"></div>
+  </section>
+  <div class="tn-trustrow">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>100% free</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No sign-up</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Files never leave your device</span>
+  </div>
+  <p class="tn-tool-report"><a href="mailto:support@toolkitsmith.com?subject=Problem%20with%20Port%20Checker&amp;body=Tool%3A%20Port%20Checker%0AURL%3A%20https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fport-checker%2F%0A%0AWhat%20happened%3A%0AWhat%20I%20expected%3A%0ABrowser%3A%20">Report a problem with this tool</a></p>
+  <div class="tn-ad" data-ad="inline"></div>
+  <div class="tn-content">
+    <div class="tn-main">
+      <section class="tn-panel">
+        <h2>What is Port Checker?</h2>
+        <p>Port Checker tests whether a host and port answer an HTTP request from your browser. A web page cannot open raw TCP sockets, so this is an HTTP reachability test rather than a TCP connect scan: the browser sends a no-cors request to https://host:port/ (or http:// on ports 80 and 8080) with a six-second timeout. If the request completes — even as an opaque response the page cannot read — the result is marked open, meaning a web service or a filter answered. If the request fails or times out, the result is marked unknown, not closed, because the port may be closed, blocked by a firewall, or running a non-HTTP service such as SSH, SMTP or MySQL that a browser cannot speak to. The page states this limitation in the tool copy, the result text and the FAQ so nobody mistakes “unknown” for proof a port is shut.</p>
+        <ul>
+          <li>Accepts a host name or IP and a port from 1 to 65535; the port field defaults to 443.</li>
+          <li>Uses https:// by default and http:// when the port is 80 or 8080, with a six-second timeout.</li>
+          <li>Result state is open (request completed) or unknown (request failed or timed out) — each with a plain-language explanation.</li>
+          <li>The detail line names the host, port and protocol so it is clear what was tested.</li>
+          <li>Works for web servers and proxies; explicitly cannot reliably test non-HTTP ports, which browsers cannot connect to.</li>
+        </ul>
+      </section>
+      <section class="tn-panel">
+        <h2>How to use Port Checker</h2>
+        <ol>
+          <li>Enter a host name or IP address in the Host field and a port number in the Port field (443 is the default).</li>
+          <li>Press Check port or hit Enter; the status line shows Running and then Done.</li>
+          <li>Read the result: Open / reachable means an HTTP request completed; Unknown means no HTTP answer inside six seconds, with the possible reasons listed.</li>
+          <li>Try a known HTTP port such as 443 or 80 to confirm the host is up before testing other ports.</li>
+        </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Port Checker: a real-world example</h2>
+        <p>A home server is meant to expose a web panel on port 8443. Testing host.example.com:8443 returns Open / reachable — the browser got an opaque response, so an HTTPS service is listening. Testing the same host on port 8080 returns Unknown after the timeout: the page correctly does not claim the port is closed, because a firewall may be dropping the request or a non-HTTP service may be running there. The user then checks the router and firewall logs, which the browser cannot see.</p>
+      </section>
+      <section class="tn-panel">
+        <h2>Tips for Port Checker</h2>
+        <ul>
+          <li>Open means an HTTP(S) service answered — it does not prove which service, only that something on that port replied to an HTTP request.</li>
+          <li>Unknown is the honest answer for most failed checks: closed, filtered and non-HTTP all look the same to a browser.</li>
+          <li>For ports 22, 25, 3306 and other non-HTTP services, use a server-side tool such as nc or telnet instead of a web page.</li>
+          <li>On HTTPS ports the browser establishes TLS first; a server with an invalid certificate may fail before answering, which also reads as Unknown.</li>
+        </ul>
+        <p>SEO and web metadata are small pieces of text that decide how your page looks in search results, social cards and AI answers. These generators produce valid, copy-paste-ready snippets in the right order for the platforms that read them.</p>
+        
+      </section>
+      <section class="tn-panel">
+        <h2>Port Checker: privacy and security</h2>
+        <ul>
+          <li>The browser sends one HTTP request to the host and port you enter. ToolkitSmith never sees the request or the result.</li>
+          <li>No files or account data are uploaded; the host name and port are the only inputs transmitted to the target.</li>
+          <li>The target host sees your IP address and request as any visit would.</li>
+        </ul>
+      </section>
+      <section class="tn-panel tn-faq">
+        <h2>Port Checker — frequently asked questions</h2>
+        <details><summary>Does this port checker work offline?</summary><p>No. It needs an internet connection to send the HTTP test request to the host and port you enter.</p></details>
+        <details><summary>Is my data uploaded?</summary><p>No files or account data are uploaded. Your browser sends one anonymous HTTP request to the host and port you enter; only that host sees your IP and the request.</p></details>
+        <details><summary>Why does it say Unknown instead of Closed?</summary><p>Because a browser cannot open raw TCP connections. A failed HTTP request could mean the port is closed, blocked by a firewall, or running a non-HTTP service — the tool reports all three possibilities instead of guessing.</p></details>
+        <details><summary>Can I check whether SSH (port 22) or a database port is open?</summary><p>Not reliably. Those services do not speak HTTP and browsers cannot open raw TCP sockets, so the check will usually read Unknown. Use a command-line tool like nc or telnet for non-HTTP ports.</p></details>
+        <details><summary>What does Open mean exactly?</summary><p>It means the browser’s HTTP(S) request completed within six seconds — an opaque response was received. A web server, proxy or filter on that port answered; the tool cannot read which.</p></details>
+      </section>
+      
+      <section class="tn-panel">
+        <h2>Related web &amp; seo</h2>
+        <div class="tn-grid" id="related-tools"><a class="tn-card" href="../slug-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></svg></span><span class="tn-card-body"><strong>Slug Generator</strong><small>Turn any title into a clean URL slug with lowercase, dash-separated words.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../meta-tag-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></svg></span><span class="tn-card-body"><strong>Meta Tag Generator</strong><small>Generate SEO-friendly title, description, canonical, robots and Open Graph tags.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../open-graph-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></svg></span><span class="tn-card-body"><strong>Open Graph Generator</strong><small>Create Open Graph and Twitter Card tags so links look great when shared.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../robots-txt-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></svg></span><span class="tn-card-body"><strong>Robots.txt Generator</strong><small>Build a clean robots.txt with sitemap and crawl rules in seconds.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../sitemap-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></svg></span><span class="tn-card-body"><strong>XML Sitemap Generator</strong><small>Generate a valid XML sitemap from a list of URLs.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../utm-builder/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21M12 3c-2.5 2.7-3.8 5.7-3.8 9S9.5 18.3 12 21"/></svg></span><span class="tn-card-body"><strong>UTM Builder</strong><small>Add UTM parameters to any link so you can track campaigns in analytics.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/web-seo-tools/">Browse all Web &amp; SEO →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>Popular tools</strong>
+        <a href="../merge-pdf/">Merge PDF</a><a href="../compress-image/">Compress Image</a><a href="../word-counter/">Word Counter</a><a href="../qr-code-generator/">QR Code Generator</a><a href="../password-generator/">Password Generator</a><a href="../json-formatter/">JSON Formatter</a>
+      </div>
+      <div class="tn-side-links tn-share">
+        <strong>Share this tool</strong>
+        <div class="tn-share-row">
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fport-checker%2F&text=Port%20Checker%20%E2%80%94%20free%20online%20tool%20on%20ToolkitSmith" target="_blank" rel="noopener nofollow" aria-label="Share on X">X</a>
+          <a href="https://api.whatsapp.com/send?text=Port%20Checker%20%E2%80%94%20free%20online%20tool%20on%20ToolkitSmith%20https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fport-checker%2F" target="_blank" rel="noopener nofollow" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fport-checker%2F&text=Port%20Checker%20%E2%80%94%20free%20online%20tool%20on%20ToolkitSmith" target="_blank" rel="noopener nofollow" aria-label="Share on Telegram">Telegram</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fport-checker%2F" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fport-checker%2F" target="_blank" rel="noopener nofollow" aria-label="Share on Facebook">Facebook</a>
+        </div>
+      </div>
+      <details class="tn-side-links tn-embed-box">
+        <summary>Embed this tool</summary>
+        <div class="tn-embed-body">
+          <label for="embed-code-port-checker">Iframe code</label>
+          <textarea id="embed-code-port-checker" class="tn-textarea" readonly rows="4" spellcheck="false">&lt;iframe src=&quot;https://toolkitsmith.com/embed/port-checker/&quot; width=&quot;100%&quot; height=&quot;560&quot; loading=&quot;lazy&quot; title=&quot;Port Checker — free tool by ToolkitSmith&quot; style=&quot;border:1px solid #dde3da;border-radius:12px&quot;&gt;&lt;/iframe&gt;</textarea>
+          <button class="tn-btn secondary" type="button" data-embed-copy>Copy code</button>
+          <p class="tn-embed-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+    </aside>
+  </div>
+</main>
+<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+        <p>194+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+      </div>
+      <div><h3>Popular</h3><a href="../../tools/merge-pdf/">Merge PDF</a><a href="../../tools/compress-image/">Compress Image</a><a href="../../tools/word-counter/">Word Counter</a><a href="../../tools/qr-code-generator/">QR Code Generator</a></div>
+      <div><h3>Categories</h3><a href="../../categories/pdf-tools/">PDF Tools</a><a href="../../categories/image-tools/">Image Tools</a><a href="../../categories/text-tools/">Text Tools</a><a href="../../categories/developer-tools/">Developer Tools</a><a href="../../categories/unit-converters/">Unit Converters</a><a href="../../categories/calculators/">Calculators</a></div>
+<div><h3>Site</h3><a href="../../guides/">Guides</a><a href="../../tools/">All tools A–Z</a><a href="../../compare/">Compare</a><a href="../../api/">API</a><a href="../../chrome-extension/">Chrome extension</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
+  </div>
+</footer>
+<script src="../../assets/js/consent.js" defer></script>
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/engines-text.js"></script>
+<script src="../../assets/js/engines-dev.js"></script>
+<script src="../../assets/js/engines-calc.js"></script>
+<script src="../../assets/js/engines-file.js"></script>
+<script src="../../assets/js/engines-webgen.js"></script>
+<script src="../../assets/js/engines-network.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

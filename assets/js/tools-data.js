@@ -478,7 +478,32 @@
       'sign pdf, add signature to pdf, pdf signature generator, sign document online'),
     T('technical-analysis-chart', 'Technical Analysis Chart', 'calc', 'chart', {},
       'Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.',
-      'technical analysis chart, candlestick chart, trading chart, crypto chart, sma ema rsi macd, bollinger bands, fibonacci retracement, support resistance, csv chart')
+      'technical analysis chart, candlestick chart, trading chart, crypto chart, sma ema rsi macd, bollinger bands, fibonacci retracement, support resistance, csv chart'),
+    /* ------------------------------ NETWORK ------------------------------ */
+    T('internet-speed-test', 'Internet Speed Test', 'web', 'speedTest', {},
+      'Measure download speed, upload speed and latency against Cloudflare speed endpoints, live in your browser.',
+      'internet speed test, speed test, broadband speed, download speed, upload speed, ping test'),
+    T('ping-test', 'Ping Test & Jitter', 'web', 'pingTest', {},
+      'Measure HTTP round-trip time, jitter and packet loss to six public hosts from your browser — no install needed.',
+      'ping test, jitter test, packet loss test, latency test, http ping'),
+    T('what-is-my-ip', 'What Is My IP?', 'web', 'whatIsMyIp', {},
+      'See your public IP address, country, city and ISP straight from your browser, with automatic provider fallbacks.',
+      'what is my ip, my ip address, ip lookup, public ip, show my ip'),
+    T('webrtc-leak-test', 'WebRTC Leak Test', 'web', 'webrtcLeak', {},
+      'Check whether WebRTC exposes your local or public IP address, with a clear verdict and STUN candidate list.',
+      'webrtc leak test, ip leak test, webrtc ip, vpn leak test, stun test'),
+    T('dns-lookup', 'DNS Lookup', 'web', 'dnsLookup', {},
+      'Look up A, AAAA, MX, TXT, NS, CNAME, SOA and PTR records over DNS-over-HTTPS straight from your browser.',
+      'dns lookup, dns checker, mx record lookup, txt record check, doh lookup'),
+    T('whois-lookup', 'WHOIS Lookup', 'web', 'whoisLookup', {},
+      'Look up domain registration data — registrar, status, dates, nameservers, DNSSEC and abuse contact — via RDAP.',
+      'whois lookup, domain lookup, whois checker, rdap lookup, domain owner'),
+    T('http-header-checker', 'HTTP Header Checker', 'web', 'httpHeaders', {},
+      'Inspect a URL’s HTTP status, redirects, timing and readable response headers — with a clear CORS caveat.',
+      'http header checker, response headers, check http status, header viewer'),
+    T('port-checker', 'Port Checker', 'web', 'portChecker', {},
+      'Test whether a host and port answer an HTTP request from your browser, with honest limits for non-HTTP ports.',
+      'port checker, port test, is port open, http reachability test')
   ];
 
   global.ToolkitSmithData = { categories: CATEGORIES, tools: TOOLS };
