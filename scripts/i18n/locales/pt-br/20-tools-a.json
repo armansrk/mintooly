@@ -1,0 +1,490 @@
+{
+  "tools": {
+    "merge-pdf": {
+      "title": "Juntar PDF",
+      "desc": "Combine vários arquivos PDF em um único documento organizado. Tudo roda no seu navegador, sem enviar nada.",
+      "intro": "O Juntar PDF pega dois ou mais arquivos PDF do seu computador e os grava em um único documento novo chamado merged.pdf. Nos bastidores, a biblioteca pdf-lib carrega cada arquivo selecionado e copia suas páginas, na ordem em que os arquivos aparecem na sua lista de seleção, para um PDF novo. Não há servidor no meio do caminho: os arquivos são lidos como matrizes de bytes dentro da aba do navegador, então um contrato assinado, um prontuário médico ou um relatório interno nunca saem da sua máquina. Como a ferramenta copia as páginas em vez de renderizá-las de novo, o texto continua selecionável e gráficos vetoriais e fontes incorporadas sobrevivem à junção. A junção é puramente estrutural, porém: os tamanhos de página podem diferir entre os arquivos de origem e são mantidos como estão, e o novo documento começa sem o título, o autor ou as datas de criação dos originais. É a ferramenta certa quando um edital pede um único arquivo, quando uma folha de rosto digitalizada precisa ir na frente de uma fatura, ou quando extratos mensais devem virar um só pacote. Se um PDF de origem estiver criptografado, a junção para com um erro e você precisa antes de uma cópia desbloqueada.",
+      "bullets": [
+        "Combina qualquer número de PDFs em um só documento; cada página é copiada intacta, preservando texto selecionável, linhas vetoriais e fontes incorporadas.",
+        "As páginas aparecem na ordem em que os arquivos foram selecionados — ordene ou renomeie os arquivos antes, já que a interface não tem setas para cima ou para baixo.",
+        "O resultado é sempre oferecido como merged.pdf, sem título, autor ou data de criação novos adicionados pela ferramenta.",
+        "Tamanhos de página mistos são permitidos: um papel timbrado A4 pode ser seguido por um anexo em US Letter sem nenhum redimensionamento.",
+        "Pelo menos dois arquivos são necessários; apertar Process file com um único PDF mostra a mensagem Add at least two PDF files to merge."
+      ],
+      "steps": [
+        "Clique na caixa Choose files or drop them here e selecione dois ou mais PDFs — você também pode arrastar um grupo de arquivos até ela.",
+        "Confira a ordem dos nomes de arquivo listados na caixa: essa ordem será a ordem das páginas no documento final.",
+        "Aperte o botão Process file; a linha de status mostra Working on your file enquanto as páginas são copiadas.",
+        "Aguarde a confirmação Merged N files into one PDF. acima do cartão de resultado.",
+        "Inspecione o cartão merged.pdf: ele mostra o tamanho final do arquivo e um botão Download para o novo documento.",
+        "Se um arquivo for rejeitado, a linha de erro começa com Could not process this file — remova o PDF problemático e selecione o conjunto de novo."
+      ],
+      "tips": [
+        "PDFs criptografados não são desbloqueados na entrada: a pdf-lib se recusa a carregá-los, então abra o arquivo em um leitor que conheça a senha e salve uma cópia desbloqueada antes de juntar.",
+        "Detalhes no nível do documento, como título, autor e criador do primeiro arquivo, não são levados para o merged.pdf; o conteúdo das páginas é copiado, os metadados do documento não.",
+        "Juntar não adiciona quase nenhuma sobrecarga, mas o resultado ainda guarda todas as páginas de origem, então um pacote de digitalizações de 40 MB continua com cerca de 40 MB — reduza as digitalizações individuais antes se o destinatário tiver limite de tamanho.",
+        "A ordem é fixada no momento da seleção. Para adiantar um capítulo, limpe a seleção e escolha os arquivos de novo na ordem desejada, em vez de procurar um controle de reordenação."
+      ],
+      "example": "Um profissional autônomo precisa enviar um dossiê único para um pedido de bolsa: uma carta de apresentação de uma página, uma proposta de dez páginas exportada de um editor de texto e dois certificados digitalizados em tamanhos de página diferentes. Selecionar os três arquivos nessa ordem e apertar Process file gera o merged.pdf com catorze páginas, a folha de rosto primeiro e sem reamostragem das digitalizações. A linha de status confirma que três arquivos foram juntos, o cartão mostra o tamanho resultante e Download salva o arquivo ao lado da pasta original. Como as páginas são copiadas em vez de achatadas, o comitê da bolsa ainda consegue pesquisar o texto da proposta.",
+      "privacy": [
+        "A leitura, a cópia de páginas e a gravação acontecem todas na aba do navegador; os PDFs nunca são enviados, o que importa para contratos, holerites e documentos de identidade.",
+        "O download é um Blob criado localmente pela pdf-lib, então o merged.pdf que você salva é idêntico aos bytes produzidos na memória.",
+        "A pdf-lib é carregada da pasta vendor do próprio site e fica em cache pelo service worker, então depois da primeira visita uma junção funciona com a rede desconectada."
+      ],
+      "faqs": [
+        [
+          "Meu PDF é enviado a um servidor para ser juntado?",
+          "Não. Os arquivos são lidos com a File API do navegador e processados pela pdf-lib dentro da aba; nada é transmitido. Você pode desconectar da internet depois que a página carregar e ainda juntar documentos. O único uso da rede é o download inicial da página da ferramenta e do script pdf-lib incluído."
+        ],
+        [
+          "Posso juntar PDFs protegidos por senha?",
+          "Não diretamente. A ferramenta carrega cada arquivo com o carregador padrão da pdf-lib, que dispara um erro em documentos criptografados, e a linha de status mostra Could not process this file com a mensagem da biblioteca. Abra o PDF protegido em um leitor, digite a senha e salve ou imprima em uma cópia sem criptografia antes, depois junte essa cópia."
+        ],
+        [
+          "Por que aparece Add at least two PDF files to merge?",
+          "Porque uma junção precisa de algo para unir. Selecionar apenas um arquivo mostra esse erro quando você aperta Process file. Se você realmente quer alterar um único documento, use Extract PDF Pages, Delete PDF Pages ou Dividir PDF — essas aceitam um arquivo e geram um documento novo a partir dele."
+        ],
+        [
+          "Juntar vai reduzir a qualidade ou comprimir o PDF?",
+          "Não. As páginas são copiadas como objetos, não renderizadas de novo, então o texto continua nítido e pesquisável, as imagens mantêm a resolução original e nada é recomprimido. A contrapartida é que o arquivo juntado fica mais ou menos com o tamanho total das entradas; reduza as digitalizações ou imagens antes se o tamanho final importar."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "title": "Dividir PDF",
+      "desc": "Divida um PDF em arquivos separados por intervalos de páginas ou extraia cada página como um documento próprio.",
+      "intro": "O Dividir PDF corta um PDF em vários documentos menores usando nada além de números de página. Você seleciona o arquivo, opcionalmente digita uma lista de intervalos na caixa Ranges e aperta Process file. Cada grupo separado por ponto e vírgula nessa caixa vira um PDF próprio: 1-3; 4-6; 7 produz três arquivos, enquanto um único grupo como 2, 4-5 produz apenas um. Se você deixar o campo vazio, a ferramenta joga pelo seguro e grava cada página como um PDF individual de uma página — prático para transformar um lote digitalizado em formulários separados. As páginas dentro de um grupo são ordenadas e desduplicadas, então 3, 1, 1 sai como páginas 1 e 3. Quando mais de uma parte é produzida, elas são empacotadas em um arquivo zip com o nome do seu arquivo (report-split.zip) com os membros part-1.pdf, part-2.pdf e assim por diante; uma única parte baixa diretamente como part-1.pdf. A cópia com a pdf-lib mantém a camada de texto original, os gráficos vetoriais e as fontes incorporadas.",
+      "bullets": [
+        "A caixa Ranges aceita números de página separados por vírgula e intervalos com hífen dentro de cada grupo, com pontos e vírgulas separando um arquivo de saída do próximo.",
+        "Deixar Ranges vazio salva cada página do documento como um PDF próprio de uma página.",
+        "Um grupo gera um download direto de part-1.pdf; dois ou mais grupos viram um zip chamado yourfile-split.zip contendo part-1.pdf, part-2.pdf e assim por diante.",
+        "Os números de página dentro de um grupo são arrumados automaticamente: duplicatas são descartadas e a ordem fica crescente, e números além do total de páginas do documento são ignorados.",
+        "Dividir copia páginas sem renderizar de novo, então cada saída mantém o tamanho de página, a resolução das imagens e a camada de texto da origem."
+      ],
+      "steps": [
+        "Clique em Choose a file or drop it here e escolha o único PDF que você quer dividir.",
+        "Digite seus grupos na caixa Ranges, por exemplo 1-3; 4-6; 7 para três arquivos, ou deixe vazio para pôr cada página em seu próprio PDF.",
+        "Aperte Process file; a linha de status mostra Working on your file enquanto as páginas de origem são copiadas.",
+        "Para um grupo, o cartão de resultado mostra part-1.pdf com Split complete. acima, pronto para Download.",
+        "Para vários grupos, baixe yourfile-split.zip e descompacte para encontrar part-1.pdf até part-N.pdf na ordem dos grupos.",
+        "Repita com outra lista de intervalos se precisar de outros cortes — o arquivo original no disco nunca é modificado."
+      ],
+      "tips": [
+        "Pontos e vírgulas, não vírgulas, criam novos arquivos: 1-3, 5 é um PDF com as páginas 1, 2, 3 e 5, enquanto 1-3; 5 gera dois arquivos separados.",
+        "Os intervalos contam páginas físicas a partir de 1 na ordem do arquivo — números de página impressos, algarismos romanos no material inicial ou rótulos lógicos são ignorados.",
+        "Precisa do documento inteiro menos algumas páginas? Use Delete PDF Pages; o Dividir sempre parte de uma lista de intervalos do que manter.",
+        "Deixar Ranges vazio em uma digitalização de 300 páginas produz 300 PDFs de uma página em um zip; ótimo para lotes de scanner, pesado demais para um relatório comum."
+      ],
+      "example": "Um manual de funcionário de 40 páginas precisa ser entregue a três departamentos com capítulos diferentes. Digitar 1-8; 9-26; 27-40 na caixa Ranges e apertar Process file devolve um único handbook-split.zip que se abre em part-1.pdf, part-2.pdf e part-3.pdf, correspondendo exatamente às três seções. Como os grupos são separados por pontos e vírgulas, a sintaxe de vírgula dentro de um grupo (por exemplo 9-14, 17-26) pode pular uma página divisória que não pertence a lugar nenhum. O arquivo é montado no navegador a partir do arquivo local, então o manual nunca chega a um serviço de divisão.",
+      "privacy": [
+        "O PDF é aberto com o leitor de arquivos do navegador e dividido pela pdf-lib na aba; nenhuma página, nome de arquivo ou intervalo digitado no formulário é enviado a um servidor.",
+        "O arquivo zip é montado em memória a partir dos mesmos bytes locais, então os PDFs menores são tão privados quanto o documento original.",
+        "Assim que a página e o script pdf-lib estão em cache, dividir continua funcionando sem conexão de rede."
+      ],
+      "faqs": [
+        [
+          "Que sintaxe a caixa Ranges aceita?",
+          "Use números de página simples, intervalos com hífen e vírgulas dentro de um grupo, e pontos e vírgulas entre grupos. Por exemplo 1-3, 5; 7; 10-12 cria três arquivos: páginas 1, 2, 3 e 5 no primeiro, página 7 no segundo e páginas 10 a 12 no terceiro. Espaços são ignorados e números fora do documento são pulados."
+        ],
+        [
+          "Por que recebo um arquivo zip em vez de um PDF?",
+          "Quando sua lista de intervalos produz mais de uma parte, os PDFs individuais são empacotados em um zip com o nome da origem (report-split.zip) contendo part-1.pdf, part-2.pdf e assim por diante. Com apenas um grupo não há o que compactar, então part-1.pdf é oferecido diretamente. Uma caixa Ranges vazia sempre produz muitas partes e, portanto, um zip."
+        ],
+        [
+          "Posso dividir um PDF protegido por senha?",
+          "Não. O carregador usado aqui não abre PDFs criptografados e a linha de status mostra um erro em vez disso. Remova a senha em um leitor de PDF primeiro, salve uma cópia desbloqueada e rode o Dividir PDF nesse arquivo. As partes divididas são copiadas sem nova criptografia, então guarde a cópia desbloqueada com cuidado."
+        ],
+        [
+          "Dividir reordena ou altera meu arquivo original?",
+          "Nenhum dos dois. O Dividir PDF só lê a origem e grava novos documentos no navegador; o original fica exatamente como estava. Dentro de um grupo os números são ordenados em ordem crescente e duplicatas são descartadas, então 5, 2, 2 gera páginas 2 e 5. O conteúdo das páginas é copiado sem alterações."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "title": "Comprimir PDF",
+      "desc": "Reduza um PDF até um tamanho-alvo renderizando as páginas na resolução que você escolher — tudo dentro do seu navegador.",
+      "intro": "O Comprimir PDF é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Reduza um PDF até um tamanho-alvo renderizando as páginas na resolução que você escolher — tudo dentro do seu navegador. Também é buscada como comprimir pdf, reduzir tamanho pdf, compressor de pdf. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Funciona offline depois de carregada: o modo avião não vai te impedir.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por comprimir pdf, reduzir tamanho pdf, compressor de pdf, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Funciona offline depois de carregada: o modo avião não vai te impedir."
+      ],
+      "steps": [
+        "Escolha seu arquivo no computador (ou arraste-o para a caixa).",
+        "Escolha as opções de que precisa — intervalos de páginas, ordem, rotação ou qualidade.",
+        "Baixe o PDF pronto. O original permanece intacto no seu dispositivo."
+      ],
+      "tips": [
+        "Se um PDF estiver protegido por senha, desbloqueie-o primeiro e depois rode as outras ferramentas de PDF na cópia desbloqueada.",
+        "Faça uma cópia de segurança do arquivo original antes de editar PDFs. Remover e reordenar páginas não é reversível."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Comprimir PDF é realmente grátis?",
+          "Sim. O Comprimir PDF é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Comprimir PDF envia meu arquivo?",
+          "Não. O Comprimir PDF roda inteiramente no seu navegador, então seus arquivos nunca saem do seu dispositivo."
+        ],
+        [
+          "Posso usar o Comprimir PDF offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Comprimir PDF?",
+          "Reduzir um PDF até um tamanho-alvo renderizando as páginas na resolução que você escolher — tudo dentro do seu navegador. É prático para editar arquivos PDF rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Comprimir PDF?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "PDF para JPG",
+      "desc": "Converta cada página de um PDF em uma imagem JPG ou PNG de alta qualidade e baixe todas em um ZIP.",
+      "intro": "O PDF para JPG renderiza cada página de um PDF como uma imagem de bitmap usando o motor pdf.js, o mesmo renderizador que alimenta o visualizador de PDF embutido do Firefox. Escolha um arquivo, selecione uma resolução no menu Image quality (scale) e aperte Process file; para cada página, um canvas é dimensionado para as medidas da página multiplicadas pela escala escolhida, a página é pintada nele e o resultado é codificado como PNG. O nome da página diz JPG, mas os arquivos que esta ferramenta grava são PNG: page-001.png, page-002.png e assim por diante. Um PDF de uma página é oferecido diretamente como page-001.png, enquanto qualquer documento mais longo chega como yourfile-images.zip com os PNGs dentro, com zeros à esquerda para ordenarem corretamente no explorador de arquivos. Standard (1×) mapeia um ponto de PDF para um pixel; High (1.5×) e Very high (2×) produzem equivalentes de 108 e 144 pixels por polegada para ampliação ou impressão. Como o pdf.js rasteriza a página, a saída mostra exatamente como a página se parece — fontes, carimbos e transparência incluídos — mas a camada de texto se perde.",
+      "bullets": [
+        "Cada página vira uma imagem PNG chamada page-001.png, page-002.png e assim por diante, preenchida até três dígitos para ordenarem em sequência.",
+        "O menu Image quality (scale) oferece três resoluções: Standard (1×), High (1.5×) e Very high (2×).",
+        "Um PDF de uma página baixa direto como page-001.png; um documento mais longo é empacotado em yourfile-images.zip.",
+        "A renderização é feita página por página pela biblioteca pdf.js incluída, então carimbos, anotações e transparência aparecem como em um visualizador de PDF.",
+        "O progresso é mostrado na linha de status como Rendering page 3 of 12…, e a mensagem final diz Converted 12 pages to PNG images."
+      ],
+      "steps": [
+        "Clique em Choose a file or drop it here e selecione o PDF que você quer transformar em imagens.",
+        "Abra o menu Image quality (scale) e escolha Standard (1×) para uso em tela, ou High (1.5×) e Very high (2×) para uma saída mais nítida.",
+        "Aperte Process file; a linha de status conta cada página conforme renderiza, por exemplo Rendering page 4 of 20…",
+        "Aguarde a mensagem Converted N pages to PNG images.",
+        "Baixe page-001.png diretamente se o PDF tiver uma página, ou yourfile-images.zip quando tiver várias.",
+        "Descompacte o arquivo: as imagens são numeradas na ordem das páginas, então page-001.png é a primeira página do documento."
+      ],
+      "tips": [
+        "O formato de saída é PNG, não JPEG — se um serviço exigir uploads .jpg, passe os PNGs pelo Conversor de imagens, que também pode recodificá-los para WebP ou JPG com uma qualidade escolhida.",
+        "A escala multiplica os pontos do PDF: 1× equivale a 72 pixels por polegada, 2× a 144, então uma página US Letter fica em 1224 × 1584 pixels no Very high. Dobrar a escala quadruplica a contagem de pixels e o tamanho do arquivo.",
+        "Não há seletor de intervalo de páginas nesta ferramenta. Para converter só parte de um documento longo, extraia essas páginas primeiro com Extract PDF Pages e converta o PDF menor.",
+        "Very high (2×) serve para letras miúdas ou assinaturas que você pretende ampliar; Standard (1×) costuma bastar para miniaturas e prévias."
+      ],
+      "example": "Um designer quer mostrar uma proposta de seis páginas para um cliente como imagens em uma conversa. Passar o PDF pelo conversor no High (1.5×) gera proposal-images.zip com page-001.png a page-006.png, cada uma com 1,5 vezes a largura em pontos da página e alta o bastante para ler o corpo do texto sem ampliar. O zip é descompactado no celular e os seis PNGs são enviados em sequência na conversa. Se só a capa tivesse sido necessária, extrair aquela página antes ou ficar no Standard (1×) manteria cada arquivo em algumas centenas de kilobytes.",
+      "privacy": [
+        "O PDF é lido na aba e renderizado pelo pdf.js em um canvas local; nenhuma página sai do navegador, então digitalizações de documentos ou cartas médicas ficam no seu dispositivo.",
+        "O arquivo zip é criado em memória com o próprio montador de zip do site e baixado direto de uma Blob URL.",
+        "O pdf.js e seu worker são servidos da pasta vendor do site; depois do primeiro carregamento o conversor fica em cache e continua funcionando offline."
+      ],
+      "faqs": [
+        [
+          "Por que minhas imagens são PNG se a ferramenta se chama PDF para JPG?",
+          "Porque é isso que o renderizador produz. Cada página é desenhada em um canvas e codificada como image/png, então os arquivos são chamados page-001.png e o arquivo é yourfile-images.zip. Se você precisa especificamente de JPG, WebP ou arquivos menores, converta os PNGs com a ferramenta Conversor de imagens, que oferece esses formatos com ajuste de qualidade."
+        ],
+        [
+          "O que significam as opções de resolução?",
+          "São multiplicadores de escala aplicados ao tamanho da página do PDF: Standard (1×) renderiza a 72 pixels por polegada, High (1.5×) a 108 e Very high (2×) a 144. Uma escala maior dá texto pequeno mais nítido e arquivos maiores, porque cada pixel extra é renderizado e armazenado no PNG."
+        ],
+        [
+          "Posso converter apenas páginas selecionadas?",
+          "Aqui não. A ferramenta renderiza o documento inteiro e grava uma imagem por página. Para encurtar o trabalho ou o arquivo, rode antes Extract PDF Pages ou Delete PDF Pages para criar um PDF menor só com as páginas desejadas e depois passe esse arquivo ao conversor."
+        ],
+        [
+          "Por que falhou no meu PDF protegido por senha?",
+          "O pdf.js recebe os bytes brutos do seu arquivo sem senha, então um documento criptografado não pode ser aberto e a linha de status mostra um erro em vez de imagens. Desbloqueie-o em um leitor de PDF e salve uma cópia sem proteção, ou imprima em um novo PDF, antes de converter."
+        ]
+      ]
+    },
+    "images-to-pdf": {
+      "title": "Imagens para PDF",
+      "desc": "Transforme imagens JPG, PNG e WebP em um único PDF com tamanho de página e margens personalizados.",
+      "intro": "O Imagens para PDF é uma ferramenta gratuita baseada no navegador do ToolkitSmith. Transforme imagens JPG, PNG e WebP em um único PDF com tamanho de página e margens personalizados. Também é buscada como imagens para pdf, jpg para pdf, png para pdf. Roda na aba atual, então não há nada para instalar e nenhuma conta para criar — abra a página e a ferramenta está pronta. Até centenas de páginas podem ser processadas de uma vez — o limite é a memória do seu dispositivo, não uma cota de servidor.",
+      "bullets": [
+        "Funciona em desktop, tablet e celular — sem app, instalação ou conta.",
+        "As pessoas também procuram por imagens para pdf, jpg para pdf, png para pdf, então ela cobre a mesma tarefa sob nomes diferentes.",
+        "Até centenas de páginas podem ser processadas de uma vez — o limite é a memória do seu dispositivo, não uma cota de servidor."
+      ],
+      "steps": [
+        "Escolha seu arquivo no computador (ou arraste-o para a caixa).",
+        "Escolha as opções de que precisa — intervalos de páginas, ordem, rotação ou qualidade.",
+        "Baixe o PDF pronto. O original permanece intacto no seu dispositivo."
+      ],
+      "tips": [
+        "PDFs muito grandes (50 MB+) podem levar alguns segundos em celulares mais antigos — deixe a aba aberta até a barra de progresso terminar.",
+        "Se um PDF estiver protegido por senha, desbloqueie-o primeiro e depois rode as outras ferramentas de PDF na cópia desbloqueada."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "O Imagens para PDF é realmente grátis?",
+          "Sim. O Imagens para PDF é grátis, sem cadastro, sem marca d’água e sem limite diário. Anúncios opcionais mantêm o ToolkitSmith no ar."
+        ],
+        [
+          "O Imagens para PDF envia meu arquivo?",
+          "Não. O Imagens para PDF roda inteiramente no seu navegador, então seus arquivos nunca saem do seu dispositivo."
+        ],
+        [
+          "Posso usar o Imagens para PDF offline?",
+          "Sim. Depois do primeiro carregamento a página fica em cache pelo service worker e continua funcionando sem conexão com a internet."
+        ],
+        [
+          "Para que serve o Imagens para PDF?",
+          "Transformar imagens JPG, PNG e WebP em um único PDF com tamanho de página e margens personalizados. É prático para editar arquivos PDF rapidamente sem instalar software."
+        ],
+        [
+          "Há algum limite no Imagens para PDF?",
+          "Nenhum limite artificial — o teto prático é a memória do seu dispositivo. Entradas muito grandes podem levar um momento em celulares mais antigos."
+        ]
+      ]
+    },
+    "compress-image": {
+      "title": "Comprimir imagem",
+      "desc": "Reduza imagens JPG, PNG e WebP para o tamanho que você quiser com uma prévia ao vivo de antes e depois.",
+      "intro": "O Comprimir imagem recodifica uma única imagem JPG, PNG ou WebP com uma qualidade menor sem tocar nas dimensões em pixels. Assim que o arquivo é carregado, o navegador o desenha em um canvas na largura e altura originais completas e codifica o canvas de volta em um Blob usando o formato escolhido no menu Output format: JPG, WebP ou PNG (lossless). O controle Quality vai de 10 a 95 e começa em 80, e alimenta o parâmetro de qualidade do codificador do navegador para JPG e WebP; escolher PNG o torna irrelevante porque PNG é sem perdas. Cada mudança no controle ou no formato roda a compressão de novo imediatamente, e o cartão de resultado informa os tamanhos antes e depois com a porcentagem economizada, por exemplo 2.4 MB → 310 KB (87% smaller). Quem documenta imóveis para aluguel, desenvolvedores em busca de boas notas no Core Web Vitals e qualquer pessoa enviando uma digitalização para uma caixa de entrada com limite de tamanho chegam ao mesmo resultado em segundos. Branco é pintado atrás das áreas transparentes quando a saída é JPG, enquanto WebP e PNG mantêm o canal alfa.",
+      "bullets": [
+        "Controle Quality de 10 a 95, padrão 80, aplicado ao vivo enquanto você arrasta; o selo ao lado mostra a porcentagem atual.",
+        "Três formatos de saída: JPG, WebP ou PNG (lossless). Largura e altura nunca mudam, só a codificação.",
+        "Pixels transparentes são mantidos em WebP e PNG e achatados sobre branco em JPG.",
+        "O cartão de resultado mostra tamanho antigo, tamanho novo e a economia, ou diz slightly larger quando recodificar adiciona bytes.",
+        "Os arquivos salvos são chamados originalname-compressed.jpg, -compressed.webp ou -compressed.png conforme o formato escolhido."
+      ],
+      "steps": [
+        "Arraste um JPG, PNG ou WebP para Choose a file or drop it here; a primeira passada em JPG a 80% roda automaticamente.",
+        "Observe a prévia e o cartão de resultado: eles mostram os tamanhos antes e depois e a porcentagem economizada.",
+        "Arraste o controle Quality para qualquer ponto entre 10 e 95 até a economia bater com o que você precisa; cada movimento recodifica a imagem.",
+        "Mude Output format para WebP em fotos que precisam ficar bem pequenas, ou para PNG (lossless) quando a imagem tem texto nítido, cores chapadas ou transparência a proteger.",
+        "Confira se o número é positivo — se o cartão disser slightly larger, diminua a qualidade ou tente outro formato.",
+        "Clique em Download no cartão do nome do arquivo para salvar a cópia comprimida; o original no disco permanece intacto."
+      ],
+      "tips": [
+        "As dimensões em pixels nunca são reduzidas; se uma foto continuar pesada demais na qualidade mais baixa, redimensione-a primeiro e comprima a imagem menor — redimensionar importa muito mais para o tamanho do arquivo que o controle.",
+        "PNG (lossless) ignora o controle Quality: o canvas é recodificado sem perdas, o que pode reduzir uma captura de tela inflada ou deixar uma fotografia em milhões de cores muito mais pesada que o JPEG de origem.",
+        "JPG não tem transparência, então pixels transparentes são preenchidos de branco antes da codificação; prefira PNG ou WebP para logos e recortes.",
+        "Salve com o nome -compressed gerado para manter o original nítido disponível para impressão ou para rodadas futuras."
+      ],
+      "example": "Uma pequena loja online envia a foto de uma caneca de cerâmica feita no celular, com 3,8 MB, para a grade de produtos, onde o tema limita as imagens a 300 KB. Arrastar o JPEG para a ferramenta o passa pelo codificador com o padrão de 80% e produz um JPG de cerca de 420 KB. Arrastar Quality para 62% leva a 260 KB, informados como 93% smaller, e a prévia ainda mostra bordas nítidas na alça. Trocar o formato para WebP na mesma qualidade reduz mais, para cerca de 140 KB. A imagem continua com 4032 × 3024 pixels o tempo todo, então o zoom na página do produto mantém o detalhe.",
+      "privacy": [
+        "A imagem é decodificada, redesenhada e recodificada inteiramente na aba do navegador com a Canvas API; nem o nome do arquivo sai do seu dispositivo.",
+        "Os metadados do original são descartados no caminho: modelo da câmera, coordenadas de GPS e outras tags EXIF não são copiados para a cópia comprimida.",
+        "Como nenhum upload acontece, comprimir fotos de documentos, documentos de identidade ou crianças não adiciona exposição além de abrir o arquivo localmente."
+      ],
+      "faqs": [
+        [
+          "A compressão muda as dimensões da minha imagem?",
+          "Não. O canvas é criado com a largura e a altura naturais originais da imagem, então a saída mantém exatamente as dimensões em pixels. Só a codificação muda: JPG e WebP perdem algum detalhe conforme o valor de qualidade, PNG é sem perdas. Para reduzir as dimensões em pixels, use Redimensionar imagem primeiro e comprima o resultado menor."
+        ],
+        [
+          "Qual valor de qualidade devo usar?",
+          "O controle começa em 80, um bom meio-termo para fotografias. Capturas de tela, texto e arte de linha costumam precisar de 85 a 95 para ficarem limpos, enquanto fotos grandes geralmente podem cair para 60 ou 70 antes que a diferença fique visível em tamanho normal. O cartão de resultado recalcula a porcentagem economizada a cada movimento, então julgue por esse número e pela prévia."
+        ],
+        [
+          "Por que o PNG deixou meu arquivo maior?",
+          "PNG é um formato sem perdas, então o controle não faz nada e cada cor é armazenada exatamente. Uma foto com milhões de tons sutis comprime mal como PNG, enquanto uma captura de tela com cores chapadas pode diminuir. Se o tamanho importa para uma imagem fotográfica, escolha JPG ou WebP; mantenha PNG quando transparência ou texto nítido importam mais."
+        ],
+        [
+          "Minha imagem é enviada quando eu comprimo?",
+          "Não. O arquivo é lido com a File API do navegador, desenhado em um canvas e recodificado pelo próprio codificador do navegador; o Blob resultante vira um link de download local. Nada é enviado pela rede, e depois do primeiro carregamento a página funciona offline."
+        ]
+      ]
+    },
+    "resize-image": {
+      "title": "Redimensionar imagem",
+      "desc": "Redimensione qualquer imagem para dimensões exatas em pixels mantendo a proporção.",
+      "intro": "O Redimensionar imagem muda as dimensões em pixels de uma imagem para uma largura e altura exatas que você digita. Quando o arquivo carrega, as caixas Width (px) e Height (px) são preenchidas com as medidas reais da imagem e a caixa Keep aspect ratio fica marcada. Se você editar uma caixa e apertar Resize image, a ferramenta compara a proporção resultante com a original e ajusta silenciosamente o lado que não combina, então uma foto de 4000 × 3000 continua 4:3. Desmarque a caixa quando precisar de um formato específico, como uma miniatura de marketplace de 1200 × 1200; a imagem então é esticada para os seus números sem cortes. O resultado reamostrado sempre sai como PNG, com o nome photo-1200x800.png conforme as dimensões usadas, então um JPEG redimensionado troca o arquivo pequeno pelos bytes sem perdas do formato. Tanto ampliar quanto reduzir são permitidos, e toda a operação de canvas acontece na aba, sem upload envolvido.",
+      "bullets": [
+        "Os campos Width (px) e Height (px) começam no tamanho original da imagem e aceitam valores a partir de 1.",
+        "Keep aspect ratio, marcado por padrão, recalcula um dos lados para que as proporções continuem as da foto.",
+        "Desmarque para uma largura e altura exatas; a imagem é esticada para preencher a nova caixa em vez de ser cortada.",
+        "Todo resultado é codificado como PNG com as dimensões no nome do arquivo, por exemplo photo-1200x800.png.",
+        "Nada roda até você apertar o botão Resize image, então dá para ajustar os dois campos antes de confirmar."
+      ],
+      "steps": [
+        "Arraste sua imagem para Choose a file or drop it here; o selo mostra o nome, as dimensões originais e o tamanho do arquivo, e os dois campos são preenchidos com esses números.",
+        "Digite a largura desejada em Width (px); com Keep aspect ratio marcada, a altura é ajustada às proporções originais.",
+        "Se o formato exato importa, desmarque Keep aspect ratio e informe Width (px) e Height (px) você mesmo.",
+        "Aperte Resize image — o botão é o único gatilho, então nada muda enquanto você digita.",
+        "Confira o cartão de resultado, que lista o novo tamanho como 1200 × 800 px junto com o tamanho do arquivo PNG.",
+        "Clique em Download para salvar o PNG com o nome gerado; a imagem de origem permanece intacta."
+      ],
+      "tips": [
+        "A saída é sempre PNG, independentemente da entrada. Um JPG redimensionado muitas vezes fica várias vezes maior, então passe depois pelo Comprimir imagem se o arquivo tiver que viajar por e-mail.",
+        "Ampliar funciona, mas não adiciona detalhe real — aumentar uma imagem de 400 × 300 para 1600 × 1200 só espalha os mesmos pixels; cerca de 1,5× é o limite antes de parecer borrado.",
+        "Com Keep aspect ratio ligada, a ferramenta mantém o lado que já combina com a proporção original, então ampliar editando só uma caixa pode voltar ao valor antigo; mude a outra dimensão também se isso acontecer.",
+        "Digitar 0 ou limpar um campo volta à dimensão original daquele lado, então deixe uma caixa vazia só quando você realmente não quiser mudança ali."
+      ],
+      "example": "Um desenvolvedor web precisa de um banner de destaque com 1600 pixels de largura a partir de uma foto de câmera de 6000 × 4000. Arrastar o JPEG preenche Width (px) com 6000 e Height (px) com 4000. Digitar 1600 na caixa de largura com Keep aspect ratio marcada faz a ferramenta calcular a altura como 1067 px e gerar photo-1600x1067.png. Como o resultado é PNG, ele fica bem mais pesado que o JPEG original, então o desenvolvedor o passa pelo Comprimir imagem em WebP a 75% antes de enviar. Uma segunda rodada com a caixa desmarcada produz o quadrado de 1200 × 1200 que o anúncio no marketplace pede.",
+      "privacy": [
+        "A foto é carregada do seu próprio disco em um canvas e exportada como Blob dentro da aba; nenhuma cópia é enviada a lugar algum.",
+        "Redimensionar descarta os metadados originais da câmera — campos EXIF como a posição de GPS não são gravados no PNG.",
+        "O link de download aponta para uma URL de blob temporária, então o resultado existe só na memória do navegador até você salvá-lo."
+      ],
+      "faqs": [
+        [
+          "Redimensionar reduz a qualidade?",
+          "Diminuir uma imagem perde algum detalhe porque sobrevivem menos pixels, mas a ferramenta redesenha no novo tamanho em um único passo com o escalonador de canvas do navegador e salva sem perdas como PNG, então o arquivo salvo não adiciona artefatos de compressão. Ampliar não inventa detalhe: aumentar além de cerca de 1,5× o original começa a parecer borrado ou quadriculado."
+        ],
+        [
+          "Por que o arquivo redimensionado fica maior que meu JPG original?",
+          "Porque o resultado é sempre gravado como PNG, um formato sem perdas que armazena cada pixel exatamente. Um JPEG muito comprimido de uma fotografia pode facilmente ter um décimo do tamanho da mesma imagem em PNG. Se o tamanho importa, passe o PNG redimensionado pelo Comprimir imagem e escolha WebP ou JPG."
+        ],
+        [
+          "Posso cortar enquanto redimensiono?",
+          "Não. Com Keep aspect ratio desligada, a imagem original é esticada ou comprimida para a largura e a altura que você digitar; nada é cortado. Para remover bordas ao redor do assunto primeiro, use a ferramenta Cortar imagem e depois redimensione o resultado cortado para as dimensões exatas de que precisa."
+        ],
+        [
+          "O que acontece se eu digitar só a largura?",
+          "Com Keep aspect ratio marcada, a altura é recalculada para acompanhar as proporções originais, então digitar 1600 dá uma altura de 1067 em uma foto 3:2. Desmarque a caixa e a altura fica no que o campo mostrar, o que distorce a imagem a menos que as proporções já combinem."
+        ]
+      ]
+    },
+    "convert-image": {
+      "title": "Conversor de imagens",
+      "desc": "Converta imagens entre PNG, JPG e WebP em um clique, direto no seu navegador.",
+      "intro": "O Conversor de imagens regrava uma imagem em PNG, JPG ou WebP mantendo suas dimensões em pixels inalteradas. Escolha o destino no menu Convert to, ajuste Quality (JPG / WebP), e a ferramenta desenha a imagem imediatamente em um canvas, codifica com o formato do navegador escolhido e apresenta uma prévia e um cartão de download. O controle vai de 10 a 100 e começa em 90; ele muda os codificadores JPG e WebP, enquanto PNG continua sem perdas. Escolher JPG preenche um fundo branco primeiro porque o formato não tem canal de transparência, enquanto PNG e WebP mantêm o alfa. O nome do arquivo mantém a raiz original e ganha a nova extensão, então hero-final.png vira hero-final.webp. Esta é a página para recorrer quando um portal de parceiro rejeita WebP, um formulário de upload exige JPG ou uma captura de tela precisa virar um PNG puro. Nenhum servidor de upload ou instalação está envolvido, e mudar o formato ou a qualidade roda a conversão automaticamente de novo.",
+      "bullets": [
+        "Três formatos de saída no menu Convert to: PNG, JPG e WebP, com a largura e a altura originais preservadas.",
+        "Um controle Quality (JPG / WebP) de 10 a 100, começando em 90, que recodifica a imagem quando movido.",
+        "A transparência sobrevive em PNG e WebP; a saída JPG é composta sobre branco antes da codificação.",
+        "Mudar o menu de formato roda a conversão automaticamente de novo, sem etapa separada de envio.",
+        "O cartão de resultado mostra o novo nome de arquivo, o tamanho codificado e o formato, com Download em um clique."
+      ],
+      "steps": [
+        "Arraste uma imagem para a área Choose a file or drop it here, ou clique nela para procurar um arquivo PNG, JPG ou WebP.",
+        "Confirme as dimensões e o tamanho da origem no selo acima da prévia.",
+        "Escolha o destino no menu Convert to: PNG, JPG ou WebP.",
+        "Ajuste Quality (JPG / WebP) se quiser um JPG ou WebP menor ou de maior fidelidade; PNG ignora esse ajuste.",
+        "Aguarde a prévia e o cartão de resultado atualizarem automaticamente após cada mudança.",
+        "Confira o tamanho e o formato informados e clique em Download para salvar o arquivo convertido."
+      ],
+      "tips": [
+        "Quality afeta só JPG e WebP. Mover o controle com PNG selecionado recodifica a imagem, mas não troca qualidade por tamanho, porque PNG é sem perdas.",
+        "Ao converter um logo ou ícone com fundo transparente, evite JPG a menos que uma caixa branca seja aceitável. Use PNG para arte chapada e nítida e WebP para um arquivo web compacto que ainda suporta alfa.",
+        "Para uma foto exigente, compare os tamanhos em 85 e 90 antes de baixar mais. Texto e linhas finas mostram os blocos do JPG primeiro, enquanto WebP costuma tolerar um ajuste mais baixo com menos artefatos evidentes.",
+        "A conversão não redimensiona a imagem. Se o resultado precisar ter menos pixels, use Redimensionar imagem ou Cortar imagem como etapa separada antes ou depois de converter."
+      ],
+      "example": "Um designer exporta de uma ferramenta de design uma foto de produto com 2400 pixels de largura como hero-final.png, porque a cena usa sobreposições transparentes. A página precisa de WebP, então o arquivo é arrastado para a ferramenta, Convert to é definido como WebP e Quality é puxada para 82 para um arquivo de entrega menor. A prévia mantém a borda transparente, o cartão mostra o tamanho codificado e o rótulo WEBP, e o download se chama hero-final.webp. Se a mesma imagem for trocada para JPG para satisfazer um formulário de upload, a área transparente fica branca e o nome vira hero-final.jpg. As verificações de dimensão nos dois resultados mostram a mesma largura de 2400 pixels.",
+      "privacy": [
+        "A conversão acontece inteiramente no navegador: a imagem é lida do disco, pintada em um canvas e codificada em um Blob sem ser enviada a um servidor.",
+        "O arquivo baixado é gerado localmente com o novo formato e extensão, e o original permanece inalterado na pasta.",
+        "A recodificação pelo canvas remove os metadados EXIF da cópia convertida, então coordenadas de GPS e notas da câmera no original não viajam com a saída."
+      ],
+      "faqs": [
+        [
+          "Converter muda as dimensões da imagem?",
+          "Não. O conversor desenha a imagem na largura e altura naturais e só muda o formato de codificação e a compressão. Uma imagem de 1200 por 800 continua 1200 por 800 na saída. Se você precisa de dimensões diferentes em pixels, redimensione ou corte a imagem separadamente; esta página é estritamente conversão de formato."
+        ],
+        [
+          "Por que o controle de qualidade parece não fazer nada em PNG?",
+          "PNG é um formato sem perdas, então o codificador do navegador não usa porcentagem de qualidade. O controle só afeta os codificadores JPG e WebP. Com PNG selecionado, o resultado é um arquivo sem perdas com qualidade total, que pode ser maior que o JPG ou WebP de origem."
+        ],
+        [
+          "Por que meu fundo transparente ficou branco?",
+          "JPG não tem canal alfa, então a ferramenta preenche o canvas de branco antes de desenhar a imagem. Para manter a transparência, escolha PNG ou WebP como destino. Se outro serviço exigir JPG, guarde o PNG original e aceite o fundo branco só na cópia que você enviar."
+        ],
+        [
+          "Posso converter várias imagens de uma vez?",
+          "Não, esta página processa um arquivo por vez. Depois de converter uma imagem, arraste o próximo arquivo para a mesma caixa e a prévia e o cartão de resultado são substituídos. A operação toda é rápida para arquivos individuais, mas pastas em lote precisam ser processadas um arquivo por vez."
+        ]
+      ]
+    },
+    "crop-image": {
+      "title": "Cortar imagem",
+      "desc": "Corte uma imagem removendo pixels de qualquer lado ou usando valores em porcentagem.",
+      "intro": "O Cortar imagem remove uma porcentagem da imagem das bordas superior, inferior, esquerda e direita e desenha o retângulo restante em um novo canvas. Você escolhe os quatro valores nos campos Top (%), Bottom (%), Left (%) e Right (%), aperta Crop image, e a ferramenta mostra uma prévia do resultado cortado mais um cartão de download. As porcentagens são medidas em relação à largura e à altura originais, então os mesmos números funcionam igualmente em um avatar pequeno e em uma digitalização grande. A imagem de origem nunca é modificada: cada aperto recomeça do arquivo completo, o que significa que você pode refinar um corte quantas vezes quiser. O resultado é sempre salvo como PNG sem perdas com o nome original acrescido de -cropped, e o cartão informa as dimensões exatas em pixels. Fotógrafos corrigindo uma margem torta, designers recortando a barra do navegador de uma captura de tela e qualquer pessoa preparando um banner ou foto de perfil podem usar a ferramenta sem instalar um editor.",
+      "bullets": [
+        "Cortes independentes por borda: digite porcentagens para Top (%), Bottom (%), Left (%) e Right (%) entre 0 e 95.",
+        "O canvas de prévia atualiza para mostrar o retângulo cortado depois que você aperta Crop image, junto com a nova largura e altura em pixels.",
+        "Sempre começa da imagem original, então cortes repetidos permitem ajustar as quatro porcentagens sem degradar a imagem.",
+        "A saída é um PNG sem perdas, opaco ou transparente, com os pixels restantes exatos e um nome de arquivo terminado em -cropped.png.",
+        "Download em um clique no cartão de resultado, com o arquivo original intacto no seu disco."
+      ],
+      "steps": [
+        "Arraste uma imagem para a caixa Choose a file or drop it here, ou clique na caixa para escolher uma do computador.",
+        "Leia o selo abaixo dos controles para confirmar o nome original, as dimensões em pixels e o tamanho do arquivo.",
+        "Digite quanto remover do topo e da base nos campos Top (%) e Bottom (%).",
+        "Digite os cortes horizontais nos campos Left (%) e Right (%); deixe qualquer borda em 0 para mantê-la intacta.",
+        "Aperte Crop image para renderizar de novo a área restante e inspecione a prévia atualizada.",
+        "Confira a largura × altura mostrada no cartão de resultado e clique em Download para salvar como your-name-cropped.png."
+      ],
+      "tips": [
+        "Converta antes um corte em pixels para porcentagem: quantidade de pixels dividida pela dimensão original, multiplicada por 100. As dimensões originais aparecem no selo acima da prévia.",
+        "Os quatro valores são independentes, não uma proporção travada. Para chegar a um quadro 16:9, ajuste Top e Bottom em passos pequenos observando as dimensões em pixels no cartão de resultado.",
+        "Como todo corte é codificado como PNG, uma foto pode ficar bem mais pesada que um JPG original pequeno. Passe o PNG cortado pelo Converter imagens ou Comprimir imagem quando precisar de um arquivo web mais leve.",
+        "Não aproxime bordas opostas de 100 por cento ao mesmo tempo. Não há aviso de validação, e o canvas limita a largura ou a altura restante a pelo menos um pixel."
+      ],
+      "example": "Um agente de suporte recebe uma captura de tela de 1600 por 900 que inclui uma barra de navegador de 60 pixels no topo e uma barra lateral de 280 pixels à esquerda. A área de conteúdo limpa é a única parte necessária para um artigo de ajuda. Dividir 60 por 900 dá 6,7 por cento para Top (%), e dividir 280 por 1600 dá 17,5 por cento para Left (%). Bottom (%) e Right (%) ficam em 0. Depois de apertar Crop image, o cartão informa 1320 × 840 px e oferece o arquivo como screenshot-cropped.png. Se a segunda tentativa precisar manter menos da borda direita, digitar um valor em Right (%) recalcula a partir da largura original de 1600 pixels em vez de encadear outra edição com perdas.",
+      "privacy": [
+        "A imagem é decodificada e cortada em um canvas local no seu navegador; nenhum dado de pixel é enviado ao ToolkitSmith nem a terceiros.",
+        "O PNG baixado é construído a partir de um Blob local, então o arquivo que você salva é a mesma imagem mostrada na prévia e o original fica no seu dispositivo.",
+        "A recodificação pelo canvas descarta os metadados EXIF do arquivo original, incluindo detalhes da câmera e coordenadas de GPS que possam estar embutidos em uma foto."
+      ],
+      "faqs": [
+        [
+          "Por que o corte usa porcentagens em vez de pixels?",
+          "Porcentagens permitem que os mesmos quatro valores descrevam um corte relativo a qualquer tamanho de imagem e evitam ambiguidade sobre qual borda está sendo medida. Para traduzir uma medida em pixels, divida-a pela largura ou altura original e multiplique por 100. O resultado exato em pixels aparece no cartão depois que você aperta Crop image."
+        ],
+        [
+          "Qual é o formato do arquivo cortado?",
+          "Todo corte é gravado como PNG, independentemente de a origem ser JPG, PNG ou WebP. PNG mantém a transparência e evita uma segunda etapa de compressão com perdas, mas cortes fotográficos podem ficar maiores que o JPG original. Se você precisar de um resultado JPG ou WebP, converta o PNG depois."
+        ],
+        [
+          "Posso cortar para uma proporção exata como 1:1 ou 16:9?",
+          "Não há predefinição de proporção nem alça de arraste. Você chega a uma proporção exata escolhendo porcentagens cujas dimensões restantes em pixels correspondam a ela. Por exemplo, corte o lado mais longo até a largura e a altura informadas ficarem iguais para um quadrado. Um redimensionamento rápido ou uma calculadora facilitam a conta."
+        ],
+        [
+          "O que acontece se os quatro campos estiverem em zero?",
+          "Com Top, Bottom, Left e Right em 0, a ferramenta copia a imagem inteira para um novo PNG e a oferece para download. Isso é útil para mudar o formato sem mudar o enquadramento, embora a saída possa ficar maior que a origem. Se cortes opostos se aproximarem de 100 por cento, a ferramenta limita o resultado a pelo menos um pixel em vez de mostrar um erro."
+        ]
+      ]
+    },
+    "word-counter": {
+      "title": "Contador de palavras",
+      "desc": "Conte palavras, caracteres, frases e parágrafos em tempo real enquanto você digita.",
+      "intro": "O Contador de palavras mede um texto enquanto você digita ou cola, atualizando oito estatísticas a cada evento de entrada. Os cartões informam Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time e Unique words. As palavras são separadas em espaços em branco, então um composto com hífen continua sendo um item e um travessão sem espaços não inicia outro. As frases são contadas pelos terminadores . ! ?, os parágrafos por linhas em branco, e o tempo de leitura a 200 palavras por minuto. As palavras únicas são convertidas para minúsculas e limpas de pontuação, exceto apóstrofos e hífens, então The e the contam uma vez. Não há botão Run para esquecer: os resultados atualizam ao vivo, e um botão Clear esvazia a caixa para o próximo rascunho. Isso serve bem para rascunhos de redação, pautas de artigos, trabalhos de estudantes, roteiros de discurso e textos de produto em que o editor pede um comprimento aproximado antes de a peça ficar pronta. Toda a contagem roda localmente na página e nada é enviado.",
+      "bullets": [
+        "Oito cartões ao vivo: Words, Characters, Characters (no spaces), Sentences, Paragraphs, Lines, Reading time e Unique words.",
+        "A contagem de palavras trata qualquer sequência de espaços, tabulações ou quebras de linha como divisória, incluindo palavras unidas por hífens ou barras.",
+        "O tempo de leitura é estimado em 200 palavras por minuto e arredondado para minutos inteiros, com um rótulo de menos de um minuto para textos curtos.",
+        "A contagem de parágrafos usa linhas em branco, enquanto Lines acompanha cada quebra de linha na caixa.",
+        "Um botão Clear reinicia a área de texto e todos os oito contadores sem recarregar a página."
+      ],
+      "steps": [
+        "Cole um rascunho na caixa Your text ou comece a digitar; as estatísticas aparecem imediatamente embaixo dos oito rótulos.",
+        "Compare os cartões Words e Characters para ver o comprimento aproximado do texto.",
+        "Confira Sentences e Paragraphs para avaliar como o texto está estruturado antes de enviá-lo a um editor.",
+        "Olhe Unique words quando quiser um sinal aproximado de repetição, especialmente em textos curtos de marketing.",
+        "Use Reading time como guia de duração falada ou de leitura; ele assume 200 palavras por minuto.",
+        "Aperte Clear quando quiser começar uma contagem nova e depois cole a próxima versão na caixa vazia."
+      ],
+      "tips": [
+        "A separação de palavras é baseada em espaços, então state-of-the-art é uma palavra e New York são duas. Se um cliente conta de outra forma, compare este número com o contador do sistema de publicação dele em vez de supor que os dois concordam.",
+        "Uma linha em branco cria um novo parágrafo; uma única quebra de linha não. Formate seu rascunho com uma linha vazia entre parágrafos se quiser que o cartão Paragraphs corresponda à estrutura visual.",
+        "O tempo de leitura arredonda para minutos inteiros. Um trecho de 100 palavras cai em 1 min, enquanto 99 palavras mostra less than 1 min porque 0,495 arredonda para zero e o rótulo muda.",
+        "Unique words ignora maiúsculas e minúsculas e a maior parte da pontuação, então Apple, apple e apple, todos se reduzem a uma entrada. Isso torna o cartão útil para detectar palavras repetidas, mas não para trabalho de vocabulário sensível a maiúsculas."
+      ],
+      "example": "Um redator cola uma introdução de blog de 500 palavras na caixa Your text. O cartão Words mostra 500, Characters mostra cerca de 3.000 com espaços, e Reading time informa 3 min porque 500 dividido por 200 é 2,5 e a exibição arredonda para o minuto mais próximo. O cartão de parágrafos separa a abertura, três parágrafos de corpo e um fechamento só onde foram deixadas linhas em branco; quebras de linha simples dentro de um parágrafo não aumentam essa contagem. Se o redator remover uma frase repetida e reescrever a conclusão, todos os cartões atualizam na próxima tecla. Apertar Clear inicia uma seção nova sem tocar em nenhum arquivo salvo no computador.",
+      "privacy": [
+        "Tudo o que você digita fica na área de texto e em variáveis JavaScript; o texto não é enviado a um servidor nem armazenado em um banco de dados.",
+        "Recarregar ou fechar a aba remove o rascunho do contador, então nada permanece na ferramenta depois que a sessão termina.",
+        "A página é um site estático em cache pelo service worker, o que significa que a contagem continua funcionando com a rede desligada."
+      ],
+      "faqs": [
+        [
+          "Como o contador de palavras decide o que conta como palavra?",
+          "Ele apara o texto e divide em qualquer sequência de espaços em branco. Isso significa que uma palavra é qualquer coisa entre espaços, tabulações ou quebras de linha, então travessões longos e barras sem espaços ao redor não criam palavras novas. Compostos com hífen como state-of-the-art contam como uma, enquanto uma frase separada por espaços conta como duas."
+        ],
+        [
+          "Por que 500 palavras mostram um tempo de leitura de 3 minutos?",
+          "O tempo de leitura divide a contagem de palavras por 200 palavras por minuto e arredonda para o minuto inteiro mais próximo. Quinhentos dividido por 200 é 2,5, que arredonda para 3. É só uma estimativa para leitura silenciosa; uma leitura lenta, um roteiro falado em voz alta ou uma página com muitos termos técnicos vai levar mais tempo."
+        ],
+        [
+          "Quebras de linha simples contam como novos parágrafos?",
+          "Não. O cartão Paragraphs divide o texto aparado em linhas em branco, ou seja, uma quebra de linha seguida de espaços opcionais e outra quebra de linha. Uma única tecla Enter dentro de um bloco não cria um parágrafo, embora aumente o cartão Lines. Use uma linha vazia entre parágrafos para uma contagem de parágrafos precisa."
+        ],
+        [
+          "Meu rascunho é salvo ou enviado para algum lugar?",
+          "Não. O texto é mantido só pela área de texto na página, e os contadores são recalculados no seu navegador a cada entrada. Não há upload, conta nem etapa de salvar. Atualizar a página limpa o rascunho, então copie o que precisar antes de fechar a aba."
+        ]
+      ]
+    }
+  }
+}

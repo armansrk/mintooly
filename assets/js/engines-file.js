@@ -1354,4 +1354,431 @@
       status, result
     );
   });
+
+  /* ============================ PDF TO WORD ============================ */
+  const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  const xmlEscape = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function pdfTextLines(items) {
+    const rows = [];
+    for (const it of items) {
+      if (!it.str) continue;
+      const x = it.transform[4], y = it.transform[5];
+      const size = Math.hypot(it.transform[2], it.transform[3]) || Math.abs(it.transform[3]) || 10;
+      let row = rows.find((r) => Math.abs(r.y - y) <= Math.max(2, size * 0.4));
+      if (!row) { row = { y, parts: [] }; rows.push(row); }
+      row.parts.push({ x, s: it.str, w: it.width || 0, size });
+    }
+    rows.sort((a, b) => b.y - a.y);
+    return rows.map((r) => {
+      let out = '';
+      let prevEnd = null;
+      for (const p of r.parts.sort((a, b) => a.x - b.x)) {
+        if (prevEnd !== null && p.x - prevEnd > Math.max(1.5, p.size * 0.2) && !/\s$/.test(out) && !/^\s/.test(p.s)) out += ' ';
+        out += p.s;
+        prevEnd = p.x + p.w;
+      }
+      return out.replace(/\s+/g, ' ').trim();
+    }).filter(Boolean);
+  }
+
+  function buildDocx(pages) {
+    const body = [];
+    let wrote = false;
+    for (const lines of pages) {
+      if (!lines.length) continue;
+      if (wrote) body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      for (const line of lines) body.push(`<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line)}</w:t></w:r></w:p>`);
+      wrote = true;
+    }
+    const enc = new TextEncoder();
+    const file = (name, text) => ({ name, data: enc.encode(text) });
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+      + body.join('')
+      + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
+      + '</w:body></w:document>';
+    return Nivra.makeZip([
+      file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        + '<Default Extension="xml" ContentType="application/xml"/>'
+        + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+        + '</Types>'),
+      file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+        + '</Relationships>'),
+      file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>'),
+      file('word/document.xml', docXml),
+    ]);
+  }
+
+  registerEngine('pdfToWord', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Choose a PDF, then press “Convert to Word”.' });
+    const result = h('div', { class: 'tn-result-area' });
+    let file = null, busy = false;
+
+    const fail = (text) => { status.textContent = text; status.classList.add('err'); result.innerHTML = ''; };
+    const ok = (text) => { status.textContent = text; status.classList.remove('err'); };
+
+    const run = async () => {
+      if (busy) return;
+      if (!file) { fail('Choose a PDF first.'); return; }
+      busy = true;
+      result.innerHTML = '';
+      status.classList.remove('err');
+      try {
+        const bytes = await bytesOf(file);
+        const head = new TextDecoder('latin1').decode(bytes.subarray(0, 5));
+        if (head !== '%PDF-') {
+          fail('That file is not a PDF. Choose a .pdf file to convert.');
+          return;
+        }
+        status.textContent = 'Opening PDF…';
+        const lib = await pdfjs();
+        let doc;
+        try {
+          doc = await lib.getDocument({ data: bytes }).promise;
+        } catch (err) {
+          fail(err && err.name === 'PasswordException'
+            ? 'This PDF is password-protected. Remove the password and try again.'
+            : 'Could not open this PDF: ' + (err && err.message ? err.message : 'the file may be damaged.'));
+          return;
+        }
+        const pages = [];
+        for (let i = 1; i <= doc.numPages; i++) {
+          status.textContent = `Extracting text from page ${i} of ${doc.numPages}…`;
+          const page = await doc.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(pdfTextLines(content.items));
+        }
+        if (!pages.some((lines) => lines.length)) {
+          fail('This PDF has no selectable text — it looks like a scanned image, so OCR is needed before it can become a Word document.');
+          return;
+        }
+        status.textContent = 'Building the Word document…';
+        const zip = buildDocx(pages);
+        const blob = new Blob([zip], { type: DOCX_MIME });
+        const filled = pages.filter((l) => l.length).length;
+        result.append(ui.fileCard(baseName(file.name) + '.docx', blob, `${Nivra.formatBytes(blob.size)} · ${filled} page${filled === 1 ? '' : 's'}`));
+        ok(`Converted ${doc.numPages} page${doc.numPages === 1 ? '' : 's'} to Word.`);
+      } catch (err) {
+        fail('Could not convert this PDF: ' + (err && err.message ? err.message : String(err)));
+      } finally {
+        busy = false;
+      }
+    };
+
+    const bar = ui.button('Convert to Word', run);
+    mount.append(
+      ui.fileDrop('application/pdf,.pdf', false, (files) => {
+        file = files[0];
+        result.innerHTML = '';
+        status.textContent = `“${file.name}” is ready — press “Convert to Word”.`;
+        status.classList.remove('err');
+      }),
+      ui.actions(bar),
+      status, result
+    );
+  });
+
+  /* ============================ PDF TO EXCEL ============================ */
+  registerEngine('pdfToExcel', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Select a PDF file with selectable text.' });
+    const result = h('div', { class: 'tn-result-area' });
+    let file = null;
+
+    const xmlEsc = (s) => String(s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const linesOf = (content) => {
+      const rows = [];
+      for (const item of content.items) {
+        const str = (item.str || '').trim();
+        if (!str) continue;
+        const x = item.transform[4], y = item.transform[5];
+        let row = rows.find((r) => Math.abs(r.y - y) <= 2.5);
+        if (!row) { row = { y, parts: [] }; rows.push(row); }
+        row.parts.push({ x, str });
+      }
+      return rows
+        .sort((a, b) => b.y - a.y)
+        .map((r) => r.parts.sort((a, b) => a.x - b.x).map((p) => p.str).join(' ').replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    };
+
+    const sheetXml = (lines) => {
+      const rows = lines.map((line, i) =>
+        `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(line.slice(0, 32767))}</t></is></c></row>`
+      ).join('');
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;
+    };
+
+    const buildXlsx = (pages) => {
+      const enc = new TextEncoder();
+      const files = [];
+      const sheetOverrides = pages.map((_, i) =>
+        `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+      ).join('');
+      files.push({
+        name: '[Content_Types].xml',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetOverrides}</Types>`)
+      });
+      files.push({
+        name: '_rels/.rels',
+        data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+      });
+      const sheets = pages.map((_, i) => `<sheet name="Page ${i + 1}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('');
+      files.push({
+        name: 'xl/workbook.xml',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets}</sheets></workbook>`)
+      });
+      const rels = pages.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('');
+      files.push({
+        name: 'xl/_rels/workbook.xml.rels',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`)
+      });
+      pages.forEach((lines, i) => files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: enc.encode(sheetXml(lines)) }));
+      return Nivra.makeZip(files);
+    };
+
+    const convert = async () => {
+      if (!file) { status.textContent = 'Choose a PDF file first.'; status.classList.add('err'); return; }
+      status.textContent = 'Opening PDF…';
+      status.classList.remove('err');
+      result.innerHTML = '';
+      try {
+        const lib = await pdfjs();
+        const doc = await lib.getDocument({ data: await bytesOf(file) }).promise;
+        const pages = [];
+        let totalLines = 0;
+        for (let i = 1; i <= doc.numPages; i++) {
+          status.textContent = `Reading page ${i} of ${doc.numPages}…`;
+          const page = await doc.getPage(i);
+          const lines = linesOf(await page.getTextContent());
+          totalLines += lines.length;
+          pages.push(lines);
+        }
+        if (!totalLines) {
+          status.textContent = 'This PDF looks scanned — no selectable text was found. Run OCR on it first, then convert again.';
+          status.classList.add('err');
+          return;
+        }
+        status.textContent = 'Building spreadsheet…';
+        const blob = buildXlsx(pages);
+        result.append(ui.fileCard(baseName(file.name) + '.xlsx', blob, `${totalLines} line${totalLines === 1 ? '' : 's'} · ${pages.length} sheet${pages.length === 1 ? '' : 's'} · ${Nivra.formatBytes(blob.size)}`));
+        status.textContent = `Converted ${pages.length} page${pages.length === 1 ? '' : 's'} into ${pages.length} sheet${pages.length === 1 ? '' : 's'}.`;
+      } catch (err) {
+        status.classList.add('err');
+        status.textContent = 'Could not convert this PDF: ' + (err && err.message ? err.message : 'unknown error');
+      }
+    };
+
+    mount.append(
+      ui.fileDrop('application/pdf,.pdf', false, (files) => {
+        file = files[0];
+        status.classList.remove('err');
+        result.innerHTML = '';
+        status.textContent = `${file.name} is ready — press “Convert to Excel”.`;
+      }),
+      ui.actions(ui.button('Convert to Excel', convert)),
+      status, result
+    );
+  });
+  /* ============================== SVG OPTIMIZER ============================== */
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const XMLNS_NS = 'http://www.w3.org/2000/xmlns/';
+  const SVG_EDITOR_NS = new Set([
+    'http://www.inkscape.org/namespaces/inkscape',
+    'http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd',
+    'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+    'http://creativecommons.org/ns#',
+    'http://purl.org/dc/elements/1.1/',
+    'http://purl.org/dc/terms/',
+    'http://www.bohemiancoding.com/sketch/ns',
+    'http://www.figma.com/figma/ns',
+    'http://ns.adobe.com/AdobeIllustrator/10.0/',
+    'http://ns.adobe.com/AdobeSVGViewerExtensions/3.0/'
+  ]);
+  const SVG_EDITOR_XMLNS = /^xmlns:(inkscape|sodipodi|rdf|cc|dc|dcterms|sketch|figma|i|a|serif|vectornator|graph)$/i;
+  const SVG_TEXT_TAGS = new Set(['text', 'tspan', 'textpath', 'style', 'script', 'title', 'desc', 'foreignobject']);
+  const SVG_DEF_TAGS = new Set(['defs', 'symbol', 'marker', 'pattern', 'clippath', 'mask', 'lineargradient', 'radialgradient', 'filter']);
+  const SVG_WS_ATTRS = new Set([
+    'd', 'points', 'viewbox', 'transform', 'gradienttransform', 'patterntransform', 'stroke-dasharray', 'stddeviation',
+    'values', 'keytimes', 'keysplines', 'x', 'y', 'dx', 'dy', 'width', 'height', 'cx', 'cy', 'r', 'rx', 'ry',
+    'x1', 'y1', 'x2', 'y2', 'fx', 'fy', 'offset', 'opacity', 'fill-opacity', 'stroke-opacity', 'stroke-width',
+    'stroke-miterlimit', 'stroke-dashoffset', 'font-size', 'letter-spacing', 'word-spacing', 'spreadmethod'
+  ]);
+
+  function optimizeSvg(source, mode = 'compact') {
+    const doc = new DOMParser().parseFromString(source, 'image/svg+xml');
+    const parseErr = doc.getElementsByTagName('parsererror')[0];
+    if (parseErr) throw new Error((parseErr.textContent || 'Invalid XML').replace(/\s+/g, ' ').trim());
+    const root = doc.documentElement;
+    if (!root || (root.localName || '').toLowerCase() !== 'svg') throw new Error('Not an SVG document — the root element is <' + (root ? root.nodeName : '?') + '>.');
+    if (doc.doctype) doc.removeChild(doc.doctype);
+
+    const localOf = (el) => (el.localName || el.nodeName).toLowerCase();
+    const collapse = (s) => s.replace(/\s+/g, ' ').trim();
+
+    const clean = (node) => {
+      for (let child = node.firstChild; child;) {
+        const next = child.nextSibling;
+        if (child.nodeType === 8 || child.nodeType === 7) node.removeChild(child);
+        else if (child.nodeType === 1) {
+          if (localOf(child) === 'metadata' || SVG_EDITOR_NS.has(child.namespaceURI)) node.removeChild(child);
+          else clean(child);
+        }
+        child = next;
+      }
+    };
+    clean(root);
+
+    const stripEditorAttrs = (el) => {
+      for (const attr of Array.from(el.attributes)) {
+        if (attr.namespaceURI === XMLNS_NS && SVG_EDITOR_XMLNS.test(attr.name)) el.removeAttributeNode(attr);
+        else if (attr.namespaceURI && SVG_EDITOR_NS.has(attr.namespaceURI)) el.removeAttributeNode(attr);
+      }
+      for (const child of Array.from(el.children)) stripEditorAttrs(child);
+    };
+    stripEditorAttrs(root);
+
+    const normalizeAttrs = (el) => {
+      for (const attr of Array.from(el.attributes)) {
+        if (attr.namespaceURI === XMLNS_NS) continue;
+        const name = attr.name.toLowerCase();
+        if (name === 'style') attr.value = attr.value.replace(/\s+/g, ' ').replace(/\s*([:;,])\s*/g, '$1').replace(/;+$/, '').trim();
+        else if (SVG_WS_ATTRS.has(name)) attr.value = collapse(attr.value);
+      }
+      for (const child of Array.from(el.children)) normalizeAttrs(child);
+    };
+    normalizeAttrs(root);
+
+    const hasStyleEl = !!root.getElementsByTagName('style').length;
+    const insideDefs = (el) => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (SVG_DEF_TAGS.has(localOf(p))) return true;
+      return false;
+    };
+    const ancestorHas = (el, name) => {
+      for (let p = el.parentElement; p; p = p.parentElement) if (p.hasAttribute(name)) return true;
+      return false;
+    };
+    const stripDefaults = (el) => {
+      if (el !== root && !hasStyleEl && !el.getAttribute('id') && !insideDefs(el)) {
+        const style = (el.getAttribute('style') || '').toLowerCase();
+        if (el.hasAttribute('fill') && /^(black|#000|#000000)$/i.test(el.getAttribute('fill').trim()) && !style.includes('fill') && !ancestorHas(el, 'fill')) el.removeAttribute('fill');
+        if (el.hasAttribute('stroke') && el.getAttribute('stroke').trim().toLowerCase() === 'none' && !style.includes('stroke') && !ancestorHas(el, 'stroke')) el.removeAttribute('stroke');
+      }
+      for (const child of Array.from(el.children)) stripDefaults(child);
+    };
+    stripDefaults(root);
+
+    const tidy = (el, inText) => {
+      const texty = inText || SVG_TEXT_TAGS.has(localOf(el));
+      for (let child = el.firstChild; child;) {
+        const next = child.nextSibling;
+        if (child.nodeType === 3) {
+          if (!texty) {
+            if (!child.nodeValue.trim()) el.removeChild(child);
+            else child.nodeValue = collapse(child.nodeValue);
+          }
+        } else if (child.nodeType === 1) tidy(child, texty);
+        child = next;
+      }
+    };
+    tidy(root, false);
+
+    const pruneEmpty = (el) => {
+      for (const child of Array.from(el.children)) pruneEmpty(child);
+      if (el !== root && !el.childNodes.length && !el.getAttribute('id')) {
+        const ln = localOf(el);
+        if (ln === 'g' || ln === 'defs') el.parentNode.removeChild(el);
+      }
+    };
+    pruneEmpty(root);
+
+    const nsDecls = new Map();
+    const collectNs = (el) => {
+      const ti = el.tagName.indexOf(':');
+      if (ti > 0) nsDecls.set(el.tagName.slice(0, ti), el.namespaceURI);
+      for (const attr of el.attributes) {
+        if (attr.namespaceURI === XMLNS_NS || !attr.namespaceURI) continue;
+        const ai = attr.name.indexOf(':');
+        if (ai > 0 && attr.name.slice(0, ai) !== 'xml') nsDecls.set(attr.name.slice(0, ai), attr.namespaceURI);
+      }
+      for (const child of Array.from(el.children)) collectNs(child);
+    };
+    collectNs(root);
+    let rootDecls = root.tagName.includes(':') ? '' : ' xmlns="' + (root.namespaceURI || SVG_NS) + '"';
+    for (const [prefix, uri] of nsDecls) rootDecls += ' xmlns:' + prefix + '="' + uri + '"';
+
+    const escAttr = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/\t/g, '&#9;').replace(/\n/g, '&#10;').replace(/\r/g, '&#13;');
+    const escText = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const attrsOf = (el) => {
+      let out = '';
+      for (const attr of el.attributes) {
+        if (attr.namespaceURI === XMLNS_NS) continue;
+        out += ' ' + attr.name + '="' + escAttr(attr.value) + '"';
+      }
+      return out;
+    };
+    const pretty = mode === 'pretty';
+    const serialize = (node, depth) => {
+      if (node.nodeType === 3) return escText(node.nodeValue);
+      if (node.nodeType !== 1) return '';
+      const tag = node.tagName;
+      const open = '<' + tag + (depth === 0 ? rootDecls : '') + attrsOf(node);
+      const kids = Array.from(node.childNodes);
+      if (!kids.length) return open + '/>';
+      const texty = SVG_TEXT_TAGS.has(localOf(node)) || kids.some((k) => k.nodeType === 3 && k.nodeValue.trim());
+      if (!pretty || texty) return open + '>' + kids.map((k) => serialize(k, depth + 1)).join('') + '</' + tag + '>';
+      const pad = '\n' + '  '.repeat(depth + 1);
+      return open + '>' + kids.map((k) => pad + serialize(k, depth + 1)).join('') + '\n' + '  '.repeat(depth) + '</' + tag + '>';
+    };
+    return serialize(root, 0);
+  }
+  Nivra.svgOptimize = optimizeSvg;
+
+  registerEngine('svgOptimize', (mount) => {
+    const input = ui.textarea({ placeholder: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">\n  <rect width="24" height="24"/>\n</svg>', rows: 9 });
+    const mode = ui.select([['compact', 'Compact (minified)'], ['pretty', 'Pretty (indented)']]);
+    const status = h('span', { class: 'tn-badge', text: 'Waiting for SVG…', role: 'status', 'aria-live': 'polite' });
+    const out = ui.resultText('Optimized SVG', 'optimized.svg', { rows: 9, mime: 'image/svg+xml' });
+    const encoder = new TextEncoder();
+    const run = () => {
+      const src = input.value;
+      if (!src.trim()) { status.textContent = 'Waiting for SVG…'; status.className = 'tn-badge'; out.set(''); return; }
+      let result;
+      try { result = optimizeSvg(src, mode.value); }
+      catch (err) {
+        status.textContent = 'Invalid SVG: ' + err.message;
+        status.className = 'tn-badge err';
+        out.set('');
+        return;
+      }
+      out.set(result);
+      const before = encoder.encode(src).length;
+      const after = encoder.encode(result).length;
+      const saved = before ? Math.round((1 - after / before) * 100) : 0;
+      status.textContent = `Valid SVG · ${Nivra.formatBytes(before)} → ${Nivra.formatBytes(after)} (${saved > 0 ? saved + '% smaller' : 'no smaller'})`;
+      status.className = 'tn-badge ok';
+    };
+    const fileDrop = ui.fileDrop('image/svg+xml,.svg', false, async (files) => {
+      const file = files[0];
+      if (!file) return;
+      input.value = await Nivra.readFile(file, 'text');
+      run();
+    });
+    input.addEventListener('input', run);
+    mode.addEventListener('change', run);
+    mount.append(
+      ui.field('SVG code', input),
+      ui.row(ui.field('Output mode', mode), h('div', { class: 'tn-field' }, h('span', { class: 'tn-field-label', text: 'Or open an .svg file' }), fileDrop)),
+      ui.actions(status, ui.button('Optimize SVG', run, 'secondary')),
+    );
+  });
 })();

@@ -1,0 +1,156 @@
+{
+  "ui": {
+    "skipToContent": "Pular para o conteúdo",
+    "brand": "ToolkitSmith",
+    "navAria": "Categorias",
+    "nav": {
+      "pdf": "PDF",
+      "image": "Imagem",
+      "text": "Texto",
+      "dev": "Desenvolvedor",
+      "calc": "Calculadoras",
+      "guides": "Guias"
+    },
+    "allTools": "Todas as ferramentas",
+    "toggleTheme": "Alternar tema",
+    "themeDark": "Mudar para o tema escuro",
+    "themeLight": "Mudar para o tema claro",
+    "installApp": "Instalar app",
+    "orgDescription": "O ToolkitSmith é uma coleção gratuita de {n} ferramentas que rodam no navegador — sem uploads, sem cadastro, grátis para sempre.",
+    "trust": [
+      "100% grátis",
+      "Sem cadastro",
+      "Funciona offline",
+      "Seus arquivos nunca saem do dispositivo"
+    ],
+    "footerTagline": "{n}+ ferramentas online grátis para PDF, imagens, texto e muito mais. Privacidade por padrão — tudo roda no seu navegador e funciona offline.",
+    "footerPopular": "Populares",
+    "footerCategories": "Categorias",
+    "footerSite": "Institucional",
+    "footerGuides": "Guias",
+    "footerAllTools": "Todas as ferramentas A–Z",
+    "footerAbout": "Sobre",
+    "footerContact": "Contato",
+    "footerPrivacy": "Privacidade",
+    "footerTerms": "Termos",
+    "footerBottom": "Sem uploads · Sem cadastro · Grátis para sempre",
+    "home": "Início",
+    "breadcrumbAria": "Trilha de navegação",
+    "language": "Idioma",
+    "guidesHeading": "Guias",
+    "otherCategories": "Outras categorias",
+    "faqHeading": "{title} — perguntas frequentes",
+    "categoryFaqHeading": "{name} — perguntas frequentes",
+    "whatIs": "O que é {title}?",
+    "howToUse": "Como usar {title}",
+    "exampleHeading": "{title}: um exemplo na prática",
+    "tipsHeading": "Dicas para {title}",
+    "privacyHeading": "{title}: privacidade e segurança",
+    "relatedCategory": "Mais em {category}",
+    "browseAllCategory": "Ver todas de {category}",
+    "readGuide": "Leia o guia: {title}",
+    "popularTools": "Ferramentas populares",
+    "freeToolsPill": "{n} ferramentas grátis",
+    "categoryLead": "{blurb} Todas as ferramentas rodam no seu navegador — sem uploads, sem cadastro, grátis para sempre.",
+    "categoryBannerAlt": "{name} no ToolkitSmith",
+    "toolTitle": "{title} — Ferramenta Online Grátis | ToolkitSmith",
+    "categoryTitle": "{name} — {n} Ferramentas Online Grátis | ToolkitSmith",
+    "categoryMetaDesc": "{blurb} {n} ferramentas {nameLower} gratuitas e baseadas no navegador, que funcionam offline e nunca enviam seus arquivos.",
+    "shareHeading": "Compartilhar esta ferramenta",
+    "shareText": "{title} — ferramenta online grátis no ToolkitSmith",
+    "shareOn": {
+      "x": "Compartilhar no X",
+      "whatsapp": "Compartilhar no WhatsApp",
+      "telegram": "Compartilhar no Telegram",
+      "linkedin": "Compartilhar no LinkedIn",
+      "facebook": "Compartilhar no Facebook"
+    }
+  },
+  "home": {
+    "title": "ToolkitSmith — {n} Ferramentas Online Grátis",
+    "description": "As {n} ferramentas online grátis para PDF, imagens, texto, dev e calculadoras. Os arquivos nunca saem do seu dispositivo, sem cadastro e tudo funciona offline.",
+    "ogTitle": "ToolkitSmith — {n} Ferramentas Online Grátis e Privadas",
+    "ogDescription": "Junte PDFs, comprima imagens, converta unidades, gere QR codes e muito mais. Grátis para sempre, privacidade por padrão e funciona offline.",
+    "imageAlt": "ToolkitSmith — {n} ferramentas online grátis que rodam no seu navegador",
+    "footerTagline": "{n} ferramentas online grátis para PDF, imagens, texto e muito mais. Privacidade por padrão — tudo roda no seu navegador e funciona offline.",
+    "kicker": "{n} ferramentas · 0 uploads · grátis para sempre",
+    "headline": [
+      "Toda ferramenta que você precisa,",
+      "forjada direto",
+      "no seu navegador."
+    ],
+    "subtitle": "Junte PDFs, comprima imagens, converta unidades, escreva código mais limpo e muito mais — grátis, com privacidade por padrão e pronto para usar até sem internet.",
+    "searchPlaceholder": "Buscar em {n} ferramentas — tente “pdf”, “comprimir”, “json”…",
+    "searchAria": "Buscar ferramentas",
+    "chips": {
+      "pdf": "PDF",
+      "image": "Imagem",
+      "text": "Texto",
+      "dev": "Desenvolvedor",
+      "convert": "Conversores",
+      "calc": "Calculadoras",
+      "gen": "Geradores"
+    },
+    "stats": [
+      "ferramentas",
+      "envios",
+      "grátis"
+    ],
+    "heroTags": [
+      "Juntar PDF",
+      "Comprimir imagem",
+      "Formatador JSON",
+      "Gerador de QR Code"
+    ],
+    "categoriesPill": "Explorar",
+    "categoriesHeading": [
+      "Oito bancadas.",
+      "Uma só oficina."
+    ],
+    "categoriesSub": "Cada categoria abre com um guia, um índice pesquisável e ferramentas que resolvem o serviço em segundos.",
+    "categoryTiles": {
+      "pdf": "Juntar, dividir, girar, marca d’água, converter",
+      "image": "Comprimir, redimensionar, recortar, converter, pegar cores",
+      "text": "Contar, transformar, limpar, comparar, extrair",
+      "dev": "Formatar, codificar, gerar hash, decodificar, testar regex",
+      "convert": "Comprimento, peso, temperatura, dados, velocidade",
+      "calc": "Finanças, saúde, datas, matemática, notas",
+      "web": "Metatags, robots.txt, mapa do site, UTM",
+      "gen": "Senhas, QR codes, UUIDs, dados aleatórios"
+    },
+    "categoryCount": "{n} ferramentas",
+    "privacyPill": "Zero envios",
+    "privacyHeading": [
+      "Feito para rodar",
+      "no seu dispositivo."
+    ],
+    "privacyBody": "Seus arquivos são processados dentro do seu navegador — nunca em um servidor. Por isso o ToolkitSmith é instantâneo, privado e continua funcionando quando falta internet.",
+    "privacyPoints": [
+      "enviados",
+      "ferramentas offline",
+      "contas"
+    ],
+    "privacyArtAlt": "Seus arquivos ficam no seu dispositivo — 0 bytes enviados",
+    "catalogPill": "Todas as ferramentas",
+    "catalogHeading": "Encontre sua ferramenta",
+    "catalogCountAll": "{n} ferramentas em {c} categorias",
+    "catalogCountMatch": "{shown} de {total} ferramentas correspondem a “{q}”",
+    "catalogNoResults": "Nenhuma ferramenta corresponde à busca. Tente outra palavra-chave, como “pdf”, “imagem” ou “json”.",
+    "guidesPill": "Guias",
+    "guidesHeading": "Entenda o como e o porquê",
+    "guidesCta": "Todos os {n} guias →",
+    "ctaPill": "Comece agora",
+    "ctaHeading": "Pronto para resolver as coisas?",
+    "ctaBody": "{n} ferramentas. Nenhum upload. Sem conta. Escolha uma ferramenta e termine a tarefa em segundos.",
+    "ctaButton": "Ver todas as ferramentas"
+  },
+  "toolsIndex": {
+    "title": "Todas as {n} ferramentas online grátis A–Z | ToolkitSmith",
+    "description": "Explore todas as ferramentas do ToolkitSmith em ordem alfabética: {n} ferramentas grátis para PDF, imagens, texto, dev, conversores, calculadoras e geradores.",
+    "h1": "Todas as ferramentas A–Z",
+    "lead": "Todas as ferramentas do ToolkitSmith em ordem alfabética. Todas gratuitas, nenhuma envia seus arquivos e todas funcionam offline depois de carregadas.",
+    "pill": "{n} ferramentas",
+    "home": "Início",
+    "allTools": "Todas as ferramentas"
+  }
+}

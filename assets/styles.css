@@ -301,6 +301,8 @@ img, svg, canvas { max-width: 100%; }
 .tn-trustrow { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; color: var(--muted); font-size: .8rem; }
 .tn-trustrow span { display: inline-flex; align-items: center; gap: 7px; }
 .tn-trustrow svg { width: 15px; height: 15px; color: var(--accent); }
+.tn-tool-report { margin-top: 10px; font-size: .8rem; }
+.tn-tool-report a { color: var(--brand-2); text-decoration: underline; text-underline-offset: 3px; }
 
 .tn-content { margin-top: 26px; display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start; }
 .tn-content .tn-main { min-width: 0; }
@@ -481,6 +483,7 @@ img, svg, canvas { max-width: 100%; }
 .tn-qr-holder { display: grid; place-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .tn-qr-holder.empty { background: var(--surface); }
 .tn-qr-canvas { width: min(320px, 100%); height: auto; border-radius: 8px; }
+.tn-barcode-svg { display: block; max-width: 100%; height: auto; }
 
 .tn-picker-row { display: flex; align-items: center; gap: 10px; }
 .tn-picker-swatch { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface-2); flex: none; }

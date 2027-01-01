@@ -1,0 +1,240 @@
+{
+  "tools": {
+    "merge-pdf": {
+      "title": "PDF Birleştir",
+      "desc": "Birkaç PDF dosyasını tek bir düzenli belgede birleştirin. Her şey tarayıcınızda çalışır, bu yüzden hiçbir şey yüklenmez.",
+      "intro": "PDF Birleştir, bilgisayarınızdaki iki veya daha fazla PDF dosyasını alır ve bunları merged.pdf adında tek bir yeni belgeye yazar. Sayfanın arkasında pdf-lib kütüphanesi seçtiğiniz her dosyayı yükler ve sayfalarını, seçim listenizde göründükleri sırayla yeni bir PDF'ye kopyalar. İşin içinde sunucu yoktur: dosyalar tarayıcı sekmesi içinde bayt dizileri olarak okunur; böylece imzalı bir sözleşme, tıbbi kayıt ya da şirket içi rapor makinenizden asla ayrılmaz. Araç sayfaları yeniden oluşturmak yerine kopyaladığı için metin seçilebilir kalır, vektör grafikler ve gömülü yazı tipleri birleştirmeden sağ çıkar. Ancak birleştirme tamamen yapısaldır: kaynak dosyalar arasında sayfa boyutları farklı olabilir ve olduğu gibi korunur; yeni belge de orijinallerin başlığı, yazarı veya oluşturma tarihleri olmadan başlar. Bir ihale tek dosya istediğinde, taranmış bir kapak sayfası faturanın önüne girecekse ya da aylık ekstreler tek bir pakete dönüşecekse doğru araç budur. Kaynak PDF şifreliyse birleştirme bir hatayla durur ve önce kilidi açılmış bir kopyaya ihtiyacınız olur.",
+      "bullets": [
+        "Herhangi bir sayıda PDF'yi tek bir belgede birleştirir; her sayfa olduğu gibi kopyalanır, böylece seçilebilir metin, vektör çizgiler ve gömülü yazı tipleri korunur.",
+        "Sayfalar, dosyaların seçildiği sırayla görünür — arayüzde yukarı veya aşağı okları olmadığından dosyaları önceden sıralayın ya da yeniden adlandırın.",
+        "Sonuç her zaman merged.pdf olarak sunulur; aracın kendisi yeni bir başlık, yazar veya oluşturma tarihi eklemez.",
+        "Karışık sayfa boyutlarına izin verilir: A4 bir antetli sayfayı, hiç yeniden ölçeklenmeden US Letter bir ek izleyebilir.",
+        "En az iki dosya gerekir; tek bir PDF ile Process file düğmesine basıldığında Add at least two PDF files to merge mesajı görünür."
+      ],
+      "steps": [
+        "Choose files or drop them here kutusuna tıklayın ve iki veya daha fazla PDF seçin — bir grup dosyayı da üzerine sürükleyebilirsiniz.",
+        "Kutuda artık listelenen dosya adlarının sırasını kontrol edin: bu sıra, bitmiş belgedeki sayfa sırası olur.",
+        "Process file düğmesine basın; sayfalar kopyalanırken durum satırında Working on your file yazar.",
+        "Sonuç kartının üzerindeki Merged N files into one PDF. onayını bekleyin.",
+        "merged.pdf kartını inceleyin: son dosya boyutunu ve yeni belge için bir Download düğmesini gösterir.",
+        "Bir dosya reddedilirse hata satırı Could not process this file ile başlar — sorunlu PDF'yi kaldırın ve seçimi yeniden yapın."
+      ],
+      "tips": [
+        "Şifreli PDF'lerin içeri alınırken kilidi açılmaz: pdf-lib onları yüklemeyi reddeder; bu yüzden dosyayı parolayı bilen bir okuyucuda açın ve birleştirmeden önce kilidi açılmış bir kopya kaydedin.",
+        "İlk dosyadaki başlık, yazar ve oluşturucu gibi belge düzeyindeki ayrıntılar merged.pdf'ye taşınmaz; sayfa içeriği kopyalanır, belge meta verileri kopyalanmaz.",
+        "Birleştirme neredeyse hiç ek yük getirmez, ama çıktı yine de her kaynak sayfayı barındırır; bu yüzden 40 MB'lık bir tarama paketi yaklaşık 40 MB kalır — alıcı bir boyut sınırı uyguluyorsa önce tek tek taramaları küçültün.",
+        "Sıra seçim anında sabitlenir. Bir bölümü öne almak için yeniden sıralama denetimi aramak yerine seçimi temizleyin ve dosyaları istediğiniz sırayla yeniden seçin."
+      ],
+      "example": "Bir serbest çalışan hibe başvurusu için tek bir dosya sunmak zorundadır: tek sayfalık bir ön yazı, bir kelime işlemciden aktarılan on sayfalık bir öneri ve farklı sayfa boyutlarında iki taranmış sertifika. Üç dosyayı bu sırayla seçip Process file düğmesine basmak, on dört sayfalık merged.pdf'yi üretir; kapak sayfası en önde olur ve taramalarda yeniden örnekleme yapılmaz. Durum satırı üç dosyanın birleştirildiğini doğrular, kart ortaya çıkan dosya boyutunu gösterir ve Download, dosyayı orijinal klasörün yanına kaydeder. Sayfalar düzleştirilmek yerine kopyalandığı için hibe komitesi öneri metnini yine de arayabilir.",
+      "privacy": [
+        "Okuma, sayfa kopyalama ve yazma tamamen tarayıcı sekmesinde olur; PDF'ler asla yüklenmez — bu da sözleşmeler, maaş bordroları ve kimlik belgeleri için önemlidir.",
+        "İndirme, pdf-lib tarafından yerel olarak oluşturulan bir Blob'dur; bu yüzden kaydettiğiniz merged.pdf, bellekte üretilen baytlarla birebir aynıdır.",
+        "pdf-lib, sitenin kendi vendor klasöründen yüklenir ve service worker tarafından önbelleğe alınır; bu yüzden ilk ziyaretten sonra birleştirme, ağ bağlantısı kesilmişken de çalışır."
+      ],
+      "faqs": [
+        [
+          "PDF'im birleştirilmek üzere bir sunucuya yükleniyor mu?",
+          "Hayır. Dosyalar tarayıcının File API'siyle okunur ve sekmenin içinde pdf-lib tarafından işlenir; hiçbir şey aktarılmaz. Sayfa yüklendikten sonra internet bağlantınızı kesebilirsiniz ve belgeleri yine de birleştirebilirsiniz. Tek ağ kullanımı, araç sayfasının ve paketlenmiş pdf-lib betiğinin ilk indirilmesidir."
+        ],
+        [
+          "Parola korumalı PDF'leri birleştirebilir miyim?",
+          "Doğrudan değil. Araç her dosyayı pdf-lib'in standart yükleyicisiyle yükler; bu yükleyici şifreli belgelerde hata verir ve durum satırı da kütüphanenin mesajıyla birlikte Could not process this file gösterir. Korumalı PDF'yi bir okuyucuda açın, parolayı girin ve şifresiz bir kopya olarak kaydedin veya yazdırın; sonra o kopyayı birleştirin."
+        ],
+        [
+          "Neden Add at least two PDF files to merge diyor?",
+          "Çünkü birleştirmenin birleştirecek bir şeye ihtiyacı var. Tek bir dosya seçtiğinizde Process file düğmesine bastığınızda bu hata görünür. Tek bir belgeyi değiştirmek istiyorsanız bunun yerine Extract PDF Pages, Delete PDF Pages veya Split PDF kullanın — bunlar tek dosya kabul eder ve ondan yeni bir belge yazar."
+        ],
+        [
+          "Birleştirme kaliteyi düşürür ya da PDF'yi sıkıştırır mı?",
+          "Hayır. Sayfalar yeniden oluşturulmak yerine nesne olarak kopyalanır; bu yüzden metin net ve aranabilir kalır, görseller orijinal çözünürlüklerini korur ve hiçbir şey yeniden sıkıştırılmaz. Ödün, birleştirilmiş dosyanın kabaca girdilerinin toplam boyutunda olmasıdır; nihai boyut önemliyse önce taramaları ya da görselleri küçültün."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "title": "PDF Böl",
+      "desc": "Bir PDF'yi sayfa aralıklarına göre ayrı dosyalara bölün ya da her sayfayı kendi belgesi olarak çıkarın.",
+      "intro": "PDF Böl, bir PDF'yi yalnızca sayfa numaralarını kullanarak birkaç küçük belgeye ayırır. Dosyayı seçin, isterseniz Ranges kutusuna bir aralık listesi yazın ve Process file düğmesine basın. Bu kutudaki noktalı virgülle ayrılmış her grup kendi PDF'si olur: 1-3; 4-6; 7 üç dosya üretirken, 2, 4-5 gibi tek bir grup yalnızca bir dosya üretir. Alanı boş bırakırsanız araç güvenli tarafta kalır ve her sayfayı ayrı bir tek sayfalık PDF olarak yazar — toplu bir taramayı ayrı formlara çevirmek için kullanışlıdır. Bir grup içindeki sayfalar sıralanır ve yinelenenler ayıklanır; bu yüzden 3, 1, 1 seçimi sayfa 1 ve 3 olarak çıkar. Birden fazla parça üretildiğinde, dosyanızın adını taşıyan bir zip arşivine (report-split.zip) part-1.pdf, part-2.pdf ve benzeri üyelerle paketlenir; tek parça doğrudan part-1.pdf olarak indirilir. pdf-lib ile kopyalama, orijinal metin katmanını, vektör grafiklerini ve gömülü yazı tiplerini korur.",
+      "bullets": [
+        "Ranges kutusu her grupta virgülle ayrılmış sayfa numaraları ve tireli aralıklar kabul eder; bir çıktı dosyasını diğerinden noktalı virgül ayırır.",
+        "Ranges alanını boş bırakmak, belgenin her sayfasını kendi tek sayfalık PDF'si olarak kaydeder.",
+        "Tek grup doğrudan part-1.pdf indirmesi verir; iki veya daha fazla grup, part-1.pdf, part-2.pdf ve benzerlerini içeren yourfile-split.zip olarak sıkıştırılır.",
+        "Grup içindeki sayfa numaraları otomatik olarak düzenlenir: yinelenenler atılır ve sıra artan düzende sıralanır; belge uzunluğunu aşan numaralar yok sayılır.",
+        "Bölme, sayfaları yeniden oluşturmadan kopyalar; bu yüzden her çıktı kaynak sayfa boyutunu, görsel çözünürlüğünü ve metin katmanını korur."
+      ],
+      "steps": [
+        "Choose a file or drop it here kutusuna tıklayın ve bölmek istediğiniz tek PDF'yi seçin.",
+        "Gruplarınızı Ranges kutusuna yazın; örneğin üç dosya için 1-3; 4-6; 7 ya da her sayfayı kendi PDF'sine koymak için alanı boş bırakın.",
+        "Process file düğmesine basın; kaynak sayfalar kopyalanırken durum satırında Working on your file görünür.",
+        "Tek grup için sonuç kartı, üzerinde Split complete. yazısıyla part-1.pdf dosyasını indirmeye hazır gösterir.",
+        "Birkaç grup için yourfile-split.zip arşivini indirin ve açarak grup sırasıyla part-1.pdf'den part-N.pdf'ye kadar dosyaları bulun.",
+        "Başka kesimler gerekiyorsa farklı bir aralık listesiyle tekrarlayın — diskteki orijinal dosya asla değiştirilmez."
+      ],
+      "tips": [
+        "Yeni dosyaları virgül değil noktalı virgül oluşturur: 1-3, 5 sayfa 1, 2, 3 ve 5'i içeren tek bir PDF iken, 1-3; 5 iki ayrı dosya verir.",
+        "Aralıklar, dosya sırasına göre 1'den başlayarak fiziksel sayfaları sayar — basılı sayfa numaraları, ön kısımdaki Roma rakamları veya mantıksal etiketler yok sayılır.",
+        "Belgenin tamamı eksi birkaç sayfa mı gerekiyor? Bunun yerine Delete PDF Pages kullanın; Split her zaman neyin tutulacağını belirten bir aralık listesinden başlar.",
+        "300 sayfalık bir taramada Ranges alanını boş bırakmak, tek bir zip içinde 300 tane tek sayfalık PDF üretir; tarayıcı yığınları için uygun, sıradan bir rapor için hantal."
+      ],
+      "example": "40 sayfalık bir çalışan el kitabı, farklı bölümlerle üç departmana teslim edilecektir. Ranges kutusuna 1-8; 9-26; 27-40 yazıp Process file düğmesine basmak, tek bir handbook-split.zip döndürür; arşiv açıldığında part-1.pdf, part-2.pdf ve part-3.pdf olarak üç bölümle tam olarak eşleşir. Gruplar noktalı virgülle ayrıldığı için grup içi virgül sözdizimi (örneğin 9-14, 17-26) hiçbir yere ait olmayan bir ayırıcı sayfayı atlayabilir. Arşiv, yerel dosyadan tarayıcıda oluşturulur; bu yüzden el kitabı hiçbir zaman bir bölme hizmetine ulaşmaz.",
+      "privacy": [
+        "PDF, tarayıcının dosya okuyucusuyla açılır ve sekmede pdf-lib tarafından bölünür; forma yazılan hiçbir sayfa, dosya adı veya aralık bir sunucuya gönderilmez.",
+        "Zip arşivi aynı yerel baytlardan bellekte oluşturulur; bu yüzden küçük PDF'ler de orijinal belge kadar gizlidir.",
+        "Sayfa ve pdf-lib betiği önbelleğe alındıktan sonra bölme, ağ bağlantısı olmadan da çalışmaya devam eder."
+      ],
+      "faqs": [
+        [
+          "Ranges kutusu hangi sözdizimini kabul eder?",
+          "Tek bir grup içinde düz sayfa numaraları, tireli aralıklar ve virgüller; gruplar arasında noktalı virgüller kullanın. Örneğin 1-3, 5; 7; 10-12 üç dosya oluşturur: ilkinde sayfa 1, 2, 3 ve 5, ikincisinde sayfa 7, üçüncüsünde 10'dan 12'ye kadar sayfalar. Boşluklar yok sayılır ve belge dışındaki numaralar atlanır."
+        ],
+        [
+          "Neden PDF yerine bir zip dosyası alıyorum?",
+          "Aralık listeniz birden fazla parça ürettiğinde, tek tek PDF'ler kaynağın adını taşıyan bir zip arşivine (report-split.zip) part-1.pdf, part-2.pdf ve benzeri dosyalarla paketlenir. Yalnızca tek grup varsa sıkıştırılacak bir şey yoktur, bu yüzden part-1.pdf doğrudan sunulur. Boş bırakılmış bir Ranges kutusu her zaman birçok parça ve dolayısıyla bir zip üretir."
+        ],
+        [
+          "Parola korumalı bir PDF'yi bölebilir miyim?",
+          "Hayır. Burada kullanılan yükleyici şifreli PDF'leri açamaz ve durum satırı bunun yerine bir hata bildirir. Önce parolayı bir PDF okuyucuda kaldırın, kilidi açılmış bir kopya kaydedin ve PDF Böl'ü o dosyada çalıştırın. Bölünen parçalar yeniden şifrelenmeden kopyalanır; bu yüzden kilidi açılmış kopyayı dikkatle saklayın."
+        ],
+        [
+          "Bölme, orijinal dosyamı yeniden sıralar ya da değiştirir mi?",
+          "İkisi de değil. PDF Böl yalnızca kaynağı okur ve tarayıcıda yeni belgeler yazar; orijinal tam olarak olduğu gibi kalır. Bir grup içinde numaralar artan düzende sıralanır ve yinelenenler atılır; bu yüzden 5, 2, 2 sayfa 2 ve 5'i verir. Sayfa içerikleri değiştirilmeden kopyalanır."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "title": "PDF Sıkıştır",
+      "desc": "Sayfaları seçtiğiniz çözünürlükte yeniden oluşturarak bir PDF'yi hedef dosya boyutuna doğru küçültün — tamamen tarayıcınızda.",
+      "intro": "PDF Sıkıştır, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Sayfaları seçtiğiniz çözünürlükte yeniden oluşturarak bir PDF'yi hedef dosya boyutuna doğru küçültün — tamamen tarayıcınızda. Aynı zamanda compress pdf, reduce pdf size, pdf compressor olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Yüklendikten sonra çevrimdışı çalışır: uçak modu sizi durdurmaz.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu compress pdf, reduce pdf size, pdf compressor olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Yüklendikten sonra çevrimdışı çalışır: uçak modu sizi durdurmaz."
+      ],
+      "steps": [
+        "Dosyanızı bilgisayarınızdan seçin (ya da kutuya sürükleyin).",
+        "İhtiyacınız olan seçenekleri belirleyin — sayfa aralıkları, sıra, döndürme veya kalite.",
+        "Bitmiş PDF'yi indirin. Orijinal, cihazınızda dokunulmadan kalır."
+      ],
+      "tips": [
+        "Bir PDF parola korumalıysa önce kilidini açın, sonra diğer PDF araçlarını kilidi açılmış kopyada çalıştırın.",
+        "PDF düzenlemeleri yapmadan önce orijinal dosyanın bir yedeğini tutun. Sayfa kaldırma ve yeniden sıralama geri alınamaz."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "PDF Sıkıştır gerçekten ücretsiz mi?",
+          "Evet. PDF Sıkıştır kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "PDF Sıkıştır dosyamı yükler mi?",
+          "Hayır. PDF Sıkıştır tamamen tarayıcınızda çalışır; bu yüzden dosyalarınız cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "PDF Sıkıştır'ı çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "PDF Sıkıştır ne için kullanılır?",
+          "Sayfaları seçtiğiniz çözünürlükte yeniden oluşturarak bir PDF'yi hedef dosya boyutuna doğru küçültür — tamamen tarayıcınızda. Yazılım yüklemeden PDF dosyalarını hızla düzenlemek için kullanışlıdır."
+        ],
+        [
+          "PDF Sıkıştır için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "PDF'yi JPG'ye Çevir",
+      "desc": "Bir PDF'nin her sayfasını yüksek kaliteli bir JPG veya PNG görsele dönüştürün ve bunları bir ZIP içinde indirin.",
+      "intro": "PDF'yi JPG'ye Çevir, bir PDF'nin her sayfasını pdf.js motorunu — Firefox'un yerleşik PDF görüntüleyicisine güç veren aynı işleyiciyi — kullanarak bitmap görsel olarak işler. Bir dosya seçin, Image quality (scale) menüsünden bir çözünürlük seçin ve Process file düğmesine basın; her sayfa için sayfa boyutlarının seçilen ölçekle çarpımına göre boyutlandırılmış bir canvas oluşturulur, sayfa üzerine boyanır ve sonuç PNG olarak kodlanır. Sayfanın adı JPG der, ama bu aracın yazdığı dosyalar PNG'dir: page-001.png, page-002.png ve benzeri. Tek sayfalık bir PDF doğrudan page-001.png olarak sunulurken, daha uzun olan her şey içinde PNG'lerin bulunduğu yourfile-images.zip olarak gelir; dosya adları bir dosya tarayıcısında doğru sıralanmaları için sıfırla doldurulur. Standard (1×) bir PDF noktasını bir piksele eşler; High (1.5×) ve Very high (2×), yakınlaştırma veya baskı için 108 ve 144 inç başına piksel karşılığı üretir. pdf.js sayfayı rasterleştirdiği için çıktı, sayfanın tam olarak nasıl göründüğünü gösterir — yazı tipleri, damgalar ve saydamlık dahil — ama metin katmanı kaybolur.",
+      "bullets": [
+        "Her sayfa page-001.png, page-002.png ve benzeri adlarla PNG görsele dönüşür; sırayla sıralanmaları için üç haneye sıfırla doldurulur.",
+        "Image quality (scale) menüsü üç çözünürlük sunar: Standard (1×), High (1.5×) ve Very high (2×).",
+        "Tek sayfalık bir PDF doğrudan page-001.png olarak indirilir; daha uzun bir belge yourfile-images.zip içine paketlenir.",
+        "İşleme, paketlenmiş pdf.js kütüphanesi tarafından sayfa sayfa yapılır; bu yüzden damgalar, açıklamalar ve saydamlık bir PDF görüntüleyicideki gibi görünür.",
+        "İlerleme durum satırında Rendering page 3 of 12… olarak gösterilir ve son mesaj Converted 12 pages to PNG images. okunur."
+      ],
+      "steps": [
+        "Choose a file or drop it here kutusuna tıklayın ve görsele dönüştürmek istediğiniz PDF'yi seçin.",
+        "Image quality (scale) menüsünü açın ve ekran kullanımı için Standard (1×) ya da daha keskin çıktı için High (1.5×) ve Very high (2×) seçin.",
+        "Process file düğmesine basın; durum satırı her sayfayı işlerken sayar, örneğin Rendering page 4 of 20…",
+        "Converted N pages to PNG images. mesajını bekleyin.",
+        "PDF'nin tek sayfası varsa page-001.png dosyasını, birkaç sayfası varsa yourfile-images.zip arşivini doğrudan indirin.",
+        "Arşivi açın: görseller sayfa sırasına göre numaralandırılmıştır; bu yüzden page-001.png belgenin ilk sayfasıdır."
+      ],
+      "tips": [
+        "Çıktı biçimi JPEG değil PNG'dir — bir hizmet .jpg yüklemelerinde ısrar ediyorsa PNG'leri Image Converter aracından geçirin; bu araç onları seçilen bir kalitede WebP veya JPG olarak da yeniden kodlayabilir.",
+        "Ölçek, PDF noktalarını çarpar: 1× inç başına 72 pikseldir, 2× ise 144; bu yüzden US Letter bir sayfa Very high ayarında 1224 × 1584 piksele düşer. Ölçeği ikiye katlamak piksel sayısını ve dosya boyutunu dörde katlar.",
+        "Bu araçta sayfa aralığı seçici yoktur. Uzun bir belgenin yalnızca bir kısmını dönüştürmek için önce Extract PDF Pages ile o sayfaları çıkarın ve küçük PDF'yi dönüştürün.",
+        "Very high (2×), yakınlaştırmayı planladığınız küçük baskılar veya imzalar için uygundur; Standard (1×) genellikle küçük resimler ve önizlemeler için fazlasıyla yeterlidir."
+      ],
+      "example": "Bir tasarımcı, altı sayfalık bir müşteri önerisini bir sohbet akışında resim olarak göstermek ister. PDF'yi dönüştürücüden High (1.5×) ayarıyla geçirmek, page-001.png'den page-006.png'ye kadar dosyalar içeren proposal-images.zip üretir; her biri sayfanın nokta genişliğinin 1.5 katıdır ve gövde metnini yakınlaştırmadan okumaya yetecek yüksekliktedir. Zip telefonda açılır ve altı PNG sırayla sohbete atılır. Yalnızca kapak gerekseydi, o sayfayı önce çıkarmak ya da Standard (1×) ayarında kalmak her dosyayı birkaç yüz kilobaytta tutardı.",
+      "privacy": [
+        "PDF sekmede okunur ve pdf.js tarafından yerel bir canvas üzerine işlenir; hiçbir sayfa tarayıcıdan çıkmaz, bu yüzden kimlik taramaları veya tıbbi mektuplar cihazınızda kalır.",
+        "Zip arşivi, sitenin kendi zip oluşturucusuyla bellekte oluşturulur ve doğrudan bir Blob URL'sinden indirilir.",
+        "pdf.js ve worker'ı sitenin vendor klasöründen sunulur; ilk yüklemeden sonra dönüştürücü önbelleğe alınır ve çevrimdışı çalışmaya devam eder."
+      ],
+      "faqs": [
+        [
+          "Araç PDF to JPG adını taşırken neden görsellerim PNG?",
+          "Çünkü işleyicinin ürettiği şey bu. Her sayfa bir canvas'a çizilir ve image/png olarak kodlanır; bu yüzden dosyalar page-001.png olarak adlandırılır ve arşiv yourfile-images.zip olur. Özellikle JPG, WebP veya daha küçük dosyalar gerekiyorsa, PNG'leri Image Converter aracıyla dönüştürün; o araç bu biçimleri bir kalite ayarıyla sunar."
+        ],
+        [
+          "Çözünürlük seçenekleri ne anlama geliyor?",
+          "Bunlar PDF sayfa boyutuna uygulanan ölçek çarpanlarıdır: Standard (1×) inç başına 72 piksel, High (1.5×) 108 ve Very high (2×) 144 olarak işler. Daha yüksek ölçek daha keskin küçük metin ve daha büyük dosyalar verir; çünkü her ek piksel işlenir ve PNG içinde saklanır."
+        ],
+        [
+          "Yalnızca seçili sayfaları dönüştürebilir miyim?",
+          "Burada hayır. Araç tüm belgeyi işler ve her sayfa için bir görsel yazar. İşi veya arşivi küçültmek için önce Extract PDF Pages ya da Delete PDF Pages çalıştırarak yalnızca istediğiniz sayfaları içeren daha küçük bir PDF oluşturun, sonra o dosyayı dönüştürücüye verin."
+        ],
+        [
+          "Parola korumalı PDF'imde neden başarısız oldu?",
+          "pdf.js, dosyanızın ham baytlarını parolasız alır; bu yüzden şifreli bir belge açılamaz ve durum satırı görseller yerine bir hata gösterir. Dönüştürmeden önce kilidi bir PDF okuyucuda açın ve korumasız bir kopya kaydedin ya da yeni bir PDF olarak yazdırın."
+        ]
+      ]
+    },
+    "images-to-pdf": {
+      "title": "Görselleri PDF'ye Çevir",
+      "desc": "JPG, PNG ve WebP görsellerini özel sayfa boyutu ve kenar boşluklarıyla tek bir PDF'ye dönüştürün.",
+      "intro": "Görselleri PDF'ye Çevir, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. JPG, PNG ve WebP görsellerini özel sayfa boyutu ve kenar boşluklarıyla tek bir PDF'ye dönüştürün. Aynı zamanda images to pdf, jpg to pdf, png to pdf olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Yüzlerce sayfa aynı anda işlenebilir — sınır bir sunucu kotası değil, cihazınızın belleğidir.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu images to pdf, jpg to pdf, png to pdf olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Yüzlerce sayfa aynı anda işlenebilir — sınır bir sunucu kotası değil, cihazınızın belleğidir."
+      ],
+      "steps": [
+        "Dosyanızı bilgisayarınızdan seçin (ya da kutuya sürükleyin).",
+        "İhtiyacınız olan seçenekleri belirleyin — sayfa aralıkları, sıra, döndürme veya kalite.",
+        "Bitmiş PDF'yi indirin. Orijinal, cihazınızda dokunulmadan kalır."
+      ],
+      "tips": [
+        "Çok büyük PDF'ler (50 MB+) eski telefonlarda birkaç saniye sürebilir — ilerleme çubuğu bitene kadar sekmeyi açık tutun.",
+        "Bir PDF parola korumalıysa önce kilidini açın, sonra diğer PDF araçlarını kilidi açılmış kopyada çalıştırın."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Görselleri PDF'ye Çevir gerçekten ücretsiz mi?",
+          "Evet. Görselleri PDF'ye Çevir kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "Görselleri PDF'ye Çevir dosyamı yükler mi?",
+          "Hayır. Görselleri PDF'ye Çevir tamamen tarayıcınızda çalışır; bu yüzden dosyalarınız cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Görselleri PDF'ye Çevir'i çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "Görselleri PDF'ye Çevir ne için kullanılır?",
+          "JPG, PNG ve WebP görsellerini özel sayfa boyutu ve kenar boşluklarıyla tek bir PDF'ye dönüştürür. Yazılım yüklemeden PDF dosyalarını hızla düzenlemek için kullanışlıdır."
+        ],
+        [
+          "Görselleri PDF'ye Çevir için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    }
+  }
+}

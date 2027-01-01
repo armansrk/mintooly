@@ -40,12 +40,18 @@
     T('pdf-to-text', 'PDF to Text', 'pdf', 'pdf', { op: 'toText' },
       'Extract selectable text from any PDF quickly, without sending the file to a server.',
       'pdf to text, extract text from pdf'),
+    T('pdf-to-excel', 'PDF to Excel', 'pdf', 'pdfToExcel', {},
+      'Turn the selectable text of each PDF page into its own worksheet in an Excel-ready .xlsx file, right in your browser.',
+      'pdf to excel, pdf to xlsx, pdf to spreadsheet, extract pdf text to excel'),
     T('add-page-numbers-pdf', 'Add Page Numbers to PDF', 'pdf', 'pdf', { op: 'pageNumbers' },
       'Insert clean page numbers in any corner of your PDF with a custom position and starting number.',
       'add page numbers pdf, number pdf pages'),
     T('watermark-pdf', 'Watermark PDF', 'pdf', 'pdf', { op: 'watermark' },
       'Stamp a text watermark across every page of a PDF to mark drafts or confidential files.',
       'watermark pdf, stamp pdf, pdf watermark'),
+    T('pdf-to-word', 'PDF to Word', 'pdf', 'pdfToWord', {},
+      'Turn a PDF into a real .docx Word document with its text in reading order — converted in your browser, nothing uploaded.',
+      'pdf to word, pdf to docx, convert pdf to word'),
     T('pdf-info', 'PDF Info', 'pdf', 'pdf', { op: 'info' },
       'Inspect a PDF file: page count, page sizes, title, author and creation date.',
       'pdf info, pdf metadata viewer, pdf page count'),
@@ -96,6 +102,9 @@
     T('base64-to-image', 'Base64 to Image', 'image', 'base64Image', {},
       'Paste a Base64 string or data URI and preview or download the decoded image.',
       'base64 to image, decode base64 image'),
+    T('svg-optimizer', 'SVG Optimizer', 'image', 'svgOptimize', {},
+      'Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.',
+      'svg optimizer, svg minifier, clean svg, optimize svg, compress svg'),
 
     /* ------------------------------- TEXT ------------------------------ */
     T('uppercase-converter', 'Uppercase Converter', 'text', 'textTransform', { mode: 'upper' },
@@ -368,6 +377,9 @@
     T('qr-code-generator', 'QR Code Generator', 'gen', 'qr', {},
       'Create a QR code for a link, text, phone number or Wi-Fi password and download it as PNG.',
       'qr code generator, make qr code, qr png'),
+    T('barcode-generator', 'Barcode Generator', 'gen', 'barcode', {},
+      'Generate a Code 128 barcode from text or numbers and download it as SVG or PNG.',
+      'barcode generator, code 128 barcode, barcode maker, barcode png, barcode svg'),
     T('lorem-ipsum-generator', 'Lorem Ipsum Generator', 'gen', 'lorem', {},
       'Generate placeholder paragraphs for mockups and design drafts.',
       'lorem ipsum generator, placeholder text'),
@@ -463,7 +475,10 @@
       'compress pdf, reduce pdf size, pdf compressor, shrink pdf to 500kb'),
     T('sign-pdf', 'Sign PDF', 'pdf', 'signPdf', {},
       'Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.',
-      'sign pdf, add signature to pdf, pdf signature generator, sign document online')
+      'sign pdf, add signature to pdf, pdf signature generator, sign document online'),
+    T('technical-analysis-chart', 'Technical Analysis Chart', 'calc', 'chart', {},
+      'Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.',
+      'technical analysis chart, candlestick chart, trading chart, crypto chart, sma ema rsi macd, bollinger bands, fibonacci retracement, support resistance, csv chart')
   ];
 
   global.ToolkitSmithData = { categories: CATEGORIES, tools: TOOLS };

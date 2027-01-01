@@ -1,0 +1,220 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "Ferramentas de PDF",
+      "blurb": "Junte, divida, gire e converta arquivos PDF direto no seu navegador.",
+      "intro": "PDF é o formato em que contratos, faturas e currículos chegam — e o mais difícil de alterar sem software pago. As ferramentas de PDF do ToolkitSmith abrem o arquivo na aba do navegador em vez de enviá-lo a um servidor, para você alterá-lo onde ele já está no seu disco.",
+      "faqs": [
+        [
+          "Essas ferramentas de PDF são realmente grátis?",
+          "Sim — todas as ferramentas de PDF são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "As ferramentas de PDF enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantas ferramentas de PDF existem?",
+          "São 14 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual ferramenta de PDF eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "image": {
+      "name": "Ferramentas de imagem",
+      "blurb": "Comprima, redimensione, converta e edite imagens sem enviar nada.",
+      "intro": "Imagens são a parte mais pesada da maioria das páginas — e o lugar mais fácil de comprometer privacidade ou desempenho. Estas ferramentas leem os pixels direto no seu navegador com a API Canvas, então as fotos nunca precisam sair do seu dispositivo.",
+      "faqs": [
+        [
+          "Essas ferramentas de imagem são realmente grátis?",
+          "Sim — todas as ferramentas de imagem são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "As ferramentas de imagem enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantas ferramentas de imagem existem?",
+          "São 18 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual ferramenta de imagem eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "text": {
+      "name": "Ferramentas de texto",
+      "blurb": "Conte, transforme, limpe e analise texto na hora.",
+      "intro": "Trabalho com texto é repetitivo: contar, remover duplicatas, mudar maiúsculas, extrair números. Fazer isso em uma ferramenta pontual é melhor que escrever um script descartável — e, como o texto é processado localmente, senhas, rascunhos e notas privadas continuam privados.",
+      "faqs": [
+        [
+          "Essas ferramentas de texto são realmente grátis?",
+          "Sim — todas as ferramentas de texto são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "As ferramentas de texto enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantas ferramentas de texto existem?",
+          "São 36 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual ferramenta de texto eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "dev": {
+      "name": "Ferramentas de desenvolvedor",
+      "blurb": "Formate, codifique, gere hash e depure sem configurar nada.",
+      "intro": "Pequenas tarefas de desenvolvedor não deveriam exigir instalar uma CLI nem enviar um payload para o servidor de um estranho. Esses utilitários rodam os mesmos algoritmos que uma biblioteca rodaria — leitura de JSON, hash, codificação, regex — ali mesmo na aba, então também funcionam em uma máquina isolada da rede.",
+      "faqs": [
+        [
+          "Essas ferramentas de desenvolvedor são realmente grátis?",
+          "Sim — todas as ferramentas de desenvolvedor são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "As ferramentas de desenvolvedor enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantas ferramentas de desenvolvedor existem?",
+          "São 40 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual ferramenta de desenvolvedor eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "convert": {
+      "name": "Conversores de unidades",
+      "blurb": "Converta comprimento, peso, temperatura, dados e muito mais.",
+      "intro": "Conversões de unidades são aritmética simples embrulhada em uma constante esquecida. Ter todos os fatores de conversão em um só lugar — com a fórmula à vista — facilita conferir a conta em vez de confiar em uma caixa preta.",
+      "faqs": [
+        [
+          "Esses conversores de unidades são realmente grátis?",
+          "Sim — todas as ferramentas de conversão são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "Os conversores de unidades enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantos conversores de unidades existem?",
+          "São 23 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual conversor de unidades eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "calc": {
+      "name": "Calculadoras",
+      "blurb": "Calculadoras de finanças, saúde, datas e matemática do dia a dia.",
+      "intro": "A matemática do dia a dia — empréstimos, porcentagens, gorjetas, datas, IMC — é onde as pessoas cometem os erros mais caros. Uma calculadora que mostra a fórmula e cada passo com transparência permite conferir o resultado em vez de torcer para estar certo.",
+      "faqs": [
+        [
+          "Essas calculadoras são realmente grátis?",
+          "Sim — todas as calculadoras são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "As calculadoras enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantas calculadoras existem?",
+          "São 27 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual calculadora eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "web": {
+      "name": "Web e SEO",
+      "blurb": "Gere meta tags, robots.txt, slugs e links de campanha.",
+      "intro": "SEO e metadados da web são pequenos trechos de texto que decidem como sua página aparece nos resultados de busca, nos cards sociais e nas respostas de IA. Esses geradores produzem trechos válidos, prontos para copiar e colar, na ordem certa para as plataformas que os leem.",
+      "faqs": [
+        [
+          "Essas ferramentas de web e SEO são realmente grátis?",
+          "Sim — todas as ferramentas de web e SEO são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "As ferramentas de web e SEO enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantas ferramentas de web e SEO existem?",
+          "São 12 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual ferramenta de web e SEO eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    },
+    "gen": {
+      "name": "Geradores",
+      "blurb": "Senhas, QR codes, UUIDs, lorem ipsum e dados aleatórios.",
+      "intro": "Senhas, UUIDs, QR codes e dados de exemplo precisam ser imprevisíveis ou únicos — não buscados de um servidor. Esses geradores usam o RNG criptográfico do navegador, então os valores são criados no seu dispositivo e nunca são vistos por mais ninguém.",
+      "faqs": [
+        [
+          "Esses geradores são realmente grátis?",
+          "Sim — todos os geradores são grátis, sem cadastro, sem marca d’água e sem limites."
+        ],
+        [
+          "Os geradores enviam meus arquivos?",
+          "Não. Toda ferramenta roda dentro do seu navegador com JavaScript, então arquivos e textos nunca saem do seu dispositivo."
+        ],
+        [
+          "Essas ferramentas funcionam offline?",
+          "Sim. Instale o ToolkitSmith como PWA e as ferramentas em cache continuam funcionando sem internet."
+        ],
+        [
+          "Quantos geradores existem?",
+          "São 10 ferramentas nesta categoria, e toda a coleção do ToolkitSmith tem 180 ferramentas em 8 categorias."
+        ],
+        [
+          "Por qual gerador eu começo?",
+          "Escolha a ferramenta mais popular no topo da lista — ou use a busca para ir direto à tarefa que você precisa."
+        ]
+      ]
+    }
+  }
+}

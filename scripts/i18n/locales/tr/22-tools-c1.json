@@ -1,0 +1,248 @@
+{
+  "tools": {
+    "kg-to-lbs": {
+      "title": "kg'den lbs'ye",
+      "desc": "Kilogramı hızla pounda dönüştürün.",
+      "intro": "Kilogramdan pounda, tek bir alanda. Kilogram → Pound etiketli kutuya kilogram cinsinden bir ağırlık yazın; sayfa bunu 0.453592'ye bölünmüş bir ile çarpar — sitenin ağırlık tablosunda saklanan pound katsayısı — ve yazdığınız anda yanıtı pound cinsinden yazdırır. Sonuç kutusu denklemi altında 80 Kilogram = 176.3699536 Pound biçiminde tekrarlar; böylece hem yanıtı hem de neyin dönüştürüldüğünü görürsünüz. Değerler en fazla on anlamlı basamak ve en fazla sekiz ondalık basamakla, binlik ayırıcılarla gösterilir; boş bir alan sizden bir değer girmenizi ister. Bu sayfada yer değiştirme düğmesi yoktur: ters yön lbs-to-kg sayfasında yaşar; genel Ağırlık Dönüştürücü ise gram, ons, stone ve metrik ton ekler.",
+      "bullets": [
+        "Varsayılanı 1 olan tek sayısal alan, böylece sayfa dönüşüm katsayısını hemen gösterir.",
+        "0.453592 kilogramlık bir pound ile dönüştürür; 1 kilogram için 2.20462442 pound üretir.",
+        "Sonucun altında tam denklemi gösterir, örneğin 80 Kilogram = 176.3699536 Pound.",
+        "Çıktı en fazla on anlamlı basamağa ve en çok sekiz ondalık basamağa yuvarlanır, virgülle gruplanır.",
+        "Her tuş vuruşunda güncellenir ve alan boşken Enter a value to convert gösterir."
+      ],
+      "steps": [
+        "1 ile başlayan Kilogram → Pound alanına tıklayın.",
+        "Kilogram cinsinden ağırlığı yazın; 72.5 gibi kesirler için ondalık nokta kullanın.",
+        "Alanın altındaki büyük pound değerini okuyun.",
+        "Girdiyi ve pound cinsinden eşittir işaretini tekrarlayan alttaki küçük satırı kontrol edin.",
+        "İstemi görmek için alanı geri tuşuyla temizleyin ya da sonraki ağırlıkla üzerine yazın.",
+        "Pounddan kilograma için lbs-to-kg aracına geçin; diğer birimler için Ağırlık Dönüştürücü'yü açın."
+      ],
+      "tips": [
+        "Kullanılan katsayı 0.453592'dir; bu, pound başına 0.45359237 kg'lık kesin uluslararası tanımdan bir basamak kısadır. Birkaç yüz kilogramda fark yedinci ondalık basamakta kalır; bu yüzden kargo veya spor salonu kullanımı için önemli değildir.",
+        "Alan bir sayı girişidir; bu yüzden tarayıcılar 1,000 gibi grup ayırıcılarını reddeder. 1000 veya 1000.5 yazın, sonucun kendi virgüllerini eklemesine izin verin.",
+        "Negatif sayılar kabul edilir ve olduğu gibi dönüştürülür — araç ağırlığı yalnızca pozitif bir büyüklük olarak ele almaz.",
+        "Bu sayfada kopyalama düğmesi yoktur; sonuç metnini seçin ya da değeri denklem satırından yeniden yazın."
+      ],
+      "example": "1 kilogramlık varsayılan alan zaten 2.20462442 pound gösterir. 70 yazın; sonuç 154.3237094 pound olur ve birçok kişinin aklında tuttuğu katsayıyla eşleşir. 23 kg'lık kontrol edilen bir bagaj 50.70636166 pound çıkar; bazı taşıyıcıların ilan ettiği 50 poundluk hakkın hemen üzerinde — bu sayfanın kullanışlı olduğu türden bir karşılaştırma. Sonuç canlı hesaplandığı için art arda ağırlıklar deneyip pound değerinin bir etiket veya form için ihtiyacınız olan değere oturmasını izleyebilirsiniz.",
+      "privacy": [
+        "Dönüştürme sayfada tek bir çarpmadır; yazdığınız ağırlık asla aktarılmaz.",
+        "Girdilerinizle ilgili hiçbir şey kaydedilmez ve yeniden yükleme alanı 1'e döndürür.",
+        "Sayfa service worker tarafından önbelleğe alınır ve ağ bağlantısı olmadan dönüştürmeye devam eder."
+      ],
+      "faqs": [
+        [
+          "Bir kilogram kaç pound?",
+          "Bu sayfa 1 bölü 0.453592 ile çarpar; bu yüzden bir kilogram 2.20462442 pound olarak görünür. Bu, sitenin sakladığı pound değeridir; uluslararası poundun kesin tanımı 0.45359237 kg'dır ve 2.20462262 verir. Günlük ağırlıklar için fark ihmal edilebilir düzeydedir, banyo terazisinin doğruluğundan çok daha küçüktür."
+        ],
+        [
+          "Burada poundu tekrar kilograma çevirebilir miyim?",
+          "Hayır. Bu sayfa tek yönlüdür: yer değiştirme denetimi yoktur ve birim çifti Kilogram - Pound olarak sabittir. Ters yön için lbs to kg aracını ya da gram, ons veya stone için From ve To menüleri ile bir Swap units düğmesi bulunan genel Ağırlık Dönüştürücü'yü kullanın."
+        ],
+        [
+          "Sonuç neden bu kadar çok ondalık basamak içeriyor?",
+          "Sonuçlar sabit sayıda haneye yuvarlanmak yerine on anlamlı basamağa ve en fazla sekiz ondalık basamağa kadar gösterilir. Bu aritmetiği kontrol etmek için kullanışlıdır, ama bir değeri bir belgeye kopyalarken gerçekten ihtiyacınız olan hassasiyete yuvarlayın; vücut ağırlığı için bir ondalık gibi."
+        ],
+        [
+          "Alan virgüllü değerleri kabul eder mi?",
+          "Bu bir sayı girişidir ve tarayıcılar bu tür alanlarda 1,000 gibi grup ayırıcılarını reddeder; 1000 veya 1000.5 yazın, sonuç virgül gruplamasını kendisi ekler. Ondalık virgül üreten klavyeler de reddedilebilir; bu yüzden kesirli kısım için nokta kullanın."
+        ]
+      ]
+    },
+    "cm-to-inches": {
+      "title": "cm'den inçe",
+      "desc": "Santimetreyi inçe dönüştürün.",
+      "intro": "cm'den inçe, ToolkitSmith'ten ücretsiz, tarayıcı tabanlı bir araçtır. Santimetreyi inçe dönüştürün. Aynı zamanda cm to inches, centimeters to inches olarak da aranır. Geçerli sekmenin içinde çalışır; bu yüzden yüklenecek bir şey ya da oluşturulacak bir hesap yoktur — sayfayı açın, araç hazırdır. Ara adımlara yuvarlama uygulanmaz.",
+      "bullets": [
+        "Masaüstü, tablet ve telefonda çalışır — uygulama, kurulum veya hesap gerekmez.",
+        "İnsanlar onu cm to inches, centimeters to inches olarak da arar; böylece aynı işi farklı adlarla kapsar.",
+        "Ara adımlara yuvarlama uygulanmaz."
+      ],
+      "steps": [
+        "Dönüştürmek istediğiniz değeri girin.",
+        "Kaynak birimi ve hedef birimi seçin.",
+        "Dönüştürülmüş değeri okuyun — doğrulayabilmeniz için formül altında gösterilir."
+      ],
+      "tips": [
+        "Sıcaklık dönüşümleri basit çarpanlar değildir — ölçek faktöründen sonra kaydırma uygulanır.",
+        "Hassasiyet önemliyse yalnızca bir hesaplama zincirinin sonunda yuvarlayın."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "cm'den inçe gerçekten ücretsiz mi?",
+          "Evet. cm'den inçe kayıt, filigran ve günlük sınır olmadan ücretsizdir. İsteğe bağlı reklamlar ToolkitSmith'i ayakta tutar."
+        ],
+        [
+          "cm'den inçe verilerimi yükler mi?",
+          "Hayır. cm'den inçe tamamen tarayıcınızda çalışır; bu yüzden girdiniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "cm'den inçe aracını çevrimdışı kullanabilir miyim?",
+          "Evet. İlk yüklemeden sonra sayfa service worker tarafından önbelleğe alınır ve internet bağlantısı olmadan çalışmaya devam eder."
+        ],
+        [
+          "cm'den inçe ne için kullanılır?",
+          "Santimetreyi inçe dönüştürür. Yazılım yüklemeden birimleri hızla dönüştürmek için kullanışlıdır."
+        ],
+        [
+          "cm'den inçe için bir sınır var mı?",
+          "Yapay bir sınır yok — pratik sınır cihazınızın belleğidir. Çok büyük girdiler eski telefonlarda bir an sürebilir."
+        ]
+      ]
+    },
+    "percentage-calculator": {
+      "title": "Yüzde Hesaplayıcı",
+      "desc": "Bir sayının yüzdesini bulun ya da bir sayının diğerinin yüzde kaçı olduğunu hesaplayın.",
+      "intro": "İki günlük yüzde sorusu tek bir formu paylaşır. İlki bir sayının belirli bir oranını sorar: oranı Percentage (%) alanına, miktarı Of number alanına girin; sonuç kutusu yanıtı 15% of 200 = 30 gibi bir cümleyle gösterir. İkincisi ters yönde çalışır: bir parçayı Or: value alanına, bir toplamı Is what % of alanına koyun; Value is % of total satırı payı yüzde olarak verir — 400'ün 50'si %12.5'tir. Her iki hesaplama da yazdıkça güncellenir, gönderme düğmesi yoktur; boş veya sayısal olmayan alanlar sayılar geçerli olana kadar kutuyu boş bırakır. Form motorunu yüzde değişim, indirim, bahşiş ve KDV hesaplayıcılarıyla paylaşır ama insanların en çok sorduğu iki soruya indirgenmiştir: bir şeyin bir kesri ve bir sayının diğerinin payı olarak oranı.",
+      "bullets": [
+        "Tek ekranda iki bağımsız hesaplama: bir sayının yüzdesinin ne olduğu ve bir sayının diğerinin yüzde kaçı olduğu.",
+        "Sonuçlar her tuş vuruşunda güncellenir ve gönderme düğmesi yoktur; ana yanıt okunabilir bir cümleyle tekrarlanır.",
+        "Bir döküm satırı, payı yüzde olarak ilk yanıtın yanında gösterir; böylece iki sonuç aynı anda görünür.",
+        "Ondalık sayılar, negatif değerler ve 100'ün üzerindeki oranlar özel durum olmadan çalışır; çıktı en fazla sekiz ondalık basamağa yuvarlanır.",
+        "Varsayılan alanlar, sayfa yüklendiği anda çözülmüş bir örnek içerir — 200'ün %15'i ve 400'ün 50'si."
+      ],
+      "steps": [
+        "Aracı açın: form 15, 200, 50 ve 400 doldurulmuş olarak başlar, bu yüzden sonuç kutusu zaten çözülmüş bir örnek gösterir.",
+        "X, Y'nin yüzde kaçı için Percentage (%) alanını orana, Of number alanını miktara ayarlayın.",
+        "Alanların altındaki ana sonucu okuyun; altındaki cümle bunu 15% of 200 = 30 olarak tekrarlar.",
+        "X, Y'nin yüzde kaçı için Or: value alanını parçayla, Is what % of alanını bütünle değiştirin.",
+        "Yüzde cinsinden pay için yanıtın altındaki tablodaki Value is % of total satırını okuyun.",
+        "Herhangi bir alanı değiştirin ve sayılar hemen yeniden hesaplanır; düşünürken sonucu boşaltmak için bir alanı temizleyin."
+      ],
+      "tips": [
+        "İki yarı bağımsızdır: Percentage (%) veya Of number alanını düzenlemek yalnızca ilk sonucu ve cümlesini değiştirir; Value is % of total satırı ise Or: value ve Is what % of alanlarını izler.",
+        "Sonuçlar sekiz ondalık basamağa kadar korunur ve sente yuvarlanmaz; yanıt para olduğunda iki ondalığa kendiniz yuvarlayın.",
+        "Is what % of alanında sıfır anlamlı bir pay vermez — sıfıra bölme engellenmez, bu yüzden satır sonsuzluk gösterir; o alanı pozitif tutun.",
+        "Artışlar ve azalışlar için bir orijinal ve yeni bir değer alan komşu Yüzde Değişim Hesaplayıcı'yı kullanın; bu sayfa yalnızca bir oranla çarpar ve bir değeri diğerine böler."
+      ],
+      "example": "Bir alışverişçi aynı dizüstü bilgisayar için iki fiyatı karşılaştırır. İlk mağaza 850 dolarlık liste fiyatından %12 indirim sunar; Percentage (%) alanına 12, Of number alanına 850 yazar ve 102 olan indirimi okur. İkinci mağaza dizüstü bilgisayarı 749 dolara listeler; karşılaştırmak için Or: value alanına 749, Is what % of alanına 850 yazar ve Value is % of total satırı 88.11764706% yanıtını verir. Telefondaki iki satır hangi teklifin daha iyi olduğunu yanıtlar ve ilk sonucun altındaki cümle, sayıya güvenmeden önce 850'nin %12'sini girdiğini doğrular.",
+      "privacy": [
+        "Dört sayı sayfada kalır ve sıradan JavaScript aritmetiğiyle değerlendirilir; hiçbir şey kaydedilmez veya bir sunucuya gönderilmez, bu yüzden araç çevrimdışı da çalışır.",
+        "Hesap, geçmiş veya kayıtlı hesaplama yoktur: sayfayı yeniden yüklemek 15, 200, 50 ve 400'ü geri getirir ve yazdığınız hiçbir şey tutulmaz.",
+        "İlk yüklemeden sonra service worker sayfayı önbelleğe alır; böylece hesaplayıcı ağ kapalıyken de çalışmaya devam eder."
+      ],
+      "faqs": [
+        [
+          "64'ün %18'ini nasıl hesaplarım?",
+          "Percentage (%) alanına 18, Of number alanına 64 koyun. Sonuç kutusu 11.52 gösterir ve altındaki cümle 18% of 64 = 11.52 okur. Basılacak bir şey yoktur — yanıt yazdıkça güncellenir ve ondalık sayılar da aynı şekilde çalışır; 64'ün %18.5'i 11.84 verir."
+        ],
+        [
+          "Value is % of total satırı ne yapar?",
+          "Yüzde çiftini değil Or: value ve Is what % of alanlarını kullanır. 50 ve 400 girin; %12.5 bildirir, yani 50, 400'ün %12.5'idir. Bir parça ve bir bütün varken payı istediğinizde kullanın; bir toplamın içindeki puan ya da bir bütçenin içindeki kalem gibi."
+        ],
+        [
+          "Burada yüzde artış veya azalış hesaplayabilir miyim?",
+          "Bu sayfada hayır. Bu hesaplayıcı bir sayıyı bir oranla çarpar ve bir sayıyı diğerine böler; orijinal ile yeni karşılaştırması yoktur. Eski bir değerden yeni bir değere gidip artışı veya düşüşü görmek için aynı Hesaplayıcılar kategorisindeki Yüzde Değişim Hesaplayıcı'yı açın; işaretli bir yüzde ve mutlak fark yazdırır."
+        ],
+        [
+          "Sonuç neden bu kadar çok ondalık basamak gösteriyor?",
+          "Yanıtlar on anlamlı basamağa ve en fazla sekiz ondalık basamağa yuvarlanır; bu çoğu oran sorusu için yeterince hassastır ama tekrar eden kesirler için uzun görünür. Parayla çalışıyorsanız gösterilen değeri kendiniz iki ondalığa yuvarlayın ya da doğru sayıyı kopyaladığınızı doğrulamak için fazladan basamakları kullanın."
+        ]
+      ]
+    },
+    "bmi-calculator": {
+      "title": "BMI Hesaplayıcı",
+      "desc": "Vücut Kitle İndeksinizi metrik veya İngiliz birimleriyle hesaplayın.",
+      "intro": "Ağırlığı kilogram, boyu santimetre olarak girin; bu sayfa ağırlığı metre cinsinden boyun karesine böler ve kliniklerin ve fitness uygulamalarının kaba bir tarama sayısı olarak kullandığı Vücut Kitle İndeksini döndürür. Sonuç paneli ham bölümü, tablodaki bir ondalıklı sürümü ve düştüğü bandı gösterir: 18.5 altında Underweight, 25 altında Normal weight, 30 altında Overweight ve 30 ve üzerinde Obesity. Yalnızca metrik değerler okur; bu yüzden pound ve fit önce çevrilmelidir — sitenin lbs-to-kg ve inches-to-cm sayfaları bunu yapar. Formül, nüfus taramasında kullanılanla aynıdır; yaş, cinsiyet, kas kütlesi veya vücut kompozisyonu için düzeltme yapmaz, bu yüzden çıktıyı teşhis yerine sohbet başlatıcı olarak ele almak en iyisidir.",
+      "bullets": [
+        "Weight (kg) ve Height (cm) etiketli yalnızca metrik girdiler; yükleme anında çalışan bir örnek ekranda olsun diye varsayılanlar 70 ve 175.",
+        "Yuvarlanmamış BMI'yi (örneğin 22.85714286) bir ondalıklı değer ve sade bir kategoriyle birlikte döndürür.",
+        "Kategori eşikleri standart yetişkin sınırlarıyla eşleşir: zayıf için 18.5, normal kilo için 25 ve obezite için 30.",
+        "Her tuş vuruşunda canlı yeniden hesaplama; boş bırakılan bir alan bir değer tahmin etmek yerine doldurma istemini gösterir.",
+        "Boy formülün içinde metreye çevrilir; bu yüzden yazmadan önce 100'e bölmeye gerek yoktur."
+      ],
+      "steps": [
+        "Kilonuzu kilogram olarak Weight (kg) alanına yazın.",
+        "Boyunuzu santimetre olarak Height (cm) alanına yazın — metre değil, fit değil.",
+        "Tablonun üzerindeki BMI sayısını okuyun; bir ondalıklı değeri ve kategorisi alttaki satırlarda görünür.",
+        "Hızlı yorum için kategori etiketini kullanın: Underweight, Normal weight, Overweight veya Obesity.",
+        "Önce birimleri kontrol edin: teraziniz pound veya mezuranız fit okuyorsa eşlik eden dönüştürücülerle kg ve cm'ye çevirin.",
+        "Farklı bir ağırlığın bandı nasıl kaydırdığını görmek için bir alanı değiştirin; sayfayı kapattığınızda hiçbir şey saklanmaz."
+      ],
+      "tips": [
+        "Başlamadan önce imparatorluk ölçülerini çevirin: fit ve inç alanları yoktur; 5 ve 10 yazmak 5 kg ve 10 cm olarak okunur.",
+        "Büyük sayı on anlamlı basamağa kadar gider ve küçük farkları görünür kılar, ama bir ondalıklı satır kliniğin kaydedeceği değerdir.",
+        "Çocuklar, sporcular ve hamile kişiler farklı değerlendirmelere ihtiyaç duyar; bu sayfa yalnızca yetişkin sınırlarını uygular.",
+        "Bel çevresi veya vücut yağ yüzdesi, özellikle kas kütlesinin yüksek olduğu durumlarda, sağlık hakkında tek başına BMI'den daha fazlasını söyler."
+      ],
+      "example": "Birinin 82 kg ağırlığında ve 178 cm boyunda olduğunu varsayalım. 82 ve 178 girmek 25.88057064 BMI verir; tabloda 25.9 olarak listelenir ve kategorisi Overweight'tir — normal kilo ile fazla kiloyu ayıran 25 çizgisinin hemen üzerinde. Aynı boyda yaklaşık üç kilogram düşüp 79 kg'a inmek değeri 24.9'a ve etiketi Normal weight'e geri getirir. Paydada boyun karesi alındığı için boydaki küçük bir değişiklik sayıyı aynı ağırlık değişikliğinden daha çok kaydırır: aynı 82 kg'da 5 cm eklemek BMI'yi yaklaşık 24.5'e çeker.",
+      "privacy": [
+        "Ağırlık ve boy sekmede yazılır ve yalnızca aritmetik için kullanılır; hiçbir istek bunları bir yere göndermez.",
+        "Girdiler bellekte yaşar ve yeniden yüklemede 70 kg ve 175 cm'ye sıfırlanır — kayıtlı profil, geçmiş veya hesap yoktur.",
+        "Yüklendikten sonra sayfa service worker tarafından önbelleğe alınır ve çevrimdışı çalışır; böylece bir sağlık verisi ağa hiç dokunmaz."
+      ],
+      "faqs": [
+        [
+          "Pound ve fit kullanabilir miyim?",
+          "Bu sayfada hayır. Genel açıklama imparatorluk birimlerinden söz etse de alanlar yalnızca kilogram ve santimetre kabul eder. Ağırlığınızı lbs to kg aracıyla, boyunuzu inches to cm ile çevirin — beş fit on inçlik bir boy yaklaşık 178 cm olur — sonra iki değeri buraya yazın."
+        ],
+        [
+          "BMI neden doktorumun değerinden farklı?",
+          "Klinisyenler aynı formülü kullanabilir ama farklı sayıda ondalığa yuvarlar, boyu bir stadiometreyle ölçer veya yaşa özgü çizelgeler uygular. Buradaki sonuç, ağırlığın metre cinsinden boyun karesine bölümüdür; bu yüzden ölçümlerin kendisi farklı değilse fark bir puandan az olmalıdır."
+        ],
+        [
+          "Burada obezite tek bir kategori mi?",
+          "Evet. BMI 30'a ulaştığında etiket Obesity okur; sınıf bir, iki veya üçe bölünmez. Araç bilinçli olarak basittir: dört bant, bir sayı ve ekli öneri yok — bandı bir sağlık uzmanıyla ayrıntıları konuşmak için kaba bir sinyal olarak kullanın."
+        ],
+        [
+          "Kas kütlesini hesaba katıyor mu?",
+          "Hayır. BMI kası yağdan ayıramaz; bu yüzden kaslı bir kişi fazla kilolu okunabilirken az kas taşıyan biri normal görünebilir. Hesaplayıcı yalnızca standart ağırlık-bölü-boy-kare formülünü uygular; bunu vücut kompozisyonu analizi değil, tarama başlangıcı olarak ele alın."
+        ]
+      ]
+    },
+    "loan-emi-calculator": {
+      "title": "Kredi Taksit Hesaplayıcı",
+      "desc": "Aylık kredi ödemelerini, toplam faizi ve geri ödeme maliyetini hesaplayın.",
+      "intro": "Bu sayfa üç sayı alır — ödünç alınan tutar, yıllık faiz oranı ve kredinin yıl cinsinden süresi — ve amortismanlı bir kredinin ihtiyaç duyduğu sabit aylık taksiti, standart anüite formülünü yıllık değerin on ikide biri aylık oranla kullanarak döndürür. Sonuç paneli aylık ödemeyle başlar, ardından tüm vade boyunca ödenen toplamı, toplam faizi ve aylık ödeme sayısını listeler. Her şey yazdıkça yeniden hesaplanır ve aynı formül konut kredilerini, araç finansmanını ve ihtiyaç kredilerini kapsadığı için yanıt, beslediğiniz oran ve vade kadar iyidir. Para birimi seçici yoktur: çıktılar virgülle gruplanmış ve iki ondalıklı düz sayılardır; böylece dolar, euro veya başka herhangi bir birimde çalışırlar. Hesaplayıcı özetle durur; amortisman çizelgesi oluşturmaz veya ücret eklemez.",
+      "bullets": [
+        "Aylık ödeme, toplam ödenen, toplam faiz ve ödeme sayısı birlikte gösterilir; böylece yalnızca taksiti değil kredinin maliyetini görürsünüz.",
+        "Kesirli yıllar kabul eder: vade on ikiyle çarpılır ve en yakın aya yuvarlanır; bu yüzden 1.5 yıl 18 ödeme olur.",
+        "%0 oranı, krediyi ödemeler arasında eşit bölerek sıfıra bölmeden işler.",
+        "Her tuş vuruşunda yeniden hesaplar; boş veya sayısal olmayan alanlar hata ya da eski bir değer yerine doldurma istemini gösterir.",
+        "Para birimi simgesi, hesap veya saklanan geçmiş yok — üç alan tek girdi, özet tablosu tek çıktıdır."
+      ],
+      "steps": [
+        "Anaparayı Loan amount alanına yazın; varsayılan 200000.",
+        "Yıllık oranı Annual interest rate (%) alanına girin, örneğin yüzde altı için 6 — on ikiye kendiniz bölmeyin.",
+        "Süreyi Term (years) alanına ayarlayın; ondalık sayılar kabul edilir ve tam aya çevrilir.",
+        "Tablonun üzerindeki büyük değeri okuyun: bu, vadenin her ayı için Monthly payment değeridir.",
+        "Toplam ödenen, toplam faiz ve ödeme sayısı için alt satırları kontrol edin.",
+        "Teklifleri karşılaştırmak için oranı veya vadeyi ayarlayın; bir rakam değiştiği anda panel güncellenir, hiçbir şeyin kaydedilmesi veya kopyalanması gerekmez."
+      ],
+      "tips": [
+        "Oran yıllık, vade yıldır; bu yüzden 24 aylık bir teklif 2 olarak girilmelidir — 24 yazmak 24 yıllık bir kredi hesaplar.",
+        "Formül tüm vade için tek bir sabit oran varsayar; bu yüzden değişken oranlı bir teklif yalnızca bir tahmindir. Sonuç aralığını görmek için iki veya üç oran deneyin.",
+        "Kredi tutarı birimden bağımsızdır: araç asla para birimi simgesi eklemez veya para birimleri arasında dönüştürmez; bu yüzden değerleri bir belgeye yapıştırmadan önce kendiniz etiketleyin.",
+        "Daha uzun vade her zaman ödemeyi düşürür ve toplam faizi yükseltir; iki teklifi değerlendirirken yalnızca aylık değere değil Toplam ödenen satırına bakın."
+      ],
+      "example": "250.000'lik bir konut kredisini 30 yılda %6 ile 18.000'lik beş yıllık %7'lik bir araç kredisiyle karşılaştıran biri önce 250000, 6 ve 30 yazar. Panel aylık ödeme olarak 1,498.88 döndürür; toplam 539,595.47 ödenir ve bunun 289,595.47'si 360 ödeme boyunca faizdir — oran ve vadenin etiket fiyatından daha önemli olduğunu hatırlatır. Ardından 18000, 7 ve 5 yazmak 356.42 taksit, 21,385.29 toplam ödenen ve 60 ödemede 3,385.29 faiz gösterir. Konut kredisinin vadesini kısaltmak taksitini yükseltirken toplam faizi keser; Toplam ödenen satırı bunu kontrol etmeyi kolaylaştırır.",
+      "privacy": [
+        "Üç sayı sayfada kalır: hesaplama sekmede düz JavaScript'tir; bu yüzden hiçbir istek kredi tutarınızı veya oranınızı bir sunucuya taşımaz.",
+        "Ziyaretler arasında hiçbir girdi saklanmaz; yeniden yükleme alanları 200000, 5.5 ve 20'ye döndürür.",
+        "Yüklendikten sonra sayfa service worker tarafından önbelleğe alınır ve ağ bağlantısı kesilmişken hesaplamaya devam eder.",
+        "Çıktı bir matematik sonucudur, finansal tavsiye değildir; ücretler, sigorta ve erken ödeme kuralları kredi verene göre değişir ve bu formülün dışında kalır."
+      ],
+      "faqs": [
+        [
+          "Ücret, vergi veya sigorta içeriyor mu?",
+          "Hayır. Hesaplayıcı yalnızca anapara, yıllık oran ve vadeyi bilir. Düzenleme ücretleri, ipotek sigortası, emlak vergisi ve ödeme koruması formülün dışında kalır; aylık maliyet üzerindeki gerçek etkilerini görmek için bunları ödünç aldığınız tutara ekleyin veya ayrı hesaplayın."
+        ],
+        [
+          "Bankamın teklifi neden birkaç kuruş farklı?",
+          "Kredi verenler faiz oranını, taksiti ya da ikisini birden farklı aşamalarda yuvarlar ve sabit aylık oran yerine her aydaki gerçek günleri kullanabilir. Buradaki formül yıllık oranı on ikiye böler ve vadeyi tam aya yuvarlar; bu yüzden birkaç kuruşluk farklar beklenir."
+        ],
+        [
+          "Vadeyi ay olarak girebilir miyim?",
+          "Doğrudan değil. Alan Term (years) olarak etiketlenir ve kod onu on ikiyle çarpıp en yakın tam aya yuvarlar. 30 aylık bir kredi 2.5 yıldır ve 30 ödeme üretir; 18 aylık bir kredi 1.5 yıldır. Kesirler kabul edilir; bu yüzden elle yuvarlama yoktur."
+        ],
+        [
+          "%0 faizli bir krediyle ne olur?",
+          "Yine çalışır. Oran sıfır olduğunda kod anüite formülünü atlar ve kredi tutarını ödeme sayısına böler; böylece 2 yılda 12000 aylık 500 ödeme, ödünç alınan tutara eşit toplam ödenen ve sıfır faiz döndürür."
+        ]
+      ]
+    }
+  }
+}
