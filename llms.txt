@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 185 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 186 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -44,6 +44,7 @@ Compress, resize, convert and edit images without uploading them.
 - [Image Color Picker](https://toolkitsmith.com/tools/color-picker-image/): Pick the exact HEX and RGB color of any pixel in an uploaded image.
 - [Image to Base64](https://toolkitsmith.com/tools/image-to-base64/): Convert an image into a Base64 data URI for CSS, HTML or JSON.
 - [Base64 to Image](https://toolkitsmith.com/tools/base64-to-image/): Paste a Base64 string or data URI and preview or download the decoded image.
+- [SVG Optimizer](https://toolkitsmith.com/tools/svg-optimizer/): Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.
 - [Image Palette Extractor](https://toolkitsmith.com/tools/image-palette-generator/): Pull the dominant colours out of any image and copy them as hex codes or CSS variables.
 - [EXIF Viewer & Metadata Remover](https://toolkitsmith.com/tools/remove-exif-metadata/): See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.
 - [Resize Image to KB](https://toolkitsmith.com/tools/resize-image-to-kb/): Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.
@@ -297,7 +298,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 ## About
 
 - [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
-- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 185 tools.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 186 tools.
 - [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
 - [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
 - [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.
