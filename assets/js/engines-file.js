@@ -1778,6 +1778,7 @@
     mount.append(
       ui.field('SVG code', input),
       ui.row(ui.field('Output mode', mode), h('div', { class: 'tn-field' }, h('span', { class: 'tn-field-label', text: 'Or open an .svg file' }), fileDrop)),
+      out.node,
       ui.actions(status, ui.button('Optimize SVG', run, 'secondary')),
     );
   });
