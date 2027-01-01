@@ -116,7 +116,11 @@
       "convert": "Length, weight, temperature, data, speed",
       "calc": "Finance, health, dates, maths, GPA",
       "web": "Meta tags, robots.txt, sitemaps, UTM",
-      "gen": "Passwords, QR codes, UUIDs, random data"
+      "gen": "Passwords, QR codes, UUIDs, random data",
+      "finance": "Inflation, crypto P&L, RSI, position size",
+      "health": "Water, sleep, heart rate, body fat, pace",
+      "cooking": "Scale recipes, cups to grams, oven temps",
+      "home": "Paint, tile, concrete, wallpaper, flooring"
     },
     "categoryCount": "{n} tools",
     "privacyPill": "Zero uploads",
@@ -367,6 +371,114 @@
         [
           "Which Generator should I start with?",
           "Pick the most popular tool at the top of the list — or use search to jump straight to the task you need."
+        ]
+      ]
+    },
+    "finance": {
+      "name": "Finance & Crypto",
+      "blurb": "Inflation, crypto profit and loss, position sizing, RSI, moving averages and liquidation prices — checked in your browser.",
+      "intro": "Money maths goes wrong in small, compounding ways: a fee counted twice, an annual rate used as a monthly one, profit shown before fees. These finance and crypto calculators spell out the formula, show every intermediate number and run entirely in your tab — so you can check the maths yourself before committing real money.",
+      "faqs": [
+        [
+          "Are these finance tools really free?",
+          "Yes — every tool in Finance & Crypto is free, with no sign-up, no watermark and no limits."
+        ],
+        [
+          "Do these tools upload my balances?",
+          "No. Every tool runs inside your browser with JavaScript, so your numbers never leave your device."
+        ],
+        [
+          "Can I use the crypto tools offline?",
+          "Yes. Install ToolkitSmith as a PWA and the calculators keep working without internet."
+        ],
+        [
+          "How many finance and crypto tools are there?",
+          "There are 7 tools in this category: inflation, crypto profit, position sizing, RSI, moving averages, liquidation price and dividend yield."
+        ],
+        [
+          "Is this financial advice?",
+          "No. The tools are arithmetic with the formula shown; they do not account for taxes, fees you do not enter, or the rules of a specific broker or bank."
+        ]
+      ]
+    },
+    "health": {
+      "name": "Health & Fitness",
+      "blurb": "Water intake, sleep cycles, heart-rate zones, body fat, running pace, ideal weight and one-rep max — estimated in your browser.",
+      "intro": "Health calculators are estimates, not diagnoses — but a good estimate with a visible formula is far better than a guess. These tools use the published equations (US Navy body fat, Tanaka max heart rate, Epley and Brzycki one-rep max) and print the numbers they used, so you can see exactly why a result came out the way it did.",
+      "faqs": [
+        [
+          "Are these health calculators really free?",
+          "Yes — every tool in Health & Fitness is free, with no sign-up, no watermark and no limits."
+        ],
+        [
+          "Do these tools upload my measurements?",
+          "No. Every tool runs inside your browser with JavaScript, so your data never leaves your device."
+        ],
+        [
+          "Can I use these tools offline?",
+          "Yes. Install ToolkitSmith as a PWA and the calculators keep working without internet."
+        ],
+        [
+          "How many health and fitness tools are there?",
+          "There are 7 tools in this category: water intake, sleep cycles, heart-rate zones, body fat, running pace, ideal weight and one-rep max."
+        ],
+        [
+          "Are the results medical advice?",
+          "No. They are general-population estimates using published equations; talk to a qualified clinician for medical decisions or symptoms."
+        ]
+      ]
+    },
+    "cooking": {
+      "name": "Cooking & Kitchen",
+      "blurb": "Scale recipes, convert cups to grams, translate oven temperatures and gas marks, resize baking pans and get coffee and dough ratios right.",
+      "intro": "Kitchen maths is scaling, converting and timing — and it is the sort of arithmetic that goes wrong at 7 pm with flour on your hands. These cooking calculators rescale ingredient lists, convert cups to grams for real ingredients, translate oven temperatures and gas marks, and sort out pan sizes and coffee ratios without sending anything to a server.",
+      "faqs": [
+        [
+          "Are these cooking tools really free?",
+          "Yes — every tool in Cooking & Kitchen is free, with no sign-up, no watermark and no limits."
+        ],
+        [
+          "Do these tools upload my recipes?",
+          "No. Every tool runs inside your browser with JavaScript, so your recipes never leave your device."
+        ],
+        [
+          "Can I use these tools offline?",
+          "Yes. Install ToolkitSmith as a PWA and the calculators keep working without internet."
+        ],
+        [
+          "How many cooking and kitchen tools are there?",
+          "There are 6 tools in this category: recipe scaler, cooking unit converter, oven temperature converter, baking pan converter, coffee ratio and dough hydration."
+        ],
+        [
+          "How accurate are the cup-to-gram conversions?",
+          "They use standard reference densities (for example 125 g per US cup of all-purpose flour) which are shown on the page; weighing with a scale is always more precise."
+        ]
+      ]
+    },
+    "home": {
+      "name": "Home & DIY",
+      "blurb": "Paint, tile, concrete, wallpaper, room area and flooring quantities with a waste allowance, rounded up to whole packs.",
+      "intro": "Paint, tiles, concrete and wallpaper are sold in fixed packs, so estimating too low means a second trip to the shop and estimating too high means money sitting in a garage. These calculators work out the area or volume from room measurements, add a waste allowance you choose, and round up to whole tins, boxes or bags.",
+      "faqs": [
+        [
+          "Are these home and DIY calculators really free?",
+          "Yes — every tool in Home & DIY is free, with no sign-up, no watermark and no limits."
+        ],
+        [
+          "Do these tools upload my measurements?",
+          "No. Every tool runs inside your browser with JavaScript, so your room measurements never leave your device."
+        ],
+        [
+          "Can I use these tools offline?",
+          "Yes. Install ToolkitSmith as a PWA and the calculators keep working without internet."
+        ],
+        [
+          "How many home and DIY tools are there?",
+          "There are 6 tools in this category: paint, tile, concrete, wallpaper, room area and flooring."
+        ],
+        [
+          "Should I add a waste allowance?",
+          "Yes. The tools default to a sensible allowance (about 10% for tiles and paint, 5% for concrete) which you can change; always round up to whole packs."
         ]
       ]
     }

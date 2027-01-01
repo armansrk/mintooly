@@ -12,17 +12,24 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = (process.env.SITE_URL || 'https://toolkitsmith.com').replace(/\/$/, '');
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 
-await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
+const JS_DIR = path.join(ROOT, 'assets/js');
+await import(pathToFileURL(path.join(JS_DIR, 'tools-data.js')).href);
+const EXTRA_DATA_FILES = fs.readdirSync(JS_DIR).filter((f) => /^data-.*\.js$/.test(f)).sort();
+for (const file of EXTRA_DATA_FILES) await import(pathToFileURL(path.join(JS_DIR, file)).href);
+const ENGINE_FILES = fs.readdirSync(JS_DIR).filter((f) => /^engines-.*\.js$/.test(f)).sort();
+const DATA_SCRIPTS = EXTRA_DATA_FILES.map((f) => `<script src="../../assets/js/${f}"></script>`).join('\n');
+const ENGINE_SCRIPTS = ENGINE_FILES.map((f) => `<script src="../../assets/js/${f}"></script>`).join('\n');
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
 const { COMPARISONS, COMPARE_DATE } = await import('./compare.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
-const CAT_SLUG = {
-  pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
-  convert: 'unit-converters', calc: 'calculators', web: 'web-seo-tools', gen: 'generators'
-};
+const CAT_SLUG = Object.fromEntries(categories.map((c) => [c.id, c.slug || `${c.id}-tools`]));
+const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
+const NAV_LABELS = { pdf: 'PDF', image: 'Image', text: 'Text', dev: 'Developer', calc: 'Calculators', finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home', travel: 'Travel', electronics: 'Electronics', education: 'Education', business: 'Business', auto: 'Auto', stats: 'Stats', media: 'Audio & Video', security: 'Security', calendar: 'Calendar', legal: 'Legal' };
+const NAV_IDS = ['pdf', 'image', 'text', 'dev', 'calc', ...categories.map((c) => c.id).filter((id) => !['pdf', 'image', 'text', 'dev', 'calc', 'convert', 'web', 'gen'].includes(id))];
+const navLinks = (p) => NAV_IDS.filter((id) => CAT_SLUG[id]).map((id) => `<a href="${p}categories/${CAT_SLUG[id]}/index.html">${esc(NAV_LABELS[id] || catById[id].name)}</a>`).join('') + `<a href="${p}guides/index.html">Guides</a>`;
 const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -144,7 +151,7 @@ function header(depth = 2) {
   <div class="tn-wrap tn-header-in">
     <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark">${BRAND_ICON}</span>ToolkitSmith</a>
     <nav class="tn-nav" aria-label="Categories">
-      <a href="${p}categories/pdf-tools/index.html">PDF</a><a href="${p}categories/image-tools/index.html">Image</a><a href="${p}categories/text-tools/index.html">Text</a><a href="${p}categories/developer-tools/index.html">Developer</a><a href="${p}categories/calculators/index.html">Calculators</a><a href="${p}guides/index.html">Guides</a>
+      ${navLinks(p)}
     </nav>
     <div class="tn-header-actions">
       <a class="tn-icon-btn" href="${p}index.html#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
@@ -165,7 +172,7 @@ function footer(depth = 2) {
         <p>${SLOGAN} ${tools.length} free online tools for PDF, images, text and more — ${SUPPORT}.</p>
       </div>
       <div><h3>Popular</h3><a href="${p}tools/merge-pdf/index.html">Merge PDF</a><a href="${p}tools/compress-image/index.html">Compress Image</a><a href="${p}tools/word-counter/index.html">Word Counter</a><a href="${p}tools/qr-code-generator/index.html">QR Code Generator</a></div>
-      <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
+      <div><h3>Categories</h3>${categories.map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
       <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}compare/index.html">Compare</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
@@ -307,12 +314,10 @@ ${header(2)}
 </main>
 ${footer(2)}
 <script src="../../assets/js/tools-data.js"></script>
+${DATA_SCRIPTS}
 <script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/engines-text.js"></script>
-<script src="../../assets/js/engines-dev.js"></script>
-<script src="../../assets/js/engines-calc.js"></script>
-<script src="../../assets/js/engines-file.js"></script>
-<script src="../../assets/js/engines-webgen.js"></script>${tool.engine === 'chart' ? `\n<link rel="stylesheet" href="../../assets/chart.css"><script src="../../assets/js/engines-chart.js"></script>` : ''}
+${ENGINE_SCRIPTS}
+${tool.engine === 'chart' ? `\n<link rel="stylesheet" href="../../assets/chart.css">` : ''}
 <script src="../../assets/js/config.js"></script>
 <script src="../../assets/js/app.js"></script>
 </body>
