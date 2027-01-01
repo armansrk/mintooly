@@ -479,6 +479,19 @@
     T('technical-analysis-chart', 'Technical Analysis Chart', 'calc', 'chart', {},
       'Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.',
       'technical analysis chart, candlestick chart, trading chart, crypto chart, sma ema rsi macd, bollinger bands, fibonacci retracement, support resistance, csv chart')
+    ,
+    T('time-zone-converter', 'Time Zone Converter', 'calc', 'timeZone', {},
+      'Convert a date and time between 17 world time zones, see whether the target is ahead or behind, and check the current time around the world.',
+      'time zone converter, world clock, meeting time planner, utc to local time'),
+    T('business-days-calculator', 'Business Days Calculator', 'calc', 'businessDays', {},
+      'Count working days between two dates, skip your own holidays and add a number of business days to any date.',
+      'business days calculator, working days between dates, add business days, workday calculator'),
+    T('file-checksum-verifier', 'File Checksum Verifier', 'dev', 'fileChecksum', {},
+      'Compute MD5, SHA-1, SHA-256 and SHA-512 checksums of a file locally and check them against an expected hash.',
+      'checksum verifier, md5 online, sha256 file hash, verify file checksum'),
+    T('batch-image-converter', 'Batch Image Converter', 'image', 'imageBatch', {},
+      'Convert many images at once to JPEG, WebP or PNG, resize them to a maximum width and download everything as a ZIP.',
+      'batch image converter, convert multiple images, bulk image resizer, jpg to webp batch')
   ];
 
   global.ToolkitSmithData = { categories: CATEGORIES, tools: TOOLS };

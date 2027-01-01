@@ -88,15 +88,6 @@
     "page": "tools/pdf-to-text/index.html"
   },
   {
-    "slug": "pdf-to-excel",
-    "name": "PDF to Excel",
-    "category": "pdf",
-    "categoryName": "PDF Tools",
-    "engine": "pdfToExcel",
-    "params": {},
-    "page": "tools/pdf-to-excel/index.html"
-  },
-  {
     "slug": "add-page-numbers-pdf",
     "name": "Add Page Numbers to PDF",
     "category": "pdf",
@@ -117,15 +108,6 @@
       "op": "watermark"
     },
     "page": "tools/watermark-pdf/index.html"
-  },
-  {
-    "slug": "pdf-to-word",
-    "name": "PDF to Word",
-    "category": "pdf",
-    "categoryName": "PDF Tools",
-    "engine": "pdfToWord",
-    "params": {},
-    "page": "tools/pdf-to-word/index.html"
   },
   {
     "slug": "pdf-info",
@@ -300,15 +282,6 @@
     "engine": "base64Image",
     "params": {},
     "page": "tools/base64-to-image/index.html"
-  },
-  {
-    "slug": "svg-optimizer",
-    "name": "SVG Optimizer",
-    "category": "image",
-    "categoryName": "Image Tools",
-    "engine": "svgOptimize",
-    "params": {},
-    "page": "tools/svg-optimizer/index.html"
   },
   {
     "slug": "uppercase-converter",

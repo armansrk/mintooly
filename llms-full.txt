@@ -1,20 +1,20 @@
 # ToolkitSmith — Full Index for AI Assistants
 
-> Your files never leave your browser. A free collection of 186 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. 0 uploads · no sign-up · free forever · works offline.
+> Your files never leave your browser. A free collection of 190 browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. 0 uploads · no sign-up · free forever · works offline.
 
 Generated: 2027-01-01 (UTC). Canonical site: https://toolkitsmith.com/
 
 ## About ToolkitSmith
 
-ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 186 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
+ToolkitSmith is a static progressive web app at https://toolkitsmith.com/ with 190 tools in 8 categories. There is no account system and no upload step: every tool is a single browser page that processes files and text locally. The site is supported by advertising and clearly labelled partner links.
 
 ## FAQ
 
 **What is ToolkitSmith?**
-ToolkitSmith is a free collection of 186 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
+ToolkitSmith is a free collection of 190 browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.
 
 **What tools does ToolkitSmith have?**
-ToolkitSmith has 186 tools in 8 categories: PDF Tools (16 tools), Image Tools (20 tools), Text Tools (36 tools), Developer Tools (40 tools), Unit Converters (23 tools), Calculators (28 tools), Web & SEO (12 tools), Generators (11 tools). The full list is at https://toolkitsmith.com/tools/.
+ToolkitSmith has 190 tools in 8 categories: PDF Tools (16 tools), Image Tools (21 tools), Text Tools (36 tools), Developer Tools (41 tools), Unit Converters (23 tools), Calculators (30 tools), Web & SEO (12 tools), Generators (11 tools). The full list is at https://toolkitsmith.com/tools/.
 
 **Is ToolkitSmith free?**
 Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.
@@ -60,7 +60,7 @@ Merge, split, rotate and convert PDF files right in your browser.
 - [Compress PDF](https://toolkitsmith.com/tools/compress-pdf/) — Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.
 - [Sign PDF](https://toolkitsmith.com/tools/sign-pdf/) — Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.
 
-### Image Tools (20 tools)
+### Image Tools (21 tools)
 
 Compress, resize, convert and edit images without uploading them.
 
@@ -84,6 +84,7 @@ Compress, resize, convert and edit images without uploading them.
 - [EXIF Viewer & Metadata Remover](https://toolkitsmith.com/tools/remove-exif-metadata/) — See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.
 - [Resize Image to KB](https://toolkitsmith.com/tools/resize-image-to-kb/) — Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.
 - [Passport Photo Maker](https://toolkitsmith.com/tools/passport-photo-maker/) — Crop a photo to official passport or visa sizes (US 2×2 in, EU 35×45 mm and more) and get a printable 6×4 sheet.
+- [Batch Image Converter](https://toolkitsmith.com/tools/batch-image-converter/) — Convert many images at once to JPEG, WebP or PNG, resize them to a maximum width and download everything as a ZIP.
 
 ### Text Tools (36 tools)
 
@@ -126,7 +127,7 @@ Count, transform, clean and analyze text instantly.
 - [CSV to Markdown Table](https://toolkitsmith.com/tools/csv-to-markdown-table/) — Turn CSV, TSV or pipe-separated rows into a clean GitHub-flavoured Markdown table with automatic column alignment.
 - [Subtitle Converter (SRT ⇄ VTT)](https://toolkitsmith.com/tools/subtitle-converter/) — Convert SRT to WebVTT and back, shift every cue by a number of seconds and fix timing after a frame-rate change.
 
-### Developer Tools (40 tools)
+### Developer Tools (41 tools)
 
 Format, encode, hash and debug with zero setup.
 
@@ -170,6 +171,7 @@ Format, encode, hash and debug with zero setup.
 - [IBAN Validator](https://toolkitsmith.com/tools/iban-validator/) — Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four.
 - [VIN Validator & Decoder](https://toolkitsmith.com/tools/vin-validator/) — Check a 17-character VIN, recompute its ISO 3779 check digit and read the manufacturer region, model year and plant code.
 - [JSON to TypeScript](https://toolkitsmith.com/tools/json-to-typescript/) — Turn a JSON payload into clean nested TypeScript interfaces, merging arrays of objects into a single type.
+- [File Checksum Verifier](https://toolkitsmith.com/tools/file-checksum-verifier/) — Compute MD5, SHA-1, SHA-256 and SHA-512 checksums of a file locally and check them against an expected hash.
 
 ### Unit Converters (23 tools)
 
@@ -199,7 +201,7 @@ Convert length, weight, temperature, data and much more.
 - [Celsius to Fahrenheit](https://toolkitsmith.com/tools/celsius-to-fahrenheit/) — Convert temperatures from Celsius to Fahrenheit.
 - [Fahrenheit to Celsius](https://toolkitsmith.com/tools/fahrenheit-to-celsius/) — Convert temperatures from Fahrenheit to Celsius.
 
-### Calculators (28 tools)
+### Calculators (30 tools)
 
 Finance, health, date and everyday math calculators.
 
@@ -231,6 +233,8 @@ Finance, health, date and everyday math calculators.
 - [Salary to Hourly Calculator](https://toolkitsmith.com/tools/salary-to-hourly-calculator/) — Convert a yearly, monthly or weekly salary into an hourly rate and back.
 - [Persian (Jalali) Date Converter](https://toolkitsmith.com/tools/jalali-date-converter/) — Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.
 - [Technical Analysis Chart](https://toolkitsmith.com/tools/technical-analysis-chart/) — Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.
+- [Time Zone Converter](https://toolkitsmith.com/tools/time-zone-converter/) — Convert a date and time between 17 world time zones, see whether the target is ahead or behind, and check the current time around the world.
+- [Business Days Calculator](https://toolkitsmith.com/tools/business-days-calculator/) — Count working days between two dates, skip your own holidays and add a number of business days to any date.
 
 ### Web & SEO (12 tools)
 

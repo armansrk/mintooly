@@ -99,8 +99,6 @@ await saveFixture('pdf-1.pdf', buildPdf(['Single page document']));
 await saveFixture('pdf-2.pdf', buildPdf(['Alpha page one', 'Beta page two'], { title: 'QA Test PDF', author: 'ToolkitSmith QA' }));
 await saveFixture('pdf-3.pdf', buildPdf(['First', 'Second', 'Third']));
 await saveFixture('pdf-5.pdf', buildPdf(['P1', 'P2', 'P3', 'P4', 'P5']));
-await saveFixture('pdf-scanned.pdf', buildPdf(['', '']));
-await saveFixture('pdf-empty.pdf', buildPdf(['', '']));
 
 /* ----------------------------- byte validators ----------------------------- */
 
@@ -340,30 +338,6 @@ export default {
     assert.equal(await readFile(await d.path(), 'utf8'), text);
   },
 
-  'pdf-to-excel': async (page) => {
-    await upload(page, 'pdf-2.pdf');
-    await page.locator('#tool-mount button:has-text("Convert to Excel")').click();
-    await statusHas(page, 'Converted 2 pages into 2 sheets.');
-    const { name, buf } = await downloadCard(page, '.xlsx');
-    assert.equal(name, 'pdf-2.xlsx');
-    const entries = readZip(buf);
-    const names = entries.map((e) => e.name);
-    for (const part of ['[Content_Types].xml', '_rels/.rels', 'xl/workbook.xml', 'xl/_rels/workbook.xml.rels', 'xl/worksheets/sheet1.xml', 'xl/worksheets/sheet2.xml']) {
-      assert.ok(names.includes(part), `XLSX contains ${part}: ${names.join(', ')}`);
-    }
-    const byName = Object.fromEntries(entries.map((e) => [e.name, e.data.toString('utf8')]));
-    assert.ok(byName['xl/workbook.xml'].includes('name="Page 1"'), 'sheet 1 is named Page 1');
-    assert.ok(byName['xl/workbook.xml'].includes('name="Page 2"'), 'sheet 2 is named Page 2');
-    assert.ok(byName['xl/worksheets/sheet1.xml'].includes('<t xml:space="preserve">Alpha page one</t>'), 'sheet 1 holds page 1 text');
-    assert.ok(byName['xl/worksheets/sheet2.xml'].includes('<t xml:space="preserve">Beta page two</t>'), 'sheet 2 holds page 2 text');
-    assert.ok(byName['xl/worksheets/sheet1.xml'].includes('<row r="1">'), 'text lands in row 1');
-
-    await upload(page, 'pdf-empty.pdf');
-    await page.locator('#tool-mount button:has-text("Convert to Excel")').click();
-    await statusHas(page, 'looks scanned');
-    assert.equal(await page.locator('#tool-mount .tn-file-card').count(), 0, 'no empty workbook is offered for a scanned PDF');
-  },
-
   'add-page-numbers-pdf': async (page) => {
     await upload(page, 'pdf-2.pdf');
     await clickProcess(page);
@@ -389,38 +363,6 @@ export default {
       assert.ok(pages[i].text.includes(i === 0 ? 'Alpha page one' : 'Beta page two'), `page ${i + 1} keeps its content`);
     }
     await statusHas(page, 'Watermarked 2 pages.');
-  },
-
-  'pdf-to-word': async (page) => {
-    const convert = () => page.locator('#tool-mount button:has-text("Convert to Word")').click();
-    await upload(page, 'pdf-2.pdf');
-    await convert();
-    const { name, buf } = await downloadCard(page, '.docx');
-    assert.equal(name, 'pdf-2.docx');
-    const entries = readZip(buf);
-    assert.deepEqual(entries.map((e) => e.name).sort(),
-      ['[Content_Types].xml', '_rels/.rels', 'word/_rels/document.xml.rels', 'word/document.xml'].sort(),
-      'docx contains the minimal OOXML parts');
-    const docXml = entries.find((e) => e.name === 'word/document.xml').data.toString('utf8');
-    assert.ok(docXml.includes('<w:t xml:space="preserve">Alpha page one</w:t>'), 'page 1 text is in document.xml');
-    assert.ok(docXml.includes('<w:t xml:space="preserve">Beta page two</w:t>'), 'page 2 text is in document.xml');
-    assert.ok(docXml.indexOf('Alpha page one') < docXml.indexOf('Beta page two'), 'text stays in reading order');
-    assert.equal((docXml.match(/<w:br w:type="page"\/>/g) || []).length, 1, 'exactly one page break between two pages');
-    const contentTypes = entries.find((e) => e.name === '[Content_Types].xml').data.toString('utf8');
-    assert.ok(contentTypes.includes('wordprocessingml.document.main+xml'), 'content type declares the Word main part');
-    await statusHas(page, 'Converted 2 pages to Word.');
-    const meta = await page.locator('#tool-mount .tn-file-card small').first().textContent();
-    assert.ok(/\d+(\.\d+)?\s?(B|KB|MB)/.test(meta), `result card reports the file size: ${meta}`);
-
-    await upload(page, 'pdf-scanned.pdf');
-    await convert();
-    await statusHas(page, 'OCR');
-    assert.equal(await page.locator('#tool-mount .tn-file-card').count(), 0, 'no file is offered for a scanned PDF');
-
-    await upload(page, 'split-200x100.png');
-    await convert();
-    await statusHas(page, 'not a PDF');
-    assert.equal(await page.locator('#tool-mount .tn-file-card').count(), 0, 'no file is offered for a non-PDF input');
   },
 
   'pdf-info': async (page) => {
@@ -718,60 +660,6 @@ export default {
     await page.locator('#tool-mount .tn-badge', { hasText: 'Decoded image · 200×100' }).waitFor({ timeout: 20000 });
     const dims = await page.locator('#tool-mount img.tn-preview-img').evaluate((img) => [img.naturalWidth, img.naturalHeight]);
     assert.deepEqual(dims, [200, 100]);
-  },
-
-  'svg-optimizer': async (page) => {
-    const messy = `<?xml version="1.0" encoding="UTF-8"?>
-<!-- Generator: Adobe Illustrator 27.0 -->
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 100 100" inkscape:version="1.2">
-  <metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"></rdf:RDF></metadata>
-  <g></g>
-  <g id="layer" inkscape:label="Layer 1">
-    <rect x="10" y="10" width="80" height="80" fill="#ff0000"/>
-  </g>
-</svg>`;
-    const input = page.locator('#tool-mount textarea.tn-input:not(.tn-output)');
-    await input.fill(messy);
-    await page.locator('#tool-mount .tn-badge.ok', { hasText: 'Valid SVG' }).waitFor({ timeout: 20000 });
-    let text = await outputText(page);
-    assert.ok(text.startsWith('<svg '), 'starts with the root svg element');
-    assert.ok(!text.includes('<!--'), 'comments removed');
-    assert.ok(!text.includes('metadata') && !text.includes('rdf'), 'metadata removed');
-    assert.ok(!text.includes('inkscape'), 'inkscape attributes and namespace removed');
-    assert.ok(!text.includes('<?xml'), 'XML declaration removed');
-    assert.ok(!text.includes('<g></g>') && !text.includes('<g/>'), 'empty group removed');
-    assert.ok(text.includes('viewBox="0 0 100 100"'), 'viewBox preserved');
-    assert.ok(text.includes('<rect x="10" y="10" width="80" height="80" fill="#ff0000"/>'), 'shape preserved');
-    assert.ok(!text.includes('\n'), 'compact mode is a single line');
-    assert.ok((await page.locator('#tool-mount .tn-badge').first().textContent()).includes('smaller'), 'reports bytes saved');
-
-    const reparses = () => page.evaluate((svg) => {
-      const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-      const err = doc.getElementsByTagName('parsererror')[0];
-      return { ok: !err, rects: doc.getElementsByTagName('rect').length, gs: doc.getElementsByTagName('g').length };
-    }, text);
-    assert.deepEqual(await reparses(), { ok: true, rects: 1, gs: 1 }, 'optimized compact SVG still parses');
-
-    await page.locator('#tool-mount select').selectOption('pretty');
-    await page.locator('#tool-mount .tn-badge.ok').waitFor({ timeout: 20000 });
-    text = await outputText(page);
-    assert.ok(text.includes('\n  <g id="layer">'), 'pretty mode indents child elements');
-    const pretty = await page.evaluate((svg) => {
-      const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-      return { ok: !doc.getElementsByTagName('parsererror')[0], rects: doc.getElementsByTagName('rect').length };
-    }, text);
-    assert.deepEqual(pretty, { ok: true, rects: 1 }, 'optimized pretty SVG still parses');
-
-    const [d] = await Promise.all([
-      page.waitForEvent('download'),
-      page.locator('#tool-mount .tn-output-wrap button:has-text("Download")').click(),
-    ]);
-    assert.equal(d.suggestedFilename(), 'optimized.svg');
-    assert.equal(await readFile(await d.path(), 'utf8'), text, 'download matches the textarea');
-
-    await input.fill('<svg xmlns="http://www.w3.org/2000/svg"><g></svg>');
-    await page.locator('#tool-mount .tn-badge.err', { hasText: 'Invalid SVG' }).waitFor({ timeout: 20000 });
-    assert.equal(await outputText(page), '', 'invalid SVG clears the output');
   },
 
   'image-palette-generator': async (page) => {

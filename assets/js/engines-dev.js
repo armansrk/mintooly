@@ -1342,4 +1342,92 @@
     mount.append(ui.field('YAML input', input), ui.actions(status, ui.button('Convert', run, 'secondary')), out.node);
     run();
   });
+/* ---------------- File checksum verifier ---------------- */
+  registerEngine('fileChecksum', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a file to compute its checksums. The file never leaves this device.' });
+    const table = h('div', { class: 'tn-table-wrap' });
+    const compareIn = ui.input({ placeholder: 'Paste an expected checksum to verify…' });
+    const verdict = h('div', { class: 'tn-hint' });
+
+    const md5 = (bytes) => {
+      const S = [7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21];
+      const K = new Uint32Array(64);
+      for (let i = 0; i < 64; i++) K[i] = Math.floor(Math.abs(Math.sin(i + 1)) * 4294967296);
+      const len = bytes.length;
+      const buf = new Uint8Array((((len + 8) >> 6) + 1) << 6);
+      buf.set(bytes);
+      buf[len] = 0x80;
+      const dv = new DataView(buf.buffer);
+      const bits = len * 8;
+      dv.setUint32(buf.length - 8, bits >>> 0, true);
+      dv.setUint32(buf.length - 4, Math.floor(bits / 4294967296) >>> 0, true);
+      let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+      const M = new Uint32Array(16);
+      for (let off = 0; off < buf.length; off += 64) {
+        for (let i = 0; i < 16; i++) M[i] = dv.getUint32(off + i * 4, true);
+        let a = a0, b = b0, c = c0, d = d0;
+        for (let i = 0; i < 64; i++) {
+          let f, g;
+          if (i < 16) { f = (b & c) | (~b & d); g = i; }
+          else if (i < 32) { f = (d & b) | (~d & c); g = (5 * i + 1) % 16; }
+          else if (i < 48) { f = b ^ c ^ d; g = (3 * i + 5) % 16; }
+          else { f = c ^ (b | ~d); g = (7 * i) % 16; }
+          const x = (a + f + K[i] + M[g]) >>> 0;
+          const rot = (x << S[i]) | (x >>> (32 - S[i]));
+          const tmp = d; d = c; c = b;
+          b = (b + rot) >>> 0;
+          a = tmp;
+        }
+        a0 = (a0 + a) >>> 0; b0 = (b0 + b) >>> 0; c0 = (c0 + c) >>> 0; d0 = (d0 + d) >>> 0;
+      }
+      const out = new Uint8Array(16);
+      const odv = new DataView(out.buffer);
+      odv.setUint32(0, a0, true); odv.setUint32(4, b0, true); odv.setUint32(8, c0, true); odv.setUint32(12, d0, true);
+      return Array.from(out).map((b) => b.toString(16).padStart(2, '0')).join('');
+    };
+    const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    let hashes = {};
+
+    const renderCompare = () => {
+      const expected = (compareIn.value || '').trim().toLowerCase().replace(/\s+/g, '');
+      if (!expected) { verdict.textContent = ''; return; }
+      const hit = Object.entries(hashes).find(([, v]) => v === expected);
+      verdict.innerHTML = hit
+        ? `<span class="tn-notice ok">✅ Matches the ${esc(hit[0])} checksum.</span>`
+        : '<span class="tn-notice err">❌ No checksum of this file matches — the expected value is different.</span>';
+    };
+
+    const onFile = async (file) => {
+      status.textContent = 'Computing checksums…';
+      table.innerHTML = '';
+      verdict.textContent = '';
+      try {
+        const buf = await file.arrayBuffer();
+        const bytes = new Uint8Array(buf);
+        hashes = {
+          MD5: md5(bytes),
+          'SHA-1': hex(await crypto.subtle.digest('SHA-1', buf)),
+          'SHA-256': hex(await crypto.subtle.digest('SHA-256', buf)),
+          'SHA-512': hex(await crypto.subtle.digest('SHA-512', buf))
+        };
+        table.innerHTML = '<table class="tn-table"><tbody>' + Object.entries(hashes).map(([k, v]) =>
+          `<tr><th>${esc(k)}</th><td><code style="word-break:break-all">${esc(v)}</code></td><td><button type="button" class="tn-btn ghost" data-copy="${esc(v)}">Copy</button></td></tr>`
+        ).join('') + '</tbody></table>';
+        table.querySelectorAll('button[data-copy]').forEach((b) => b.addEventListener('click', () => Nivra.copy(b.dataset.copy)));
+        status.textContent = `${file.name} · ${Nivra.formatBytes(file.size)} — checksums computed locally.`;
+        renderCompare();
+      } catch (err) {
+        status.textContent = 'Could not read this file: ' + err.message;
+      }
+    };
+
+    compareIn.addEventListener('input', renderCompare);
+    mount.append(
+      ui.fileDrop('', false, (files) => onFile(files[0])),
+      status, table,
+      ui.field('Verify against an expected checksum', compareIn, 'Paste the hash you were given. Matching ignores letter case and spaces.'),
+      verdict
+    );
+  });
 })();

@@ -625,4 +625,167 @@
     );
     render(today.getFullYear(), today.getMonth() + 1, today.getDate());
   });
+/* ---------------- Time zone converter ---------------- */
+  registerEngine('timeZone', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const ZONES = [
+      ['UTC', 'UTC'], ['Europe/London', 'London'], ['Europe/Berlin', 'Berlin'], ['Europe/Moscow', 'Moscow'], ['Europe/Istanbul', 'Istanbul'],
+      ['Asia/Tehran', 'Tehran'], ['Asia/Dubai', 'Dubai'], ['Asia/Karachi', 'Karachi'], ['Asia/Kolkata', 'Mumbai / Delhi'], ['Asia/Singapore', 'Singapore'],
+      ['Asia/Shanghai', 'Shanghai'], ['Asia/Tokyo', 'Tokyo'], ['Australia/Sydney', 'Sydney'], ['America/New_York', 'New York'], ['America/Chicago', 'Chicago'],
+      ['America/Los_Angeles', 'Los Angeles'], ['America/Sao_Paulo', 'São Paulo']
+    ];
+    const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    const zones = [[localZone, `My time zone (${localZone})`]].concat(ZONES.map(([v, l]) => [v, `${l} — ${v}`]));
+    const zoneLabel = (z) => (ZONES.find(([v]) => v === z) || [z, z])[1];
+
+    const zonedToUtc = (y, mo, d, h, mi, zone) => {
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const target = Date.UTC(y, mo - 1, d, h, mi);
+      let ts = target;
+      for (let i = 0; i < 3; i++) {
+        const p = Object.fromEntries(fmt.formatToParts(new Date(ts)).map((x) => [x.type, x.value]));
+        const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute, +p.second);
+        ts -= asUtc - target;
+      }
+      return ts;
+    };
+    const fmtIn = (ts, zone, withDate = true) => {
+      const opts = { timeZone: zone, hour: '2-digit', minute: '2-digit', hour12: false };
+      if (withDate) Object.assign(opts, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      return new Intl.DateTimeFormat('en-GB', opts).format(new Date(ts));
+    };
+    const offsetMinutes = (ts, zone) => {
+      const fmt = new Intl.DateTimeFormat('en-US', { timeZone: zone, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const p = Object.fromEntries(fmt.formatToParts(new Date(ts)).map((x) => [x.type, x.value]));
+      return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, (+p.hour) % 24, +p.minute) - ts) / 60000);
+    };
+
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const dateInput = ui.input({ type: 'datetime-local', value: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}` });
+    const fromSel = ui.select(zones, { value: localZone });
+    const toSel = ui.select(zones, { value: 'UTC' });
+    const result = h('div', { class: 'tn-table-wrap' });
+    const worldBox = h('div', { class: 'tn-table-wrap' });
+
+    const run = () => {
+      const v = dateInput.value;
+      if (!v) { result.innerHTML = '<p class="tn-empty">Pick a date and time.</p>'; return; }
+      const [datePart, timePart] = v.split('T');
+      const [y, mo, d] = datePart.split('-').map(Number);
+      const [h, mi] = (timePart || '00:00').split(':').map(Number);
+      try {
+        const ts = zonedToUtc(y, mo, d, h, mi, fromSel.value);
+        const diff = (offsetMinutes(ts, toSel.value) - offsetMinutes(ts, fromSel.value)) / 60;
+        const diffText = diff === 0 ? 'the same time' : `${Math.abs(diff)} hour${Math.abs(diff) === 1 ? '' : 's'} ${diff > 0 ? 'ahead of' : 'behind'} ${zoneLabel(fromSel.value)}`;
+        result.innerHTML = `<table class="tn-table"><tbody>
+          <tr><th>${esc(zoneLabel(fromSel.value))}</th><td>${esc(fmtIn(ts, fromSel.value))}</td></tr>
+          <tr><th>${esc(zoneLabel(toSel.value))}</th><td><strong>${esc(fmtIn(ts, toSel.value))}</strong></td></tr>
+          <tr><th>Difference</th><td>${esc(zoneLabel(toSel.value))} is ${esc(diffText)}</td></tr>
+          <tr><th>UTC</th><td>${esc(fmtIn(ts, 'UTC'))}</td></tr>
+        </tbody></table>`;
+      } catch (err) {
+        result.innerHTML = `<p class="tn-empty">${esc(err.message)}</p>`;
+      }
+    };
+
+    const drawWorld = () => {
+      const ts = Date.now();
+      worldBox.innerHTML = '<table class="tn-table"><thead><tr><th>City</th><th>Local time now</th><th>Offset</th></tr></thead><tbody>' +
+        ZONES.map(([z, label]) => {
+          const off = offsetMinutes(ts, z) / 60;
+          return `<tr><td>${esc(label)}</td><td>${esc(fmtIn(ts, z))}</td><td>${off >= 0 ? '+' : ''}${off % 1 === 0 ? off : off.toFixed(1)}h</td></tr>`;
+        }).join('') + '</tbody></table>';
+    };
+
+    [dateInput, fromSel, toSel].forEach((el) => { el.addEventListener('input', run); el.addEventListener('change', run); });
+    mount.append(
+      ui.row(ui.field('Date & time', dateInput), ui.field('In time zone', fromSel), ui.field('Convert to', toSel)),
+      result,
+      h('h3', { text: 'Right now around the world' }),
+      worldBox
+    );
+    run();
+    drawWorld();
+  });
+
+  /* ---------------- Business days calculator ---------------- */
+  registerEngine('businessDays', (mount) => {
+    const esc = Nivra.escapeHtml;
+    const pad = (n) => String(n).padStart(2, '0');
+    const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const parse = (s) => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+    const today = new Date();
+    const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+    const startIn = ui.input({ type: 'date', value: iso(today) });
+    const endIn = ui.input({ type: 'date', value: iso(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 10)) });
+    const holidaysIn = ui.textarea({ rows: 3, placeholder: 'Holidays to skip, one per line: 2027-01-01' });
+    const countIncl = ui.select([['no', 'Do not count the end date'], ['yes', 'Include the end date']]);
+    const addStart = ui.input({ type: 'date', value: iso(today) });
+    const addDays = ui.input({ type: 'number', value: 10, min: 1, step: 1 });
+    const out = h('div', { class: 'tn-table-wrap' });
+    const out2 = h('div', { class: 'tn-table-wrap' });
+
+    const holidaysOf = () => new Set(holidaysIn.value.split(/\r?\n/).map((s) => s.trim()).filter((s) => DATE_RE.test(s)));
+    const isBusiness = (d, hol) => d.getDay() !== 0 && d.getDay() !== 6 && !hol.has(iso(d));
+
+    const count = () => {
+      const s = parse(startIn.value), e = parse(endIn.value);
+      if (isNaN(s) || isNaN(e)) { out.innerHTML = '<p class="tn-empty">Pick both dates.</p>'; return; }
+      const hol = holidaysOf();
+      const includeEnd = countIncl.value === 'yes';
+      const sign = e >= s ? 1 : -1;
+      const from = sign > 0 ? s : e, to = sign > 0 ? e : s;
+      let business = 0, weekends = 0, holidays = 0, total = 0;
+      const cur = new Date(from);
+      while (cur <= to) {
+        const inc = includeEnd || cur.getTime() !== to.getTime();
+        if (inc) {
+          total++;
+          if (cur.getDay() === 0 || cur.getDay() === 6) weekends++;
+          else if (hol.has(iso(cur))) holidays++;
+          else business++;
+        }
+        cur.setDate(cur.getDate() + 1);
+      }
+      const note = sign < 0 ? ' (end date is before the start date)' : '';
+      out.innerHTML = `<table class="tn-table"><tbody>
+        <tr><th>Business days</th><td><strong>${business * sign}</strong>${note}</td></tr>
+        <tr><th>Calendar days counted</th><td>${total}</td></tr>
+        <tr><th>Weekend days</th><td>${weekends}</td></tr>
+        <tr><th>Holidays skipped</th><td>${holidays}</td></tr>
+      </tbody></table>`;
+    };
+
+    const addBiz = () => {
+      const s = parse(addStart.value);
+      const n = Math.floor(Number(addDays.value));
+      if (isNaN(s) || !Number.isFinite(n) || n < 1) { out2.innerHTML = '<p class="tn-empty">Enter a date and a positive number of business days.</p>'; return; }
+      const hol = holidaysOf();
+      const cur = new Date(s);
+      let left = n, guard = 0;
+      while (left > 0 && guard++ < 100000) {
+        cur.setDate(cur.getDate() + 1);
+        if (isBusiness(cur, hol)) left--;
+      }
+      out2.innerHTML = `<table class="tn-table"><tbody>
+        <tr><th>${n} business day${n === 1 ? '' : 's'} after ${esc(addStart.value)}</th><td><strong>${esc(iso(cur))} (${cur.toLocaleDateString('en-GB', { weekday: 'long' })})</strong></td></tr>
+      </tbody></table>`;
+    };
+
+    [startIn, endIn, holidaysIn, countIncl].forEach((el) => { el.addEventListener('input', count); el.addEventListener('change', count); });
+    [addStart, addDays, holidaysIn].forEach((el) => el.addEventListener('input', addBiz));
+
+    mount.append(
+      ui.row(ui.field('Start date', startIn), ui.field('End date', endIn), ui.field('Count end date', countIncl)),
+      ui.field('Skip these holidays (optional)', holidaysIn, 'Saturdays and Sundays are skipped automatically.'),
+      out,
+      h('h3', { text: 'Add business days to a date' }),
+      ui.row(ui.field('Start date', addStart), ui.field('Business days to add', addDays)),
+      out2
+    );
+    count();
+    addBiz();
+  });
 })();

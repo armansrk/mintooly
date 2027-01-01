@@ -1778,4 +1778,57 @@
       ui.actions(status, ui.button('Optimize SVG', run, 'secondary')),
     );
   });
+/* ============================ BATCH IMAGE CONVERTER ============================ */
+  registerEngine('imageBatch', (mount) => {
+    const formatSel = ui.select([['image/jpeg', 'JPEG'], ['image/webp', 'WebP'], ['image/png', 'PNG']]);
+    const maxWidth = ui.input({ type: 'number', value: 0, min: 0, max: 20000, step: 100 });
+    const quality = ui.input({ type: 'range', min: 50, max: 98, value: 85, step: 1 });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Drop several images to convert them together.' });
+    const result = h('div', { class: 'tn-result-area' });
+    const ext = { 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/png': 'png' };
+
+    const process = async (files) => {
+      result.innerHTML = '';
+      const mime = formatSel.value;
+      const maxW = Number(maxWidth.value) || 0;
+      const q = Number(quality.value) / 100;
+      let inBytes = 0, outBytes = 0;
+      const entries = [];
+      for (let i = 0; i < files.length; i++) {
+        status.textContent = `Converting ${i + 1} of ${files.length} — ${files[i].name}…`;
+        try {
+          const img = await loadImage(files[i]);
+          const scale = maxW && img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+          const w = Math.max(1, Math.round(img.naturalWidth * scale));
+          const h = Math.max(1, Math.round(img.naturalHeight * scale));
+          const canvas = makeCanvas(w, h);
+          const ctx = canvas.getContext('2d');
+          if (mime === 'image/jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); }
+          ctx.drawImage(img, 0, 0, w, h);
+          const blob = await toBlob(canvas, mime, q);
+          inBytes += files[i].size;
+          outBytes += blob.size;
+          entries.push({ name: `${baseName(files[i].name)}.${ext[mime]}`, data: new Uint8Array(await blob.arrayBuffer()) });
+        } catch (err) {
+          status.textContent = `Skipped ${files[i].name}: ${err.message}`;
+        }
+      }
+      if (!entries.length) { status.textContent = 'No images could be converted.'; return; }
+      if (entries.length === 1) {
+        const blob = new Blob([entries[0].data], { type: mime });
+        result.append(ui.fileCard(entries[0].name, blob, `${Nivra.formatBytes(blob.size)}`));
+      } else {
+        const zip = Nivra.makeZip(entries);
+        result.append(ui.fileCard('converted-images.zip', zip, `${entries.length} images · ${Nivra.formatBytes(zip.size)}`));
+      }
+      const saved = inBytes ? Math.round((1 - outBytes / inBytes) * 100) : 0;
+      status.textContent = `${entries.length} image${entries.length === 1 ? '' : 's'} converted · ${Nivra.formatBytes(inBytes)} → ${Nivra.formatBytes(outBytes)}${saved > 0 ? ` (${saved}% smaller)` : ''}.`;
+    };
+
+    mount.append(
+      ui.fileDrop('image/*', true, (files) => process(files)),
+      ui.row(ui.field('Output format', formatSel), ui.field('Max width in px (0 = keep)', maxWidth), ui.field('Quality', quality)),
+      status, result
+    );
+  });
 })();
