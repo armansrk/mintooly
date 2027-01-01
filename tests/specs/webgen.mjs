@@ -740,4 +740,182 @@ export default {
     assert.equal((await sub.textContent()).trim(), '0 of 36 checks passed');
     assert.equal(await page.locator('#tool-mount .tn-audit input[type=checkbox]:checked').count(), 0);
   },
+
+  /* ================================ NEW TOOLS ================================ */
+
+  'spf-validator': async (page) => {
+    const input = page.locator('#tool-mount textarea.tn-input').first();
+    const hint = page.locator('#tool-mount .tn-table-wrap > p.tn-hint').first();
+    const footer = page.locator('#tool-mount .tn-table-wrap > p.tn-hint').last();
+    const rows = () => page.locator('#tool-mount table.tn-table tbody tr').evaluateAll((trs) =>
+      trs.map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.textContent)));
+    const findings = () => page.locator('#tool-mount ul.tn-list li').evaluateAll((lis) => lis.map((li) => li.textContent.trim()));
+
+    assert.equal((await hint.textContent()).trim(), 'DNS-lookup terms: 0 of 10 allowed · 0 terms parsed');
+    assert.deepEqual(await findings(), ['❌ ERROR — No record pasted.']);
+    assert.ok((await footer.textContent()).startsWith('Offline analysis: this checks syntax, structure and lookup terms.'));
+
+    await input.fill('v=spf1 ip4:203.0.113.0/24 include:amazonses.com ~all');
+    assert.equal((await hint.textContent()).trim(), 'DNS-lookup terms: 1 of 10 allowed · 3 terms parsed');
+    assert.deepEqual(await rows(), [
+      ['ip4:203.0.113.0/24', 'no lookup cost', 'pass'],
+      ['include:amazonses.com', 'counts as 1 DNS lookup', 'pass'],
+      ['all', 'qualifier ~', 'softfail'],
+    ]);
+    assert.deepEqual(await findings(), ['✅ INFO — "~all" (softfail) is the common safe default: unlisted senders are marked, not rejected.']);
+
+    await input.fill('v=spf1 +all');
+    assert.equal((await hint.textContent()).trim(), 'DNS-lookup terms: 0 of 10 allowed · 1 term parsed');
+    assert.deepEqual(await rows(), [['all', 'qualifier +', 'pass']]);
+    assert.deepEqual(await findings(), ['🛑 CRITICAL — "all" with the + qualifier allows every server on the internet to send mail as your domain — anyone can spoof you. Use "~all" or "-all" instead.']);
+
+    await input.fill('v=spf1 ip4:999.1.1.1 -all');
+    assert.deepEqual(await rows(), [
+      ['ip4:999.1.1.1', 'invalid', 'pass'],
+      ['all', 'qualifier -', 'fail'],
+    ]);
+    assert.deepEqual(await findings(), [
+      '❌ ERROR — ip4:999.1.1.1 is not a valid IPv4 address or CIDR range.',
+      '✅ INFO — "-all" (fail) is the strictest ending — make sure every legitimate sender is listed first.',
+    ]);
+
+    await input.fill('v=spf1 include:a.com include:b.com include:c.com include:d.com include:e.com include:f.com include:g.com include:h.com include:i.com -all');
+    assert.equal((await hint.textContent()).trim(), 'DNS-lookup terms: 9 of 10 allowed · 10 terms parsed');
+    assert.deepEqual(await findings(), [
+      '⚠️ WARNING — This record uses 9 of the 10 allowed DNS lookups. Included domains have their own lookups, so you can hit the limit by surprise.',
+      '✅ INFO — "-all" (fail) is the strictest ending — make sure every legitimate sender is listed first.',
+    ]);
+
+    await input.fill('v=spf1 include:a.com include:b.com include:c.com include:d.com include:e.com include:f.com include:g.com include:h.com include:i.com include:j.com include:k.com -all');
+    assert.equal((await hint.textContent()).trim(), 'DNS-lookup terms: 11 of 10 allowed · 12 terms parsed');
+    assert.equal((await findings())[0], '❌ ERROR — This record uses 11 DNS-lookup terms. SPF allows at most 10 per check — receivers will return a permerror and your mail may fail authentication.');
+
+    await input.fill('v=spf1 ~all ip4:1.2.3.4');
+    assert.deepEqual(await rows(), [
+      ['all', 'qualifier ~', 'softfail'],
+      ['ip4:1.2.3.4', 'no lookup cost', 'pass'],
+    ]);
+    assert.deepEqual(await findings(), [
+      '❌ ERROR — "ip4:1.2.3.4" appears after the "all" mechanism — nothing after "all" is ever evaluated.',
+      '✅ INFO — "~all" (softfail) is the common safe default: unlisted senders are marked, not rejected.',
+    ]);
+
+    await input.fill('v=spf1 include:a.example.com include:b.example.com redirect=example.com mx');
+    assert.equal((await hint.textContent()).trim(), 'DNS-lookup terms: 4 of 10 allowed · 4 terms parsed');
+    assert.deepEqual(await rows(), [
+      ['include:a.example.com', 'counts as 1 DNS lookup', 'pass'],
+      ['include:b.example.com', 'counts as 1 DNS lookup', 'pass'],
+      ['redirect', 'example.com', 'counts as 1 DNS lookup'],
+      ['mx', 'counts as 1 DNS lookup', 'pass'],
+    ]);
+    assert.deepEqual(await findings(), ['✅ INFO — No syntax problems found.']);
+
+    await input.fill('v=spf1 ip4:0.0.0.0/0 -all');
+    assert.deepEqual(await findings(), [
+      '🛑 CRITICAL — ip4:0.0.0.0/0 authorises every IPv4 address in the world.',
+      '✅ INFO — "-all" (fail) is the strictest ending — make sure every legitimate sender is listed first.',
+    ]);
+
+    await input.fill('v=spf2.0/pra ip4:1.2.3.4');
+    assert.deepEqual(await findings(), [
+      '❌ ERROR — An SPF record must start with "v=spf1". This does not look like an SPF record.',
+      '⚠️ WARNING — The record has no "all" mechanism and no redirect. Add "~all" (softfail) or "-all" (fail) at the end.',
+    ]);
+  },
+
+  'dmarc-record-generator': async (page) => {
+    const hostEl = page.locator('#tool-mount > div.tn-hint').nth(0);
+    const notesEl = page.locator('#tool-mount > div.tn-hint').nth(1);
+
+    assert.equal(await output(page), 'v=DMARC1; p=none; rua=mailto:dmarc@example.com; fo=1');
+    assert.equal(await hostEl.textContent(),
+      `Publish this TXT record at the host _dmarc.example.com · record length ${(await output(page)).length} characters`);
+    assert.equal(await notesEl.textContent(),
+      'Start with p=none while you collect reports and find every legitimate sender. Once reports look clean, move to p=quarantine, then p=reject.');
+
+    const { download, text } = await downloadOutput(page);
+    assert.equal(download.suggestedFilename(), 'dmarc-record.txt');
+    assert.equal(text, await output(page));
+
+    await F(page, 'Domain').fill('mail.example.org');
+    await F(page, 'Policy (p)').selectOption('reject');
+    await F(page, 'Subdomain policy (sp)').selectOption('quarantine');
+    await F(page, 'Sampling (pct)').selectOption('50');
+    await F(page, 'Aggregate reports (rua)').fill('a@example.org, b@example.org');
+    await F(page, 'Forensic reports (ruf)').fill('forensic@example.org');
+    await F(page, 'DKIM alignment (adkim)').selectOption('s');
+    await F(page, 'SPF alignment (aspf)').selectOption('s');
+    await F(page, 'Failure reporting (fo)').selectOption('d');
+    await F(page, 'Report interval (ri)').selectOption('3600');
+    const record = 'v=DMARC1; p=reject; sp=quarantine; pct=50; rua=mailto:a@example.org,mailto:b@example.org; ruf=mailto:forensic@example.org; fo=d; adkim=s; aspf=s; ri=3600';
+    assert.equal(await output(page), record);
+    assert.equal(await hostEl.textContent(),
+      `Publish this TXT record at the host _dmarc.mail.example.org · record length ${record.length} characters`);
+    assert.equal(await notesEl.textContent(),
+      'With p=reject, failing mail is refused outright. Make sure SPF and DKIM are aligned for every legitimate sender before you publish it.');
+
+    await page.locator('#tool-mount button:has-text("Lock it down")').click();
+    assert.equal(await output(page), 'v=DMARC1; p=reject; sp=reject; pct=50; rua=mailto:a@example.org,mailto:b@example.org; ruf=mailto:forensic@example.org; fo=d; adkim=s; aspf=s; ri=3600');
+    await page.locator('#tool-mount button:has-text("Start with monitoring policy")').click();
+    assert.equal(await output(page), 'v=DMARC1; p=none; sp=reject; pct=50; rua=mailto:a@example.org,mailto:b@example.org; ruf=mailto:forensic@example.org; fo=d; adkim=s; aspf=s; ri=3600');
+
+    await F(page, 'Domain').fill('localhost');
+    assert.equal(await hostEl.textContent(), 'Enter your domain (for example example.com) to see the exact DNS host name.');
+  },
+
+  'invoice-generator': async (page) => {
+    const preview = page.locator('#tn-invoice-print');
+    const itemRows = page.locator('#tool-mount .tn-invoice-row');
+    const totals = () => page.evaluate(() => {
+      const root = document.getElementById('tn-invoice-print');
+      const box = [...root.querySelectorAll('div')].find((d) => d.style.marginLeft === 'auto');
+      if (!box) return [];
+      return [...box.children].map((d) => [d.children[0].textContent, d.children[1].textContent]);
+    });
+    const items = () => page.locator('#tn-invoice-print tbody tr').evaluateAll((trs) =>
+      trs.map((tr) => Array.from(tr.querySelectorAll('td')).map((td) => td.textContent)));
+
+    assert.ok((await preview.innerText()).includes('INVOICE'));
+    assert.ok((await preview.innerText()).includes('Acme Studio'));
+    assert.ok((await preview.innerText()).includes('INV-0001'));
+    assert.deepEqual(await totals(), [['Subtotal', '$0.00'], ['Total', '$0.00']]);
+
+    await itemRows.first().locator('input').nth(0).fill('Design work');
+    await itemRows.first().locator('input').nth(1).fill('2');
+    await itemRows.first().locator('input').nth(2).fill('150');
+    assert.deepEqual(await items(), [['Design work', '2', '$150.00', '$300.00']]);
+    assert.deepEqual(await totals(), [['Subtotal', '$300.00'], ['Total', '$300.00']]);
+
+    await F(page, 'Tax %').fill('10');
+    assert.deepEqual(await totals(), [['Subtotal', '$300.00'], ['Tax (10%)', '$30.00'], ['Total', '$330.00']]);
+
+    await page.locator('#tool-mount button:has-text("Add line item")').click();
+    assert.equal(await itemRows.count(), 2);
+    await itemRows.nth(1).locator('input').nth(0).fill('Hosting');
+    await itemRows.nth(1).locator('input').nth(1).fill('1');
+    await itemRows.nth(1).locator('input').nth(2).fill('20.5');
+    assert.deepEqual(await items(), [
+      ['Design work', '2', '$150.00', '$300.00'],
+      ['Hosting', '1', '$20.50', '$20.50'],
+    ]);
+    assert.deepEqual(await totals(), [['Subtotal', '$320.50'], ['Tax (10%)', '$32.05'], ['Total', '$352.55']]);
+
+    await F(page, 'Currency').selectOption('EUR');
+    assert.deepEqual(await totals(), [['Subtotal', '€320.50'], ['Tax (10%)', '€32.05'], ['Total', '€352.55']]);
+
+    await F(page, 'Invoice number').fill('INV-7');
+    await F(page, 'Client name').fill('Globex');
+    assert.ok((await preview.innerText()).includes('Globex'));
+
+    const { download, text } = await downloadOutput(page, 'Download HTML');
+    assert.equal(download.suggestedFilename(), 'INV-7.html');
+    assert.ok(text.startsWith('<!doctype html><meta charset="utf-8"><title>INV-7</title>'));
+    assert.ok(text.includes('Hosting'), 'exported HTML contains the line items');
+    assert.ok(text.includes('€352.55'), 'exported HTML contains the computed total');
+    assert.ok(text.includes('Globex'), 'exported HTML contains the client name');
+
+    await itemRows.nth(1).locator('button').click();
+    assert.equal(await itemRows.count(), 1, 'removing the second line item leaves one row');
+    assert.deepEqual(await totals(), [['Subtotal', '€300.00'], ['Tax (10%)', '€30.00'], ['Total', '€330.00']]);
+  },
 };
