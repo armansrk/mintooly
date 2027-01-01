@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for…</title>
+<meta name="description" content="The four common hashes, what each one is good for, why two are broken for security, and how to check a value in your… Your files never leave your browser.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
+<link rel="canonical" href="https://toolkitsmith.com/guides/md5-vs-sha-hashes/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ToolkitSmith">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for…">
+<meta property="og:description" content="The four common hashes, what each one is good for, why two are broken for security, and how to check a value in your… Your files never leave your browser.">
+<meta property="og:url" content="https://toolkitsmith.com/guides/md5-vs-sha-hashes/">
+<meta property="og:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for…">
+<meta name="twitter:description" content="The four common hashes, what each one is good for, why two are broken for security, and how to check a value in your… Your files never leave your browser.">
+<meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="theme-color" content="#ECEFE8">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/theme-v2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 186 browser-based tools. Your files never leave your browser. 0 uploads · no sign-up · free forever · works offline."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for Which Job","description":"The four common hashes, what each one is good for, why two are broken for security, and how to check a value in your browser.","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://toolkitsmith.com/guides/md5-vs-sha-hashes/"},"author":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/og-image.png"}},"image":"https://toolkitsmith.com/assets/og-image.png","articleSection":"Developer Tools","wordCount":918}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is MD5 still safe to use?","acceptedAnswer":{"@type":"Answer","text":"Not for security. Collisions have been publicly demonstrated, so MD5 cannot protect signatures or authentication. It remains a convenient checksum for content fingerprints where no attacker is choosing the input."}},{"@type":"Question","name":"Should I use SHA-256 or SHA-512?","acceptedAnswer":{"@type":"Answer","text":"SHA-256 is the common default and is secure. SHA-512 produces a longer digest and is roughly similar in speed on 64-bit hardware; choose it only when a specification or compliance requirement names it."}},{"@type":"Question","name":"Can I use these hashes to store passwords?","acceptedAnswer":{"@type":"Answer","text":"No. They are designed to be fast, which makes brute-force guessing cheap. Password storage needs a slow, salted algorithm such as bcrypt, scrypt or Argon2."}},{"@type":"Question","name":"Why does my hash not match the expected value?","acceptedAnswer":{"@type":"Answer","text":"Usually the input bytes differ: trailing whitespace, a different encoding (UTF-8 vs UTF-16), or a JSON payload with keys in a different order all produce a different digest."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://toolkitsmith.com/guides/"},{"@type":"ListItem","position":3,"name":"MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for Which Job","item":"https://toolkitsmith.com/guides/md5-vs-sha-hashes/"}]}</script>
+</head>
+<body data-page="sub">
+<a class="wb-skip" href="#main">Skip to content</a>
+<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+    <nav class="tn-nav" aria-label="Categories">
+      <a href="../../categories/pdf-tools/">PDF</a><a href="../../categories/image-tools/">Image</a><a href="../../categories/text-tools/">Text</a><a href="../../categories/developer-tools/">Developer</a><a href="../../categories/calculators/">Calculators</a><a href="../../guides/">Guides</a>
+    </nav>
+    <div class="tn-header-actions">
+      <a class="tn-icon-btn" href="../../#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a><span>/</span><a href="../../guides/">Guides</a><span>/</span><span>MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for Which Job</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Developer Tools · 6 min read</span>
+    <h1>MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for Which Job</h1>
+    <p class="tn-lead">The four common hashes, what each one is good for, why two are broken for security, and how to check a value in your browser.</p>
+  </header>
+  <div class="tn-content">
+    <div class="tn-main">
+      <article class="tn-panel tn-article">
+<p>You will meet MD5, SHA-1, SHA-256 and SHA-512 in the wild constantly: in webhook signatures, cache keys, API payloads, checksum lists and database columns. They look interchangeable — one input, one fixed-length string out — but two of them are broken for security and one is the right default for almost everything else. This guide is a practical field guide, not a maths lecture.</p>
+<h2>What all four have in common</h2>
+<p>A cryptographic hash takes any input — a word, a JSON body, an entire file — and returns a value of a fixed length. The same input always produces the same output, on every device, with no key. Change one character and the output changes completely and unpredictably. That is what makes hashes useful for fingerprints and integrity checks.</p>
+<p>All four are fast. That is a design goal for a general-purpose hash, and it is also why you should not use any of them on their own to store passwords. Password storage needs a slow, salted function such as bcrypt, scrypt or Argon2 for exactly the reason these are popular: an attacker with a stolen database can try billions of fast guesses per second. Our guide to <a href="/guides/how-password-strength-is-measured/">how password strength is measured</a> explains why length matters more than symbols in that context.</p>
+<h2>The four algorithms in one table</h2>
+<ul>
+<li><strong>MD5</strong> — 128 bits, 32 hex characters. Very fast, ancient, and broken: collisions — two different inputs with the same hash — have been publicly constructed by researchers. Fine as a non-security checksum for a cache key or a content fingerprint, never for signatures or authentication.</li>
+<li><strong>SHA-1</strong> — 160 bits, 40 hex characters. Used for decades in Git and TLS certificate chains. Also broken: published collision attacks exist. Git still shows SHA-1 object IDs, but newer repositories use SHA-256 and modern TLS stopped trusting SHA-1 certificates years ago.</li>
+<li><strong>SHA-256</strong> — 256 bits, 64 hex characters. Part of the SHA-2 family, standardised by NIST, and the safe default for checksums, signatures, integrity checks and blockchain hashing. Fast on modern CPUs and hardware accelerated.</li>
+<li><strong>SHA-512</strong> — 512 bits, 128 hex characters. Same family, different internal word size. On 64-bit hardware it is often as fast or faster than SHA-256, but the digest is longer. Use it where your protocol or compliance document names it; otherwise SHA-256 is plenty.</li>
+</ul>
+<h2>Practical advice by use case</h2>
+<ul>
+<li><strong>Webhook signatures and HMAC</strong> — SHA-256. If a provider documents HMAC-SHA256, that is the one to compute and compare.</li>
+<li><strong>File integrity and “did this download change?”</strong> — SHA-256. A published checksum list built with SHA-256 is the modern norm.</li>
+<li><strong>Content fingerprints and cache keys</strong> — MD5 is acceptable when no attacker benefits from a collision, and its small size is convenient. If an attacker can choose inputs, use SHA-256.</li>
+<li><strong>Storing anything secret</strong> — none of these. Use a password-hashing library with a salt and a work factor.</li>
+<li><strong>Legacy system that requires SHA-1</strong> — keep the format if you must, but plan the migration; it is not a defensible choice for new work.</li>
+<li><strong>Compliance picking SHA-512</strong> — use it. The cost is bigger strings, not security.</li>
+</ul>
+<h2>Compute a hash in your browser</h2>
+<p>The ToolkitSmith hash tools take text — a string, a payload, a password you want to check against a database value — and return the digest on your device:</p>
+<ol>
+<li>Open <a href="/tools/md5-generator/">MD5 Hash Generator</a>, <a href="/tools/sha1-generator/">SHA-1</a>, <a href="/tools/sha256-generator/">SHA-256</a> or <a href="/tools/sha512-generator/">SHA-512</a>.</li>
+<li>Paste the exact text. Whitespace counts: a trailing newline produces a completely different digest.</li>
+<li>Copy the output. Compare it case-insensitively — hex is usually lowercase, and some systems print uppercase.</li>
+</ol>
+<p>This matters for privacy too. When you need to check whether a leaked password appears in a known-hash list, you should never paste the password into a website that sends it to a server. A hash tool that runs locally, or one you host yourself, keeps the input on your machine.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Hashing the wrong encoding of the same text.</strong> UTF-8 bytes and UTF-16 bytes of the same string produce different digests. If your value does not match, serialise the payload the way the sender did — including whitespace and key order.</li>
+<li><strong>Hashing a whole JSON payload with different key ordering.</strong> A digest of <code>{"a":1,"b":2}</code> must be computed from the exact text, not from an object re-serialised by a different library.</li>
+<li><strong>Using MD5 for an “integrity” check against a motivated attacker.</strong> Collisions are practical. Use SHA-256.</li>
+<li><strong>Treating a salted SHA-256 as a password hash.</strong> It is better than plain SHA-256, but the speed is the problem; use a purpose-built password hash.</li>
+<li><strong>Confusing a hash with encryption.</strong> Encryption is reversible with a key; a hash is not reversible at all. For reversible encoding of data, base64 and hex are the tools — see <a href="/guides/base64-encoding-explained/">Base64 encoding explained</a>.</li>
+<li><strong>Comparing digests with a case-sensitive string check.</strong> Normalise case and strip spaces before comparing.</li>
+</ul>
+<h2>Privacy and offline work</h2>
+<p>All four generators run in the browser using the Web Crypto API and a local MD5 implementation. No input is uploaded, so you can hash an internal payload, an API secret you are checking against a signature, or a user record without sending it anywhere. Once the page has loaded, the tools keep working offline.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>SHA-256 by default; SHA-512 if a spec asks for it.</li>
+<li>MD5 only for non-security fingerprints and legacy compatibility.</li>
+<li>SHA-1 only where a legacy system forces it.</li>
+<li>Never use any of them for password storage.</li>
+<li>Match the exact bytes — encoding and whitespace included.</li>
+</ul></article>
+      <section class="tn-panel tn-faq">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Is MD5 still safe to use?</summary><p>Not for security. Collisions have been publicly demonstrated, so MD5 cannot protect signatures or authentication. It remains a convenient checksum for content fingerprints where no attacker is choosing the input.</p></details>
+        <details><summary>Should I use SHA-256 or SHA-512?</summary><p>SHA-256 is the common default and is secure. SHA-512 produces a longer digest and is roughly similar in speed on 64-bit hardware; choose it only when a specification or compliance requirement names it.</p></details>
+        <details><summary>Can I use these hashes to store passwords?</summary><p>No. They are designed to be fast, which makes brute-force guessing cheap. Password storage needs a slow, salted algorithm such as bcrypt, scrypt or Argon2.</p></details>
+        <details><summary>Why does my hash not match the expected value?</summary><p>Usually the input bytes differ: trailing whitespace, a different encoding (UTF-8 vs UTF-16), or a JSON payload with keys in a different order all produce a different digest.</p></details>
+      </section>
+      <section class="tn-panel">
+        <h2>Tools mentioned in this guide</h2>
+        <div class="tn-grid"><a class="tn-card" href="../../tools/md5-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>MD5 Hash Generator</strong><small>Generate an MD5 hash from any text, right in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/sha1-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>SHA-1 Hash Generator</strong><small>Generate a SHA-1 digest for any string.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/sha256-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>SHA-256 Hash Generator</strong><small>Generate a secure SHA-256 hash from text.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/sha512-generator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>SHA-512 Hash Generator</strong><small>Generate a long SHA-512 hash from any text.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/developer-tools/">Browse all Developer Tools →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>More guides</strong>
+        <a href="../compress-images-without-losing-quality/">How to Compress Images Without Losing Quality (2026 Guide)</a><a href="../merge-pdf-files-free/">How to Merge PDF Files for Free — Without Uploading Them</a><a href="../word-count-and-readability-guide/">Word Count, Character Count and Readability: A Practical Guide</a><a href="../json-formatting-guide/">JSON Formatting, Validation and Minification: A Practical Guide</a><a href="../unit-conversion-guide/">Unit Conversion Guide: Length, Weight, Temperature and Data</a><a href="../loan-emi-and-interest-explained/">Loan EMI, Interest and Percentages Explained with Examples</a><a href="../seo-meta-tags-checklist/">Meta Tags, Open Graph and robots.txt: A Practical SEO Checklist</a><a href="../strong-passwords-and-qr-codes/">Strong Passwords and QR Codes: How to Generate Them Safely</a><a href="../convert-images-to-webp/">How to Convert Images to WebP (and When Not To)</a><a href="../resize-image-without-blurring/">How to Resize an Image Without Blurring It</a><a href="../split-pdf-into-pages/">How to Split a PDF into Separate Pages (Free, No Upload)</a><a href="../add-watermark-to-pdf-free/">How to Add a Watermark to a PDF for Free</a><a href="../character-limits-social-media/">Character Limits for Every Platform in 2026 (Cheat Sheet)</a><a href="../remove-duplicate-lines-from-list/">How to Remove Duplicate Lines from a List (Fast, No Upload)</a><a href="../base64-encoding-explained/">Base64 Encoding Explained (and When Not to Use It)</a><a href="../how-to-decode-jwt/">How to Decode a JWT Safely (and What to Check)</a><a href="../common-unit-conversions-guide/">Common Unit Conversions: kg to lbs, cm to inches and More</a><a href="../percentage-increase-discount-guide/">How to Calculate Percentage Increase, Discounts and Tips</a><a href="../how-to-calculate-bmi/">How to Calculate BMI (Formula, Limits and What It Misses)</a><a href="../open-graph-cards-that-get-clicks/">Open Graph Cards That Get Clicked: Sizes, Tags and Common Mistakes</a><a href="../qr-codes-that-get-scanned/">How to Make QR Codes People Actually Scan</a><a href="../blur-sensitive-information-images/">How to Blur Sensitive Information in Screenshots and Photos</a><a href="../circle-crop-image-guide/">Crop a Photo Into a Perfect Circle (and Keep It Sharp)</a><a href="../csv-to-json-and-back/">How to Convert CSV to JSON (and JSON Back to CSV)</a><a href="../days-between-two-dates/">How to Calculate the Days Between Two Dates (Including Business Days)</a><a href="../hex-vs-rgb-color-conversion/">HEX vs RGB: Convert Colours and Pick Them From Any Image</a><a href="../how-to-add-a-favicon/">How to Create a Favicon That Looks Right in Every Tab</a><a href="../how-to-extract-text-from-a-pdf/">How to Extract Text from a PDF (Without Copy-Paste Headaches)</a><a href="../images-to-pdf-guide/">How to Convert Images to PDF</a><a href="../markup-vs-margin/">Markup vs Margin: What&#39;s the Difference and How to Set Prices</a><a href="../pdf-to-jpg-every-page-as-image/">PDF to JPG: How to Save Every Page as an Image</a><a href="../how-password-strength-is-measured/">How Password Strength Is Measured: Entropy, Crack Time and Breach Checks</a><a href="../fair-random-picker-guide/">Random Picker Fairness: How to Pick Winners and Build Balanced Teams</a><a href="../celsius-to-fahrenheit-formula/">Celsius to Fahrenheit: The Formula, Mental Shortcuts and a Quick Reference</a><a href="../kg-to-lbs-conversion-guide/">kg to lbs and Back: Converting Weight Without a Calculator</a><a href="../kb-kib-mb-mib-data-units/">KB vs KiB, MB vs MiB: Which Data-Storage Unit Is Which</a><a href="../case-converters-explained/">camelCase vs snake_case vs kebab-case: Which Naming Style Goes Where</a><a href="../text-diff-guide/">Text Diff 101: How to Compare Two Drafts and Spot Every Change</a><a href="../extract-emails-urls-numbers/">How to Extract Emails, URLs and Numbers from Text — Cleanly</a><a href="../utm-parameters-campaign-tracking-guide/">UTM Parameters: How to Tag Campaign Links So Analytics Works</a><a href="../htaccess-301-redirects-guide/">301 Redirects with .htaccess: Rules That Work and How to Test Them</a><a href="../web-design-launch-checklist/">A Web Design Checklist Before You Launch a Site</a><a href="../shrink-a-pdf-to-a-target-size/">How to Shrink a PDF to a Target Size (and When Rasterising Is Safe)</a><a href="../redact-a-pdf-properly/">How to Redact a PDF Properly (Black Boxes Are Not Enough)</a><a href="../sign-a-pdf-without-printing/">How to Sign a PDF Without Printing It (and Return It Like a Pro)</a><a href="../pdf-tables-into-excel/">Getting PDF Tables Into Excel Without Retyping Them</a><a href="../resize-image-to-exact-kb/">How to Resize an Image to an Exact File Size (100 KB, 200 KB, 500 KB)</a><a href="../exif-metadata-privacy/">What Your Photos Tell Strangers: EXIF Metadata and How to Strip It</a><a href="../passport-photo-at-home/">How to Make a Passport or Visa Photo at Home</a><a href="../minify-html-css-js/">Minifying HTML, CSS and JavaScript: What It Saves and Where It Breaks</a><a href="../regex-for-everyday-tasks/">Regex for Everyday Tasks: Matching, Validating and Replacing Safely</a><a href="../cron-expressions-explained/">Cron Expressions Explained: Reading, Writing and Debugging Schedules</a><a href="../uuid-guide/">UUIDs Explained: When to Use Them, Which Version, and When a Serial Is Enough</a><a href="../url-encoding-vs-html-escaping/">URL Encoding, HTML Escaping and Base64: Choosing the Right One</a><a href="../spf-and-dmarc-email-guide/">SPF and DMARC: Why Your Email Lands in Spam (and How to Fix It)</a><a href="../two-factor-authentication-totp/">Two-Factor Authentication: How TOTP Codes Work and What to Do When You Lose Your Phone</a><a href="../clean-messy-contact-lists/">How to Clean a Messy Contact or Email List Before Importing It</a><a href="../subtitle-srt-vtt-guide/">SRT vs VTT: Convert, Shift and Check Subtitles Without Breaking Sync</a><a href="../freelance-invoice-guide/">How to Write a Freelance Invoice That Gets Paid on Time</a><a href="../salary-hourly-pay-guide/">Salary to Hourly and Back: Comparing Job Offers Honestly</a><a href="../gpa-calculation-guide/">How to Calculate Your GPA (and Plan a Semester Before You Spend It)</a>
+      </div>
+      <div class="tn-side-links tn-share">
+        <strong>Share this tool</strong>
+        <div class="tn-share-row">
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fmd5-vs-sha-hashes%2F&text=MD5%20vs%20SHA-1%20vs%20SHA-256%20and%20SHA-512%3A%20Which%20Hash%20for%20Which%20Job" target="_blank" rel="noopener nofollow" aria-label="Share on X">X</a>
+          <a href="https://api.whatsapp.com/send?text=MD5%20vs%20SHA-1%20vs%20SHA-256%20and%20SHA-512%3A%20Which%20Hash%20for%20Which%20Job%20https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fmd5-vs-sha-hashes%2F" target="_blank" rel="noopener nofollow" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fmd5-vs-sha-hashes%2F&text=MD5%20vs%20SHA-1%20vs%20SHA-256%20and%20SHA-512%3A%20Which%20Hash%20for%20Which%20Job" target="_blank" rel="noopener nofollow" aria-label="Share on Telegram">Telegram</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fmd5-vs-sha-hashes%2F" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fmd5-vs-sha-hashes%2F" target="_blank" rel="noopener nofollow" aria-label="Share on Facebook">Facebook</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+        <p>Your files never leave your browser. 186 free online tools for PDF, images, text and more — 0 uploads · no sign-up · free forever · works offline.</p>
+      </div>
+      <div><h3>Popular</h3><a href="../../tools/merge-pdf/">Merge PDF</a><a href="../../tools/compress-image/">Compress Image</a><a href="../../tools/word-counter/">Word Counter</a><a href="../../tools/qr-code-generator/">QR Code Generator</a></div>
+      <div><h3>Categories</h3><a href="../../categories/pdf-tools/">PDF Tools</a><a href="../../categories/image-tools/">Image Tools</a><a href="../../categories/text-tools/">Text Tools</a><a href="../../categories/developer-tools/">Developer Tools</a><a href="../../categories/unit-converters/">Unit Converters</a><a href="../../categories/calculators/">Calculators</a></div>
+      <div><h3>Site</h3><a href="../../guides/">Guides</a><a href="../../compare/">Compare</a><a href="../../tools/">All tools A–Z</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
+  </div>
+</footer>
+<script src="../../assets/js/consent.js" defer></script>
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>
