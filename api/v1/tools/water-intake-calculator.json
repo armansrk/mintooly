@@ -1,0 +1,38 @@
+{
+  "slug": "water-intake-calculator",
+  "title": "Water Intake Calculator",
+  "description": "Estimate your daily water intake from body weight, exercise minutes and climate, with litres, cups and glasses shown at once. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/water-intake-calculator/",
+  "howTo": [
+    "Enter your body weight in the Weight field.",
+    "Choose Kilograms (kg) or Pounds (lb) in the Unit list so it matches the number you typed.",
+    "Type the minutes per day you usually exercise; enter 0 on rest days or if you are inactive.",
+    "Select Cold, Temperate or Hot in the Climate list.",
+    "Read the headline litres per day, then check the cups and glasses rows for practical measures.",
+    "Change the exercise minutes or climate to see how the target moves; nothing needs saving."
+  ],
+  "faq": [
+    {
+      "question": "Why 35 ml per kilogram?",
+      "answer": "It is a widely used adult rule of thumb that covers breathing, sweating and urine losses for a typical person at rest. At 70 kg it produces 2,450 ml before exercise, which sits close to the 2–2.5 litres many health agencies recommend for moderately active adults."
+    },
+    {
+      "question": "How should I count exercise minutes?",
+      "answer": "Count only the minutes that raise your breathing rate or make you sweat. A 30-minute run adds 350 ml; a 45-minute session adds 525 ml. If your week varies, enter a typical day rather than your longest workout."
+    },
+    {
+      "question": "Does the climate multiplier really matter?",
+      "answer": "It is a simple adjustment, not a physiological model. Hot weather raises the target by 15% and cold weather lowers it by 5%, which reflects roughly how much extra fluid is lost through sweat and exhaled moisture in each setting."
+    },
+    {
+      "question": "What if I enter pounds by mistake?",
+      "answer": "The Unit list decides how the number is read. Typing 154 with Kilograms selected is interpreted as 154 kg and returns about 5.4 L, so check the selector before trusting the output."
+    },
+    {
+      "question": "Should I drink exactly the litres shown?",
+      "answer": "No. Treat it as a planning estimate. Thirst and pale-yellow urine are simple day-to-day checks, and any medical fluid restriction overrides a general target like this one."
+    }
+  ]
+}

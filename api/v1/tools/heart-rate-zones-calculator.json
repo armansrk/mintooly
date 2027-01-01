@@ -1,0 +1,38 @@
+{
+  "slug": "heart-rate-zones-calculator",
+  "title": "Heart Rate Zones Calculator",
+  "description": "Estimate maximum heart rate and five training zones with the Tanaka formula and either the Karvonen or % of maximum method. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/heart-rate-zones-calculator/",
+  "howTo": [
+    "Enter your age in years in the Age field.",
+    "Optionally enter your resting heart rate, measured after waking and before getting up.",
+    "Choose Karvonen to use that resting value, or % of maximum HR to ignore it.",
+    "Read the large number: your estimated maximum heart rate in bpm.",
+    "Use the five zone rows as bpm targets for easy, aerobic, tempo and interval sessions.",
+    "Change the method or resting value to compare the two zone sets."
+  ],
+  "faq": [
+    {
+      "question": "Why Tanaka instead of 220 minus age?",
+      "answer": "The 220 − age rule was derived from small early samples and tends to overestimate maximum heart rate in older adults. Tanaka's equation, built from a larger meta-analysis, is more accurate on average and is the formula this page uses."
+    },
+    {
+      "question": "When should I use Karvonen?",
+      "answer": "Use Karvonen whenever you have a reliable resting heart rate. It anchors zones to your heart-rate reserve, so a fitter person with a low resting pulse gets wider, higher zones than the % of maximum method gives."
+    },
+    {
+      "question": "Why do two adjacent zones share a boundary number?",
+      "answer": "Each zone boundary is rounded to the nearest beat. The top of Zone 1 and the bottom of Zone 2 can therefore both read 112 bpm; treat that shared value as the transition point."
+    },
+    {
+      "question": "Is resting heart rate optional?",
+      "answer": "Yes. Leave it blank and the calculator uses % of maximum HR. The note under the table tells you when that fallback has happened."
+    },
+    {
+      "question": "Can these zones replace a lab test?",
+      "answer": "No. They are population estimates for planning training intensity; a field test or laboratory test gives your personal thresholds more accurately."
+    }
+  ]
+}

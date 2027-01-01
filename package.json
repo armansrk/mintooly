@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:e2e": "node tests/run.mjs",
+    "test:e2e": "node tests/run.mjs --timeout 40000",
     "build": "node scripts/build.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,34 @@
+{
+  "slug": "oven-temperature-converter",
+  "title": "Oven Temperature Converter",
+  "description": "Convert oven temperatures between conventional °C, fan °C, °F and gas marks, with a full reference table for every value. Works offline in the browser.",
+  "category": "Cooking & Kitchen",
+  "categorySlug": "cooking-tools",
+  "url": "https://toolkitsmith.com/tools/oven-temperature-converter/",
+  "howTo": [
+    "Type the temperature or gas mark in Temperature or gas mark.",
+    "Choose which scale the number is in with Unit — for example Gas mark (1–9) when a British recipe says \"gas 4\".",
+    "Read the large line: it shows the equivalent conventional °C.",
+    "Check the table for fan °C, °F and the nearest gas mark with its dial temperatures.",
+    "To convert backwards, change Unit and type the new figure; the panel updates on every keystroke.",
+    "Round only at the end: the tool shows whole degrees, so trust the table for the scale you need rather than rounding twice."
+  ],
+  "faq": [
+    {
+      "question": "Why is 180 °C shown as 356 °F and not 350 °F?",
+      "answer": "350 °F is the rounded figure printed in gas-mark tables and oven dials. The exact conversion of 180 °C is 356 °F; the gas mark row lists the dial value (350 °F) for gas mark 4 so both the mathematical answer and the oven dial are visible."
+    },
+    {
+      "question": "How do I convert a fan recipe to a conventional oven?",
+      "answer": "Add 20 °C. Enter the fan temperature with Unit set to °C (fan), and the first row of the table gives the conventional setting; the tool also shows the Fahrenheit value and closest gas mark for that temperature."
+    },
+    {
+      "question": "Is the gas mark mapping the same on every cooker?",
+      "answer": "The mapping used here is the common one for UK and European gas ovens: 1 = 140 °C, 4 = 180 °C, 9 = 240 °C. Older or commercial ovens can differ by a few degrees, so check your manual if a bake is borderline."
+    },
+    {
+      "question": "What happens if I type a gas mark outside 1–9?",
+      "answer": "The converter shows the fill-in prompt instead of guessing. Gas marks only exist from 1 to 9 on standard dials; convert the temperature directly from °C or °F instead."
+    }
+  ]
+}

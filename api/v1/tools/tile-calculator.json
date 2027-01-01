@@ -1,0 +1,38 @@
+{
+  "slug": "tile-calculator",
+  "title": "Tile Calculator",
+  "description": "Estimate tiles and boxes from floor area, tile size, waste percentage and tiles per box, with counts rounded up to whole boxes — in your browser.",
+  "category": "Home & DIY",
+  "categorySlug": "home-diy-tools",
+  "url": "https://toolkitsmith.com/tools/tile-calculator/",
+  "howTo": [
+    "Measure the floor or wall and enter its length and width in metres.",
+    "Pick a tile size from the list, or choose Custom size and type the width and height in centimetres.",
+    "Set the waste percentage — 10% for a straight layout, 15% for diagonal or many cuts.",
+    "Enter how many tiles come in one box; the default is 10.",
+    "Read the tiles needed and boxes needed, with the area before and after waste in the rows.",
+    "Change the tile size to compare options — the count and boxes update instantly."
+  ],
+  "faq": [
+    {
+      "question": "How is the tile count rounded?",
+      "answer": "The calculator divides the covered area by the area of a single tile, multiplies by 1 + waste%, and rounds up to the next whole tile. Boxes are then calculated from that rounded tile count."
+    },
+    {
+      "question": "Why include waste?",
+      "answer": "Tiles are cut at edges, corners and doorways, and a cracked tile during cutting wastes another one. Ten percent is normal for a straight layout; use 15% for diagonal or herringbone patterns."
+    },
+    {
+      "question": "Does it allow custom tile sizes?",
+      "answer": "Yes. Choose Custom size and type any positive width and height in centimetres, for example 45 and 45 for a non-standard tile; the preset list switches to Custom automatically when you edit the dimensions."
+    },
+    {
+      "question": "What about grout?",
+      "answer": "Grout is not included. It is sold by weight and depends on joint width and tile thickness, so buy it from the tile's data sheet once you know the area."
+    },
+    {
+      "question": "Can I use it for wall tiles?",
+      "answer": "Yes — the maths is the same. Measure the wall area, enter it in length and width, and keep in mind that wall tiles often come 10 per box on 30 × 60 cm sizes."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "cooking-converter",
+  "title": "Cooking Unit Converter",
+  "description": "Convert cups, spoons, millilitres, grams and ounces for 12 common kitchen ingredients using real cup densities. Everything runs in your browser.",
+  "category": "Cooking & Kitchen",
+  "categorySlug": "cooking-tools",
+  "url": "https://toolkitsmith.com/tools/cooking-converter/",
+  "howTo": [
+    "Choose the ingredient you are measuring in the Ingredient list; this sets the grams per cup used for mass-to-volume conversions.",
+    "Type the amount you have in Value.",
+    "Pick the unit the amount is in with From unit, and the unit you want with To unit.",
+    "Read the large result, then check the In grams and In milliliters rows for the full picture.",
+    "Change the ingredient if you are measuring something different — the same cup of flour and honey differ by nearly three times in weight.",
+    "Copy the figure you need by hand; the tool updates as soon as any field changes."
+  ],
+  "faq": [
+    {
+      "question": "Are these cups US or metric?",
+      "answer": "The volume units are US customary: one cup is 236.588 ml, a tablespoon is one sixteenth of a cup and a teaspoon is one forty-eighth. A 250 ml metric cup is about 5.7% larger, so a metric cup of flour weighs closer to 132 g."
+    },
+    {
+      "question": "Why does the ingredient matter?",
+      "answer": "A cup is a volume, while a gram is a mass, so the conversion needs the ingredient's density. One cup of honey weighs 340 g while one cup of cocoa powder weighs 85 g. Only same-category conversions (volume to volume or mass to mass) are independent of the ingredient."
+    },
+    {
+      "question": "Why is one cup of water 237 g while the cup is 236.588 ml?",
+      "answer": "Water weighs 1 g per ml, so a 236.588 ml cup holds 236.588 g of water. The table rounds that to 237 g for the kitchen, which is the rounded density text you will also see on most recipe sites."
+    },
+    {
+      "question": "Can I convert ounces to tablespoons?",
+      "answer": "Yes. Ounces are treated as mass (28.349523125 g each) and tablespoons as volume (14.78675 ml each), so the tool converts ounces of the chosen ingredient into grams, then into millilitres, then into tablespoons."
+    },
+    {
+      "question": "Does it handle very small amounts accurately?",
+      "answer": "Yes: a teaspoon of table salt converts to 6 g and a sixteenth of a teaspoon converts cleanly through the same chain. The result is rounded to two decimals for display only; the calculation itself is unrounded."
+    }
+  ]
+}

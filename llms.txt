@@ -1,6 +1,6 @@
 # ToolkitSmith
 
-> ToolkitSmith is a free collection of 185 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
+> ToolkitSmith is a free collection of 212 browser-based tools for PDF, images, text, developer tasks, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser — no uploads, no sign-up, free forever.
 
 ToolkitSmith lives at https://toolkitsmith.com/. Each tool has its own page under https://toolkitsmith.com/tools/<slug>/ that works in the browser, works offline after the first load, and never uploads files. Guides at https://toolkitsmith.com/guides/ explain how to get the most out of the tools, and https://toolkitsmith.com/about/ answers the common questions about price, privacy and support.
 
@@ -44,6 +44,7 @@ Compress, resize, convert and edit images without uploading them.
 - [Image Color Picker](https://toolkitsmith.com/tools/color-picker-image/): Pick the exact HEX and RGB color of any pixel in an uploaded image.
 - [Image to Base64](https://toolkitsmith.com/tools/image-to-base64/): Convert an image into a Base64 data URI for CSS, HTML or JSON.
 - [Base64 to Image](https://toolkitsmith.com/tools/base64-to-image/): Paste a Base64 string or data URI and preview or download the decoded image.
+- [SVG Optimizer](https://toolkitsmith.com/tools/svg-optimizer/): Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.
 - [Image Palette Extractor](https://toolkitsmith.com/tools/image-palette-generator/): Pull the dominant colours out of any image and copy them as hex codes or CSS variables.
 - [EXIF Viewer & Metadata Remover](https://toolkitsmith.com/tools/remove-exif-metadata/): See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.
 - [Resize Image to KB](https://toolkitsmith.com/tools/resize-image-to-kb/): Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.
@@ -229,6 +230,52 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 - [Random Team Generator](https://toolkitsmith.com/tools/random-team-generator/): Split a list of names into balanced random teams for games, classes or workshops.
 - [Password Strength Checker](https://toolkitsmith.com/tools/password-strength-checker/): Test how strong a password is and see how long an offline attack would take.
 
+## Cooking & Kitchen
+
+Scale recipes, convert cups to grams, translate oven temperatures and gas marks, resize baking pans and get coffee and dough ratios right.
+
+- [Recipe Scaler](https://toolkitsmith.com/tools/recipe-scaler/): Scale an ingredient list up or down for any number of servings, keeping decimals tidy and leaving lines without a leading quantity untouched. Runs in your browser.
+- [Cooking Unit Converter](https://toolkitsmith.com/tools/cooking-converter/): Convert cups, spoons, millilitres, grams and ounces for 12 common kitchen ingredients using real cup densities. Everything runs in your browser.
+- [Oven Temperature Converter](https://toolkitsmith.com/tools/oven-temperature-converter/): Convert oven temperatures between conventional °C, fan °C, °F and gas marks, with a full reference table for every value. Works offline in the browser.
+- [Baking Pan Converter](https://toolkitsmith.com/tools/baking-pan-converter/): Compare two baking pans by area, get the batter scale factor and a depth warning, with presets for round, square, rectangular and loaf tins. Runs in the browser.
+- [Coffee Ratio Calculator](https://toolkitsmith.com/tools/coffee-ratio-calculator/): Find coffee grams, water grams, total brew weight and cups from a brew ratio, with espresso, strong, standard, mild and cold brew presets. Runs in your browser.
+- [Dough Hydration Calculator](https://toolkitsmith.com/tools/dough-hydration-calculator/): Turn flour weight and baker's percentages into water, salt, yeast and total dough weight, with an optional preferment split. Everything runs in your browser.
+
+## Finance & Crypto
+
+Inflation, crypto profit and loss, position sizing, RSI, moving averages and liquidation prices — checked in your browser.
+
+- [Inflation Calculator](https://toolkitsmith.com/tools/inflation-calculator/): See what an amount becomes after years of inflation, with the total change and purchasing-power loss. Negative years give the equivalent past value. Runs in your browser.
+- [Crypto Profit Calculator](https://toolkitsmith.com/tools/crypto-profit-calculator/): Work out crypto net profit after buy and sell fees, ROI, total fees paid and the break-even sell price. Everything is calculated in your browser.
+- [Position Size Calculator](https://toolkitsmith.com/tools/position-size-calculator/): Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.
+- [RSI Calculator](https://toolkitsmith.com/tools/rsi-calculator/): Calculate Wilder’s Relative Strength Index from a list of prices and see whether the latest reading is overbought, oversold or neutral. Runs in your browser.
+- [Moving Average Calculator](https://toolkitsmith.com/tools/moving-average-calculator/): Compute the latest SMA or EMA from a list of prices, see how far the latest price sits from it and list the recent values. Runs in your browser.
+- [Futures Liquidation Price Calculator](https://toolkitsmith.com/tools/liquidation-price-calculator/): Estimate the isolated-margin liquidation price for a long or short futures position, plus distance to liquidation and initial margin. Runs in your browser.
+- [Dividend Yield Calculator](https://toolkitsmith.com/tools/dividend-yield-calculator/): Calculate dividend yield, annual, quarterly and monthly income and yield on cost from share price, dividend per share and share count. Runs in your browser.
+
+## Health & Fitness
+
+Water intake, sleep cycles, heart-rate zones, body fat, running pace, ideal weight and one-rep max — estimated in your browser.
+
+- [Water Intake Calculator](https://toolkitsmith.com/tools/water-intake-calculator/): Estimate your daily water intake from body weight, exercise minutes and climate, with litres, cups and glasses shown at once. Runs in your browser.
+- [Sleep Cycle Calculator](https://toolkitsmith.com/tools/sleep-calculator/): Find the best bedtime or wake-up time from 90-minute sleep cycles, with recommended times that wrap cleanly across midnight. Runs in your browser.
+- [Heart Rate Zones Calculator](https://toolkitsmith.com/tools/heart-rate-zones-calculator/): Estimate maximum heart rate and five training zones with the Tanaka formula and either the Karvonen or % of maximum method. Runs in your browser.
+- [Body Fat Calculator (US Navy)](https://toolkitsmith.com/tools/body-fat-calculator/): Estimate body fat percentage with the US Navy circumference method in metric or imperial units, plus fat mass, lean mass and ACE category. Runs in your browser.
+- [Running Pace Calculator](https://toolkitsmith.com/tools/pace-calculator/): Convert a running time and distance into pace per kilometre, pace per mile and speed in km/h, with 5K to marathon presets. Runs in your browser.
+- [Ideal Weight Calculator](https://toolkitsmith.com/tools/ideal-weight-calculator/): Compare ideal body weight from the Robinson, Miller, Devine and Hamwi formulas and the healthy BMI range for your height. Runs in your browser.
+- [One Rep Max Calculator](https://toolkitsmith.com/tools/one-rep-max-calculator/): Estimate your one-rep maximum from a weight and rep count with the Epley and Brzycki formulas, plus a load table from 95% to 70%. Runs in your browser.
+
+## Home & DIY
+
+Paint, tile, concrete, wallpaper, room area and flooring quantities with a waste allowance, rounded up to whole packs.
+
+- [Paint Calculator](https://toolkitsmith.com/tools/paint-calculator/): Work out paintable wall area, litres of paint and how many tins to buy from room size, doors, windows, coats, coverage and tin size — in your browser.
+- [Tile Calculator](https://toolkitsmith.com/tools/tile-calculator/): Estimate tiles and boxes from floor area, tile size, waste percentage and tiles per box, with counts rounded up to whole boxes — in your browser.
+- [Concrete Calculator](https://toolkitsmith.com/tools/concrete-calculator/): Calculate concrete volume for a slab or footing in m³ or yd³, then get 25 kg premix bags or cement, sand and gravel for a 1:2:4 mix — in your browser.
+- [Wallpaper Calculator](https://toolkitsmith.com/tools/wallpaper-calculator/): Work out wallpaper strips and rolls from wall width, room height, strip width, roll length and pattern repeat, with drops rounded to full repeats.
+- [Room Area Calculator](https://toolkitsmith.com/tools/room-area-calculator/): Find the area in m² and ft² and the perimeter of a rectangular, triangular, circular or trapezoidal room, with a 10% waste hint — in your browser.
+- [Flooring Calculator](https://toolkitsmith.com/tools/flooring-calculator/): Estimate floor packs and planks from room size, waste percentage, pack coverage and plank size, plus optional cost per pack — in your browser.
+
 ## Guides
 
 - [How to Compress Images Without Losing Quality (2026 Guide)](https://toolkitsmith.com/guides/compress-images-without-losing-quality/): A practical guide to shrinking PNG, JPG and WebP images for the web: what quality actually means, which format to pick, and how to check the result.
@@ -297,7 +344,7 @@ Passwords, QR codes, UUIDs, lorem ipsum and random data.
 ## About
 
 - [About ToolkitSmith](https://toolkitsmith.com/about/): What ToolkitSmith is, how it is funded, how privacy works and answers to common questions.
-- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 185 tools.
+- [All tools A–Z](https://toolkitsmith.com/tools/): Alphabetical index of all 212 tools.
 - [Guides](https://toolkitsmith.com/guides/): Practical how-to articles.
 - [Contact](https://toolkitsmith.com/contact/): How to report a bug or request a tool.
 - [Privacy Policy](https://toolkitsmith.com/privacy/): How the site handles data.

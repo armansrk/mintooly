@@ -1,0 +1,38 @@
+{
+  "slug": "inflation-calculator",
+  "title": "Inflation Calculator",
+  "description": "See what an amount becomes after years of inflation, with the total change and purchasing-power loss. Negative years give the equivalent past value. Runs in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/inflation-calculator/",
+  "howTo": [
+    "Type the starting amount into Amount; the default is 1000 and no currency symbol is assumed.",
+    "Enter the average yearly rate in Annual inflation rate (%), for example 3 for three percent.",
+    "Type the number of Years; enter a negative value such as -10 to work out the equivalent amount ten years ago.",
+    "Read the large figure: it is the equivalent future or past value.",
+    "Check Total change for the overall percentage movement and Purchasing-power loss for the real-terms erosion.",
+    "Adjust the rate or the years to compare scenarios — every field recalculates the panel as you type."
+  ],
+  "faq": [
+    {
+      "question": "How is the equivalent value calculated?",
+      "answer": "The amount is multiplied by (1 + rate ÷ 100) raised to the number of years. For 1000, 3% and 10 years that is 1000 × 1.03^10 = 1,343.916, shown as 1,343.92. Negative years divide by the same factor instead of multiplying."
+    },
+    {
+      "question": "What does purchasing-power loss mean?",
+      "answer": "It is 1 − 1 ÷ factor, shown as a percentage. At 3% for 10 years the factor is 1.3439, so the loss is 25.59%: goods that cost 100.00 today would cost 134.39 in ten years, and 100.00 in ten years buys only 74.41 worth of today’s goods."
+    },
+    {
+      "question": "Why is the loss negative when I enter negative years?",
+      "answer": "A negative loss is a gain. Going backwards in time the factor is below 1, so the past amount bought more than the same figure today; the calculator keeps the sign so the direction of the change stays visible."
+    },
+    {
+      "question": "Can I use a different currency or a monthly rate?",
+      "answer": "Yes to the currency — the tool treats amounts as plain numbers and never adds a symbol. For rates, enter the annual figure only; convert a monthly rate with (1 + monthly)^12 − 1 before typing it in."
+    },
+    {
+      "question": "Does this include taxes, wages or changes in the basket of goods?",
+      "answer": "No. It applies a single constant compound rate to one amount. Real inflation varies month to month and different households buy different baskets, so treat the result as a scenario, not a forecast."
+    }
+  ]
+}

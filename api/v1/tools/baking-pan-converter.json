@@ -1,0 +1,38 @@
+{
+  "slug": "baking-pan-converter",
+  "title": "Baking Pan Converter",
+  "description": "Compare two baking pans by area, get the batter scale factor and a depth warning, with presets for round, square, rectangular and loaf tins. Runs in the browser.",
+  "category": "Cooking & Kitchen",
+  "categorySlug": "cooking-tools",
+  "url": "https://toolkitsmith.com/tools/baking-pan-converter/",
+  "howTo": [
+    "Pick a preset in Original pan preset, or set Original pan shape and the width and length yourself. The preset also switches the Dimension unit.",
+    "Enter the pan the recipe was written for in the Original fields; for round pans the width is the diameter.",
+    "Set New pan shape and the new pan's width and length.",
+    "Read the scale factor and the % of the original recipe line to know how much batter to mix.",
+    "Check the Depth row: if it says the depths differ, expect a different baking time and check early.",
+    "To compare another tin, just edit the new pan fields — the result updates immediately."
+  ],
+  "faq": [
+    {
+      "question": "How is the scale factor calculated?",
+      "answer": "It is the new pan's area divided by the original pan's area. Area is π × radius² for round pans, width² for squares and width × length for rectangles and loaves, with inches converted to centimetres (1 in = 2.54 cm) before the comparison."
+    },
+    {
+      "question": "Does the shape matter if the areas are equal?",
+      "answer": "Yes, a little. A thin, wide rectangle bakes faster at the edges than a tall round tin. The area ratio gets the batter quantity right, and the depth row warns you when the typical tin depths differ."
+    },
+    {
+      "question": "Why does the loaf tin show a different depth?",
+      "answer": "Standard loaf tins are about 8 cm deep while round, square and rectangular cake tins are taken as 5 cm. The output keeps the area maths untouched and reports the depth separately so you know to adjust the time, not the batter."
+    },
+    {
+      "question": "Which dimensions do I enter for a round pan?",
+      "answer": "The inside diameter goes in the width field. The length field is ignored for round and square shapes, so it does not matter what is left there."
+    },
+    {
+      "question": "Can I use the tool for free-form pan sizes?",
+      "answer": "Choose the closest shape and type the inside width and length. Any size in centimetres or inches works; the unit selector applies to all four dimension fields at once."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "pace-calculator",
+  "title": "Running Pace Calculator",
+  "description": "Convert a running time and distance into pace per kilometre, pace per mile and speed in km/h, with 5K to marathon presets. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/pace-calculator/",
+  "howTo": [
+    "Choose a distance from the Distance list, or pick Custom distance to type your own.",
+    "For a custom distance, enter the value and select Kilometers or Miles.",
+    "Enter hours, minutes and seconds for your finish time.",
+    "Read the headline pace per kilometre and the sub-line pace per mile.",
+    "Check the rows for speed in km/h and total distance in kilometres.",
+    "Change the time by a few seconds to see how much it moves the pace."
+  ],
+  "faq": [
+    {
+      "question": "How do I calculate pace myself?",
+      "answer": "Divide the total time in seconds by the distance in kilometres. For a marathon in 3:30:00, 12,600 seconds ÷ 42.195 km = 298.6 seconds, which rounds to 4:59 per kilometre."
+    },
+    {
+      "question": "Why is mile pace different?",
+      "answer": "One mile is exactly 1.609344 km, so a mile takes 1.609344 times as long as a kilometre at the same speed. The calculator multiplies the kilometre pace by that factor before rounding."
+    },
+    {
+      "question": "Can I enter a distance in miles?",
+      "answer": "Yes. Choose Custom distance, enter the number and set Custom distance unit to Miles. Presets are always in kilometres, and the Total distance row is always shown in kilometres."
+    },
+    {
+      "question": "Does rounding change the speed?",
+      "answer": "Paces are rounded to the nearest second for display, but the speed is computed from the unrounded pace and the exact distance, so it matches the time you entered."
+    },
+    {
+      "question": "Why does my watch show a slightly different pace?",
+      "answer": "Watches average GPS distance over a course that may be measured slightly long or short, and they smooth instantaneous pace. This calculator uses the exact distance you enter and an even effort."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "ideal-weight-calculator",
+  "title": "Ideal Weight Calculator",
+  "description": "Compare ideal body weight from the Robinson, Miller, Devine and Hamwi formulas and the healthy BMI range for your height. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/ideal-weight-calculator/",
+  "howTo": [
+    "Choose Centimeters or Feet and inches in Height unit.",
+    "Enter your height — one field in cm, or separate feet and inches.",
+    "Select Male or Female in Sex; each formula has sex-specific constants.",
+    "Read the headline healthy BMI range for your height.",
+    "Compare the four formula rows for the ideal-weight estimates.",
+    "Switch units to see the same numbers in pounds."
+  ],
+  "faq": [
+    {
+      "question": "Which formula is most accurate?",
+      "answer": "None is universally best. Devine was created for drug dosing, Robinson and Miller for insurance and clinical tables, and Hamwi for diabetes meal planning; for most adults the four agree within a few kilograms, so read them as a range."
+    },
+    {
+      "question": "Why do the formulas differ?",
+      "answer": "Each was fitted to different populations and measured slightly different things, such as healthiest insured lives or clinical norms. Their constants at 5 feet and per-inch increments therefore vary."
+    },
+    {
+      "question": "What if I am shorter than 5 feet?",
+      "answer": "The same per-inch increment is subtracted below 5 ft, following the usual published convention. For very short or very tall heights the linear equations are less reliable, so the BMI range is a useful cross-check."
+    },
+    {
+      "question": "Why is the healthy BMI range so wide?",
+      "answer": "BMI 18.5–24.9 spans a broad band of healthy weights on purpose. At 1.75 m it covers roughly 19.7 kg, which reflects how much muscle, frame size and build vary between healthy people of the same height."
+    },
+    {
+      "question": "Is ideal weight different for athletes?",
+      "answer": "Yes. Equations based on height alone do not know muscle mass, so trained athletes often weigh more than the estimate while carrying little fat. Use body composition measures such as body fat percentage alongside this table."
+    }
+  ]
+}

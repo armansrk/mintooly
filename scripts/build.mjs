@@ -12,7 +12,11 @@ const ROOT = path.resolve(__dirname, '..');
 const SITE = (process.env.SITE_URL || 'https://toolkitsmith.com').replace(/\/$/, '');
 const OG_IMAGE = `${SITE}/assets/og-image.png`;
 
-await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
+const jsDir = path.join(ROOT, 'assets/js');
+await import(pathToFileURL(path.join(jsDir, 'tools-data.js')).href);
+for (const file of fs.readdirSync(jsDir).filter((f) => /^data-.*.js$/.test(f)).sort()) {
+  await import(pathToFileURL(path.join(jsDir, file)).href);
+}
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
@@ -29,7 +33,8 @@ const enText = loadEnSource();
 
 const CAT_SLUG = {
   pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools',
-  convert: 'unit-converters', calc: 'calculators', web: 'web-seo-tools', gen: 'generators'
+  convert: 'unit-converters', calc: 'calculators', web: 'web-seo-tools', gen: 'generators',
+  cooking: 'cooking-tools', finance: 'finance-tools', health: 'health-fitness-tools', home: 'home-diy-tools'
 };
 const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
 
@@ -182,7 +187,7 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
 function engineScripts(depth = 2, tool = null) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
   const chart = tool && tool.engine === 'chart' ? `\n<link rel="stylesheet" href="${p}assets/chart.css"><script src="${p}assets/js/engines-chart.js"></script>` : '';
-  return ['tools-data.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js']
+  return ['tools-data.js', 'data-cooking.js', 'data-finance.js', 'data-health.js', 'data-home.js', 'core.js', 'engines-text.js', 'engines-dev.js', 'engines-calc.js', 'engines-file.js', 'engines-webgen.js', 'engines-cooking.js', 'engines-finance.js', 'engines-health.js', 'engines-home.js']
     .map((f) => `<script src="${p}assets/js/${f}"></script>`).join('\n') + chart + `\n<script src="${p}assets/js/config.js"></script>\n<script src="${p}assets/js/app.js"></script>`;
 }
 

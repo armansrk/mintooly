@@ -1,0 +1,38 @@
+{
+  "slug": "coffee-ratio-calculator",
+  "title": "Coffee Ratio Calculator",
+  "description": "Find coffee grams, water grams, total brew weight and cups from a brew ratio, with espresso, strong, standard, mild and cold brew presets. Runs in your browser.",
+  "category": "Cooking & Kitchen",
+  "categorySlug": "cooking-tools",
+  "url": "https://toolkitsmith.com/tools/coffee-ratio-calculator/",
+  "howTo": [
+    "Pick a Brew style to load its ratio, or choose Custom ratio and type your own in the ratio field.",
+    "Choose whether you are entering water or coffee grounds in I know the.",
+    "Type the amount you have in Amount (grams).",
+    "Read the headline for the coffee weight and the summary line for water, total brew and cups.",
+    "Check the table for the ratio used and each quantity on its own row.",
+    "To plan a bigger brew, change the amount or pick a different style; nothing needs to be submitted."
+  ],
+  "faq": [
+    {
+      "question": "What does the ratio mean exactly?",
+      "answer": "The ratio is water weight divided by coffee weight, written as 1:water. A 1:15 ratio means for every gram of coffee you pour 15 grams of water. The calculator multiplies coffee by the second number to get water, or divides water by it to get coffee."
+    },
+    {
+      "question": "Why are the water grams and millilitres the same?",
+      "answer": "One millilitre of water weighs one gram at room temperature, so the tool treats them as interchangeable. That matches typical kitchen scales, which assume 1 g = 1 ml for water; oils and milk are denser and are not covered here."
+    },
+    {
+      "question": "How many cups is a brew?",
+      "answer": "The tool divides the water weight by 240 ml, the size of a standard mug, and rounds to two decimals. A 300 g pour-over is 1.25 cups, while an 18 g espresso with 36 g of water is 0.15 cups because it is a single shot."
+    },
+    {
+      "question": "Can I use a custom ratio like 1:16.5?",
+      "answer": "Yes. Select Custom ratio in Brew style and type the water number in the ratio field. Decimals are accepted, so 16.5 with 330 g of water gives 20.0 g of coffee."
+    },
+    {
+      "question": "Why does the Cold brew preset use 1:8 when filter coffee uses 1:15?",
+      "answer": "Cold brew is brewed with less water per gram of coffee and a long steep in the fridge, then often diluted with water or milk when served. The presets exist precisely so you do not need to remember which ratio belongs to which method."
+    }
+  ]
+}
