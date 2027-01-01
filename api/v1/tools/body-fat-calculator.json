@@ -1,0 +1,38 @@
+{
+  "slug": "body-fat-calculator",
+  "title": "Body Fat Calculator (US Navy)",
+  "description": "Estimate body fat percentage with the US Navy circumference method in metric or imperial units, plus fat mass, lean mass and ACE category. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/body-fat-calculator/",
+  "howTo": [
+    "Choose Metric (cm / kg) or Imperial (in / lb) in Units.",
+    "Select your sex; the Hip field appears only for women.",
+    "Enter height, weight, neck and waist using the units shown in the hints.",
+    "Women: add the hip measurement at the widest point.",
+    "Read the body fat percentage and ACE category, then the fat and lean mass rows.",
+    "Switch units to check the same measurement in the other system."
+  ],
+  "faq": [
+    {
+      "question": "How accurate is the US Navy method?",
+      "answer": "Studies compare it with DEXA scans and typically find an average error of about 3–4 percentage points for generally built adults. It is much better than guessing and good for tracking direction, but not a substitute for clinical measurement."
+    },
+    {
+      "question": "Why does the hip field disappear for men?",
+      "answer": "The male Navy equation uses neck and waist only, while the female equation adds hip circumference. Keeping the field hidden for men prevents a value that would be ignored anyway."
+    },
+    {
+      "question": "Why do I need to enter weight?",
+      "answer": "The body fat percentage itself does not need weight, but fat mass and lean mass do: fat mass is weight × body fat % and lean mass is the remainder. Enter weight in the same unit system as the rest of the form."
+    },
+    {
+      "question": "Do metric and imperial give the same answer?",
+      "answer": "Yes, when the measurements are converted correctly. The inch equations are the algebraic equivalent of the centimetre equations, so 34 in waist and 85 cm waist produce the same estimate."
+    },
+    {
+      "question": "What are the ACE category cut-offs?",
+      "answer": "For men: essential 2–5%, athletic 6–13%, fitness 14–17%, average 18–24%, obese 25% and above. For women: essential 10–13%, athletic 14–20%, fitness 21–24%, average 25–31%, obese 32% and above."
+    }
+  ]
+}

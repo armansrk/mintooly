@@ -1,0 +1,38 @@
+{
+  "slug": "flooring-calculator",
+  "title": "Flooring Calculator",
+  "description": "Estimate floor packs and planks from room size, waste percentage, pack coverage and plank size, plus optional cost per pack — in your browser.",
+  "category": "Home & DIY",
+  "categorySlug": "home-diy-tools",
+  "url": "https://toolkitsmith.com/tools/flooring-calculator/",
+  "howTo": [
+    "Enter the room length and width in metres.",
+    "Set the waste percentage — 8% covers cutting at the walls, 10–15% for diagonal or herringbone layouts.",
+    "Type the pack coverage printed on the label and the plank size in centimetres.",
+    "Optionally enter a price per pack to see the total cost.",
+    "Read the room area, area with waste, packs needed and planks needed.",
+    "Try a different plank size or pack coverage to compare products."
+  ],
+  "faq": [
+    {
+      "question": "Why is the cost row missing?",
+      "answer": "The Cost row only appears when Price per pack is greater than 0. The default 0 hides it so the calculator can be used for quantities alone without showing a misleading zero cost."
+    },
+    {
+      "question": "Should I add 10% instead of 8%?",
+      "answer": "8% suits a straightforward plank layout with few cuts. Diagonal, herringbone or rooms with many doorways are safer at 10–15%."
+    },
+    {
+      "question": "Why does the plank count differ from packs × planks per pack?",
+      "answer": "The plank count is rounded up independently from the area with waste, while packs are rounded up from pack coverage. When actually ordering by the box, compare the two and pick the higher figure."
+    },
+    {
+      "question": "Can I use feet?",
+      "answer": "The fields are in metres. If you measured in feet, multiply each dimension by 0.3048 first, or convert with the site's length converter and then enter the metre values."
+    },
+    {
+      "question": "Does the calculator work offline?",
+      "answer": "Yes. Once the page has loaded, a service worker serves it from the device, so the estimates keep working with no network connection — useful in a showroom or on site."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "dough-hydration-calculator",
+  "title": "Dough Hydration Calculator",
+  "description": "Turn flour weight and baker's percentages into water, salt, yeast and total dough weight, with an optional preferment split. Everything runs in your browser.",
+  "category": "Cooking & Kitchen",
+  "categorySlug": "cooking-tools",
+  "url": "https://toolkitsmith.com/tools/dough-hydration-calculator/",
+  "howTo": [
+    "Enter the total flour weight in grams in Flour weight (g).",
+    "Set the Hydration (%) you want, for example 70 for a standard country loaf or 80 for a wet ciabatta-style dough.",
+    "Adjust Salt (%) and Yeast (%) to taste; the defaults are 2% salt and 1% instant yeast.",
+    "If you are using a poolish, biga or starter, enter how much of the total flour goes into it under Preferment flour (%).",
+    "Read the headline for the total dough weight and the first three values of the summary line for water, salt and yeast.",
+    "Check the table rows for the preferment amounts and the remaining flour and water when a preferment is set."
+  ],
+  "faq": [
+    {
+      "question": "What is baker's percentage?",
+      "answer": "Baker's percentage expresses each ingredient as a percentage of the total flour weight. Flour is always 100%, so 70% hydration means 70 g of water per 100 g of flour, regardless of how much dough you are making."
+    },
+    {
+      "question": "How does the preferment option work?",
+      "answer": "It treats the percentage you enter as the share of total flour that goes into the preferment. With 20% on 500 g of flour, 100 g of flour and the matching 75 g of water at 75% hydration are set aside for the preferment, and the remaining 400 g of flour and 300 g of water are left for the final mix."
+    },
+    {
+      "question": "Is the preferment used at the same hydration as the final dough?",
+      "answer": "Yes, the calculator assumes the preferment is at the same hydration as the final dough, which is the common poolish-style assumption in home baking. A stiffer biga or a 100% liquid starter would hold slightly different amounts, so adjust by hand if you use one."
+    },
+    {
+      "question": "Does the total dough weight include salt and yeast?",
+      "answer": "Yes. Total dough is flour plus water plus salt plus yeast. Hydration, salt and yeast percentages themselves are always calculated against the flour weight alone."
+    },
+    {
+      "question": "What hydration should I start with?",
+      "answer": "Around 70% for a standard white loaf, 60–65% for a beginner-friendly dough, 75–80% for open-crumb sourdough or ciabatta, and 55–60% for bagels or pizza with a lower hydration. The default 70% is a good middle ground."
+    }
+  ]
+}

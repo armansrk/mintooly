@@ -1,0 +1,38 @@
+{
+  "slug": "wallpaper-calculator",
+  "title": "Wallpaper Calculator",
+  "description": "Work out wallpaper strips and rolls from wall width, room height, strip width, roll length and pattern repeat, with drops rounded to full repeats.",
+  "category": "Home & DIY",
+  "categorySlug": "home-diy-tools",
+  "url": "https://toolkitsmith.com/tools/wallpaper-calculator/",
+  "howTo": [
+    "Enter the wall width in metres, or the room perimeter if you are papering all four walls.",
+    "Type the room height from floor to ceiling.",
+    "Set the strip width and roll length from the wallpaper label (53 cm and 10 m are typical).",
+    "Enter the pattern repeat in centimetres — 0 for plain or free-match paper.",
+    "Read the strips needed, drop per strip, strips per roll, rolls needed and the leftover amount.",
+    "Change the repeat or roll length to compare papers; the result updates as you type."
+  ],
+  "faq": [
+    {
+      "question": "How is the pattern repeat applied?",
+      "answer": "The drop length is the room height rounded up to the next multiple of the repeat. A 2.6 m height with a 32 cm repeat becomes 9 × 0.32 = 2.88 m, so each strip is cut longer than the wall and trimmed at the ceiling and skirting."
+    },
+    {
+      "question": "Should I use the room perimeter?",
+      "answer": "Yes for whole-room jobs: add the four wall widths and enter the total in Wall width. The calculator then treats the room as one continuous run, which is what wallpapering a room effectively is."
+    },
+    {
+      "question": "What if my paper is a free match?",
+      "answer": "Enter 0 in Pattern repeat. With no repeat, strips can be cut to exactly the room height and no trimming allowance is added."
+    },
+    {
+      "question": "Does it include a trimming allowance?",
+      "answer": "No — each drop is cut to the room height or the rounded repeat length. If you trim at the ceiling and skirting line by hand, add 5–10 cm to your cutting length, or simply enter a slightly taller room height."
+    },
+    {
+      "question": "Why does a 32 cm repeat change the roll count so much?",
+      "answer": "Because the usable drop grows from 2.50 m to 2.88 m and only three drops fit a 10 m roll instead of four. Fewer drops per roll means more rolls for the same number of strips."
+    }
+  ]
+}

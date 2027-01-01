@@ -1,0 +1,38 @@
+{
+  "slug": "rsi-calculator",
+  "title": "RSI Calculator",
+  "description": "Calculate Wilder’s Relative Strength Index from a list of prices and see whether the latest reading is overbought, oversold or neutral. Runs in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/rsi-calculator/",
+  "howTo": [
+    "Paste your closing prices into the Prices box, separated by commas or line breaks; the sample series loads by default.",
+    "Set the lookback in Period — 14 is the standard setting and the default.",
+    "Read the large figure: it is the latest RSI value rounded to two decimals.",
+    "Check the zone directly underneath: Overbought above 70, Oversold below 30, Neutral otherwise.",
+    "Glance at the Prices used and Period rows to confirm the calculation covered as much data as you intended.",
+    "Change the period or edit the series to see how the reading reacts, for example a 3-period RSI for short-term swings."
+  ],
+  "faq": [
+    {
+      "question": "Why do I get a message about the number of prices?",
+      "answer": "RSI needs one more price than the period to produce a single value, because the first period changes seed the average. With a period of 14 you need at least 15 prices; the message states the exact minimum for the period you entered."
+    },
+    {
+      "question": "Which smoothing does this use?",
+      "answer": "Wilder’s smoothing. The first average gain and average loss are simple means of the first period changes, and every later average is (previous × (period − 1) + current change) ÷ period, which is the original 1978 definition."
+    },
+    {
+      "question": "Why is my RSI different from another website?",
+      "answer": "Differences usually come from the data source: some sites use a simple moving average instead of Wilder’s smoothing, some use intraday closes or a different session boundary. With the same closes and the same period this tool reproduces the standard Wilder value."
+    },
+    {
+      "question": "What do the zones mean?",
+      "answer": "The zone is computed from the latest RSI only: above 70 is labelled Overbought, below 30 Oversold, and everything else Neutral. Exactly 70 or 30 counts as Neutral because the thresholds are strict inequalities."
+    },
+    {
+      "question": "Does it work offline and keep my prices?",
+      "answer": "Yes it works offline once loaded. Your list is never uploaded and is not saved, so reloading the page brings back the default sample series."
+    }
+  ]
+}

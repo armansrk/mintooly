@@ -1,0 +1,38 @@
+{
+  "slug": "room-area-calculator",
+  "title": "Room Area Calculator",
+  "description": "Find the area in m² and ft² and the perimeter of a rectangular, triangular, circular or trapezoidal room, with a 10% waste hint — in your browser.",
+  "category": "Home & DIY",
+  "categorySlug": "home-diy-tools",
+  "url": "https://toolkitsmith.com/tools/room-area-calculator/",
+  "howTo": [
+    "Choose the room shape: Rectangle, Triangle, Circle or Trapezoid.",
+    "Enter the dimensions in metres — the fields change to match the shape.",
+    "Read the area in square metres and square feet above the table.",
+    "Check the perimeter or circumference row for skirting, borders or trim.",
+    "Use the 10% note as the quantity to buy for flooring or paint.",
+    "Switch shapes or edit a value; the result recalculates straight away."
+  ],
+  "faq": [
+    {
+      "question": "How do I calculate the area of an irregular room?",
+      "answer": "Split it into shapes the calculator knows — most rooms break into rectangles and a triangle — work out each one, and add the areas together."
+    },
+    {
+      "question": "Why do I need all three sides for a triangle?",
+      "answer": "A base and height are enough for the area, but the perimeter needs the other two sides. Heron's formula uses all three sides, and the calculator rejects lengths that cannot form a triangle such as 1, 2 and 10."
+    },
+    {
+      "question": "Is the perimeter of a trapezoid exact?",
+      "answer": "Only when the two sloping sides are equal. Given side A, side B and the height, each sloping side is the square root of height² + ((B − A) ÷ 2)². For a general trapezoid, measure the sloping sides yourself."
+    },
+    {
+      "question": "Why show square feet as well as square metres?",
+      "answer": "One square metre is 10.7639 square feet, and many flooring and paint products are sold in imperial units. Both totals are shown so the figure can be used directly with either catalogue."
+    },
+    {
+      "question": "Does a circle need the diameter?",
+      "answer": "Enter the radius — half the diameter. The area is πr² and the circumference is 2πr, so a 6 m diameter room uses a radius of 3 m."
+    }
+  ]
+}

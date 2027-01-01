@@ -1,0 +1,38 @@
+{
+  "slug": "recipe-scaler",
+  "title": "Recipe Scaler",
+  "description": "Scale an ingredient list up or down for any number of servings, keeping decimals tidy and leaving lines without a leading quantity untouched. Runs in your browser.",
+  "category": "Cooking & Kitchen",
+  "categorySlug": "cooking-tools",
+  "url": "https://toolkitsmith.com/tools/recipe-scaler/",
+  "howTo": [
+    "Paste or type your ingredients into the Ingredient list box, one per line, with the quantity first (for example 2 cups flour or 1/2 tsp salt).",
+    "Enter the number of servings the recipe was written for in Original servings.",
+    "Enter the number of servings you want in New servings; the factor is calculated as new ÷ original.",
+    "Read the factor above the summary table and check the Lines scaled count matches the number of ingredients you expected.",
+    "Copy the text from the Scaled ingredients box with the Copy button, or download it as a text file.",
+    "If a line was left unchanged by mistake, make sure the quantity is at the start of the line and uses digits, a slash or a fraction character."
+  ],
+  "faq": [
+    {
+      "question": "How are fractions like 1/3 handled in the output?",
+      "answer": "They are converted to decimals first and then multiplied. For example 1/3 cup at a 2.5× factor is 0.8333…, which rounds to 0.833 cup. That keeps every output number easy to read on a digital scale and makes the rounding rule identical for every line."
+    },
+    {
+      "question": "Why did my line stay unchanged?",
+      "answer": "The scaler only changes a quantity at the very start of a line. \"Salt to taste\", \"A pinch of pepper\" and a line starting with a word are left alone. Put the number first, as in \"1 pinch pepper\", if you want it scaled."
+    },
+    {
+      "question": "Does it handle ranges such as 2-3 cloves?",
+      "answer": "Yes. If a hyphen or en dash follows the first quantity and another quantity follows the dash, both ends are multiplied by the same factor and joined with a plain hyphen. So 2-3 cloves at 1.5× becomes 3-4.5 cloves."
+    },
+    {
+      "question": "Are the results rounded or exact?",
+      "answer": "Every quantity is multiplied in full precision and then rounded to three decimals. That avoids long floating-point tails like 0.30000000000000004 while keeping enough precision for grams and millilitres."
+    },
+    {
+      "question": "Can I scale by an ingredient instead of servings?",
+      "answer": "Not directly, but you can type the equivalent serving figure: scaling from 4 to 6 servings is the same as multiplying by 1.5, and going from 6 back to 4 is 0.667."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "one-rep-max-calculator",
+  "title": "One Rep Max Calculator",
+  "description": "Estimate your one-rep maximum from a weight and rep count with the Epley and Brzycki formulas, plus a load table from 95% to 70%. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/one-rep-max-calculator/",
+  "howTo": [
+    "Enter the weight you lifted in Weight lifted.",
+    "Choose Kilograms (kg) or Pounds (lb) in Unit.",
+    "Enter the number of clean repetitions you completed in Reps (1–20).",
+    "Read the estimated 1RM at the top and the Brzycki value in the first row.",
+    "Use the percentage rows to pick training loads for back-off sets.",
+    "Change reps to see how the estimate and the percentage table move."
+  ],
+  "faq": [
+    {
+      "question": "Which formula should I trust?",
+      "answer": "Both are estimates. Epley tends to give slightly higher numbers at moderate rep ranges while Brzycki falls faster as reps increase, so showing both gives you a realistic band rather than a single false-precision figure."
+    },
+    {
+      "question": "Why are reps below 1 or above 20 rejected?",
+      "answer": "The equations are fitted to sets in roughly the 1–10 rep range. Beyond 20 reps muscular endurance dominates and the estimate drifts high, while zero or negative reps are meaningless."
+    },
+    {
+      "question": "How do I use the percentage table?",
+      "answer": "Multiply your 1RM by the percentage to get a working weight, then expect roughly the rep count shown. For a 93.3 kg max, 80% is 74.7 kg, which the Epley curve associates with about 8 reps."
+    },
+    {
+      "question": "Does it work in pounds?",
+      "answer": "Yes. Select Pounds (lb) and every result and row is shown in pounds; the formulas are unit-agnostic, so the numbers match a kilogram calculation converted properly."
+    },
+    {
+      "question": "Can I use it for women and beginners?",
+      "answer": "Yes. The equations are not sex-specific or experience-specific; they simply describe the relationship between load and repetitions. Beginners should still build technique before testing heavy singles."
+    }
+  ]
+}

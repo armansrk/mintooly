@@ -1,7 +1,7 @@
 {
   "site": "https://toolkitsmith.com",
   "updated": "2027-01-01",
-  "count": 185,
+  "count": 212,
   "tools": [
     {
       "slug": "add-line-numbers",
@@ -68,6 +68,14 @@
       "url": "https://toolkitsmith.com/tools/average-calculator/"
     },
     {
+      "slug": "baking-pan-converter",
+      "title": "Baking Pan Converter",
+      "description": "Compare two baking pans by area, get the batter scale factor and a depth warning, with presets for round, square, rectangular and loaf tins. Runs in the browser.",
+      "category": "Cooking & Kitchen",
+      "categorySlug": "cooking-tools",
+      "url": "https://toolkitsmith.com/tools/baking-pan-converter/"
+    },
+    {
       "slug": "barcode-generator",
       "title": "Barcode Generator",
       "description": "Generate a Code 128 barcode from text or numbers and download it as SVG or PNG.",
@@ -132,6 +140,14 @@
       "url": "https://toolkitsmith.com/tools/bmi-calculator/"
     },
     {
+      "slug": "body-fat-calculator",
+      "title": "Body Fat Calculator (US Navy)",
+      "description": "Estimate body fat percentage with the US Navy circumference method in metric or imperial units, plus fat mass, lean mass and ACE category. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/body-fat-calculator/"
+    },
+    {
       "slug": "caesar-cipher",
       "title": "Caesar Cipher",
       "description": "Encrypt or decrypt text with a Caesar shift of your choice.",
@@ -188,6 +204,14 @@
       "url": "https://toolkitsmith.com/tools/cm-to-inches/"
     },
     {
+      "slug": "coffee-ratio-calculator",
+      "title": "Coffee Ratio Calculator",
+      "description": "Find coffee grams, water grams, total brew weight and cups from a brew ratio, with espresso, strong, standard, mild and cold brew presets. Runs in your browser.",
+      "category": "Cooking & Kitchen",
+      "categorySlug": "cooking-tools",
+      "url": "https://toolkitsmith.com/tools/coffee-ratio-calculator/"
+    },
+    {
       "slug": "coin-flip",
       "title": "Coin Flip",
       "description": "Flip a virtual coin and get heads or tails instantly.",
@@ -228,6 +252,14 @@
       "url": "https://toolkitsmith.com/tools/compress-pdf/"
     },
     {
+      "slug": "concrete-calculator",
+      "title": "Concrete Calculator",
+      "description": "Calculate concrete volume for a slab or footing in m³ or yd³, then get 25 kg premix bags or cement, sand and gravel for a 1:2:4 mix — in your browser.",
+      "category": "Home & DIY",
+      "categorySlug": "home-diy-tools",
+      "url": "https://toolkitsmith.com/tools/concrete-calculator/"
+    },
+    {
       "slug": "constant-case-converter",
       "title": "CONSTANT_CASE Converter",
       "description": "Convert text to CONSTANT_CASE for environment variables and constants.",
@@ -244,6 +276,14 @@
       "url": "https://toolkitsmith.com/tools/contrast-checker/"
     },
     {
+      "slug": "cooking-converter",
+      "title": "Cooking Unit Converter",
+      "description": "Convert cups, spoons, millilitres, grams and ounces for 12 common kitchen ingredients using real cup densities. Everything runs in your browser.",
+      "category": "Cooking & Kitchen",
+      "categorySlug": "cooking-tools",
+      "url": "https://toolkitsmith.com/tools/cooking-converter/"
+    },
+    {
       "slug": "cron-expression-explainer",
       "title": "Cron Expression Explainer",
       "description": "Decode any 5-field cron expression into plain English and see the next 10 run times in your timezone.",
@@ -258,6 +298,14 @@
       "category": "Image Tools",
       "categorySlug": "image-tools",
       "url": "https://toolkitsmith.com/tools/crop-image/"
+    },
+    {
+      "slug": "crypto-profit-calculator",
+      "title": "Crypto Profit Calculator",
+      "description": "Work out crypto net profit after buy and sell fees, ROI, total fees paid and the break-even sell price. Everything is calculated in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/crypto-profit-calculator/"
     },
     {
       "slug": "css-minifier",
@@ -340,12 +388,28 @@
       "url": "https://toolkitsmith.com/tools/discount-calculator/"
     },
     {
+      "slug": "dividend-yield-calculator",
+      "title": "Dividend Yield Calculator",
+      "description": "Calculate dividend yield, annual, quarterly and monthly income and yield on cost from share price, dividend per share and share count. Runs in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/dividend-yield-calculator/"
+    },
+    {
       "slug": "dmarc-record-generator",
       "title": "DMARC Record Generator",
       "description": "Build a valid DMARC record with policy, subdomain policy, reporting addresses and alignment tags — plus the exact DNS host for it.",
       "category": "Web & SEO",
       "categorySlug": "web-seo-tools",
       "url": "https://toolkitsmith.com/tools/dmarc-record-generator/"
+    },
+    {
+      "slug": "dough-hydration-calculator",
+      "title": "Dough Hydration Calculator",
+      "description": "Turn flour weight and baker's percentages into water, salt, yeast and total dough weight, with an optional preferment split. Everything runs in your browser.",
+      "category": "Cooking & Kitchen",
+      "categorySlug": "cooking-tools",
+      "url": "https://toolkitsmith.com/tools/dough-hydration-calculator/"
     },
     {
       "slug": "electricity-cost-calculator",
@@ -460,6 +524,14 @@
       "url": "https://toolkitsmith.com/tools/flip-image/"
     },
     {
+      "slug": "flooring-calculator",
+      "title": "Flooring Calculator",
+      "description": "Estimate floor packs and planks from room size, waste percentage, pack coverage and plank size, plus optional cost per pack — in your browser.",
+      "category": "Home & DIY",
+      "categorySlug": "home-diy-tools",
+      "url": "https://toolkitsmith.com/tools/flooring-calculator/"
+    },
+    {
       "slug": "fraction-to-decimal-converter",
       "title": "Fraction to Decimal Converter",
       "description": "Convert a fraction into a decimal and a percentage.",
@@ -492,6 +564,14 @@
       "url": "https://toolkitsmith.com/tools/fuel-economy-converter/"
     },
     {
+      "slug": "liquidation-price-calculator",
+      "title": "Futures Liquidation Price Calculator",
+      "description": "Estimate the isolated-margin liquidation price for a long or short futures position, plus distance to liquidation and initial margin. Runs in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/liquidation-price-calculator/"
+    },
+    {
       "slug": "gpa-calculator",
       "title": "GPA Calculator",
       "description": "Calculate your GPA on a 4.0 scale from course credits and letter grades.",
@@ -506,6 +586,14 @@
       "category": "Image Tools",
       "categorySlug": "image-tools",
       "url": "https://toolkitsmith.com/tools/grayscale-image/"
+    },
+    {
+      "slug": "heart-rate-zones-calculator",
+      "title": "Heart Rate Zones Calculator",
+      "description": "Estimate maximum heart rate and five training zones with the Tanaka formula and either the Karvonen or % of maximum method. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/heart-rate-zones-calculator/"
     },
     {
       "slug": "hex-decoder",
@@ -564,6 +652,14 @@
       "url": "https://toolkitsmith.com/tools/iban-validator/"
     },
     {
+      "slug": "ideal-weight-calculator",
+      "title": "Ideal Weight Calculator",
+      "description": "Compare ideal body weight from the Robinson, Miller, Devine and Hamwi formulas and the healthy BMI range for your height. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/ideal-weight-calculator/"
+    },
+    {
       "slug": "color-picker-image",
       "title": "Image Color Picker",
       "description": "Pick the exact HEX and RGB color of any pixel in an uploaded image.",
@@ -610,6 +706,14 @@
       "category": "Unit Converters",
       "categorySlug": "unit-converters",
       "url": "https://toolkitsmith.com/tools/inches-to-cm/"
+    },
+    {
+      "slug": "inflation-calculator",
+      "title": "Inflation Calculator",
+      "description": "See what an amount becomes after years of inflation, with the total change and purchasing-power loss. Negative years give the equivalent past value. Runs in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/inflation-calculator/"
     },
     {
       "slug": "inverse-case-converter",
@@ -812,6 +916,14 @@
       "url": "https://toolkitsmith.com/tools/morse-code-converter/"
     },
     {
+      "slug": "moving-average-calculator",
+      "title": "Moving Average Calculator",
+      "description": "Compute the latest SMA or EMA from a list of prices, see how far the latest price sits from it and list the recent values. Runs in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/moving-average-calculator/"
+    },
+    {
       "slug": "number-base-converter",
       "title": "Number Base Converter",
       "description": "Convert numbers between binary, octal, decimal and hexadecimal.",
@@ -828,12 +940,36 @@
       "url": "https://toolkitsmith.com/tools/numbers-to-words/"
     },
     {
+      "slug": "one-rep-max-calculator",
+      "title": "One Rep Max Calculator",
+      "description": "Estimate your one-rep maximum from a weight and rep count with the Epley and Brzycki formulas, plus a load table from 95% to 70%. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/one-rep-max-calculator/"
+    },
+    {
       "slug": "open-graph-generator",
       "title": "Open Graph Generator",
       "description": "Create Open Graph and Twitter Card tags so links look great when shared.",
       "category": "Web & SEO",
       "categorySlug": "web-seo-tools",
       "url": "https://toolkitsmith.com/tools/open-graph-generator/"
+    },
+    {
+      "slug": "oven-temperature-converter",
+      "title": "Oven Temperature Converter",
+      "description": "Convert oven temperatures between conventional °C, fan °C, °F and gas marks, with a full reference table for every value. Works offline in the browser.",
+      "category": "Cooking & Kitchen",
+      "categorySlug": "cooking-tools",
+      "url": "https://toolkitsmith.com/tools/oven-temperature-converter/"
+    },
+    {
+      "slug": "paint-calculator",
+      "title": "Paint Calculator",
+      "description": "Work out paintable wall area, litres of paint and how many tins to buy from room size, doors, windows, coats, coverage and tin size — in your browser.",
+      "category": "Home & DIY",
+      "categorySlug": "home-diy-tools",
+      "url": "https://toolkitsmith.com/tools/paint-calculator/"
     },
     {
       "slug": "palindrome-checker",
@@ -948,6 +1084,14 @@
       "url": "https://toolkitsmith.com/tools/png-to-ico/"
     },
     {
+      "slug": "position-size-calculator",
+      "title": "Position Size Calculator",
+      "description": "Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/position-size-calculator/"
+    },
+    {
       "slug": "power-converter",
       "title": "Power Converter",
       "description": "Convert watts, kilowatts, horsepower and BTU per hour.",
@@ -1002,6 +1146,14 @@
       "category": "Text Tools",
       "categorySlug": "text-tools",
       "url": "https://toolkitsmith.com/tools/reading-time-calculator/"
+    },
+    {
+      "slug": "recipe-scaler",
+      "title": "Recipe Scaler",
+      "description": "Scale an ingredient list up or down for any number of servings, keeping decimals tidy and leaving lines without a leading quantity untouched. Runs in your browser.",
+      "category": "Cooking & Kitchen",
+      "categorySlug": "cooking-tools",
+      "url": "https://toolkitsmith.com/tools/recipe-scaler/"
     },
     {
       "slug": "redact-pdf",
@@ -1108,6 +1260,14 @@
       "url": "https://toolkitsmith.com/tools/roman-numeral-converter/"
     },
     {
+      "slug": "room-area-calculator",
+      "title": "Room Area Calculator",
+      "description": "Find the area in m² and ft² and the perimeter of a rectangular, triangular, circular or trapezoidal room, with a 10% waste hint — in your browser.",
+      "category": "Home & DIY",
+      "categorySlug": "home-diy-tools",
+      "url": "https://toolkitsmith.com/tools/room-area-calculator/"
+    },
+    {
       "slug": "rot13-converter",
       "title": "ROT13 Converter",
       "description": "Apply the classic ROT13 cipher to letters — encode and decode in one step.",
@@ -1130,6 +1290,22 @@
       "category": "PDF Tools",
       "categorySlug": "pdf-tools",
       "url": "https://toolkitsmith.com/tools/rotate-pdf/"
+    },
+    {
+      "slug": "rsi-calculator",
+      "title": "RSI Calculator",
+      "description": "Calculate Wilder’s Relative Strength Index from a list of prices and see whether the latest reading is overbought, oversold or neutral. Runs in your browser.",
+      "category": "Finance & Crypto",
+      "categorySlug": "finance-tools",
+      "url": "https://toolkitsmith.com/tools/rsi-calculator/"
+    },
+    {
+      "slug": "pace-calculator",
+      "title": "Running Pace Calculator",
+      "description": "Convert a running time and distance into pace per kilometre, pace per mile and speed in km/h, with 5K to marathon presets. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/pace-calculator/"
     },
     {
       "slug": "salary-to-hourly-calculator",
@@ -1194,6 +1370,14 @@
       "category": "Calculators",
       "categorySlug": "calculators",
       "url": "https://toolkitsmith.com/tools/simple-interest-calculator/"
+    },
+    {
+      "slug": "sleep-calculator",
+      "title": "Sleep Cycle Calculator",
+      "description": "Find the best bedtime or wake-up time from 90-minute sleep cycles, with recommended times that wrap cleanly across midnight. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/sleep-calculator/"
     },
     {
       "slug": "slug-generator",
@@ -1268,6 +1452,14 @@
       "url": "https://toolkitsmith.com/tools/subtitle-converter/"
     },
     {
+      "slug": "svg-optimizer",
+      "title": "SVG Optimizer",
+      "description": "Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.",
+      "category": "Image Tools",
+      "categorySlug": "image-tools",
+      "url": "https://toolkitsmith.com/tools/svg-optimizer/"
+    },
+    {
       "slug": "technical-analysis-chart",
       "title": "Technical Analysis Chart",
       "description": "Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.",
@@ -1290,6 +1482,14 @@
       "category": "Text Tools",
       "categorySlug": "text-tools",
       "url": "https://toolkitsmith.com/tools/text-diff/"
+    },
+    {
+      "slug": "tile-calculator",
+      "title": "Tile Calculator",
+      "description": "Estimate tiles and boxes from floor area, tile size, waste percentage and tiles per box, with counts rounded up to whole boxes — in your browser.",
+      "category": "Home & DIY",
+      "categorySlug": "home-diy-tools",
+      "url": "https://toolkitsmith.com/tools/tile-calculator/"
     },
     {
       "slug": "time-converter",
@@ -1410,6 +1610,22 @@
       "category": "Unit Converters",
       "categorySlug": "unit-converters",
       "url": "https://toolkitsmith.com/tools/volume-converter/"
+    },
+    {
+      "slug": "wallpaper-calculator",
+      "title": "Wallpaper Calculator",
+      "description": "Work out wallpaper strips and rolls from wall width, room height, strip width, roll length and pattern repeat, with drops rounded to full repeats.",
+      "category": "Home & DIY",
+      "categorySlug": "home-diy-tools",
+      "url": "https://toolkitsmith.com/tools/wallpaper-calculator/"
+    },
+    {
+      "slug": "water-intake-calculator",
+      "title": "Water Intake Calculator",
+      "description": "Estimate your daily water intake from body weight, exercise minutes and climate, with litres, cups and glasses shown at once. Runs in your browser.",
+      "category": "Health & Fitness",
+      "categorySlug": "health-fitness-tools",
+      "url": "https://toolkitsmith.com/tools/water-intake-calculator/"
     },
     {
       "slug": "watermark-image",

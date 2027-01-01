@@ -1,0 +1,38 @@
+{
+  "slug": "position-size-calculator",
+  "title": "Position Size Calculator",
+  "description": "Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/position-size-calculator/",
+  "howTo": [
+    "Enter your total trading capital in Account balance.",
+    "Set the percentage you are prepared to lose on this one trade in Risk per trade (%) — one to two percent is a common convention.",
+    "Type the Entry price and the Stop-loss price; the side is worked out from which one is higher.",
+    "Leave Leverage at 1 for a cash trade, or enter the leverage offered on the instrument to see the margin.",
+    "Read the large figure for the number of units, then check Risk amount, Position value, Margin required and Distance to stop.",
+    "Adjust the stop to see how a tighter stop increases the position size while keeping the same risk in money terms."
+  ],
+  "faq": [
+    {
+      "question": "Why does leverage not change the position size?",
+      "answer": "Because the size comes from the risk you accept and the distance to the stop. Leverage only reduces how much cash the exchange locks as margin: the margin row is position value divided by leverage, while the risk amount stays the same."
+    },
+    {
+      "question": "How do I know if I am going long or short?",
+      "answer": "The tool decides automatically. If the stop is below the entry it sizes a long position, if the stop is above the entry it sizes a short, and the subtitle states which side it detected."
+    },
+    {
+      "question": "What happens if the stop equals the entry?",
+      "answer": "The distance between the two prices would be zero, so the calculation is skipped and the result panel shows the fill-in prompt. Move the stop away from the entry to get a result."
+    },
+    {
+      "question": "Is the risk per trade limited?",
+      "answer": "Values between above zero and 100% are accepted. Anything above zero is usable, but risk per trade is normally kept at one to two percent of the account, and the tool leaves that judgement to you."
+    },
+    {
+      "question": "Does it include fees and funding?",
+      "answer": "No. The risk amount covers only the price move from entry to stop. Fees, spread and funding add to the real loss, so keep a small buffer or add them to the per-unit risk by moving the stop slightly further away."
+    }
+  ]
+}

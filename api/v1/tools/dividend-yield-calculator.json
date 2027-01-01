@@ -1,0 +1,38 @@
+{
+  "slug": "dividend-yield-calculator",
+  "title": "Dividend Yield Calculator",
+  "description": "Calculate dividend yield, annual, quarterly and monthly income and yield on cost from share price, dividend per share and share count. Runs in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/dividend-yield-calculator/",
+  "howTo": [
+    "Type the current price of one share into Share price.",
+    "Enter the yearly dividend per share in Annual dividend per share — if the company pays quarterly, add the four payments together first.",
+    "Put the number of shares you hold or plan to buy into Number of shares.",
+    "Optionally enter what you paid per share in Purchase price (optional) to unlock the cost-based rows.",
+    "Read the large figure for the dividend yield at the current price and check the income rows below it.",
+    "Compare the yield with the yield on cost to see how your entry price has changed the return."
+  ],
+  "faq": [
+    {
+      "question": "How is dividend yield different from yield on cost?",
+      "answer": "Dividend yield divides the annual dividend by the current market price. Yield on cost divides the same dividend by the price you originally paid, so it stays fixed as long as the dividend does, even when the share price changes."
+    },
+    {
+      "question": "Should I use quarterly or annual dividends?",
+      "answer": "Enter the total paid over twelve months. If a company pays 1.00 each quarter, type 4.00 as the annual dividend, and the tool splits the annual income into quarters for you."
+    },
+    {
+      "question": "Why is the monthly income lower than the annual figure divided by twelve?",
+      "answer": "It is not — monthly income is exactly annual income divided by twelve, rounded to two decimals for display. Small rounding differences can appear when you add the monthly rows back up."
+    },
+    {
+      "question": "What happens if I leave the purchase price empty?",
+      "answer": "The cost basis and yield on cost rows are hidden and the note reminds you that a purchase price unlocks them. The current yield and income rows are unaffected."
+    },
+    {
+      "question": "Does it include dividend taxes or reinvestment?",
+      "answer": "No. The figures are gross income before tax and assume the dividend per share stays constant. Reinvesting dividends and dividend growth are outside this simple yield calculation."
+    }
+  ]
+}

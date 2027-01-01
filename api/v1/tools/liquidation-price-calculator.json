@@ -1,0 +1,38 @@
+{
+  "slug": "liquidation-price-calculator",
+  "title": "Futures Liquidation Price Calculator",
+  "description": "Estimate the isolated-margin liquidation price for a long or short futures position, plus distance to liquidation and initial margin. Runs in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/liquidation-price-calculator/",
+  "howTo": [
+    "Choose Side: Long if you bought expecting the price to rise, Short if you sold expecting it to fall.",
+    "Enter the Entry price of the position.",
+    "Set the Leverage the exchange gives you, for example 10 for ten times.",
+    "Type the Maintenance margin (%) from the exchange’s tier table; 0.5 is the default.",
+    "Read the large figure for the liquidation price, then check the distance to liquidation and the margin rows.",
+    "Switch the side or change leverage to see how sensitive the liquidation level is before committing real margin."
+  ],
+  "faq": [
+    {
+      "question": "Which formula does the calculator use?",
+      "answer": "For a long: entry × (1 − 1 ÷ leverage + maintenance margin fraction). For a short: entry × (1 + 1 ÷ leverage − maintenance margin fraction). The maintenance margin percentage is divided by 100 before use."
+    },
+    {
+      "question": "Why is my exchange’s liquidation price slightly different?",
+      "answer": "Exchanges include trading fees, funding payments and tiered maintenance margins, and some use mark price rather than last price. This calculator deliberately ignores fees and funding so you can see the pure leverage effect."
+    },
+    {
+      "question": "Is the initial margin for my whole position?",
+      "answer": "The row shows the margin for one unit. Multiply it by the number of coins or contracts in your position, or note that initial margin equals position value divided by leverage."
+    },
+    {
+      "question": "What happens at high leverage?",
+      "answer": "At leverage equal to 1 ÷ maintenance margin the formula returns a liquidation price of zero for a long, which is not a realistic level. The calculator still requires leverage of at least 1 and rejects a liquidation price at or below zero."
+    },
+    {
+      "question": "Does this work for cross margin?",
+      "answer": "No. Cross margin draws on the entire account balance, so the liquidation price depends on every open position. The formula here describes an isolated-margin position."
+    }
+  ]
+}

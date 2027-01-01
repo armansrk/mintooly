@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position Size Calculator — Free Online Tool | ToolkitSmith</title>
+<meta name="description" content="Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
+<link rel="canonical" href="https://toolkitsmith.com/tools/position-size-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ToolkitSmith">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Position Size Calculator — Free Online Tool | ToolkitSmith">
+<meta property="og:description" content="Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.">
+<meta property="og:url" content="https://toolkitsmith.com/tools/position-size-calculator/">
+<meta property="og:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Position Size Calculator — Free Online Tool | ToolkitSmith">
+<meta name="twitter:description" content="Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.">
+<meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="theme-color" content="#ECEFE8">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/theme-v2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 212 browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Position Size Calculator","description":"Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.","url":"https://toolkitsmith.com/tools/position-size-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to use Position Size Calculator","step":[{"@type":"HowToStep","position":1,"text":"Enter your total trading capital in Account balance."},{"@type":"HowToStep","position":2,"text":"Set the percentage you are prepared to lose on this one trade in Risk per trade (%) — one to two percent is a common convention."},{"@type":"HowToStep","position":3,"text":"Type the Entry price and the Stop-loss price; the side is worked out from which one is higher."},{"@type":"HowToStep","position":4,"text":"Leave Leverage at 1 for a cash trade, or enter the leverage offered on the instrument to see the margin."},{"@type":"HowToStep","position":5,"text":"Read the large figure for the number of units, then check Risk amount, Position value, Margin required and Distance to stop."},{"@type":"HowToStep","position":6,"text":"Adjust the stop to see how a tighter stop increases the position size while keeping the same risk in money terms."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does leverage not change the position size?","acceptedAnswer":{"@type":"Answer","text":"Because the size comes from the risk you accept and the distance to the stop. Leverage only reduces how much cash the exchange locks as margin: the margin row is position value divided by leverage, while the risk amount stays the same."}},{"@type":"Question","name":"How do I know if I am going long or short?","acceptedAnswer":{"@type":"Answer","text":"The tool decides automatically. If the stop is below the entry it sizes a long position, if the stop is above the entry it sizes a short, and the subtitle states which side it detected."}},{"@type":"Question","name":"What happens if the stop equals the entry?","acceptedAnswer":{"@type":"Answer","text":"The distance between the two prices would be zero, so the calculation is skipped and the result panel shows the fill-in prompt. Move the stop away from the entry to get a result."}},{"@type":"Question","name":"Is the risk per trade limited?","acceptedAnswer":{"@type":"Answer","text":"Values between above zero and 100% are accepted. Anything above zero is usable, but risk per trade is normally kept at one to two percent of the account, and the tool leaves that judgement to you."}},{"@type":"Question","name":"Does it include fees and funding?","acceptedAnswer":{"@type":"Answer","text":"No. The risk amount covers only the price move from entry to stop. Fees, spread and funding add to the real loss, so keep a small buffer or add them to the per-unit risk by moving the stop slightly further away."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Finance & Crypto","item":"https://toolkitsmith.com/categories/finance-tools/"},{"@type":"ListItem","position":3,"name":"Position Size Calculator","item":"https://toolkitsmith.com/tools/position-size-calculator/"}]}</script>
+</head>
+<body data-page="tool">
+<a class="wb-skip" href="#main">Skip to content</a>
+<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+    <nav class="tn-nav" aria-label="Categories">
+      <a href="../../categories/pdf-tools/">PDF</a><a href="../../categories/image-tools/">Image</a><a href="../../categories/text-tools/">Text</a><a href="../../categories/developer-tools/">Developer</a><a href="../../categories/calculators/">Calculators</a><a href="../../categories/cooking-tools/">Cooking</a><a href="../../categories/finance-tools/">Finance</a><a href="../../categories/health-fitness-tools/">Health</a><a href="../../categories/home-diy-tools/">Home</a><a href="../../guides/">Guides</a>
+    </nav>
+    <div class="tn-header-actions">
+      <a class="tn-icon-btn" href="../../#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <details class="tn-lang">
+<summary aria-label="Language: English" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg><span class="tn-lang-code">EN</span></summary>
+<ul class="tn-lang-menu"><li><a href="/tools/position-size-calculator/" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li></ul>
+</details>
+      <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a><span>/</span><a href="../../categories/finance-tools/">Finance &amp; Crypto</a><span>/</span><span>Position Size Calculator</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Finance &amp; Crypto</span>
+    <h1>Position Size Calculator</h1>
+    <p class="tn-lead">Size a long or short trade from your account balance, risk percentage, entry price and stop-loss, with position value and required margin. Runs in your browser.</p>
+  </header>
+  <section class="tn-tool-card" aria-label="Position Size Calculator">
+    <div id="tool-mount" data-tool="position-size-calculator"></div>
+  </section>
+  <div class="tn-trustrow">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>100% free</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>No sign-up</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Works offline</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Files never leave your device</span>
+  </div>
+  <p class="tn-tool-report"><a href="mailto:support@toolkitsmith.com?subject=Problem%20with%20Position%20Size%20Calculator&amp;body=Tool%3A%20Position%20Size%20Calculator%0AURL%3A%20https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fposition-size-calculator%2F%0A%0AWhat%20happened%3A%0AWhat%20I%20expected%3A%0ABrowser%3A%20">Report a problem with this tool</a></p>
+  <div class="tn-ad" data-ad="inline"></div>
+  <div class="tn-content">
+    <div class="tn-main">
+      <section class="tn-panel">
+        <h2>What is Position Size Calculator?</h2>
+        <p>Position sizing answers one question: given how much of an account you are willing to lose on a single trade, how many units should you buy? The calculator multiplies the account balance by the risk percentage to get the risk amount, then divides it by the distance between the entry price and the stop-loss price to get the position size in units. The position value is units × entry price, and dividing that by leverage gives the margin the broker or exchange will lock. The direction is inferred from the levels: a stop below the entry is a long trade, a stop above the entry is a short, and entering the same price for both is rejected because the risk per unit would be zero. The distance to the stop is also reported as a percentage of the entry price.</p>
+        <ul>
+          <li>Risk amount = account balance × risk per trade ÷ 100, the maximum you plan to lose if the stop is hit.</li>
+          <li>Position size in units = risk amount ÷ |entry price − stop-loss price|.</li>
+          <li>Direction is detected automatically: a stop below entry sizes a long, a stop above entry sizes a short.</li>
+          <li>Leverage only changes the margin required, not the risk per trade or the number of units.</li>
+          <li>A stop-loss price equal to the entry price is rejected instead of returning an infinite position size.</li>
+        </ul>
+      </section>
+      <section class="tn-panel">
+        <h2>How to use Position Size Calculator</h2>
+        <ol>
+          <li>Enter your total trading capital in Account balance.</li>
+          <li>Set the percentage you are prepared to lose on this one trade in Risk per trade (%) — one to two percent is a common convention.</li>
+          <li>Type the Entry price and the Stop-loss price; the side is worked out from which one is higher.</li>
+          <li>Leave Leverage at 1 for a cash trade, or enter the leverage offered on the instrument to see the margin.</li>
+          <li>Read the large figure for the number of units, then check Risk amount, Position value, Margin required and Distance to stop.</li>
+          <li>Adjust the stop to see how a tighter stop increases the position size while keeping the same risk in money terms.</li>
+        </ol>
+      </section>
+      <section class="tn-panel">
+        <h2>Position Size Calculator: a real-world example</h2>
+        <p>An account of 10,000 risking 1% per trade gives a risk amount of 100.00. With an entry at 100 and a stop at 95 the risk per unit is 5, so the position size is 20 units, worth 2,000.00, and the distance to the stop is 5.00%. At 1× leverage the full 2,000.00 must be posted as margin. The same account risking 2% on a short with an entry of 250 and a stop at 280 would size 1,000.00 ÷ 30 = 33.3333 units, worth 8,333.33 with 2,777.78 of margin at 3× leverage and a 12.00% distance to the stop.</p>
+      </section>
+      <section class="tn-panel">
+        <h2>Tips for Position Size Calculator</h2>
+        <ul>
+          <li>Decide the stop level from the chart first and let the calculator tell you the size, rather than picking a size and placing the stop to fit.</li>
+          <li>Remember the risk amount ignores slippage and gaps: a stop that fills worse than planned will lose more than the figure shown.</li>
+          <li>Leverage raises margin efficiency and liquidation risk at the same time, so check the position against a liquidation calculator as well.</li>
+          <li>For an account in one currency and an instrument priced in another, convert the entry and stop to account currency first.</li>
+        </ul>
+        <p>Money maths goes wrong in small, compounding ways: a fee counted twice, an annual rate used as a monthly one, profit shown before fees. These finance and crypto calculators spell out the formula, show every intermediate number and run entirely in your tab — so you can check the maths yourself before committing real money.</p>
+        
+      </section>
+      <section class="tn-panel">
+        <h2>Position Size Calculator: privacy and security</h2>
+        <ul>
+          <li>The balance, entry and stop values are computed in the browser and never uploaded to a server.</li>
+          <li>No broker connection or account login is involved; the tool cannot place or read any orders.</li>
+          <li>Closing the tab discards everything you typed, leaving no stored history.</li>
+          <li>Works offline after the first load, so it is usable during a market session without a connection.</li>
+        </ul>
+      </section>
+      <section class="tn-panel tn-faq">
+        <h2>Position Size Calculator — frequently asked questions</h2>
+        <details><summary>Why does leverage not change the position size?</summary><p>Because the size comes from the risk you accept and the distance to the stop. Leverage only reduces how much cash the exchange locks as margin: the margin row is position value divided by leverage, while the risk amount stays the same.</p></details>
+        <details><summary>How do I know if I am going long or short?</summary><p>The tool decides automatically. If the stop is below the entry it sizes a long position, if the stop is above the entry it sizes a short, and the subtitle states which side it detected.</p></details>
+        <details><summary>What happens if the stop equals the entry?</summary><p>The distance between the two prices would be zero, so the calculation is skipped and the result panel shows the fill-in prompt. Move the stop away from the entry to get a result.</p></details>
+        <details><summary>Is the risk per trade limited?</summary><p>Values between above zero and 100% are accepted. Anything above zero is usable, but risk per trade is normally kept at one to two percent of the account, and the tool leaves that judgement to you.</p></details>
+        <details><summary>Does it include fees and funding?</summary><p>No. The risk amount covers only the price move from entry to stop. Fees, spread and funding add to the real loss, so keep a small buffer or add them to the per-unit risk by moving the stop slightly further away.</p></details>
+      </section>
+      
+      <section class="tn-panel">
+        <h2>Related finance &amp; crypto</h2>
+        <div class="tn-grid" id="related-tools"><a class="tn-card" href="../inflation-calculator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.7-1.6-1.1-2.8-1.1-1.8 0-3.2.9-3.2 2.1 0 1.2 1.1 1.8 3.2 2.3 2.1.5 3.2 1.1 3.2 2.3 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.2-.4-2.8-1.1M12 6.5v11"/></svg></span><span class="tn-card-body"><strong>Inflation Calculator</strong><small>See what an amount becomes after years of inflation, with the total change and purchasing-power loss. Negative years give the equivalent past value. Runs in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../crypto-profit-calculator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.7-1.6-1.1-2.8-1.1-1.8 0-3.2.9-3.2 2.1 0 1.2 1.1 1.8 3.2 2.3 2.1.5 3.2 1.1 3.2 2.3 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.2-.4-2.8-1.1M12 6.5v11"/></svg></span><span class="tn-card-body"><strong>Crypto Profit Calculator</strong><small>Work out crypto net profit after buy and sell fees, ROI, total fees paid and the break-even sell price. Everything is calculated in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../rsi-calculator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.7-1.6-1.1-2.8-1.1-1.8 0-3.2.9-3.2 2.1 0 1.2 1.1 1.8 3.2 2.3 2.1.5 3.2 1.1 3.2 2.3 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.2-.4-2.8-1.1M12 6.5v11"/></svg></span><span class="tn-card-body"><strong>RSI Calculator</strong><small>Calculate Wilder’s Relative Strength Index from a list of prices and see whether the latest reading is overbought, oversold or neutral. Runs in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../moving-average-calculator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.7-1.6-1.1-2.8-1.1-1.8 0-3.2.9-3.2 2.1 0 1.2 1.1 1.8 3.2 2.3 2.1.5 3.2 1.1 3.2 2.3 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.2-.4-2.8-1.1M12 6.5v11"/></svg></span><span class="tn-card-body"><strong>Moving Average Calculator</strong><small>Compute the latest SMA or EMA from a list of prices, see how far the latest price sits from it and list the recent values. Runs in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../liquidation-price-calculator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.7-1.6-1.1-2.8-1.1-1.8 0-3.2.9-3.2 2.1 0 1.2 1.1 1.8 3.2 2.3 2.1.5 3.2 1.1 3.2 2.3 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.2-.4-2.8-1.1M12 6.5v11"/></svg></span><span class="tn-card-body"><strong>Futures Liquidation Price Calculator</strong><small>Estimate the isolated-margin liquidation price for a long or short futures position, plus distance to liquidation and initial margin. Runs in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../dividend-yield-calculator/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.4c-.6-.7-1.6-1.1-2.8-1.1-1.8 0-3.2.9-3.2 2.1 0 1.2 1.1 1.8 3.2 2.3 2.1.5 3.2 1.1 3.2 2.3 0 1.2-1.4 2.1-3.2 2.1-1.2 0-2.2-.4-2.8-1.1M12 6.5v11"/></svg></span><span class="tn-card-body"><strong>Dividend Yield Calculator</strong><small>Calculate dividend yield, annual, quarterly and monthly income and yield on cost from share price, dividend per share and share count. Runs in your browser.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/finance-tools/">Browse all Finance &amp; Crypto →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>Popular tools</strong>
+        <a href="../merge-pdf/">Merge PDF</a><a href="../compress-image/">Compress Image</a><a href="../word-counter/">Word Counter</a><a href="../qr-code-generator/">QR Code Generator</a><a href="../password-generator/">Password Generator</a><a href="../json-formatter/">JSON Formatter</a>
+      </div>
+      <div class="tn-side-links tn-share">
+        <strong>Share this tool</strong>
+        <div class="tn-share-row">
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fposition-size-calculator%2F&text=Position%20Size%20Calculator%20%E2%80%94%20free%20online%20tool%20on%20ToolkitSmith" target="_blank" rel="noopener nofollow" aria-label="Share on X">X</a>
+          <a href="https://api.whatsapp.com/send?text=Position%20Size%20Calculator%20%E2%80%94%20free%20online%20tool%20on%20ToolkitSmith%20https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fposition-size-calculator%2F" target="_blank" rel="noopener nofollow" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fposition-size-calculator%2F&text=Position%20Size%20Calculator%20%E2%80%94%20free%20online%20tool%20on%20ToolkitSmith" target="_blank" rel="noopener nofollow" aria-label="Share on Telegram">Telegram</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fposition-size-calculator%2F" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftoolkitsmith.com%2Ftools%2Fposition-size-calculator%2F" target="_blank" rel="noopener nofollow" aria-label="Share on Facebook">Facebook</a>
+        </div>
+      </div>
+      <details class="tn-side-links tn-embed-box">
+        <summary>Embed this tool</summary>
+        <div class="tn-embed-body">
+          <label for="embed-code-position-size-calculator">Iframe code</label>
+          <textarea id="embed-code-position-size-calculator" class="tn-textarea" readonly rows="4" spellcheck="false">&lt;iframe src=&quot;https://toolkitsmith.com/embed/position-size-calculator/&quot; width=&quot;100%&quot; height=&quot;560&quot; loading=&quot;lazy&quot; title=&quot;Position Size Calculator — free tool by ToolkitSmith&quot; style=&quot;border:1px solid #dde3da;border-radius:12px&quot;&gt;&lt;/iframe&gt;</textarea>
+          <button class="tn-btn secondary" type="button" data-embed-copy>Copy code</button>
+          <p class="tn-embed-status" role="status" aria-live="polite"></p>
+        </div>
+      </details>
+    </aside>
+  </div>
+</main>
+<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+        <p>212+ free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+      </div>
+      <div><h3>Popular</h3><a href="../../tools/merge-pdf/">Merge PDF</a><a href="../../tools/compress-image/">Compress Image</a><a href="../../tools/word-counter/">Word Counter</a><a href="../../tools/qr-code-generator/">QR Code Generator</a></div>
+      <div><h3>Categories</h3><a href="../../categories/pdf-tools/">PDF Tools</a><a href="../../categories/image-tools/">Image Tools</a><a href="../../categories/text-tools/">Text Tools</a><a href="../../categories/developer-tools/">Developer Tools</a><a href="../../categories/unit-converters/">Unit Converters</a><a href="../../categories/calculators/">Calculators</a><a href="../../categories/web-seo-tools/">Web &amp; SEO</a><a href="../../categories/generators/">Generators</a><a href="../../categories/cooking-tools/">Cooking &amp; Kitchen</a><a href="../../categories/finance-tools/">Finance &amp; Crypto</a><a href="../../categories/health-fitness-tools/">Health &amp; Fitness</a><a href="../../categories/home-diy-tools/">Home &amp; DIY</a></div>
+<div><h3>Site</h3><a href="../../guides/">Guides</a><a href="../../tools/">All tools A–Z</a><a href="../../compare/">Compare</a><a href="../../api/">API</a><a href="../../chrome-extension/">Chrome extension</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
+  </div>
+</footer>
+<script src="../../assets/js/consent.js" defer></script>
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/data-cooking.js"></script>
+<script src="../../assets/js/data-finance.js"></script>
+<script src="../../assets/js/data-health.js"></script>
+<script src="../../assets/js/data-home.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/engines-calc.js"></script>
+<script src="../../assets/js/engines-chart.js"></script>
+<script src="../../assets/js/engines-cooking.js"></script>
+<script src="../../assets/js/engines-dev.js"></script>
+<script src="../../assets/js/engines-file.js"></script>
+<script src="../../assets/js/engines-finance.js"></script>
+<script src="../../assets/js/engines-health.js"></script>
+<script src="../../assets/js/engines-home.js"></script>
+<script src="../../assets/js/engines-text.js"></script>
+<script src="../../assets/js/engines-webgen.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "slug": "sleep-calculator",
+  "title": "Sleep Cycle Calculator",
+  "description": "Find the best bedtime or wake-up time from 90-minute sleep cycles, with recommended times that wrap cleanly across midnight. Runs in your browser.",
+  "category": "Health & Fitness",
+  "categorySlug": "health-fitness-tools",
+  "url": "https://toolkitsmith.com/tools/sleep-calculator/",
+  "howTo": [
+    "Pick I want to wake up at or I am going to bed at in the Mode list.",
+    "Set the alarm time or bedtime in the Time field using 24-hour HH:MM.",
+    "Read the large line: it is the recommended opposite time for 5 complete cycles.",
+    "Check the table for the 6-cycle and 4-cycle alternatives if you want more or less sleep.",
+    "Switch modes to plan either direction from the same clock time.",
+    "Shift the time by a few minutes to see how the recommendations move."
+  ],
+  "faq": [
+    {
+      "question": "Why 90-minute cycles?",
+      "answer": "Adult sleep alternates between non-REM and REM stages in cycles that typically last about 90 minutes, first in deep slow-wave sleep and later in longer REM periods. Waking near the end of a cycle tends to feel more refreshed than waking in the middle of deep sleep."
+    },
+    {
+      "question": "Why add 15 minutes?",
+      "answer": "Falling asleep is not instant. The average healthy adult takes roughly 10–20 minutes to drift off after lights out, so the calculator assumes 15 minutes of sleep onset before the first cycle begins."
+    },
+    {
+      "question": "Is this the same as counting 8 hours back?",
+      "answer": "No. Counting hours ignores cycle boundaries: 7.5 hours is five full cycles, while 8 hours lands in the middle of the sixth. The table lets you aim for a cycle boundary instead."
+    },
+    {
+      "question": "What if a baby or a shift wakes me mid-cycle?",
+      "answer": "No calculator can predict that. Use the table as a starting point and add a nap when broken nights stack up."
+    },
+    {
+      "question": "Does it work with a 24-hour clock?",
+      "answer": "Yes. The Time field uses HH:MM in 24-hour format, and the result times do the same; they wrap automatically past midnight."
+    }
+  ]
+}

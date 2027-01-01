@@ -1,0 +1,38 @@
+{
+  "slug": "crypto-profit-calculator",
+  "title": "Crypto Profit Calculator",
+  "description": "Work out crypto net profit after buy and sell fees, ROI, total fees paid and the break-even sell price. Everything is calculated in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/crypto-profit-calculator/",
+  "howTo": [
+    "Enter how many coins you traded in Quantity (coins); fractional amounts like 0.5 are fine.",
+    "Type the price you paid per coin in Buy price and the price you sold at in Sell price.",
+    "Enter the exchange fee for each side in Buy fee (%) and Sell fee (%).",
+    "Read the large figure: that is net profit after both fees.",
+    "Check the rows for cost including the buy fee, proceeds after the sell fee, total fees, ROI and the break-even sell price.",
+    "Change the sell price to see how far the trade can fall before it stops being profitable."
+  ],
+  "faq": [
+    {
+      "question": "How are fees applied — to the quantity or to the value?",
+      "answer": "Fees are taken as a percentage of the trade value on each side. The buy fee is cost × fee ÷ 100 and the sell fee is proceeds × fee ÷ 100, which matches the standard percentage fee most exchanges charge."
+    },
+    {
+      "question": "Why is ROI slightly lower than (sell − buy) ÷ buy?",
+      "answer": "Because ROI is divided by the total invested amount, purchase cost plus the buy fee, and net profit already has both fees removed. On the default trade the simple gain is 40.00% while the ROI after fees is 39.72%."
+    },
+    {
+      "question": "How is the break-even sell price derived?",
+      "answer": "Set proceeds × (1 − sell fee) equal to cost × (1 + buy fee) and solve for price: buy price × (1 + buy fee ÷ 100) ÷ (1 − sell fee ÷ 100). For 30,000 with 0.1% on each side that is 30,060.06."
+    },
+    {
+      "question": "Can it handle a losing trade?",
+      "answer": "Yes. When the sell price is below break-even the net profit is shown negative and ROI becomes negative too, which is exactly the information you need to size a stop."
+    },
+    {
+      "question": "Does it account for taxes or network gas fees?",
+      "answer": "No. Only the two percentage fees you enter are applied. Taxes and fixed network fees vary by jurisdiction and chain, so add them to the fee fields or subtract them from the profit yourself."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "concrete-calculator",
+  "title": "Concrete Calculator",
+  "description": "Calculate concrete volume for a slab or footing in m³ or yd³, then get 25 kg premix bags or cement, sand and gravel for a 1:2:4 mix — in your browser.",
+  "category": "Home & DIY",
+  "categorySlug": "home-diy-tools",
+  "url": "https://toolkitsmith.com/tools/concrete-calculator/",
+  "howTo": [
+    "Choose Slab or Footing, then enter the length, width and depth (thickness) of the pour.",
+    "Select metres for a metric estimate in cubic metres or feet for an imperial estimate in cubic yards.",
+    "Set the waste percentage — 5% is typical for a slab cast on a flat base.",
+    "Pick Premix 25 kg bags for ready-mixed bags, or 1:2:4 mix for cement, sand and gravel.",
+    "Read the volume, the volume with waste, and either the bag count or the three material quantities.",
+    "Switch the mix to compare a bagged product with a site mix; the numbers update immediately."
+  ],
+  "faq": [
+    {
+      "question": "Why do I get a different bag count from the bag's label?",
+      "answer": "Yields printed on premix bags vary between brands, roughly 0.011–0.013 m³ at the recommended water content. The calculator uses 0.012 m³ per 25 kg bag; if your label says something else, divide the volume with waste by that figure to get the bag count."
+    },
+    {
+      "question": "What is the 1.54 factor?",
+      "answer": "Loose sand and gravel contain air gaps, so the dry materials take more space than the wet concrete they make. Multiplying the wet volume by 1.54 gives the dry volume of loose materials you need to buy."
+    },
+    {
+      "question": "How much does cement weigh per cubic metre?",
+      "answer": "1,440 kg/m³ is the standard bulk density of cement powder. The calculator converts the cement volume to kilogrammes and then to 50 kg bags, rounding up."
+    },
+    {
+      "question": "Does it handle footings?",
+      "answer": "Yes — choose Footing in the Shape list; the formula length × width × depth is the same. For a strip footing enter the trench run as Length, the trench width as Width and the trench depth as Depth."
+    },
+    {
+      "question": "Why is cubic yards shown for imperial?",
+      "answer": "When the dimension fields are in feet, the result also shows cubic yards because that is how ready-mix concrete is ordered in the US and UK. The cubic metre equivalent is listed underneath for comparison."
+    }
+  ]
+}

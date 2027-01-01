@@ -35,7 +35,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith, tamamen kullanıcının tarayıcısında çalışan 185 tarayıcı tabanlı araçtan oluşan ücretsiz bir koleksiyondur — yükleme yok, kayıt yok, sonsuza dek ücretsiz."},{"@type":"WebSite","@id":"https://toolkitsmith.com/tr/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/tr/","inLanguage":"tr","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith, tamamen kullanıcının tarayıcısında çalışan 212 tarayıcı tabanlı araçtan oluşan ücretsiz bir koleksiyondur — yükleme yok, kayıt yok, sonsuza dek ücretsiz."},{"@type":"WebSite","@id":"https://toolkitsmith.com/tr/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/tr/","inLanguage":"tr","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kredi Taksit Hesaplayıcı","description":"Aylık kredi ödemelerini, toplam faizi ve geri ödeme maliyetini hesaplayın.","url":"https://toolkitsmith.com/tr/tools/loan-emi-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Kredi Taksit Hesaplayıcı nasıl kullanılır","inLanguage":"tr","step":[{"@type":"HowToStep","position":1,"text":"Anaparayı Loan amount alanına yazın; varsayılan 200000."},{"@type":"HowToStep","position":2,"text":"Yıllık oranı Annual interest rate (%) alanına girin, örneğin yüzde altı için 6 — on ikiye kendiniz bölmeyin."},{"@type":"HowToStep","position":3,"text":"Süreyi Term (years) alanına ayarlayın; ondalık sayılar kabul edilir ve tam aya çevrilir."},{"@type":"HowToStep","position":4,"text":"Tablonun üzerindeki büyük değeri okuyun: bu, vadenin her ayı için Monthly payment değeridir."},{"@type":"HowToStep","position":5,"text":"Toplam ödenen, toplam faiz ve ödeme sayısı için alt satırları kontrol edin."},{"@type":"HowToStep","position":6,"text":"Teklifleri karşılaştırmak için oranı veya vadeyi ayarlayın; bir rakam değiştiği anda panel güncellenir, hiçbir şeyin kaydedilmesi veya kopyalanması gerekmez."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Ücret, vergi veya sigorta içeriyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Hesaplayıcı yalnızca anapara, yıllık oran ve vadeyi bilir. Düzenleme ücretleri, ipotek sigortası, emlak vergisi ve ödeme koruması formülün dışında kalır; aylık maliyet üzerindeki gerçek etkilerini görmek için bunları ödünç aldığınız tutara ekleyin veya ayrı hesaplayın."}},{"@type":"Question","name":"Bankamın teklifi neden birkaç kuruş farklı?","acceptedAnswer":{"@type":"Answer","text":"Kredi verenler faiz oranını, taksiti ya da ikisini birden farklı aşamalarda yuvarlar ve sabit aylık oran yerine her aydaki gerçek günleri kullanabilir. Buradaki formül yıllık oranı on ikiye böler ve vadeyi tam aya yuvarlar; bu yüzden birkaç kuruşluk farklar beklenir."}},{"@type":"Question","name":"Vadeyi ay olarak girebilir miyim?","acceptedAnswer":{"@type":"Answer","text":"Doğrudan değil. Alan Term (years) olarak etiketlenir ve kod onu on ikiyle çarpıp en yakın tam aya yuvarlar. 30 aylık bir kredi 2.5 yıldır ve 30 ödeme üretir; 18 aylık bir kredi 1.5 yıldır. Kesirler kabul edilir; bu yüzden elle yuvarlama yoktur."}},{"@type":"Question","name":"%0 faizli bir krediyle ne olur?","acceptedAnswer":{"@type":"Answer","text":"Yine çalışır. Oran sıfır olduğunda kod anüite formülünü atlar ve kredi tutarını ödeme sayısına böler; böylece 2 yılda 12000 aylık 500 ödeme, ödünç alınan tutara eşit toplam ödenen ve sıfır faiz döndürür."}}]}</script>
@@ -168,7 +168,7 @@
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="/tr/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>PDF, görsel, metin ve daha fazlası için 185+ ücretsiz çevrimiçi araç. Tasarım gereği gizli — her şey tarayıcınızda çalışır ve çevrimdışı da çalışır.</p>
+        <p>PDF, görsel, metin ve daha fazlası için 212+ ücretsiz çevrimiçi araç. Tasarım gereği gizli — her şey tarayıcınızda çalışır ve çevrimdışı da çalışır.</p>
       </div>
       <div><h3>Popüler</h3><a href="/tr/tools/merge-pdf/">PDF Birleştir</a><a href="/tr/tools/compress-image/">Görsel Sıkıştır</a><a href="/tr/tools/word-counter/">Kelime Sayacı</a><a href="/tr/tools/qr-code-generator/">QR Kod Oluşturucu</a></div>
       <div><h3>Kategoriler</h3><a href="/tr/categories/pdf-tools/">PDF Araçları</a><a href="/tr/categories/image-tools/">Görsel Araçları</a><a href="/tr/categories/text-tools/">Metin Araçları</a><a href="/tr/categories/developer-tools/">Geliştirici Araçları</a><a href="/tr/categories/unit-converters/">Birim Dönüştürücüler</a><a href="/tr/categories/calculators/">Hesaplayıcılar</a></div>
@@ -179,11 +179,20 @@
 </footer>
 <script src="/assets/js/consent.js" defer></script>
 <script src="/assets/js/tools-data.js"></script>
+<script src="/assets/js/data-cooking.js"></script>
+<script src="/assets/js/data-finance.js"></script>
+<script src="/assets/js/data-health.js"></script>
+<script src="/assets/js/data-home.js"></script>
 <script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-calc.js"></script>
+<script src="/assets/js/engines-chart.js"></script>
+<script src="/assets/js/engines-cooking.js"></script>
+<script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-file.js"></script>
+<script src="/assets/js/engines-finance.js"></script>
+<script src="/assets/js/engines-health.js"></script>
+<script src="/assets/js/engines-home.js"></script>
+<script src="/assets/js/engines-text.js"></script>
 <script src="/assets/js/engines-webgen.js"></script>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>

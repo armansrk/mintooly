@@ -1,0 +1,38 @@
+{
+  "slug": "moving-average-calculator",
+  "title": "Moving Average Calculator",
+  "description": "Compute the latest SMA or EMA from a list of prices, see how far the latest price sits from it and list the recent values. Runs in your browser.",
+  "category": "Finance & Crypto",
+  "categorySlug": "finance-tools",
+  "url": "https://toolkitsmith.com/tools/moving-average-calculator/",
+  "howTo": [
+    "Paste your price series into the Prices box; the default list of twelve values loads with the page.",
+    "Set the averaging window in Period — five is the default and matches a one-week view on daily data.",
+    "Choose Type: SMA (Simple) or EMA (Exponential).",
+    "Read the large figure for the latest moving-average value.",
+    "Check the subtitle to see whether the last price is above or below the average and by what percentage.",
+    "Scan the table rows for the latest price, the change versus the average, and the last ten series values."
+  ],
+  "faq": [
+    {
+      "question": "What is the difference between SMA and EMA here?",
+      "answer": "The SMA gives every price in the window equal weight. The EMA starts from the same N-period SMA but then applies a 2 ÷ (N + 1) smoothing factor, so recent prices pull the line further. On the default data a 5-period SMA ends at 19 while the EMA ends at 18.8384."
+    },
+    {
+      "question": "How is the EMA seeded?",
+      "answer": "The first EMA value is the simple average of the first N prices. Every later value is previous EMA + 2 ÷ (N + 1) × (price − previous EMA), which matches the standard charting convention."
+    },
+    {
+      "question": "Why does the series start later than the price list?",
+      "answer": "A moving average cannot exist until the window is full. With a 5-period average the first value corresponds to the fifth price, so the series is shorter than the input by the period minus one."
+    },
+    {
+      "question": "What is the “Change vs MA” row?",
+      "answer": "It is (latest price − latest average) ÷ latest average expressed as a percentage, positive when price trades above the average and negative when it trades below."
+    },
+    {
+      "question": "Can I calculate a weighted moving average?",
+      "answer": "No. Only the simple and exponential variants are offered, because those are the two most charting software uses and the ones this page can keep instant without extra inputs."
+    }
+  ]
+}
