@@ -30,7 +30,6 @@ const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
 const NAV_LABELS = { pdf: 'PDF', image: 'Image', text: 'Text', dev: 'Developer', calc: 'Calculators', finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home', travel: 'Travel', electronics: 'Electronics', education: 'Education', business: 'Business', auto: 'Auto', stats: 'Stats', media: 'Audio & Video', security: 'Security', calendar: 'Calendar', legal: 'Legal' };
 const NAV_IDS = ['pdf', 'image', 'text', 'dev', 'calc', ...categories.map((c) => c.id).filter((id) => !['pdf', 'image', 'text', 'dev', 'calc', 'convert', 'web', 'gen'].includes(id))];
 const navLinks = (p) => NAV_IDS.filter((id) => CAT_SLUG[id]).map((id) => `<a href="${p}categories/${CAT_SLUG[id]}/index.html">${esc(NAV_LABELS[id] || catById[id].name)}</a>`).join('') + `<a href="${p}guides/index.html">Guides</a>`;
-const catUrl = (id) => `${SITE}/categories/${CAT_SLUG[id]}/`;
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj)}</script>`;
