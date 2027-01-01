@@ -1,0 +1,220 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "Alat PDF",
+      "blurb": "Gabung, pisah, putar, dan konversi file PDF langsung di browser Anda.",
+      "intro": "PDF adalah format tempat kontrak, faktur, dan CV datang — sekaligus format yang paling sulit diubah tanpa perangkat lunak berbayar. Alat PDF ToolkitSmith membuka file di tab browser Anda, bukan di server, jadi Anda bisa mengubahnya persis di tempat file itu sudah tersimpan di disk.",
+      "faqs": [
+        [
+          "Apakah alat pdf ini benar-benar gratis?",
+          "Ya — semua alat di Alat PDF gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah alat pdf mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak alat pdf di sini?",
+          "Ada 14 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Alat PDF mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "image": {
+      "name": "Alat Gambar",
+      "blurb": "Kompres, ubah ukuran, konversi, dan edit gambar tanpa mengunggahnya.",
+      "intro": "Gambar adalah bagian terberat dari sebagian besar halaman — sekaligus tempat termudah untuk mengorbankan privasi atau performa. Alat-alat ini membaca piksel langsung di browser Anda dengan Canvas API, jadi foto tidak perlu meninggalkan perangkat.",
+      "faqs": [
+        [
+          "Apakah alat gambar ini benar-benar gratis?",
+          "Ya — semua alat di Alat Gambar gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah alat gambar mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak alat gambar di sini?",
+          "Ada 18 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Alat Gambar mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "text": {
+      "name": "Alat Teks",
+      "blurb": "Hitung, ubah, rapikan, dan analisis teks secara instan.",
+      "intro": "Pekerjaan teks itu berulang: menghitung, menghapus duplikat, mengubah kapitalisasi, menarik angka. Melakukannya dengan alat sekali pakai lebih baik daripada menulis skrip sementara — dan karena teks diproses secara lokal, kata sandi, draf, dan catatan pribadi tetap privat.",
+      "faqs": [
+        [
+          "Apakah alat teks ini benar-benar gratis?",
+          "Ya — semua alat di Alat Teks gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah alat teks mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak alat teks di sini?",
+          "Ada 36 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Alat Teks mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "dev": {
+      "name": "Alat Developer",
+      "blurb": "Format, encode, hash, dan debug tanpa persiapan apa pun.",
+      "intro": "Tugas kecil developer tidak seharusnya menuntut pemasangan CLI atau mengunggah payload ke server orang lain. Utilitas ini menjalankan algoritma yang sama seperti library — parsing JSON, hashing, encoding, regex — langsung di tab, jadi tetap bekerja di mesin yang terputus dari jaringan.",
+      "faqs": [
+        [
+          "Apakah alat developer ini benar-benar gratis?",
+          "Ya — semua alat di Alat Developer gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah alat developer mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak alat developer di sini?",
+          "Ada 40 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Alat Developer mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "convert": {
+      "name": "Konverter Satuan",
+      "blurb": "Konversi panjang, berat, suhu, data, dan banyak lagi.",
+      "intro": "Konversi satuan hanyalah aritmetika sederhana yang dibungkus konstanta yang sering terlupakan. Menyimpan semua faktor konversi di satu tempat — lengkap dengan rumus yang ditampilkan — memudahkan Anda memeriksa hitungannya alih-alih memercayai kotak hitam.",
+      "faqs": [
+        [
+          "Apakah konverter satuan ini benar-benar gratis?",
+          "Ya — semua alat di Konverter Satuan gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah konverter satuan mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak konverter satuan di sini?",
+          "Ada 23 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Konverter Satuan mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "calc": {
+      "name": "Kalkulator",
+      "blurb": "Kalkulator keuangan, kesehatan, tanggal, dan matematika sehari-hari.",
+      "intro": "Matematika sehari-hari — pinjaman, persentase, tip, tanggal, BMI — adalah tempat orang membuat kesalahan paling mahal. Kalkulator yang menampilkan rumus dan setiap langkah secara transparan membuat Anda bisa memeriksa hasilnya, bukan sekadar berharap.",
+      "faqs": [
+        [
+          "Apakah kalkulator ini benar-benar gratis?",
+          "Ya — semua alat di Kalkulator gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah kalkulator mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak kalkulator di sini?",
+          "Ada 27 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Kalkulator mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "web": {
+      "name": "Web dan SEO",
+      "blurb": "Buat meta tag, robots.txt, slug, dan tautan kampanye.",
+      "intro": "SEO dan metadata web adalah potongan teks kecil yang menentukan bagaimana halaman Anda tampil di hasil pencarian, kartu sosial, dan jawaban AI. Generator ini menghasilkan potongan valid yang siap tempel, dalam urutan yang tepat untuk platform yang membacanya.",
+      "faqs": [
+        [
+          "Apakah alat web dan seo ini benar-benar gratis?",
+          "Ya — semua alat di Web dan SEO gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah alat web dan seo mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak alat web dan seo di sini?",
+          "Ada 12 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Alat Web dan SEO mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    },
+    "gen": {
+      "name": "Generator",
+      "blurb": "Kata sandi, kode QR, UUID, lorem ipsum, dan data acak.",
+      "intro": "Kata sandi, UUID, kode QR, dan data contoh perlu tidak terduga atau unik — bukan diambil dari server. Generator ini memakai RNG kriptografis browser, jadi nilainya dibuat di perangkat Anda dan tidak pernah dilihat orang lain.",
+      "faqs": [
+        [
+          "Apakah generator ini benar-benar gratis?",
+          "Ya — semua alat di Generator gratis, tanpa daftar, tanpa watermark, dan tanpa batas."
+        ],
+        [
+          "Apakah generator mengunggah file saya?",
+          "Tidak. Semua alat berjalan di dalam browser Anda dengan JavaScript, jadi file dan teks tidak pernah meninggalkan perangkat Anda."
+        ],
+        [
+          "Apakah alat ini berfungsi offline?",
+          "Ya. Pasang ToolkitSmith sebagai PWA dan alat yang sudah di-cache tetap berfungsi tanpa internet."
+        ],
+        [
+          "Berapa banyak generator di sini?",
+          "Ada 10 alat dalam kategori ini, dan seluruh koleksi ToolkitSmith berisi 180 alat di 8 kategori."
+        ],
+        [
+          "Generator mana yang sebaiknya saya mulai?",
+          "Pilih alat paling populer di bagian atas daftar — atau gunakan pencarian untuk langsung menuju tugas yang Anda butuhkan."
+        ]
+      ]
+    }
+  }
+}

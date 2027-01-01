@@ -26,7 +26,7 @@
     const previewWrap = h('div', { class: 'tn-preview-wrap' });
     const result = h('div', { class: 'tn-result-area' });
     const info = h('span', { class: 'tn-badge', text: 'No image selected' });
-    const status = h('p', { class: 'tn-status' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite' });
 
     let builder;
     const showResult = (canvas, blob, filename, meta) => {
@@ -239,6 +239,47 @@
           return { canvas: previewCanvas, blob: zip, filename: baseName(file.name || 'favicon') + '-favicons.zip', meta: `${sizes.length} PNG icons (16–512 px)` };
         }
       }),
+      'ico': () => {
+        const allSizes = [16, 32, 48, 64, 256];
+        const defaults = [16, 32, 48, 256];
+        const boxes = {};
+        const frames = h('div', { class: 'tn-ico-frames' });
+        let runSeq = 0;
+        const pickers = allSizes.map((s) => {
+          const box = h('input', { type: 'checkbox', checked: defaults.includes(s) });
+          boxes[s] = box;
+          return h('label', { class: 'tn-check' }, box, h('span', { text: `${s}×${s}` }));
+        });
+        return {
+          controls: [ui.field('Sizes to include', h('div', { class: 'tn-inline-options' }, pickers)), frames],
+          auto: true, watch: allSizes.map((s) => boxes[s]),
+          run: async (img, file) => {
+            const chosen = allSizes.filter((s) => boxes[s].checked);
+            if (!chosen.length) throw new Error('choose at least one icon size');
+            const seq = ++runSeq;
+            const entries = [];
+            const nodes = [];
+            let largest = null;
+            for (const s of chosen) {
+              const canvas = makeCanvas(s, s);
+              const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, s, s);
+              const blob = await toBlob(canvas, 'image/png');
+              entries.push({ size: s, data: new Uint8Array(await blob.arrayBuffer()) });
+              const frame = makeCanvas(s, s);
+              frame.getContext('2d').drawImage(canvas, 0, 0);
+              nodes.push(h('div', { class: 'tn-ico-frame' }, frame, h('span', { text: `${s}×${s}` })));
+              largest = canvas;
+            }
+            if (seq !== runSeq) return null;
+            frames.innerHTML = '';
+            nodes.forEach((node) => frames.append(node));
+            const blob = new Blob([Nivra.packIco(entries)], { type: 'image/x-icon' });
+            return { canvas: largest, blob, filename: 'favicon.ico', meta: `${chosen.length} sizes · ${chosen.join(', ')} px · ${Nivra.formatBytes(blob.size)}` };
+          }
+        };
+      },
       'circle': () => ({
         controls: [], auto: true,
         run: async (img, file) => {
@@ -358,7 +399,7 @@
 
   registerEngine('pdf', (mount, p) => {
     const op = p.op;
-    const status = h('p', { class: 'tn-status' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite' });
     const result = h('div', { class: 'tn-result-area' });
     const state = { files: [] };
     let opts = {};
@@ -625,7 +666,7 @@
 
   /* ============================== IMAGE PALETTE ============================== */
   registerEngine('imagePalette', (mount) => {
-    const status = h('p', { class: 'tn-status', text: 'Drop an image to extract its colour palette.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Drop an image to extract its colour palette.' });
     const swatches = h('div', { class: 'tn-palette' });
     const cssOut = ui.resultText('CSS variables', 'palette.css', { rows: 8 });
     const hexOf = ({ r, g, b }) => '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -787,7 +828,7 @@
     const esc = Nivra.escapeHtml;
     const info = h('div', { class: 'tn-table-wrap' });
     const outArea = h('div', { class: 'tn-result-area' });
-    const status = h('p', { class: 'tn-status' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite' });
     const stripBtn = ui.button('Remove metadata and download', async () => { /* replaced on file load */ }, 'primary', { disabled: 'disabled' });
     let cleanFile = null;
 
@@ -867,9 +908,9 @@
     const target = ui.input({ type: 'number', value: 100, min: 5, max: 20000, step: 5 });
     const maxWidth = ui.input({ type: 'number', value: 0, min: 0, max: 20000, step: 100 });
     const formatSel = ui.select([['image/jpeg', 'JPEG'], ['image/webp', 'WebP']]);
-    const status = h('p', { class: 'tn-status', text: 'Choose an image to begin.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose an image to begin.' });
     const outArea = h('div', { class: 'tn-result-area' });
-    const preview = h('canvas', { class: 'tn-preview-canvas', style: 'max-width:100%;height:auto' });
+    const preview = h('canvas', { class: 'tn-preview-canvas', style: 'max-width:100%;height:auto', 'aria-label': 'Preview of the resized image' });
 
     const drawAt = (scale) => {
       const w = Math.max(1, Math.round(state.img.naturalWidth * scale));
@@ -924,7 +965,9 @@
       status.textContent = '';
       run();
     };
-    [target, maxWidth, formatSel].forEach((el) => { el.addEventListener('change', run); el.addEventListener('input', run); });
+    let runTimer = null;
+    const runLater = () => { clearTimeout(runTimer); runTimer = setTimeout(run, 350); };
+    [target, maxWidth, formatSel].forEach((el) => { el.addEventListener('change', run); el.addEventListener('input', runLater); });
 
     mount.append(
       ui.fileDrop('image/*', false, (files) => onFile(files[0])),
@@ -953,8 +996,8 @@
     const zoom = ui.input({ type: 'range', min: 100, max: 260, value: 100, step: 2 });
     const offX = ui.input({ type: 'range', min: -50, max: 50, value: 0, step: 1 });
     const offY = ui.input({ type: 'range', min: -50, max: 50, value: 0, step: 1 });
-    const preview = h('canvas', { style: 'max-width:260px;width:100%;height:auto;border:1px solid rgba(120,120,120,.35);background:#fff' });
-    const status = h('p', { class: 'tn-status', text: 'Choose a portrait photo to begin.' });
+    const preview = h('canvas', { style: 'max-width:260px;width:100%;height:auto;border:1px solid rgba(120,120,120,.35);background:#fff', 'aria-label': 'Passport photo preview' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a portrait photo to begin.' });
     const outArea = h('div', { class: 'tn-result-area' });
     const dims = h('p', { class: 'tn-hint' });
 
@@ -1025,7 +1068,7 @@
   });
 /* ============================ COMPRESS PDF ============================ */
   registerEngine('compressPdf', (mount) => {
-    const status = h('p', { class: 'tn-status', text: 'Choose a PDF to compress.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a PDF to compress.' });
     const result = h('div', { class: 'tn-result-area' });
     const dpiSel = ui.select([['1.2', '110 dpi — smallest'], ['1.6', '150 dpi — balanced'], ['2.2', '200 dpi — sharpest']], { value: '1.6' });
     const targetInput = ui.input({ type: 'number', min: 50, step: 10, placeholder: 'optional, e.g. 500 (KB)' });
@@ -1090,10 +1133,10 @@
 
   /* ============================ REDACT PDF ============================ */
   registerEngine('redactPdf', (mount) => {
-    const status = h('p', { class: 'tn-status', text: 'Choose a PDF, then drag black boxes over anything private.' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Choose a PDF, then drag black boxes over anything private.' });
     const result = h('div', { class: 'tn-result-area' });
-    const canvas = h('canvas', { style: 'max-width:100%;display:block' });
-    const overlay = h('canvas', { style: 'position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;touch-action:none' });
+    const canvas = h('canvas', { style: 'max-width:100%;display:block', 'aria-label': 'PDF page preview' });
+    const overlay = h('canvas', { style: 'position:absolute;left:0;top:0;width:100%;height:100%;cursor:crosshair;touch-action:none', 'aria-hidden': 'true' });
     const wrap = h('div', { style: 'position:relative;display:inline-block;max-width:100%;line-height:0' }, canvas, overlay);
     const nav = h('div', { class: 'tn-actions' });
     const prevBtn = ui.button('← Previous page', () => go(-1), 'secondary');
@@ -1212,8 +1255,8 @@
 
   /* ============================ SIGN PDF ============================ */
   registerEngine('signPdf', (mount) => {
-    const sig = h('canvas', { width: 600, height: 220, style: 'width:100%;max-width:440px;background:#fff;border:1px solid rgba(120,120,120,.35);border-radius:8px;touch-action:none;cursor:crosshair' });
-    const status = h('p', { class: 'tn-status', text: 'Draw your signature, then choose the PDF to sign.' });
+    const sig = h('canvas', { width: 600, height:220, role: 'img', 'aria-label': 'Signature pad — draw your signature or type your name below', style: 'width:100%;max-width:440px;background:#fff;border:1px solid rgba(120,120,120,.35);border-radius:8px;touch-action:none;cursor:crosshair' });
+    const status = h('p', { class: 'tn-status', role: 'status', 'aria-live': 'polite', text: 'Draw your signature, then choose the PDF to sign.' });
     const result = h('div', { class: 'tn-result-area' });
     const pageSel = ui.select([['last', 'Last page'], ['first', 'First page'], ['custom', 'Custom page number']]);
     const pageNumInput = ui.input({ type: 'number', min: 1, value: 1, step: 1 });
@@ -1283,12 +1326,263 @@
       }
     };
 
+    const typedName = ui.input({ placeholder: 'Type your name…' });
+    const useTyped = () => {
+      const name = (typedName.value || '').trim();
+      if (!name) return;
+      ctx.clearRect(0, 0, sig.width, sig.height);
+      ctx.fillStyle = '#111';
+      ctx.textBaseline = 'middle';
+      let size = 96;
+      const font = () => `italic ${size}px "Segoe Script", "Brush Script MT", "Comic Sans MS", cursive`;
+      ctx.font = font();
+      while (ctx.measureText(name).width > sig.width - 48 && size > 28) { size -= 6; ctx.font = font(); }
+      ctx.fillText(name, 24, sig.height / 2);
+      hasInk = true;
+    };
+
     mount.append(
-      ui.field('Your signature', sig, 'Draw with the mouse, a stylus or a finger. It stays on your device.'),
+      ui.field('Your signature', sig, 'Draw with the mouse, a stylus or a finger — or type your name below. It stays on your device.'),
+      ui.row(ui.field('Prefer typing?', typedName), ui.actions(ui.button('Use typed name', useTyped, 'secondary'))),
       ui.actions(ui.button('Clear signature', () => { ctx.clearRect(0, 0, sig.width, sig.height); hasInk = false; }, 'secondary')),
       ui.fileDrop('application/pdf', false, (files) => { file = files[0]; status.textContent = 'PDF loaded — press “Sign PDF”.'; }),
       ui.row(ui.field('Which page', pageSel), ui.field('Page number (custom)', pageNumInput), ui.field('Position', posSel), ui.field('Signature width (%)', widthPct)),
       ui.actions(ui.button('Sign PDF', apply)),
+      status, result
+    );
+  });
+
+  /* ============================ PDF TO WORD ============================ */
+  const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+  const xmlEscape = (s) => String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function pdfTextLines(items) {
+    const rows = [];
+    for (const it of items) {
+      if (!it.str) continue;
+      const x = it.transform[4], y = it.transform[5];
+      const size = Math.hypot(it.transform[2], it.transform[3]) || Math.abs(it.transform[3]) || 10;
+      let row = rows.find((r) => Math.abs(r.y - y) <= Math.max(2, size * 0.4));
+      if (!row) { row = { y, parts: [] }; rows.push(row); }
+      row.parts.push({ x, s: it.str, w: it.width || 0, size });
+    }
+    rows.sort((a, b) => b.y - a.y);
+    return rows.map((r) => {
+      let out = '';
+      let prevEnd = null;
+      for (const p of r.parts.sort((a, b) => a.x - b.x)) {
+        if (prevEnd !== null && p.x - prevEnd > Math.max(1.5, p.size * 0.2) && !/\s$/.test(out) && !/^\s/.test(p.s)) out += ' ';
+        out += p.s;
+        prevEnd = p.x + p.w;
+      }
+      return out.replace(/\s+/g, ' ').trim();
+    }).filter(Boolean);
+  }
+
+  function buildDocx(pages) {
+    const body = [];
+    let wrote = false;
+    for (const lines of pages) {
+      if (!lines.length) continue;
+      if (wrote) body.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+      for (const line of lines) body.push(`<w:p><w:r><w:t xml:space="preserve">${xmlEscape(line)}</w:t></w:r></w:p>`);
+      wrote = true;
+    }
+    const enc = new TextEncoder();
+    const file = (name, text) => ({ name, data: enc.encode(text) });
+    const docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+      + body.join('')
+      + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
+      + '</w:body></w:document>';
+    return Nivra.makeZip([
+      file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        + '<Default Extension="xml" ContentType="application/xml"/>'
+        + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+        + '</Types>'),
+      file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+        + '</Relationships>'),
+      file('word/_rels/document.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>'),
+      file('word/document.xml', docXml),
+    ]);
+  }
+
+  registerEngine('pdfToWord', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Choose a PDF, then press “Convert to Word”.' });
+    const result = h('div', { class: 'tn-result-area' });
+    let file = null, busy = false;
+
+    const fail = (text) => { status.textContent = text; status.classList.add('err'); result.innerHTML = ''; };
+    const ok = (text) => { status.textContent = text; status.classList.remove('err'); };
+
+    const run = async () => {
+      if (busy) return;
+      if (!file) { fail('Choose a PDF first.'); return; }
+      busy = true;
+      result.innerHTML = '';
+      status.classList.remove('err');
+      try {
+        const bytes = await bytesOf(file);
+        const head = new TextDecoder('latin1').decode(bytes.subarray(0, 5));
+        if (head !== '%PDF-') {
+          fail('That file is not a PDF. Choose a .pdf file to convert.');
+          return;
+        }
+        status.textContent = 'Opening PDF…';
+        const lib = await pdfjs();
+        let doc;
+        try {
+          doc = await lib.getDocument({ data: bytes }).promise;
+        } catch (err) {
+          fail(err && err.name === 'PasswordException'
+            ? 'This PDF is password-protected. Remove the password and try again.'
+            : 'Could not open this PDF: ' + (err && err.message ? err.message : 'the file may be damaged.'));
+          return;
+        }
+        const pages = [];
+        for (let i = 1; i <= doc.numPages; i++) {
+          status.textContent = `Extracting text from page ${i} of ${doc.numPages}…`;
+          const page = await doc.getPage(i);
+          const content = await page.getTextContent();
+          pages.push(pdfTextLines(content.items));
+        }
+        if (!pages.some((lines) => lines.length)) {
+          fail('This PDF has no selectable text — it looks like a scanned image, so OCR is needed before it can become a Word document.');
+          return;
+        }
+        status.textContent = 'Building the Word document…';
+        const zip = buildDocx(pages);
+        const blob = new Blob([zip], { type: DOCX_MIME });
+        const filled = pages.filter((l) => l.length).length;
+        result.append(ui.fileCard(baseName(file.name) + '.docx', blob, `${Nivra.formatBytes(blob.size)} · ${filled} page${filled === 1 ? '' : 's'}`));
+        ok(`Converted ${doc.numPages} page${doc.numPages === 1 ? '' : 's'} to Word.`);
+      } catch (err) {
+        fail('Could not convert this PDF: ' + (err && err.message ? err.message : String(err)));
+      } finally {
+        busy = false;
+      }
+    };
+
+    const bar = ui.button('Convert to Word', run);
+    mount.append(
+      ui.fileDrop('application/pdf,.pdf', false, (files) => {
+        file = files[0];
+        result.innerHTML = '';
+        status.textContent = `“${file.name}” is ready — press “Convert to Word”.`;
+        status.classList.remove('err');
+      }),
+      ui.actions(bar),
+      status, result
+    );
+  });
+
+  /* ============================ PDF TO EXCEL ============================ */
+  registerEngine('pdfToExcel', (mount) => {
+    const status = h('p', { class: 'tn-status', text: 'Select a PDF file with selectable text.' });
+    const result = h('div', { class: 'tn-result-area' });
+    let file = null;
+
+    const xmlEsc = (s) => String(s)
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const linesOf = (content) => {
+      const rows = [];
+      for (const item of content.items) {
+        const str = (item.str || '').trim();
+        if (!str) continue;
+        const x = item.transform[4], y = item.transform[5];
+        let row = rows.find((r) => Math.abs(r.y - y) <= 2.5);
+        if (!row) { row = { y, parts: [] }; rows.push(row); }
+        row.parts.push({ x, str });
+      }
+      return rows
+        .sort((a, b) => b.y - a.y)
+        .map((r) => r.parts.sort((a, b) => a.x - b.x).map((p) => p.str).join(' ').replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+    };
+
+    const sheetXml = (lines) => {
+      const rows = lines.map((line, i) =>
+        `<row r="${i + 1}"><c r="A${i + 1}" t="inlineStr"><is><t xml:space="preserve">${xmlEsc(line.slice(0, 32767))}</t></is></c></row>`
+      ).join('');
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows}</sheetData></worksheet>`;
+    };
+
+    const buildXlsx = (pages) => {
+      const enc = new TextEncoder();
+      const files = [];
+      const sheetOverrides = pages.map((_, i) =>
+        `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+      ).join('');
+      files.push({
+        name: '[Content_Types].xml',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheetOverrides}</Types>`)
+      });
+      files.push({
+        name: '_rels/.rels',
+        data: enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+      });
+      const sheets = pages.map((_, i) => `<sheet name="Page ${i + 1}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('');
+      files.push({
+        name: 'xl/workbook.xml',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets}</sheets></workbook>`)
+      });
+      const rels = pages.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('');
+      files.push({
+        name: 'xl/_rels/workbook.xml.rels',
+        data: enc.encode(`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`)
+      });
+      pages.forEach((lines, i) => files.push({ name: `xl/worksheets/sheet${i + 1}.xml`, data: enc.encode(sheetXml(lines)) }));
+      return Nivra.makeZip(files);
+    };
+
+    const convert = async () => {
+      if (!file) { status.textContent = 'Choose a PDF file first.'; status.classList.add('err'); return; }
+      status.textContent = 'Opening PDF…';
+      status.classList.remove('err');
+      result.innerHTML = '';
+      try {
+        const lib = await pdfjs();
+        const doc = await lib.getDocument({ data: await bytesOf(file) }).promise;
+        const pages = [];
+        let totalLines = 0;
+        for (let i = 1; i <= doc.numPages; i++) {
+          status.textContent = `Reading page ${i} of ${doc.numPages}…`;
+          const page = await doc.getPage(i);
+          const lines = linesOf(await page.getTextContent());
+          totalLines += lines.length;
+          pages.push(lines);
+        }
+        if (!totalLines) {
+          status.textContent = 'This PDF looks scanned — no selectable text was found. Run OCR on it first, then convert again.';
+          status.classList.add('err');
+          return;
+        }
+        status.textContent = 'Building spreadsheet…';
+        const blob = buildXlsx(pages);
+        result.append(ui.fileCard(baseName(file.name) + '.xlsx', blob, `${totalLines} line${totalLines === 1 ? '' : 's'} · ${pages.length} sheet${pages.length === 1 ? '' : 's'} · ${Nivra.formatBytes(blob.size)}`));
+        status.textContent = `Converted ${pages.length} page${pages.length === 1 ? '' : 's'} into ${pages.length} sheet${pages.length === 1 ? '' : 's'}.`;
+      } catch (err) {
+        status.classList.add('err');
+        status.textContent = 'Could not convert this PDF: ' + (err && err.message ? err.message : 'unknown error');
+      }
+    };
+
+    mount.append(
+      ui.fileDrop('application/pdf,.pdf', false, (files) => {
+        file = files[0];
+        status.classList.remove('err');
+        result.innerHTML = '';
+        status.textContent = `${file.name} is ready — press “Convert to Excel”.`;
+      }),
+      ui.actions(ui.button('Convert to Excel', convert)),
       status, result
     );
   });

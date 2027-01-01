@@ -1,0 +1,469 @@
+{
+  "tools": {
+    "character-counter": {
+      "title": "Penghitung Karakter",
+      "desc": "Hitung karakter dengan dan tanpa spasi — cocok untuk kiriman media sosial dan meta description.",
+      "intro": "Penghitung Karakter memberi panjang karakter yang persis untuk teks yang harus muat di ruang tetap: meta description, kiriman media sosial, pesan SMS, kolom formulir, judul iklan, dan nama produk. Tempel teks ke kotak Your text dan kartu Characters diperbarui saat Anda mengetik, menghitung setiap karakter dalam string sebagaimana JavaScript mengukurnya. Kartu Characters (no spaces) yang terpisah membuang semua spasi putih, termasuk spasi, tab, dan pemisah baris, sehingga Anda bisa melihat selisih antara karakter yang terlihat dan panjang keseluruhannya. Kisi yang sama juga melaporkan Words, Sentences, Paragraphs, Lines, Reading time, dan Unique words, berguna saat platform memberi panduan kata sekaligus karakter. Tidak ada preset platform atau bilah batas, hanya angka mentah dan tombol Clear. Karena hitungannya berbasis code unit, satu emoji bisa memakan dua karakter atau lebih, itulah sebabnya memeriksa sebelum menerbitkan itu penting.",
+      "bullets": [
+        "Total Characters langsung mencakup huruf, tanda baca, spasi, dan pemisah baris di textarea.",
+        "Angka Characters (no spaces) yang membuang setiap karakter spasi putih sehingga Anda bisa membandingkan kedua panjangnya.",
+        "Kartu tambahan untuk Words, Sentences, Paragraphs, Lines, Reading time, dan Unique words di tampilan yang sama.",
+        "Hasil diperbarui pada setiap ketikan; tidak ada tombol hitung terpisah yang perlu ditekan.",
+        "Tombol Clear mengosongkan teks dan mengatur ulang semua penghitung untuk kolom berikutnya."
+      ],
+      "steps": [
+        "Tempel judul, kiriman, atau meta description Anda ke kotak Your text.",
+        "Baca kartu Characters untuk total termasuk spasi dan tanda baca.",
+        "Periksa Characters (no spaces) saat kolom atau klien hanya memedulikan karakter non-spasi.",
+        "Pangkas kata atau tanda baca dan lihat totalnya diperbarui saat Anda mengedit.",
+        "Gunakan Words dan Sentences saat tujuannya juga menyebut batas kata atau kalimat.",
+        "Salin teks akhir dari editor Anda, lalu tekan Clear sebelum memeriksa item berikutnya."
+      ],
+      "tips": [
+        "Emoji seperti senyum atau bendera biasanya disimpan sebagai dua code unit UTF-16, dan sebagian emoji gabungan memakai lebih banyak lagi, jadi kartu Characters bisa lebih tinggi daripada jumlah simbol yang Anda lihat. Pastikan batasnya di platform tujuan jika ada emoji.",
+        "Characters (no spaces) membuang spasi, tab, dan pemisah baris sama rata. Bio dua baris dengan satu baris baru kehilangan baris baru itu di angka kedua, jadi gunakan kartu pertama saat pemisah baris ikut memakan batas.",
+        "Tidak ada peringatan bawaan 280 karakter atau 160 karakter. Bandingkan angkanya langsung dengan batas tujuan, dan sisakan beberapa karakter untuk berjaga-jaga jika platform menormalkan tanda baca atau menambah pratinjau tautan.",
+        "Total karakter menghitung tanda baca dan spasi, jadi memangkas frasa sering lebih efektif daripada menghapus satu kata. Perhatikan kartu Characters saat mengedit alih-alih menaksir dengan mata."
+      ],
+      "example": "Seorang pemasar menyusun meta description pencarian untuk batas tampilan 160 karakter dan menempelkannya ke kotak. Kartu Characters menunjukkan 164, sedangkan Characters (no spaces) menunjukkan 137, menunjukkan ada 27 spasi yang bisa dimanfaatkan. Menghapus frasa yang mubazir menurunkan Characters ke 156, dan kalimat terakhirnya masih terbaca alami. Satu placeholder emoji di ujung menaikkan hitungannya sebesar dua, bukan satu, yang menjelaskan kenapa pratinjau platform mungkin menunjukkan jumlah simbol terlihat yang berbeda. Setelah menyalin teks yang selesai, menekan Clear mengatur ulang alat untuk halaman produk berikutnya.",
+      "privacy": [
+        "Teks dihitung di halaman dengan JavaScript biasa dan tidak pernah meninggalkan browser Anda; tidak ada draf, email, atau salinan media sosial yang dikirim ke server.",
+        "Karena tidak ada yang disimpan, memuat ulang tab atau menekan Clear menghapus teks dari alat ini. Hanya konten yang sengaja Anda tempel di tempat lain yang bisa bertahan.",
+        "Penghitung ini bagian dari situs statis yang bisa berjalan offline setelah kunjungan pertama, jadi salinan privat bisa diperiksa di mesin tanpa koneksi."
+      ],
+      "faqs": [
+        [
+          "Kenapa satu emoji dihitung dua karakter?",
+          "String JavaScript diukur dalam code unit UTF-16, dan sebagian besar emoji berada di luar Basic Multilingual Plane, jadi mereka memakai pasangan surrogate dua unit. Emoji gabungan dan bendera bisa memakai lebih banyak lagi. Kartunya mengikuti hitungan code unit itu, sementara platform mungkin menghitung klaster grafem yang terlihat."
+        ],
+        [
+          "Apakah Characters (no spaces) juga membuang pemisah baris dan tab?",
+          "Ya. Kartu itu membuang setiap karakter yang cocok dengan spasi putih, termasuk spasi biasa, tab, dan karakter baris baru. Itulah sebabnya angkanya bisa jauh lebih rendah pada bio multi-baris. Gunakan kartu Characters biasa saat pemisah baris memakan ruang di kolom yang Anda isi."
+        ],
+        [
+          "Bisakah saya mengatur batas 280 karakter dan melihat sisanya?",
+          "Tidak. Alat ini melaporkan panjang saat ini, bukan sisa anggaran, dan tidak punya preset platform atau bilah progres. Tulis atau tempel teksnya, baca kartu Characters, lalu bandingkan sendiri dengan panjang target. Dengan begitu halaman ini berguna untuk batas apa pun, bukan hanya satu layanan."
+        ],
+        [
+          "Apakah teks yang ditempel disimpan setelah saya menutup halaman?",
+          "Tidak. Textarea hanya ada di halaman yang terbuka, dan penghitungan terjadi secara lokal tanpa upload atau akun. Menyegarkan atau menutup tab membuang drafnya, dan tombol Clear mengosongkannya seketika. Salin teks yang ingin Anda simpan kembali ke dokumen Anda sebelum pergi."
+        ]
+      ]
+    },
+    "remove-duplicate-lines": {
+      "title": "Hapus Baris Duplikat",
+      "desc": "Hapus baris berulang dari daftar sambil mempertahankan urutan aslinya.",
+      "intro": "Hapus Baris Duplikat mengambil daftar dengan satu item per baris dan menghapus setiap pengulangan setelah kemunculan pertama sambil membiarkan baris yang tersisa dalam urutan aslinya. Tempel daftar ke kotak Input; area Result langsung terisi. Bagian Options berisi satu kotak centang Case sensitive, yang mulai tercentang. Dengan itu aktif, Apple dan apple adalah entri berbeda. Saat Anda melepas centangnya, setiap baris dibandingkan setelah diubah ke huruf kecil dan dipangkas spasi luarnya, jadi keduanya menyatu menjadi satu dan versi pertama dipertahankan. Baris kosong lewat tanpa disentuh alih-alih dianggap duplikat, dan teks baris aslinya yang ditulis ke hasil, bukan salinan yang dinormalkan. Tombol Process menjalankan ulang perbandingannya, dan Copy atau Download (lines.txt) membawa pergi daftar yang sudah bersih. Ini cara lugas untuk menghapus duplikat daftar email, ekspor kata kunci, daftar URL, kode inventaris, dan kolom CSV sebelum diimpor atau dibandingkan.",
+      "bullets": [
+        "Mempertahankan kemunculan pertama setiap baris dan menjaga urutan daftar aslinya.",
+        "Kotak centang Case sensitive, tercentang secara bawaan, mengatur apakah Apple dan apple dianggap entri yang sama.",
+        "Melepas centang Case sensitive membandingkan baris setelah memangkas spasi di awal dan akhir, sambil mempertahankan baris pertama seperti ditulis.",
+        "Baris kosong dipertahankan persis seperti kemunculannya alih-alih dihapus atau dirapatkan.",
+        "Kotak Result dengan Copy sekali klik dan tombol Download yang menghasilkan lines.txt; Process menjalankan ulang filternya sesuai permintaan."
+      ],
+      "steps": [
+        "Tempel daftar dengan satu item per baris ke kotak Input, menggantikan teks placeholder.",
+        "Biarkan Case sensitive tercentang saat entri huruf besar dan kecil berarti berbeda, misalnya kode, path, atau nama.",
+        "Lepas centang Case sensitive untuk email, domain, atau daftar kata biasa yang kapitalisasinya kebetulan; pemeriksaan duplikat lalu mengabaikan huruf besar-kecil dan spasi di sekelilingnya.",
+        "Tekan Process untuk menjalankan ulang perbandingan setelah edit apa pun, atau andalkan pembaruan otomatis yang terjadi saat Anda mengetik.",
+        "Tinjau kotak Result untuk memastikan kemunculan pertama setiap nilai adalah yang ingin Anda pertahankan.",
+        "Klik Copy untuk menaruh baris yang sudah bersih di papan klip, atau Download untuk menyimpannya sebagai lines.txt."
+      ],
+      "tips": [
+        "Urutan penting setelah melepas centang Case sensitive: ejaan pertama yang ditemui adalah yang bertahan. Urutkan atau tempatkan kapitalisasi pilihan lebih dulu jika itu penting untuk direktori atau daftar tampilan.",
+        "Baris kosong tidak dihitung sebagai duplikat. Jalankan daftar bersih lewat Remove Empty Lines jika Anda butuh blok berkelanjutan tanpa pemisah kosong.",
+        "Mode tidak peka huruf besar-kecil hanya memangkas tepi luar sebelum membandingkan. New York dan New  York, dengan dua spasi di tengah, tetap entri berbeda, jadi rapikan spasi internal yang berulang lebih dulu jika variasi itu ada.",
+        "Tidak ada pencocokan samar: tanda baca, karakter Unicode yang mirip, dan urutan kata yang tertukar semuanya dianggap baris berbeda. Tinjau hasilnya untuk duplikat mirip sebelum mengimpornya ke basis data atau platform email."
+      ],
+      "example": "Seorang penggalang dana punya daftar pendaftaran email yang ditempel dengan beberapa orang masuk dua kali dalam kapitalisasi berbeda. Proses pertama dengan Case sensitive dibiarkan tercentang menghasilkan duplikat seperti Priya@Example.org dan priya@example.org. Melepas centang opsi itu membuat perbandingannya huruf kecil dan memangkas spasi luarnya, jadi keduanya menyatu jadi satu entri, dan ejaan pertama tetap di keluaran. Baris kosong di antara dua grup tetap ada di kotak Result, berguna saat daftarnya nanti dipisah menjadi beberapa bagian. Jika dua baris hanya berbeda karena satu spasi ekstra di tengah, keduanya tetap terpisah karena perbandingannya tidak merapatkan spasi internal.",
+      "privacy": [
+        "Daftar diproses sepenuhnya di browser Anda dengan memecah textarea menjadi baris dan menyaringnya dengan Set; tidak ada yang dikirim ke server.",
+        "Download membuat lines.txt secara lokal dari Blob, jadi hasil tersimpan sama dengan isi yang Anda lihat di kotak Result.",
+        "Teksnya hanya ada di halaman yang terbuka dan tidak disimpan ke akun atau basis data; memuat ulang tab membuangnya."
+      ],
+      "faqs": [
+        [
+          "Apakah menghapus duplikat mempertahankan urutan asli?",
+          "Ya. Filternya mencatat kemunculan pertama setiap baris dan membuang kecocokan berikutnya. Keluarannya karenanya mengikuti urutan input dengan hanya pengulangan yang dibuang. Tidak ada yang diurutkan atau diacak ulang, jadi kemunculan pertama sebuah baris tetap di posisi aslinya."
+        ],
+        [
+          "Apa bedanya kotak centang Case sensitive?",
+          "Saat tercentang, baris dibandingkan persis, jadi Apple dan apple keduanya dipertahankan. Saat tidak tercentang, kunci perbandingannya diubah ke huruf kecil dan dipangkas, jadi baris-baris itu dianggap duplikat dan hanya yang pertama dipertahankan. Keluarannya tetap memakai ejaan asli baris pertama."
+        ],
+        [
+          "Apakah baris kosong dihapus otomatis?",
+          "Tidak. Setiap baris kosong lewat filternya, termasuk baris kosong berulang, dan tidak pernah dianggap entri duplikat. Jika Anda ingin membuangnya juga, gunakan alat Remove Empty Lines yang terpisah setelah menghapus duplikat, atau buang dari daftar sebelum menempelnya di sini."
+        ],
+        [
+          "Apakah alat ini menangkap baris yang hampir sama?",
+          "Tidak. Tidak ada skor kemiripan atau pencocokan samar. Dua baris dihitung duplikat hanya jika cocok persis, atau cocok setelah normalisasi huruf besar-kecil dan spasi luar saat Case sensitive mati. Perbedaan spasi internal, tanda baca, atau urutan kata membuatnya tetap terpisah."
+        ]
+      ]
+    },
+    "text-diff": {
+      "title": "Pemeriksa Perbedaan Teks",
+      "desc": "Bandingkan dua blok teks dan sorot baris yang ditambahkan atau dihapus.",
+      "intro": "Pemeriksa Perbedaan Teks adalah alat gratis berbasis browser dari ToolkitSmith. Bandingkan dua blok teks dan sorot baris yang ditambahkan atau dihapus. Alat ini juga dicari sebagai text difference, diff checker, compare text. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Unicode, emoji, dan teks kanan-ke-kiri ditangani sebagai UTF-8.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai text difference, diff checker, compare text, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Unicode, emoji, dan teks kanan-ke-kiri ditangani sebagai UTF-8."
+      ],
+      "steps": [
+        "Tempel atau ketik teks Anda ke kotak kiri.",
+        "Pilih opsi atau transformasi yang Anda butuhkan.",
+        "Salin hasilnya dari kotak kanan — Anda bisa menekan tombol copy untuk mengambilnya dalam sekali klik."
+      ],
+      "tips": [
+        "Untuk input yang sangat besar (100k+ karakter), memangkas teksnya lebih dulu membuat hasilnya lebih mudah diverifikasi.",
+        "Gunakan penghitung karakter dan kata setelah pembersihan untuk memastikan tidak ada yang hilang."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Pemeriksa Perbedaan Teks benar-benar gratis?",
+          "Ya. Pemeriksa Perbedaan Teks gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Pemeriksa Perbedaan Teks mengunggah data saya?",
+          "Tidak. Pemeriksa Perbedaan Teks berjalan sepenuhnya di browser Anda, jadi input Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Pemeriksa Perbedaan Teks secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Pemeriksa Perbedaan Teks?",
+          "Bandingkan dua blok teks dan sorot baris yang ditambahkan atau dihapus. Berguna untuk merapikan teks dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Pemeriksa Perbedaan Teks?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    },
+    "json-formatter": {
+      "title": "Formatter JSON",
+      "desc": "Rapikan, validasi, dan jelajahi JSON dengan pesan error yang jelas dan opsi indentasi.",
+      "intro": "Tempel dokumen JSON ke kotak JSON input dan formatter ini memberi tahu dalam hitungan ketikan apakah sintaksnya valid, lalu mencetak data yang sama dengan indentasi yang mudah dibaca. Alat ini melakukan satu hal: parser JSON browser membaca teks Anda dan serializer-nya menulisnya kembali dengan spasi yang Anda pilih. Lencana status di sebelah tombol Format memberi vonisnya — Valid JSON setelah parsing berhasil, atau Invalid JSON diikuti pesan parser itu sendiri saat ada yang rusak. Menu Indentation menawarkan 2 spaces, 4 spaces, Tab, dan Compact, jadi halaman yang sama menangani keluaran berindentasi sekaligus pemadatan cepat. Respons API yang diminifikasi, payload webhook, file konfigurasi, dan manifes paket adalah input yang khas, dan alat ini berdampingan dengan utilitas developer lain untuk minifikasi, konversi CSV, dan hashing. Pekerjaannya terjadi di tab dengan JSON.parse dan JSON.stringify, jadi payload internal seperti data pelanggan atau pengaturan lingkungan tidak pernah meninggalkan mesin.",
+      "bullets": [
+        "Validasi langsung: lencana status beralih ke Valid JSON atau Invalid JSON dengan pesan parser begitu teksnya berubah.",
+        "Empat pilihan indentasi — 2 spaces, 4 spaces, Tab, dan Compact — diterapkan saat Anda mengganti menu atau menekan Format.",
+        "Menerima nilai JSON apa pun di tingkat teratas, termasuk objek, array, string, angka, boolean, dan null.",
+        "Copy sekali klik atau Download dari kotak Output, disimpan sebagai data.json dengan tipe application/json.",
+        "Urutan kunci dibiarkan persis seperti dibaca parser; alat ini tidak mengurutkan kunci dan tidak menyaring kolom."
+      ],
+      "steps": [
+        "Tempel atau ketik JSON Anda ke kotak JSON input; sebuah objek contoh kecil ditampilkan sebagai placeholder.",
+        "Periksa lencana status di sebelah tombol Format — Valid JSON berarti teksnya berhasil di-parse, dan Invalid JSON mengutip pesan parser.",
+        "Pilih tata letak yang Anda inginkan dari menu Indentation: 2 spaces, 4 spaces, Tab, atau Compact.",
+        "Tekan Format untuk menjalankannya ulang secara manual; kotak Output juga menyegar pada setiap edit dan saat indentasinya berubah.",
+        "Baca hasilnya di kotak Output, tempat JSON yang diserialisasi ulang ditampilkan dengan spasi yang Anda pilih.",
+        "Salin teksnya ke papan klip atau unduh sebagai data.json."
+      ],
+      "tips": [
+        "Koma di akhir dan komentar ditolak karena JSON lebih ketat daripada literal objek JavaScript — hapus koma setelah properti terakhir sebelum memformat.",
+        "Serialisasi ulang menormalkan angka, jadi 1.0 menjadi 1 dan 1e3 menjadi 1000; bilangan bulat di atas 9007199254740991 bisa kehilangan presisi, jadi simpan pengenal panjang sebagai string.",
+        "Kunci duplikat bukan error: yang terakhir menang saat teks di-parse, dan hanya nilai itu yang ditulis kembali.",
+        "Pilih Compact di menu Indentation saat Anda ingin keluaran terminifikasi; itu serializer yang sama tanpa spasi, jadi JSON Minifier terpisah sifatnya opsional."
+      ],
+      "example": "Seorang developer mengambil kutipan pengiriman enam kilobita dari API dan datang sebagai satu baris tanpa putus. Menempelkannya ke kotak JSON input mengubah lencananya menjadi Valid JSON, dan dengan 2 spaces terpilih, kotak Output menampilkan kutipan, item-itemnya, dan blok alamat bersarang masing-masing di barisnya sendiri. Mengganti Indentation ke Tab memformat ulang teks yang sama untuk proyek yang memakai tab, dan memilih Compact menghasilkan versi satu baris untuk ditempel kembali ke permintaan atau nilai konfigurasi. Jika koma di akhir tertinggal setelah kutipan terakhir, lencananya akan beralih ke Invalid JSON dan mengutip token yang tidak terduga, yang langsung menunjuk karakter yang perlu diperbaiki.",
+      "privacy": [
+        "JSON Anda di-parse dan diserialisasi oleh JavaScript di tab; teksnya tidak dikirim ke server, jadi token, data pelanggan, dan ekspor basis data tetap di perangkat Anda.",
+        "Download membangun data.json secara lokal dari Blob, jadi file tersimpan sama dengan teks yang Anda lihat di kotak Output.",
+        "Setelah pemuatan pertama, halaman di-cache oleh service worker, jadi pemformatan tetap berfungsi dengan jaringan terputus."
+      ],
+      "faqs": [
+        [
+          "Kenapa dibilang Invalid JSON padahal objek saya jalan di kode?",
+          "Literal objek JavaScript memperbolehkan koma di akhir, komentar, kunci berkutip tunggal, dan nama properti tanpa kutip, dan JSON tidak memperbolehkan satu pun di antaranya. Lencananya mengutip pesan parser browser, biasanya tentang token tak terduga atau akhir input yang tak terduga, yang menunjuk karakter pertama yang melanggar standar. Perbaiki titik itu dan teksnya akan ter-parse di sini dan di pembaca JSON ketat mana pun."
+        ],
+        [
+          "Apakah pemformatan mengubah data saya?",
+          "Hanya spasi dan detail serialisasi yang berubah. Kunci mempertahankan urutan seperti saat ditulis, escape string ditulis ulang dalam bentuk kanonik, dan angka dinormalkan, jadi 1.0 menjadi 1. Kunci duplikat menyusut ke nilai terakhir, dan bilangan bulat di atas sekitar 2 pangkat 53 bisa kehilangan presisi. Simpan ID panjang sebagai string berkutip jika digit persisnya penting."
+        ],
+        [
+          "Bisakah saya memformat array JSON atau string polos?",
+          "Ya. Parser menerima setiap nilai JSON di tingkat teratas, bukan hanya objek: array, string berkutip, angka, true, false, dan null semuanya terformat ke bentuk berindentasi atau ringkasnya. Array berisi data adalah kasus umum, tetapi satu string atau angka juga berfungsi dan muncul di kotak Output dengan hanya spasinya yang berubah."
+        ],
+        [
+          "Bisakah alat ini mengurutkan kunci atau memvalidasi terhadap skema?",
+          "Tidak. Halaman ini mem-parse teksnya dan mencetaknya lagi dengan spasi yang Anda pilih. Urutan kunci dipertahankan persis seperti saat ditulis; tidak ada pengurutan abjad, kotak kueri, atau validasi skema. Jika Anda perlu membentuk ulang isinya, format dulu lalu edit kolomnya secara manual, atau gunakan konverter JSON ke CSV di kategori yang sama."
+        ]
+      ]
+    },
+    "base64-encoder": {
+      "title": "Encoder Base64",
+      "desc": "Encode teks ke Base64 (aman UTF-8) untuk data URI, header, dan token akses.",
+      "intro": "Base64 mengubah rangkaian byte apa pun menjadi string A–Z, a–z, 0–9, + dan / sehingga bisa berjalan lewat kanal yang hanya mengharapkan teks: header email, kolom JSON, data URI, header autentikasi Basic, dan payload API. Encoder ini membaca teks Anda sebagai byte UTF-8 dengan TextEncoder browser lalu menjalankan btoa di tab, jadi huruf beraksen, Cyrillic, Arab, dan emoji ter-encode dari byte aslinya alih-alih rusak seperti panggilan kode karakter naif. Ketik atau tempel ke kotak Your text dan kotak Result langsung diperbarui; Copy atau Download membawa keluaran pergi sebagai output.txt. Keluarannya adalah Base64 standar dengan padding =, bukan varian URL-safe, dan pemisah baris di input Anda di-encode sebagai byte nyata alih-alih diabaikan. Pendampingnya, Base64 Decoder, menerima string standar maupun URL-safe untuk perjalanan pulang.",
+      "bullets": [
+        "Sadar UTF-8: karakter multi-byte seperti é, teks Jepang, atau emoji ter-encode dari byte aslinya alih-alih gagal.",
+        "Alfabet Base64 standar dengan + / dan padding =, cocok dengan yang diharapkan sebagian besar API, header, dan data URI.",
+        "Kotak Result menyegar saat Anda mengetik di Your text, dan tombol Run menjalankan ulang encoding yang sama sesuai permintaan.",
+        "Salin Result dalam sekali klik atau unduh sebagai output.txt.",
+        "Arah sebaliknya dan input lain dicakup oleh Base64 Decoder dan alat File to Base64 di kategori yang sama."
+      ],
+      "steps": [
+        "Tempel atau ketik teks yang ingin Anda encode ke kotak Your text.",
+        "Perhatikan kotak Result: ia diperbarui pada setiap ketikan dengan string Base64 untuk byte UTF-8 input Anda.",
+        "Tekan Run jika Anda ingin menjalankan ulang encoder setelah menempel blok besar.",
+        "Pastikan keluarannya lengkap — string Base64 standar berakhir dengan = atau == saat panjang input bukan kelipatan tiga.",
+        "Gunakan Copy untuk menaruh string di papan klip, atau Download untuk menyimpannya sebagai output.txt.",
+        "Untuk perjalanan pulang, tempel string-nya ke Base64 Decoder alih-alih mengetiknya ulang."
+      ],
+      "tips": [
+        "Tidak ada pemotongan baris: input panjang menghasilkan satu string Base64 berkelanjutan, ideal untuk kolom JSON dan data URI, tetapi badan MIME dan sebagian header email mengharapkan baris dipotong di 76 karakter.",
+        "Keluarannya memakai + dan / alih-alih - dan _ yang URL-safe, jadi jalankan hasilnya lewat URL Encoder sebelum memasukkannya ke string kueri.",
+        "Base64 membuat data kira-kira sepertiga lebih besar, itulah sebabnya ini untuk transportasi dan penyematan, bukan penghematan penyimpanan.",
+        "Spasi dan baris baru di Your text di-encode sebagai data, bukan dipangkas, jadi bersihkan baris kosong yang tersisa dari blok yang ditempel lebih dulu."
+      ],
+      "example": "Seorang insinyur dukungan butuh header autentikasi Basic untuk permintaan uji dengan nama pengguna alice dan kata sandi p@ssw0rd. Mengetik alice:p@ssw0rd ke kotak Your text menghasilkan YWxpY2U6cEBzc3cwcmQ= di kotak Result, yang jika ditempel setelah Basic di header Authorization persis seperti yang diharapkan API. Metode yang sama membangun data URI: encode teks atau markup yang Anda inginkan, lalu awali dengan data:text/plain;base64, untuk menyematkannya di tautan atau atribut style. Karena encoder melewati byte UTF-8 lebih dulu, kata sandi atau pesan yang berisi é atau karakter non-ASCII lain tetap menghasilkan string bersih yang valid.",
+      "privacy": [
+        "Encoding berjalan sepenuhnya di tab browser atas byte UTF-8 teks Anda, jadi kata sandi, token, dan header yang Anda tempel tidak pernah dikirim ke server.",
+        "Base64 bukan enkripsi. Siapa pun yang memegang string-nya bisa mendekodenya kembali ke input persis dengan Base64 Decoder dalam hitungan detik, jadi jangan dipakai untuk menyembunyikan rahasia.",
+        "Copy memakai API papan klip dan Download menulis output.txt secara lokal; situs ini tidak menyimpan salinan apa pun yang Anda encode."
+      ],
+      "faqs": [
+        [
+          "Kenapa hasilnya berakhir dengan tanda sama dengan?",
+          "Base64 mengemas tiga byte menjadi empat karakter. Saat panjang input bukan kelipatan tiga, grup terakhir diisi karakter = agar string-nya tetap terdekode dengan bersih: satu = berarti dua byte di grup terakhir, dua = berarti satu byte tersisa. Padding itu bagian dari string Base64 yang valid dan tidak boleh dibuang dengan tangan."
+        ],
+        [
+          "Apakah ini menangani emoji dan teks non-Inggris?",
+          "Ya. Input dikonversi ke byte UTF-8 sebelum encoding, jadi emoji, Arab, Cina, aksen, dan karakter multi-byte lain menghasilkan Base64 dari byte aslinya. Base64 Decoder pasangannya membalik langkah itu dan mendekode byte kembali ke UTF-8, jadi perjalanan bolak-balik lewat kedua alat mempertahankan teks aslinya."
+        ],
+        [
+          "Apakah keluarannya URL-safe?",
+          "Tidak secara bawaan. Encoder mengeluarkan alfabet standar, tempat karakter ke-62 dan ke-63 adalah + dan /, dengan padding =, yang benar untuk header, data URI, dan kolom JSON. Untuk parameter kueri atau nama file, encode hasilnya dengan URL Encoder lebih dulu; di jalan pulang, Base64 Decoder menerima - maupun _."
+        ],
+        [
+          "Bisakah saya meng-encode file atau gambar di sini?",
+          "Tidak, halaman ini punya kotak teks, jadi yang di-encode adalah apa yang Anda ketik atau tempel. Untuk file nyata seperti PNG, PDF, atau dokumen biner, buka alat File to Base64 di kategori Developer Tools yang sama, yang membaca file dan menghasilkan data URI dengan prefiks MIME yang tepat."
+        ]
+      ]
+    },
+    "regex-tester": {
+      "title": "Penguji Regex",
+      "desc": "Uji ekspresi reguler secara langsung, daftar semua kecocokan, dan pratinjau penggantiannya.",
+      "intro": "Penguji Regex adalah alat gratis berbasis browser dari ToolkitSmith. Uji ekspresi reguler secara langsung, daftar semua kecocokan, dan pratinjau penggantiannya. Alat ini juga dicari sebagai regex tester, regular expression tester. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Nol dependensi untuk dipasang — halamannya adalah alatnya.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai regex tester, regular expression tester, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Nol dependensi untuk dipasang — halamannya adalah alatnya."
+      ],
+      "steps": [
+        "Tempel input Anda — JSON, teks, URL, token, atau target hash.",
+        "Pilih format atau opsi yang Anda butuhkan (ukuran indentasi, encoding, algoritma).",
+        "Salin hasilnya atau unduh sebagai file."
+      ],
+      "tips": [
+        "Simpan test vector di dekat Anda saat men-debug — input yang sama selalu memberi keluaran yang sama secara offline.",
+        "Periksa ulang input sebelum melakukan hash: satu perubahan spasi menghasilkan digest yang sama sekali berbeda."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Penguji Regex benar-benar gratis?",
+          "Ya. Penguji Regex gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Penguji Regex mengunggah data saya?",
+          "Tidak. Penguji Regex berjalan sepenuhnya di browser Anda, jadi input Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Penguji Regex secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Penguji Regex?",
+          "Uji ekspresi reguler secara langsung, daftar semua kecocokan, dan pratinjau penggantiannya. Berguna untuk menangani tugas developer dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Penguji Regex?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    },
+    "jwt-decoder": {
+      "title": "Decoder JWT",
+      "desc": "Dekode JSON Web Token dan periksa header, payload, serta masa berlakunya.",
+      "intro": "Tempel JSON Web Token ke kotak JWT token dan dekoder ini memecahnya di titik, mendekode Base64Url dua segmen pertama, lalu mencetak Header dan Payload sebagai JSON berindentasi. Anda bisa membaca algoritma yang diklaim token di header dan klaim yang dibawanya di payload — sub, iss, aud, scope, dan apa pun yang ditaruh penerbitnya. Saat payload punya klaim exp, pemberitahuan di bawah blok mengubahnya dari detik Unix menjadi tanggal lokal Anda dan memberi tahu apakah tokennya sudah kedaluwarsa atau masih berlaku. Segmen tanda tangan tidak didekode maupun diperiksa dan tidak ada kunci yang dipakai di mana pun, jadi perlakukan keluarannya sebagai pemeriksaan atas apa yang dikatakan token, bukan bukti keasliannya. Alat ini berdampingan dengan Base64 Decoder, yang menjadi tujuan saat token dibungkus encoding lain.",
+      "bullets": [
+        "Memecah token dan mendekode header serta payload-nya dari Base64Url, menerima karakter - dan _, menjadi JSON terformat.",
+        "Menampilkan setiap blok dengan tombol Copy sendiri, menyalin JSON berindentasi alih-alih segmen mentah.",
+        "Membaca klaim exp bila ada dan menampilkan pemberitahuan waktu lokal yang menyebut apakah token sudah kedaluwarsa atau masih berlaku.",
+        "Input yang cacat menghasilkan pesan Could not decode this token yang terbaca alih-alih panel kosong.",
+        "Tidak pernah memverifikasi tanda tangan atau klaim lain — bagian tanda tangan diabaikan sepenuhnya."
+      ],
+      "steps": [
+        "Salin seluruh token, ketiga bagian yang dipisahkan titik, lalu tempel ke kotak JWT token.",
+        "Blok Header dan Payload muncul saat Anda mengetik; tekan Decode untuk menjalankan ulang pemeriksaan setelah edit.",
+        "Baca nilai alg di Header untuk melihat algoritma apa yang diklaim penerbit tentang penandatanganan token.",
+        "Pindai Payload untuk klaim seperti sub, iss, aud, role, atau scope — fakta yang dinyatakan token.",
+        "Lihat di bawah blok bila exp ada: pemberitahuannya memberi waktu kedaluwarsa dalam waktu lokal Anda dan menyebut kedaluwarsa atau masih berlaku.",
+        "Salin salah satu blok dengan tombol Copy-nya, atau kosongkan kotaknya dan tempel token kedua untuk perbandingan."
+      ],
+      "tips": [
+        "Mendekode bukan memverifikasi: siapa pun bisa menulis ulang payload dan meng-encode-nya lagi, jadi alg dan klaimnya hanya bisa dipercaya setelah server Anda memvalidasi tanda tangannya.",
+        "Token yang diawali eyJ hanyalah Base64Url untuk objek JSON; dekoder menerima karakter URL-safe - dan _ dan mengabaikan spasi putih.",
+        "Jika Anda mendapat Could not decode this token, periksa apakah ada baris yang terpotong karena klien email atau obrolan, dan hapus awalan Bearer — kotaknya mengharapkan token polos saja.",
+        "exp menghitung detik sejak epoch Unix; pemberitahuannya mengalikannya dengan 1000 dan memformatnya dengan locale sistem Anda, jadi periksa jam Anda sebelum menyalahkan server."
+      ],
+      "example": "Seorang frontend developer mendapat respons 401 dan menyalin token bearer ke kotak JWT token. Blok Header melaporkan alg HS256 dan Payload menunjukkan sub 1024, role admin, dan nilai exp yang oleh pemberitahuannya dikonversi menjadi waktu lebih awal hari ini, dengan label this token has expired. Itu langsung menjawab pertanyaannya: sesinya perlu diperbarui, bukan kodenya diubah. Seandainya pemberitahuannya mengatakan still valid, pencariannya akan berlanjut ke scope, audience, atau jam server. Bagaimanapun tanda tangannya tidak disentuh, jadi alat ini mengonfirmasi apa yang diklaim token, bukan bahwa API harus memercayainya.",
+      "privacy": [
+        "Token didekode di tab dengan atob dan JSON.parse dan tidak dikirim ke server, jadi token sesi nyata bisa diperiksa tanpa menyerahkannya ke situs pihak ketiga.",
+        "JWT adalah Base64Url, bukan enkripsi — siapa pun yang melihat string-nya bisa membaca payload-nya, jadi jangan menempel token yang isinya tidak ingin Anda bagikan.",
+        "Token yang disalin tetap kredensial aktif sampai kedaluwarsa; hindari menempelnya ke layar bersama atau membiarkan payload terdekodenya di sesi yang tidak Anda kendalikan."
+      ],
+      "faqs": [
+        [
+          "Apakah alat ini memverifikasi tanda tangan JWT?",
+          "Tidak. Dekoder hanya mendekode Base64Url header dan payload lalu menampilkannya; bagian ketiga, tanda tangan, tidak pernah diperiksa atau ditampilkan. Token yang terdekode di sini tetap bisa dipalsukan, kedaluwarsa, atau ditandatangani dengan kunci yang tidak Anda percaya. Server Anda harus memverifikasi tanda tangan dan klaimnya sebelum bertindak atas token apa pun."
+        ],
+        [
+          "Kenapa saya mendapat Could not decode this token?",
+          "Penyebab umumnya adalah tempelan yang terpotong, baris baru yang tersisip di tengah token, atau string yang sama sekali bukan JWT. Alat ini butuh setidaknya dua segmen Base64Url yang dipisahkan titik, dan keduanya harus terdekode menjadi JSON. Awalan Bearer di depan token juga merusak pemecahannya, jadi tempel tokennya saja."
+        ],
+        [
+          "Apakah pemberitahuan kedaluwarsanya bisa diandalkan?",
+          "Alat ini hanya membaca klaim exp dari payload, membandingkannya dengan jam perangkat Anda, dan menampilkannya dalam zona waktu lokal Anda; token tanpa exp tidak mendapat pemberitahuan. Karena tidak ada yang diverifikasi, label kedaluwarsa hanyalah petunjuk, bukan bukti. Server bisa menolak token karena banyak alasan tidak terkait, termasuk pemeriksaan audience atau issuer."
+        ],
+        [
+          "Apa bedanya dengan Base64 Decoder?",
+          "Base64 Decoder mengembalikan karakter mentah, sedangkan JWT adalah tiga bagian Base64Url yang disambung titik dengan header dan payload berupa JSON. Alat ini memecah bagian-bagian itu, menerapkan alfabet URL-safe, mem-parse dan memformat kedua objek JSON-nya, dan menambahkan pemberitahuan kedaluwarsanya. Base64 Decoder tetap berguna untuk segmen tanda tangan atau untuk token yang dibungkus encoding lain."
+        ]
+      ]
+    },
+    "unix-timestamp-converter": {
+      "title": "Konverter Timestamp Unix",
+      "desc": "Konversi timestamp Unix ke tanggal yang mudah dibaca dan sebaliknya, dalam waktu lokal atau UTC.",
+      "intro": "Konverter Timestamp Unix adalah alat gratis berbasis browser dari ToolkitSmith. Konversi timestamp Unix ke tanggal yang mudah dibaca dan sebaliknya, dalam waktu lokal atau UTC. Alat ini juga dicari sebagai unix timestamp converter, epoch converter. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Deterministik: input yang sama selalu mengembalikan keluaran yang sama.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai unix timestamp converter, epoch converter, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Deterministik: input yang sama selalu mengembalikan keluaran yang sama."
+      ],
+      "steps": [
+        "Tempel input Anda — JSON, teks, URL, token, atau target hash.",
+        "Pilih format atau opsi yang Anda butuhkan (ukuran indentasi, encoding, algoritma).",
+        "Salin hasilnya atau unduh sebagai file."
+      ],
+      "tips": [
+        "Gunakan jumlah byte/karakter yang ditampilkan di sebelah keluaran untuk memastikan tidak ada yang terpotong.",
+        "Simpan test vector di dekat Anda saat men-debug — input yang sama selalu memberi keluaran yang sama secara offline."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Konverter Timestamp Unix benar-benar gratis?",
+          "Ya. Konverter Timestamp Unix gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Konverter Timestamp Unix mengunggah data saya?",
+          "Tidak. Konverter Timestamp Unix berjalan sepenuhnya di browser Anda, jadi input Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Konverter Timestamp Unix secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Konverter Timestamp Unix?",
+          "Konversi timestamp Unix ke tanggal yang mudah dibaca dan sebaliknya, dalam waktu lokal atau UTC. Berguna untuk menangani tugas developer dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Konverter Timestamp Unix?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    },
+    "temperature-converter": {
+      "title": "Konverter Suhu",
+      "desc": "Konversi Celsius, Fahrenheit, dan Kelvin secara instan.",
+      "intro": "Konverter Suhu adalah alat gratis berbasis browser dari ToolkitSmith. Konversi Celsius, Fahrenheit, dan Kelvin secara instan. Alat ini juga dicari sebagai temperature converter, celsius to fahrenheit. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Tidak ada pembulatan pada langkah perantara.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai temperature converter, celsius to fahrenheit, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Tidak ada pembulatan pada langkah perantara."
+      ],
+      "steps": [
+        "Masukkan nilai yang ingin Anda konversi.",
+        "Pilih satuan sumber dan satuan tujuan.",
+        "Baca nilai hasil konversinya — rumusnya ditampilkan di bawahnya sehingga Anda bisa memverifikasinya."
+      ],
+      "tips": [
+        "Konversi suhu bukan kelipatan sederhana — offset diterapkan setelah faktor skala.",
+        "Saat presisi penting, bulatkan hanya di akhir rangkaian perhitungan."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Konverter Suhu benar-benar gratis?",
+          "Ya. Konverter Suhu gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Konverter Suhu mengunggah data saya?",
+          "Tidak. Konverter Suhu berjalan sepenuhnya di browser Anda, jadi input Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Konverter Suhu secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Konverter Suhu?",
+          "Konversi Celsius, Fahrenheit, dan Kelvin secara instan. Berguna untuk mengonversi satuan dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Konverter Suhu?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    },
+    "length-converter": {
+      "title": "Konverter Panjang",
+      "desc": "Konversi antara milimeter, meter, kilometer, inci, kaki, yard, dan mil.",
+      "intro": "Konverter Panjang adalah alat gratis berbasis browser dari ToolkitSmith. Konversi antara milimeter, meter, kilometer, inci, kaki, yard, dan mil. Alat ini juga dicari sebagai length converter, cm to inches, m to feet. Semuanya berjalan di tab yang sedang terbuka, jadi tidak ada yang perlu dipasang dan tidak perlu membuat akun — buka halamannya dan alatnya siap. Faktor persisnya ditampilkan pada setiap hasil.",
+      "bullets": [
+        "Berfungsi di desktop, tablet, dan ponsel — tanpa aplikasi, pemasangan, atau akun.",
+        "Orang juga mencarinya sebagai length converter, cm to inches, m to feet, jadi alat ini menangani pekerjaan yang sama dengan nama berbeda.",
+        "Faktor persisnya ditampilkan pada setiap hasil."
+      ],
+      "steps": [
+        "Masukkan nilai yang ingin Anda konversi.",
+        "Pilih satuan sumber dan satuan tujuan.",
+        "Baca nilai hasil konversinya — rumusnya ditampilkan di bawahnya sehingga Anda bisa memverifikasinya."
+      ],
+      "tips": [
+        "Perhatikan satuan US dan imperial: satu galon US berbeda sekitar 20% dari galon imperial.",
+        "Konversi suhu bukan kelipatan sederhana — offset diterapkan setelah faktor skala."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Apakah Konverter Panjang benar-benar gratis?",
+          "Ya. Konverter Panjang gratis tanpa daftar, tanpa watermark, dan tanpa batas harian. Iklan opsional membuat ToolkitSmith tetap berjalan."
+        ],
+        [
+          "Apakah Konverter Panjang mengunggah data saya?",
+          "Tidak. Konverter Panjang berjalan sepenuhnya di browser Anda, jadi input Anda tidak pernah meninggalkan perangkat."
+        ],
+        [
+          "Bisakah saya memakai Konverter Panjang secara offline?",
+          "Ya. Setelah pemuatan pertama, halaman di-cache oleh service worker dan tetap berfungsi tanpa koneksi internet."
+        ],
+        [
+          "Untuk apa Konverter Panjang?",
+          "Konversi antara milimeter, meter, kilometer, inci, kaki, yard, dan mil. Berguna untuk mengonversi satuan dengan cepat tanpa memasang perangkat lunak."
+        ],
+        [
+          "Apakah ada batas pada Konverter Panjang?",
+          "Tidak ada batas buatan — plafon praktisnya adalah memori perangkat Anda. Input yang sangat besar mungkin butuh waktu sejenak di ponsel lama."
+        ]
+      ]
+    }
+  }
+}

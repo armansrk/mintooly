@@ -1,0 +1,478 @@
+{
+  "tools": {
+    "kg-to-lbs": {
+      "title": "kg in lbs umrechnen",
+      "desc": "Kilogramm schnell in Pfund umrechnen.",
+      "intro": "Kilogramm in Pfund, in einem einzigen Feld erledigt. Tippen Sie ein Gewicht in Kilogramm in das Feld „Kilogramm → Pfund“, und die Seite multipliziert es mit eins geteilt durch 0,453592 – dem im Gewichtskatalog der Website gespeicherten Pfundfaktor – und druckt das Ergebnis in Pfund, sobald Sie tippen. Die Ergebnisbox wiederholt darunter die Gleichung in der Form 80 Kilogramm = 176,3699536 Pfund, sodass Sie sowohl die Antwort als auch das Umgewandelte sehen. Werte werden mit bis zu zehn signifikanten Stellen und maximal acht Nachkommastellen samt Tausendertrennzeichen angezeigt, und ein leeres Feld fordert Sie auf, einen Wert einzugeben. Diese Seite hat keinen Tauschen-Button: Die Gegenrichtung liegt auf der Seite lbs in kg, und der allgemeine Gewichtsrechner ergänzt Gramm, Unzen, Stone und metrische Tonnen.",
+      "bullets": [
+        "Einzelnes Zahlenfeld mit Standardwert 1, sodass die Seite den Umrechnungsfaktor sofort zeigt.",
+        "Rechnet mit einem Pfund von 0,453592 Kilogramm und ergibt 2,20462442 Pfund für 1 Kilogramm.",
+        "Zeigt die vollständige Gleichung unter dem Ergebnis, zum Beispiel 80 Kilogramm = 176,3699536 Pfund.",
+        "Die Ausgabe wird auf zehn signifikante Stellen mit höchstens acht Nachkommastellen und Tausendertrennung gerundet.",
+        "Aktualisiert sich bei jedem Tastendruck und zeigt „Geben Sie einen Wert zur Umrechnung ein“, wenn das Feld leer ist."
+      ],
+      "steps": [
+        "Klicken Sie in das Feld „Kilogramm → Pfund“, das mit 1 startet.",
+        "Tippen Sie das Gewicht in Kilogramm, mit Dezimalpunkt für Bruchteile wie 72.5.",
+        "Lesen Sie die große Pfundzahl unter dem Feld.",
+        "Prüfen Sie die kleinere Zeile darunter, die die Eingabe und das Gleichheitszeichen in Pfund wiederholt.",
+        "Leeren Sie das Feld mit der Rücktaste, um die Eingabeaufforderung zu sehen, oder überschreiben Sie es mit dem nächsten Gewicht.",
+        "Für Pfund in Kilogramm wechseln Sie zum Tool lbs in kg; für andere Einheiten öffnen Sie den Gewichtsrechner."
+      ],
+      "tips": [
+        "Der verwendete Faktor ist 0,453592 – eine Stelle kürzer als die exakte internationale Definition von 0,45359237 kg pro Pfund; bei einigen hundert Kilogramm bleibt die Abweichung in der siebten Nachkommastelle, zählt also beim Versand oder im Fitnessstudio nicht.",
+        "Das Feld ist ein Zahleneingabefeld, daher lehnen Browser Gruppentrennzeichen wie 1,000 ab; tippen Sie 1000 oder 1000.5 und lassen Sie das Ergebnis eigene Trennzeichen hinzufügen.",
+        "Negative Zahlen werden akzeptiert und unverändert umgerechnet – das Tool behandelt Gewicht nicht als ausschließlich positive Größe.",
+        "Diese Seite hat keinen Kopieren-Button; markieren Sie den Ergebnistext oder tippen Sie die Zahl aus der Gleichungszeile ab."
+      ],
+      "example": "Der Standardwert 1 Kilogramm zeigt bereits 2,20462442 Pfund. Geben Sie 70 ein, wird das Ergebnis zu 154,3237094 Pfund – passend zu dem Faktor, den viele im Kopf behalten. Ein aufgegebener Koffer mit 23 kg ergibt 50,70636166 Pfund, knapp über der 50-Pfund-Grenze, mit der manche Airlines werben – genau die Art Vergleich, für die diese Seite praktisch ist. Da das Ergebnis live berechnet wird, können Sie aufeinanderfolgende Gewichte ausprobieren und die Pfundzahl wandern sehen, bis sie den Wert für ein Etikett oder ein Formular trifft.",
+      "privacy": [
+        "Die Umrechnung ist eine einzige Multiplikation in der Seite; das eingetippte Gewicht wird nie übertragen.",
+        "Nichts an Ihren Eingaben wird gespeichert, und ein Neuladen setzt das Feld auf 1 zurück.",
+        "Die Seite wird vom Service Worker zwischengespeichert und rechnet auch ohne Netzwerkverbindung weiter."
+      ],
+      "faqs": [
+        [
+          "Wie viele Pfund sind ein Kilogramm?",
+          "Diese Seite multipliziert mit 1 geteilt durch 0,453592, sodass ein Kilogramm als 2,20462442 Pfund erscheint. Das ist der gespeicherte Pfundwert der Website; die exakte Definition des internationalen Pfunds ist 0,45359237 kg, was 2,20462262 ergibt. Bei Alltagsgewichten ist die Lücke vernachlässigbar, weit kleiner als die Genauigkeit einer Badezimmerwaage."
+        ],
+        [
+          "Kann ich hier Pfund zurück in Kilogramm umrechnen?",
+          "Nein. Diese Seite ist einbahnig: Es gibt kein Tauschelement, und das Einheitenpaar ist fest als Kilogramm zu Pfund eingestellt. Nutzen Sie das Tool lbs in kg für die Gegenrichtung oder den allgemeinen Gewichtsrechner, der Menüs für Von und Nach sowie einen Button „Einheiten tauschen“ für Gramm, Unzen oder Stone hat."
+        ],
+        [
+          "Warum hat das Ergebnis so viele Nachkommastellen?",
+          "Ergebnisse werden mit zehn signifikanten Stellen und bis zu acht Nachkommastellen gezeigt, statt auf eine feste Stellenzahl gerundet zu werden. Das hilft, die Rechnung zu prüfen; wenn Sie eine Zahl in ein Dokument kopieren, runden Sie auf die Präzision, die Sie brauchen, etwa eine Nachkommastelle für ein Körpergewicht."
+        ],
+        [
+          "Akzeptiert das Feld Werte mit Kommas?",
+          "Es ist ein Zahleneingabefeld, und Browser lehnen Gruppentrennzeichen wie 1,000 in solchen Feldern ab; tippen Sie 1000 oder 1000.5, und das Ergebnis fügt die Tausendertrennung selbst hinzu. Tastaturen, die ein Dezimalkomma erzeugen, können ebenfalls abgelehnt werden, verwenden Sie also einen Punkt für den Bruchteil."
+        ]
+      ]
+    },
+    "cm-to-inches": {
+      "title": "cm in Zoll umrechnen",
+      "desc": "Zentimeter in Zoll umrechnen.",
+      "intro": "cm in Zoll umrechnen ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Rechnen Sie Zentimeter in Zoll um. Gesucht wird es auch als cm to inches oder centimeters to inches. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Bei Zwischenschritten wird nicht gerundet.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als cm to inches oder centimeters to inches – dieselbe Aufgabe unter anderen Namen.",
+        "Bei Zwischenschritten wird nicht gerundet."
+      ],
+      "steps": [
+        "Geben Sie den Wert ein, den Sie umrechnen möchten.",
+        "Wählen Sie die Ausgangseinheit und die Zieleinheit.",
+        "Lesen Sie den umgerechneten Wert – die Formel steht darunter, damit Sie sie prüfen können."
+      ],
+      "tips": [
+        "Temperaturumrechnungen sind keine einfachen Vielfachen – der Versatz wird nach dem Skalierungsfaktor angewendet.",
+        "Wenn es auf Präzision ankommt, runden Sie erst am Ende einer Rechenkette."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist cm in Zoll umrechnen wirklich kostenlos?",
+          "Ja. cm in Zoll umrechnen ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt cm in Zoll umrechnen meine Daten hoch?",
+          "Nein. cm in Zoll umrechnen läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich cm in Zoll umrechnen offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird cm in Zoll umrechnen verwendet?",
+          "Um Zentimeter in Zoll umzurechnen. Praktisch, um Einheiten schnell umzurechnen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit bei cm in Zoll umrechnen?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "percentage-calculator": {
+      "title": "Prozentrechner",
+      "desc": "Einen Prozentsatz einer Zahl ermitteln oder berechnen, wie viel Prozent eine Zahl von einer anderen ist.",
+      "intro": "Zwei Alltags-Prozentfragen teilen sich ein Formular. Die erste fragt nach dem Anteil einer Zahl: Geben Sie die Rate in „Prozent (%)“ und die Menge in „Von Zahl“ ein, und die Ergebnisbox zeigt die Antwort mit einem Satz wie 15 % von 200 = 30. Die zweite läuft rückwärts: Tragen Sie einen Teil in „Oder: Wert“ und ein Ganzes in „Ist wie viel % von“ ein, und die Zeile „Wert ist % von Ganzem“ liefert den Anteil in Prozent – 50 von 400 sind 12,5 %. Beide Berechnungen aktualisieren sich beim Tippen, ohne Absenden-Button; leere oder nicht-numerische Felder lassen die Box einfach leer, bis die Zahlen gültig sind. Sie teilt sich ihre Formular-Engine mit den Rechnern für prozentuale Veränderung, Rabatt, Trinkgeld und Mehrwertsteuer, ist aber auf die zwei Fragen reduziert, die Menschen am häufigsten stellen: ein Bruchteil von etwas, und eine Zahl als Anteil einer anderen.",
+      "bullets": [
+        "Zwei unabhängige Berechnungen auf einem Bildschirm: wie viel ein Prozentsatz einer Zahl ist und wie viel Prozent eine Zahl von einer anderen ist.",
+        "Ergebnisse aktualisieren sich bei jedem Tastendruck ohne Absenden-Button, und die Hauptantwort wird in einem lesbaren Satz wiederholt.",
+        "Eine Aufschlüsselungszeile zeigt den Anteil in Prozent neben der ersten Antwort, sodass beide Ergebnisse gleichzeitig sichtbar sind.",
+        "Nachkommastellen, negative Werte und Raten über 100 funktionieren alle ohne Sonderfälle; die Ausgabe wird auf höchstens acht Nachkommastellen gerundet.",
+        "Die Standardfelder enthalten ein durchgerechnetes Beispiel – 15 % von 200 und 50 von 400 –, sobald die Seite lädt."
+      ],
+      "steps": [
+        "Öffnen Sie das Tool: Das Formular startet mit 15, 200, 50 und 400, sodass die Ergebnisbox schon ein Beispiel zeigt.",
+        "Für „Was sind X % von Y“ setzen Sie „Prozent (%)“ auf die Rate und „Von Zahl“ auf die Menge.",
+        "Lesen Sie das Hauptergebnis unter den Feldern; der Satz darunter wiederholt es als 15 % von 200 = 30.",
+        "Für „X sind wie viel Prozent von Y“ ersetzen Sie „Oder: Wert“ durch den Teil und „Ist wie viel % von“ durch das Ganze.",
+        "Lesen Sie die Zeile „Wert ist % von Ganzem“ in der Tabelle unter der Antwort für den Anteil in Prozent.",
+        "Ändern Sie ein beliebiges Feld, und die Zahlen werden sofort neu berechnet; leeren Sie ein Feld, um das Ergebnis auszublenden, während Sie nachdenken."
+      ],
+      "tips": [
+        "Die beiden Hälften sind unabhängig: Eine Änderung an „Prozent (%)“ oder „Von Zahl“ ändert nur das erste Ergebnis und seinen Satz, während die Zeile „Wert ist % von Ganzem“ „Oder: Wert“ und „Ist wie viel % von“ folgt.",
+        "Ergebnisse behalten bis zu acht Nachkommastellen und werden nicht auf Cent gerundet, runden Sie also selbst auf zwei Nachkommastellen, wenn die Antwort Geld ist.",
+        "Eine Null in „Ist wie viel % von“ hat keinen sinnvollen Anteil – die Division durch null wird nicht abgefangen, die Zeile zeigt Unendlich; halten Sie dieses Feld positiv.",
+        "Für Zu- und Abnahmen nutzen Sie den benachbarten Rechner für prozentuale Veränderung, der einen Ausgangs- und einen neuen Wert nimmt; diese Seite multipliziert nur mit einer Rate und teilt einen Wert durch einen anderen."
+      ],
+      "example": "Eine Käuferin vergleicht zwei Preise für dasselbe Notebook. Der erste Laden bietet 12 % Rabatt auf einen Listenpreis von 850 Dollar, also trägt sie 12 in „Prozent (%)“ und 850 in „Von Zahl“ ein und liest 102 – den Rabatt. Der zweite Laden listet das Notebook mit 749 Dollar; zum Vergleich trägt sie 749 in „Oder: Wert“ und 850 in „Ist wie viel % von“ ein, und die Zeile „Wert ist % von Ganzem“ antwortet 88,11764706 %. Zwei Zeilen auf einem Smartphone beantworten, welches Angebot besser ist, und der Satz unter dem ersten Ergebnis bestätigt, dass sie 12 % von 850 eingegeben hat, bevor sie der Zahl traut.",
+      "privacy": [
+        "Die vier Zahlen bleiben in der Seite und werden mit gewöhnlicher JavaScript-Arithmetik ausgewertet; nichts wird protokolliert oder an einen Server gesendet, sodass das Tool auch offline funktioniert.",
+        "Es gibt kein Konto, keine Historie und keine gespeicherte Berechnung: Ein Neuladen stellt 15, 200, 50 und 400 wieder her, und nichts Ihrer Eingaben wird behalten.",
+        "Nach dem ersten Laden speichert der Service Worker die Seite zwischen, sodass der Rechner bei abgeschaltetem Netzwerk weiter funktioniert."
+      ],
+      "faqs": [
+        [
+          "Wie berechne ich 18 % von 64?",
+          "Tragen Sie 18 in das Feld „Prozent (%)“ und 64 in „Von Zahl“ ein. Die Ergebnisbox zeigt 11,52, und der Satz darunter lautet 18 % von 64 = 11,52. Es muss nichts gedrückt werden – die Antwort aktualisiert sich beim Tippen, und Nachkommastellen funktionieren genauso, sodass 18,5 % von 64 die 11,84 ergibt."
+        ],
+        [
+          "Was macht die Zeile „Wert ist % von Ganzem“?",
+          "Sie nutzt „Oder: Wert“ und „Ist wie viel % von“, nicht das Prozentpaar. Tragen Sie 50 und 400 ein, meldet sie 12,5 %, also dass 50 12,5 % von 400 sind. Nutzen Sie sie, wenn Sie einen Teil und ein Ganzes haben und den Anteil wollen, etwa eine Punktzahl von einer Gesamtzahl oder eine Position aus einem Budget."
+        ],
+        [
+          "Kann ich hier eine prozentuale Zunahme oder Abnahme berechnen?",
+          "Nicht auf dieser Seite. Dieser Rechner multipliziert eine Zahl mit einer Rate und teilt eine Zahl durch eine andere; er vergleicht nichts Alt gegen Neu. Um von einem alten auf einen neuen Wert zu kommen und den Anstieg oder Rückgang zu sehen, öffnen Sie den Rechner für prozentuale Veränderung in derselben Kategorie „Rechner“, der einen vorzeichenbehafteten Prozentsatz und die absolute Differenz ausgibt."
+        ],
+        [
+          "Warum zeigt das Ergebnis so viele Nachkommastellen?",
+          "Antworten werden auf zehn signifikante Stellen und höchstens acht Nachkommastellen gerundet, was für die meisten Prozentfragen genau genug ist, bei wiederkehrenden Brüchen aber lang wirkt. Wenn Sie mit Geld arbeiten, runden Sie den angezeigten Wert selbst auf zwei Nachkommastellen oder nutzen die zusätzlichen Ziffern, um zu prüfen, dass Sie die richtige Zahl kopiert haben."
+        ]
+      ]
+    },
+    "bmi-calculator": {
+      "title": "BMI-Rechner",
+      "desc": "Ihren Body-Mass-Index in metrischen oder imperialen Einheiten berechnen.",
+      "intro": "Geben Sie das Gewicht in Kilogramm und die Körpergröße in Zentimetern ein, und diese Seite teilt das Gewicht durch das Quadrat der Größe in Metern und liefert den Body-Mass-Index, den Kliniken und Fitness-Apps als grobe Screening-Zahl verwenden. Das Ergebnispanel zeigt den rohen Quotienten, eine Version mit einer Nachkommastelle in der Tabelle und die Stufe, in die er fällt: Untergewicht unter 18,5, Normalgewicht unter 25, Übergewicht unter 30 und Adipositas ab 30. Es liest nur metrische Werte, Pfund und Fuß müssen also vorher umgerechnet werden – die Seiten lbs in kg und Zoll in cm der Website erledigen das. Die Formel ist dieselbe wie im Bevölkerungsscreening, ohne Anpassung an Alter, Geschlecht, Muskelmasse oder Körperzusammensetzung, weshalb die Ausgabe am besten als Gesprächsanfang und nicht als Diagnose gilt.",
+      "bullets": [
+        "Nur metrische Eingaben mit den Bezeichnungen „Gewicht (kg)“ und „Größe (cm)“, mit Standardwerten 70 und 175, sodass beim Laden ein funktionierendes Beispiel auf dem Bildschirm steht.",
+        "Liefert den ungerundeten BMI (zum Beispiel 22,85714286) neben einem Wert mit einer Nachkommastelle und einer verständlichen Kategorie.",
+        "Die Kategorienschwellen entsprechen den üblichen Erwachsenengrenzen: 18,5 für Untergewicht, 25 für Normalgewicht und 30 für Adipositas.",
+        "Live-Neuberechnung bei jedem Tastendruck; ein leeres Feld zeigt den Eingabehinweis, statt einen Wert zu raten.",
+        "Die Größe wird in der Formel in Meter umgerechnet, Sie müssen also nicht vorher durch 100 teilen."
+      ],
+      "steps": [
+        "Tippen Sie Ihr Gewicht in Kilogramm in „Gewicht (kg)“.",
+        "Tippen Sie Ihre Größe in Zentimetern in „Größe (cm)“ – nicht in Metern und nicht in Fuß.",
+        "Lesen Sie die BMI-Zahl über der Tabelle; ihr Wert mit einer Nachkommastelle und ihre Kategorie erscheinen in den Zeilen darunter.",
+        "Nutzen Sie das Kategorie-Label als schnelle Einordnung: Untergewicht, Normalgewicht, Übergewicht oder Adipositas.",
+        "Prüfen Sie zuerst die Einheiten: Zeigt Ihre Waage Pfund oder Ihr Maßband Fuß, rechnen Sie mit den begleitenden Umrechnern in kg und cm um.",
+        "Ändern Sie ein Feld, um zu sehen, wie ein anderes Gewicht die Stufe verschiebt; beim Schließen der Seite wird nichts gespeichert."
+      ],
+      "tips": [
+        "Rechnen Sie imperiale Maße vorher um: Es gibt keine Felder für Fuß und Zoll, und die Eingabe von 5 und 10 würde als 5 kg und 10 cm gelesen.",
+        "Die große Zahl läuft auf zehn signifikante Stellen, was kleine Unterschiede sichtbar macht, aber die Zeile mit einer Nachkommastelle ist der Wert, den eine Klinik notieren würde.",
+        "Kinder, Sportler und Schwangere brauchen andere Beurteilungen; diese Seite wendet nur die Erwachsenengrenzen an.",
+        "Taillenumfang oder Körperfettanteil sagen mehr über die Gesundheit aus als der BMI allein, besonders bei hoher Muskelmasse."
+      ],
+      "example": "Angenommen, jemand wiegt 82 kg und ist 178 cm groß. Die Eingabe von 82 und 178 ergibt einen BMI von 25,88057064, in der Tabelle als 25,9 mit der Kategorie Übergewicht aufgeführt – knapp über der 25er-Linie, die Normalgewicht von Übergewicht trennt. Rund drei Kilogramm weniger, also 79 kg bei gleicher Größe, bringt den Wert auf 24,9 und das Label zurück auf Normalgewicht. Da die Größe im Nenner quadriert wird, bewegt eine kleine Änderung der Größe die Zahl stärker als dieselbe Änderung beim Gewicht: 5 cm mehr bei denselben 82 kg zieht den BMI auf etwa 24,5.",
+      "privacy": [
+        "Gewicht und Größe werden in den Tab getippt und nur für die Rechnung verwendet; keine Anfrage sendet sie irgendwohin.",
+        "Die Eingaben leben im Speicher und werden beim Neuladen auf 70 kg und 175 cm zurückgesetzt – es gibt kein gespeichertes Profil, keine Historie und kein Konto.",
+        "Einmal geladen, wird die Seite vom Service Worker zwischengespeichert und funktioniert offline, sodass eine Gesundheitsangabe nie das Netzwerk berührt."
+      ],
+      "faqs": [
+        [
+          "Kann ich Pfund und Fuß verwenden?",
+          "Nicht auf dieser Seite. Die Felder akzeptieren nur Kilogramm und Zentimeter, obwohl die allgemeine Beschreibung imperiale Einheiten erwähnt. Rechnen Sie Ihr Gewicht mit dem Tool lbs in kg und Ihre Größe mit Zoll in cm um – eine Größe von fünf Fuß zehn wird etwa 178 cm – und tippen Sie dann beide Werte hier ein."
+        ],
+        [
+          "Warum weicht der BMI von der Zahl meines Arztes ab?",
+          "Kliniker verwenden dieselbe Formel, runden aber auf eine andere Stellenzahl, messen die Größe mit einem Stadiometer oder wenden altersspezifische Tabellen an. Das Ergebnis hier ist Gewicht geteilt durch die Größe in Metern zum Quadrat, also sollte jede Abweichung unter einem Zehntelpunkt liegen, sofern die Messungen selbst nicht anders sind."
+        ],
+        [
+          "Ist Adipositas hier eine einzelne Kategorie?",
+          "Ja. Sobald der BMI 30 erreicht, lautet das Label Adipositas, ohne Unterteilung in Grad eins, zwei oder drei. Das Tool ist bewusst einfach: vier Stufen, eine Zahl und kein Rat dabei – nutzen Sie die Stufe als grobes Signal, um Einzelheiten mit einer medizinischen Fachkraft zu besprechen."
+        ],
+        [
+          "Berücksichtigt es Muskelmasse?",
+          "Nein. BMI kann Muskeln nicht von Fett unterscheiden, sodass eine muskulöse Person als übergewichtig gelten kann, während jemand mit wenig Muskeln normal wirkt. Der Rechner wendet nur die Standardformel Gewicht durch Größe zum Quadrat an; behandeln Sie ihn als Startpunkt fürs Screening, nicht als Körperanalyse."
+        ]
+      ]
+    },
+    "loan-emi-calculator": {
+      "title": "Kreditrechner",
+      "desc": "Monatliche Kreditraten, Zinsen insgesamt und Rückzahlungskosten berechnen.",
+      "intro": "Diese Seite nimmt drei Zahlen – den geliehenen Betrag, den jährlichen Zinssatz und die Laufzeit in Jahren – und liefert die feste Monatsrate, die ein Annuitätendarlehen braucht, mit der Standard-Annuitätenformel zu einem Monatszins von einem Zwölftel des Jahreswerts. Das Ergebnispanel beginnt mit der Monatsrate und listet dann die Gesamtzahlung über die volle Laufzeit, die gesamten Zinsen und die Anzahl der Monatsraten. Alles rechnet neu, während Sie tippen, und da dieselbe Formel Hypotheken, Autofinanzierungen und Privatkredite abdeckt, ist die Antwort nur so gut wie der Zinssatz und die Laufzeit, die Sie eingeben. Es gibt keine Währungsauswahl: Die Ausgaben sind schlichte Zahlen mit Tausendertrennung und zwei Nachkommastellen, passend für Dollar, Euro oder jede andere Einheit. Der Rechner endet bei der Übersicht und erstellt keinen Tilgungsplan und addiert keine Gebühren.",
+      "bullets": [
+        "Monatsrate, Gesamtzahlung, Zinsen insgesamt und Anzahl der Raten werden zusammen angezeigt, sodass Sie die Kosten des Kredits sehen, nicht nur die Rate.",
+        "Akzeptiert Bruchteile von Jahren: Die Laufzeit wird mit zwölf multipliziert und auf den nächsten Monat gerundet, sodass aus 1,5 Jahren 18 Raten werden.",
+        "Kommt mit einem Zinssatz von 0 % zurecht, ohne durch null zu teilen, indem der Kredit gleichmäßig auf die Raten verteilt wird.",
+        "Rechnet bei jedem Tastendruck neu; leere oder nicht-numerische Felder zeigen den Eingabehinweis statt eines Fehlers oder eines veralteten Werts.",
+        "Kein Währungssymbol, kein Konto und keine gespeicherte Historie – die drei Felder sind die einzigen Eingaben, und die Übersichtstabelle ist die einzige Ausgabe."
+      ],
+      "steps": [
+        "Tippen Sie die Darlehenssumme in „Kreditbetrag“; der Standardwert ist 200000.",
+        "Geben Sie den Jahreszinssatz in „Jährlicher Zinssatz (%)“ ein, etwa 6 für sechs Prozent – teilen Sie nicht selbst durch zwölf.",
+        "Legen Sie die Länge in „Laufzeit (Jahre)“ fest; Nachkommastellen sind erlaubt und werden in ganze Monate umgerechnet.",
+        "Lesen Sie die große Zahl über der Tabelle: Das ist die Monatsrate für jeden Monat der Laufzeit.",
+        "Prüfen Sie die Zeilen darunter für Gesamtzahlung, Zinsen insgesamt und Anzahl der Raten.",
+        "Passen Sie Zinssatz oder Laufzeit an, um Angebote zu vergleichen; das Panel aktualisiert sich, sobald sich eine Ziffer ändert, und nichts muss gespeichert oder kopiert werden."
+      ],
+      "tips": [
+        "Der Zinssatz ist jährlich und die Laufzeit in Jahren, ein 24-Monats-Angebot muss also als 2 eingegeben werden – die Eingabe von 24 würde einen Kredit über 24 Jahre berechnen.",
+        "Die Formel geht von einem festen Zinssatz für die ganze Laufzeit aus, ein variables Angebot ist also nur eine Schätzung; probieren Sie zwei oder drei Zinssätze, um die Bandbreite der Ergebnisse zu sehen.",
+        "Der Kreditbetrag ist einheitenunabhängig: Das Tool fügt nie ein Währungssymbol hinzu und rechnet nicht zwischen Währungen um, beschriften Sie die Zahlen also selbst, bevor Sie sie in ein Dokument einfügen.",
+        "Eine längere Laufzeit senkt immer die Rate und erhöht die Zinsen insgesamt; vergleichen Sie beim Beurteilen zweier Angebote die Zeile „Gesamtzahlung“, nicht nur die Monatszahl."
+      ],
+      "example": "Jemand vergleicht eine Immobilienfinanzierung über 250.000 zu 6 % auf 30 Jahre mit einem Autokredit über 18.000 zu 7 % auf fünf Jahre und tippt zuerst 250000, 6 und 30. Das Panel liefert 1.498,88 als Monatsrate, mit 539.595,47 insgesamt gezahlt und 289.595,47 davon Zinsen über 360 Raten – eine Erinnerung daran, dass Zinssatz und Laufzeit mehr zählen als der Listenpreis. Die Eingabe von 18000, 7 und 5 zeigt dann eine Rate von 356,42, eine Gesamtzahlung von 21.385,29 und 3.385,29 Zinsen über 60 Raten. Eine Verkürzung der Hypothekenlaufzeit erhöht die Rate, senkt aber die Zinsen insgesamt, was die Zeile „Gesamtzahlung“ leicht zu prüfen macht.",
+      "privacy": [
+        "Die drei Zahlen bleiben in der Seite: Die Berechnung ist schlichtes JavaScript im Tab, sodass keine Anfrage Ihren Kreditbetrag oder Zinssatz an einen Server trägt.",
+        "Keine Eingabe wird zwischen Besuchen gespeichert; ein Neuladen setzt die Felder auf 200000, 5.5 und 20 zurück.",
+        "Einmal geladen, wird die Seite vom Service Worker zwischengespeichert und rechnet auch ohne Netzwerkverbindung weiter.",
+        "Das Ergebnis ist ein mathematisches Resultat und keine Finanzberatung; Gebühren, Versicherungen und Sondertilgungsregeln variieren je nach Kreditgeber und liegen außerhalb dieser Formel."
+      ],
+      "faqs": [
+        [
+          "Sind Gebühren, Steuern oder Versicherungen enthalten?",
+          "Nein. Der Rechner kennt nur Darlehenssumme, Jahreszinssatz und Laufzeit. Bearbeitungsgebühren, Hypothekenversicherung, Grundsteuer und Restschuldversicherung liegen außerhalb der Formel; addieren Sie sie zum geliehenen Betrag oder berechnen Sie sie separat, um ihre tatsächliche Wirkung auf die Monatskosten zu sehen."
+        ],
+        [
+          "Warum weicht das Angebot meiner Bank um ein paar Cent ab?",
+          "Kreditgeber runden den Zinssatz, die Rate oder beides an verschiedenen Stellen und verwenden womöglich die tatsächlichen Tage jedes Monats statt eines festen Monatszinses. Die Formel hier teilt den Jahreszins durch zwölf und rundet die Laufzeit auf ganze Monate, daher sind Abweichungen um ein paar Cent zu erwarten."
+        ],
+        [
+          "Kann ich eine Laufzeit in Monaten eingeben?",
+          "Nicht direkt. Das Feld heißt „Laufzeit (Jahre)“, und der Code multipliziert es mit zwölf und rundet auf den nächsten ganzen Monat. Ein 30-Monats-Kredit sind 2,5 Jahre, was 30 Raten ergibt; ein 18-Monats-Kredit sind 1,5 Jahre. Bruchteile sind erlaubt, es gibt also kein Runden von Hand."
+        ],
+        [
+          "Was passiert bei einem Kredit mit 0 % Zinsen?",
+          "Es funktioniert trotzdem. Bei einem Zinssatz von null überspringt der Code die Annuitätenformel und teilt den Kreditbetrag durch die Anzahl der Raten, sodass 12000 über 2 Jahre eine Monatsrate von 500 ergibt, eine Gesamtzahlung gleich dem geliehenen Betrag und null Zinsen."
+        ]
+      ]
+    },
+    "age-calculator": {
+      "title": "Altersrechner",
+      "desc": "Ihr genaues Alter in Jahren, Monaten und Tagen aus einem Geburtsdatum berechnen.",
+      "intro": "Der Altersrechner ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Berechnen Sie Ihr genaues Alter in Jahren, Monaten und Tagen aus einem Geburtsdatum. Gesucht wird es auch als age calculator oder date of birth calculator. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Funktioniert offline.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als age calculator oder date of birth calculator – dieselbe Aufgabe unter anderen Namen.",
+        "Funktioniert offline."
+      ],
+      "steps": [
+        "Füllen Sie die Felder mit Ihren Zahlen.",
+        "Das Ergebnis aktualisiert sich beim Tippen – die Formel und eine Aufschlüsselung erscheinen darunter.",
+        "Kopieren oder notieren Sie das Ergebnis; ändern Sie ein Feld, um Szenarien zu erkunden."
+      ],
+      "tips": [
+        "Verwenden Sie bei Geldrechnungen realistisches Runden, behalten Sie aber für weitere Schritte den ungerundeten Wert.",
+        "Prüfen Sie bei Krediten, ob der Zinssatz jährlich ist und ob die Laufzeit in Monaten oder Jahren angegeben wird."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der Altersrechner wirklich kostenlos?",
+          "Ja. Der Altersrechner ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der Altersrechner meine Daten hoch?",
+          "Nein. Der Altersrechner läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den Altersrechner offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der Altersrechner verwendet?",
+          "Um Ihr genaues Alter in Jahren, Monaten und Tagen aus einem Geburtsdatum zu berechnen. Praktisch, um solche Berechnungen schnell zu erledigen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim Altersrechner?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "meta-tag-generator": {
+      "title": "Meta-Tag-Generator",
+      "desc": "SEO-freundliche Titel-, Beschreibungs-, Canonical-, Robots- und Open-Graph-Tags generieren.",
+      "intro": "Der Meta-Tag-Generator ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Erzeugen Sie SEO-freundliche Titel-, Beschreibungs-, Canonical-, Robots- und Open-Graph-Tags. Gesucht wird er auch als meta tag generator oder seo tags generator. Er läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Alles wird lokal erzeugt.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird er auch als meta tag generator oder seo tags generator – dieselbe Aufgabe unter anderen Namen.",
+        "Alles wird lokal erzeugt."
+      ],
+      "steps": [
+        "Füllen Sie die Felder für Ihre Seite oder Kampagne aus.",
+        "Sehen Sie sich das erzeugte Snippet in der Vorschau an.",
+        "Kopieren Sie es in Ihren HTML-Head, Ihre robots.txt oder Ihre Kampagnen-Tabelle."
+      ],
+      "tips": [
+        "Testen Sie die Ausgabe mit einem Linkvorschau-Tool, nachdem Sie sie in die Website eingefügt haben.",
+        "Halten Sie Meta-Beschreibungen unter etwa 155 Zeichen, damit Suchmaschinen sie nicht mitten im Satz abschneiden."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der Meta-Tag-Generator wirklich kostenlos?",
+          "Ja. Der Meta-Tag-Generator ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der Meta-Tag-Generator meine Daten hoch?",
+          "Nein. Der Meta-Tag-Generator läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den Meta-Tag-Generator offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der Meta-Tag-Generator verwendet?",
+          "Um SEO-freundliche Titel-, Beschreibungs-, Canonical-, Robots- und Open-Graph-Tags zu generieren. Praktisch, um Web-Assets schnell zu erzeugen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim Meta-Tag-Generator?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "password-generator": {
+      "title": "Passwort-Generator",
+      "desc": "Starke, zufällige Passwörter mit anpassbarer Länge und Zeichensätzen erstellen.",
+      "intro": "Diese Seite erzeugt Passwörter mit dem kryptografischen Zufallsgenerator des Browsers, crypto.getRandomValues, und holt für jede Erzeugung einen frischen Puffer, sodass zwei Klicks nie dieselbe Folge wiederholen. Wählen Sie eine Länge zwischen 4 und 128 Zeichen, mit 16 als Standard, und haken Sie die gewünschten Zeichensätze an: Großbuchstaben, Kleinbuchstaben, Ziffern und Symbole. Die Zeichenvorräte sind bewusst gekürzt – Großbuchstaben lassen I und O weg, Kleinbuchstaben l, und Ziffern 0 und 1 –, damit das Ergebnis leichter laut vorgelesen oder vom Bildschirm abgetippt werden kann. Aus jedem ausgewählten Satz ist mindestens ein Zeichen garantiert, und die fertige Zeichenkette erscheint in einem einfachen Textfeld mit Buttons zum Kopieren und Herunterladen. Ein Stärke-Badge bewertet die Kombination von Schwach bis Sehr stark anhand von Länge multipliziert mit der Anzahl ausgewählter Sätze.",
+      "bullets": [
+        "Baut auf crypto.getRandomValues statt Math.random; jede Erzeugung zieht neue Zufallswerte und mischt das Ergebnis.",
+        "Die Länge ist von 4 bis 128 Zeichen einstellbar; Werte außerhalb werden begrenzt, der Standard ist 16.",
+        "Vier unabhängige Zeichensätze – Großbuchstaben A–Z, Kleinbuchstaben a–z, Zahlen 0–9 und Symbole !@#$ – mit entfernten verwechselbaren Zeichen.",
+        "Garantiert vor dem Mischen mindestens ein Zeichen aus jedem angehakten Satz, sodass ein Symbol nie versehentlich fehlt.",
+        "Das Stärke-Badge bewertet Länge mal ausgewählte Sätze: 50 oder mehr ist Sehr stark, 30 Stark, 16 Okay, darunter Schwach."
+      ],
+      "steps": [
+        "Stellen Sie „Passwortlänge“ ein; 16 ist der Standard, und das Feld akzeptiert 4 bis 128.",
+        "Haken Sie „Großbuchstaben A–Z“, „Kleinbuchstaben a–z“, „Zahlen 0–9“ und „Symbole !@#$“ an oder ab – mindestens ein Satz muss ausgewählt bleiben.",
+        "Das Feld „Erzeugtes Passwort“ füllt sich sofort; drücken Sie „Neues Passwort erzeugen“ für eine neue Ziehung mit denselben Einstellungen.",
+        "Kopieren Sie das Passwort in die Zwischenablage oder nutzen Sie „Herunterladen“, um es als password.txt zu speichern.",
+        "Lesen Sie das Stärke-Badge neben dem Button, um zu bestätigen, dass die aktuellen Einstellungen nicht auf Schwach oder Okay stehen.",
+        "Fügen Sie das Passwort in Ihren Passwortmanager ein und prüfen Sie, dass es vollständig angekommen ist, bevor Sie den Tab schließen."
+      ],
+      "tips": [
+        "Die Punktzahl ist Länge mal Anzahl der Sätze, keine echte Entropieschätzung: 20 Zeichen nur mit Kleinbuchstaben ergeben 20 (Okay), während 12 Zeichen aus allen vier Sätzen 48 (Stark) ergeben.",
+        "Das An- oder Abhaken eines Kästchens erzeugt das Passwort sofort neu, schließen Sie also die Änderungen ab, bevor Sie kopieren – ein alter Einfügevorgang wäre veraltet.",
+        "Es gibt keine Passworthistorie: Sobald Sie die Seite schließen oder neu laden, ist der erzeugte Wert weg, speichern Sie ihn also zuerst im Manager.",
+        "Der Symbolvorrat endet bei !@#$%^&*()-_=+[]{};:,.? – lehnt eine Website eines dieser Zeichen ab, haken Sie „Symbole“ ab und verlängern Sie das Passwort, statt mit dem Formular zu kämpfen."
+      ],
+      "example": "Ein neues Arbeitskonto braucht ein Passwort, das nur einmal getippt wird, weil es direkt in einen Manager wandert. „Passwortlänge“ auf 24 mit allen vier angehakten Kästchen ergibt eine Punktzahl von 96 und das Badge Sehr stark. Eine typische Ziehung sieht aus wie 9vT#kLm2!pQw8xRz@4sBdF6y – Groß- und Kleinbuchstaben, Ziffern und Symbole in einer Zeichenkette, ohne O, 0, I, l oder 1, die auf einem Screenshot verwirren. „Kopieren“ legt sie in die Zwischenablage, und „Herunterladen“ schreibt password.txt für einen geteilten Rechner. Eine Verkürzung auf 10 Zeichen mit nur angehakten Großbuchstaben und Zahlen senkt die Punktzahl auf 20 und das Badge auf Okay, was den Kompromiss zeigt, den das Badge anzeigt.",
+      "privacy": [
+        "Die Erzeugung findet vollständig im Tab mit der Web Crypto API statt; kein Passwort wird an einen Server gesendet, protokolliert oder dort gespeichert.",
+        "Die Ausgabebox ist einfacher Text in der Seite; Kopieren nutzt die Clipboard-API und Herunterladen schreibt password.txt lokal.",
+        "Es gibt keine Historie, kein Konto und keine Telemetrie – ein Neuladen löscht das Passwort endgültig.",
+        "Wer den Bildschirm sehen kann, kann die Box lesen, erzeugen Sie das Passwort daher direkt beim Einsatz und fügen Sie es sofort in Ihren Manager ein."
+      ],
+      "faqs": [
+        [
+          "Wird das Passwort irgendwohin gesendet?",
+          "Nein. Die Zufallswerte kommen aus crypto.getRandomValues in Ihrem Browser, die Zeichen werden in lokalem JavaScript zusammengesetzt, und das Ergebnis wird in das Textfeld auf derselben Seite geschrieben. Es gibt keinen Upload-Schritt und kein Konto, das Passwort existiert also nur auf Ihrem Bildschirm, bis Sie es kopieren."
+        ],
+        [
+          "Kann ich eigene Zeichensätze verwenden?",
+          "In diesem Tool nicht. Die vier Kästchen sind fest: Großbuchstaben, Kleinbuchstaben, Zahlen und Symbole. „Symbole“ auszuschalten lässt alphanumerische Zeichen übrig, „Großbuchstaben“ auszuschalten ergibt Kleinbuchstaben plus Ziffern, und so weiter. Für eine exakte Liste erlaubter Zeichen erzeugen Sie hier und ersetzen jedes Zeichen, das die Website ablehnt."
+        ],
+        [
+          "Warum fehlen manche Buchstaben im Alphabet?",
+          "Die Vorräte lassen bewusst ähnlich aussehende Zeichen weg: großes I und O, kleines l sowie die Ziffern 0 und 1. Das macht das Passwort leichter vom Bildschirm ablesbar oder ohne Mehrdeutigkeit aufzuschreiben, und es kostet fast nichts an Stärke, weil der Vorrat noch immer groß ist."
+        ],
+        [
+          "Ist das Stärke-Badge ein echtes Entropiemaß?",
+          "Nein. Es multipliziert die Länge mit der Anzahl der ausgewählten Sätze, sodass ein 16-stelliges Passwort mit allen vier als Sehr stark gilt. Es kann nicht wissen, ob eine erzeugte Zeichenkette zufällig erratbar ist. Für eine entropiebasierte Schätzung nutzen Sie den Passwortstärke-Prüfer in derselben Kategorie."
+        ]
+      ]
+    },
+    "qr-code-generator": {
+      "title": "QR-Code-Generator",
+      "desc": "Einen QR-Code für einen Link, Text, eine Telefonnummer oder ein WLAN-Passwort erstellen und als PNG herunterladen.",
+      "intro": "Tippen Sie beliebigen Text oder eine Webadresse in das Feld „Text oder URL“, und diese Seite zeichnet einen scanbaren QR-Code auf ein Canvas im Browser und aktualisiert ihn beim Tippen. Sie wählen die Ausgabegröße – 256, 512 oder 1024 Pixel im Quadrat – und die Fehlerkorrekturstufe, von Niedrig (7 %) über Mittel (15 %) und Quartil (25 %) bis Hoch (30 %), die steuert, wie viel des Musters beschädigt sein darf, bevor ein Scanner versagt. Der Code wird mit einer festen Ruhezone von vier Modulen auf weißem Hintergrund gerendert, mit dunklen Modulen in #0a0e1c, und die Statuszeile neben dem Button „PNG herunterladen“ nennt die Pixelmaße und die Anzahl der Module in der fertigen Matrix. Die Kodierungsbibliothek ist mit der Website gebündelt und wird nicht von einem Drittanbieter-CDN geladen, und die PNG wird vom Canvas selbst erzeugt, sodass der Link oder Text, den Sie kodieren, die Seite nie verlässt.",
+      "bullets": [
+        "Live-Vorschau: Das Canvas zeichnet bei jedem Tastendruck neu, mit einem Badge, das die gewählte Größe in Pixeln und die Modulzahl zeigt.",
+        "Drei Ausgabegrößen – 256 × 256 px, 512 × 512 px und 1024 × 1024 px – werden auf dasselbe Canvas gezeichnet.",
+        "Vier Fehlerkorrektur-Einstellungen: Mittel (15 %) ist der Standard, daneben Niedrig (7 %), Quartil (25 %) und Hoch (30 %).",
+        "Enthält immer eine weiße Ruhezone von vier Modulen und einen weißen Hintergrund, auf die Scanner sich einrasten müssen.",
+        "„PNG herunterladen“ speichert das Canvas exakt als qr-code.png in der gewählten Größe; nichts wird hochgeladen."
+      ],
+      "steps": [
+        "Tippen oder fügen Sie das Ziel in das Feld „Text oder URL“ ein; es startet mit https://example.com als Beispiel.",
+        "Wählen Sie die Pixelgröße im Menü „Bildgröße“: 256 × 256 px, 512 × 512 px oder 1024 × 1024 px.",
+        "Wählen Sie eine Fehlerkorrekturstufe – Mittel (15 %) passt zu den meisten Links, Hoch (30 %), wenn der Druck abgerieben werden könnte.",
+        "Prüfen Sie das Badge neben „PNG herunterladen“: Es zeigt Pixelgröße und Modulzahl, sobald der Code gerendert ist.",
+        "Scannen Sie den Code auf dem Bildschirm mit einem Smartphone, bevor Sie herunterladen, um zu bestätigen, dass er zum richtigen Text führt.",
+        "Drücken Sie „PNG herunterladen“, um qr-code.png auf Ihrem Gerät zu speichern."
+      ],
+      "tips": [
+        "Das Tool baut keine speziellen Payload-Formate; für WLAN-Freigabe tippen Sie die rohe Zeichenkette WIFI:T:WPA;S:netzwerk;P:passwort;; selbst ein und prüfen sie mit einer Smartphone-Kamera.",
+        "Fehlerkorrektur „Hoch“ fügt Redundanz hinzu, packt aber denselben Text in mehr Module, sodass jedes Modul auf Papier kleiner wird – wählen Sie sie für beschädigte Oberflächen, nicht für sehr lange URLs.",
+        "Halten Sie den kodierten Text kurz: Ab einer bestimmten Länge ersetzt das Badge den Code durch die Meldung, dass der Text für einen QR-Code zu lang ist.",
+        "Für Druck wählen Sie 1024 × 1024 px und testen die gedruckte Größe mit einem echten Scanner; enge Zuschnitte können in die Ruhezone hineinschneiden und das Scannen brechen."
+      ],
+      "example": "Ein Café möchte einen QR-Code auf einer Tischkarte, der seine Menüseite öffnet, rund 60 Zeichen lang. Fügt man die URL bei „Bildgröße“ 512 × 512 px und Fehlerkorrektur auf Mittel (15 %) ein, zeichnet das Canvas sofort neu, und das Badge bestätigt einen QR-Code mit 512 × 512 px samt Modulzahl. „PNG herunterladen“ erzeugt qr-code.png, das die Druckerei in eine etwa fünf Zentimeter breite Karte setzen kann. Erhöht man die Fehlerkorrektur auf Hoch (30 %), kommen Module zum Muster hinzu, sodass dieselbe URL dichter wird – lohnend für eine gedruckte Karte, auf die Kaffee kommen könnte.",
+      "privacy": [
+        "Die Bibliothek wird aus den eigenen assets/vendor/qrcode.js der Website geladen, nicht von einem Drittanbieter-Skript, und die Kodierung läuft lokal auf dem Canvas.",
+        "Jede URL, jedes Token oder jede Kontaktangabe, die Sie tippen, bleibt im Tab; keine Anfrage trägt sie zu einem Server.",
+        "Die heruntergeladene Datei wird von canvas.toBlob als qr-code.png erzeugt – ein lokales Bild, kein gehosteter Link."
+      ],
+      "faqs": [
+        [
+          "Kann ich ein Logo in die Mitte setzen?",
+          "Nein. Der Generator zeichnet das schlichte Modulraster mit einer weißen Ruhezone und einfarbigen dunklen Modulen; es gibt keine Bildüberlagerung, keine Farbauswahl und keine Stiloption. Mit Fehlerkorrektur auf Hoch (30 %) übersteht der gedruckte Code etwas Beschädigung, aber diese Seite fügt Ihr Logo nicht für Sie hinzu."
+        ],
+        [
+          "Warum sagt der Status, der Text sei zu lang?",
+          "QR-Codes haben eine Kapazität, die von der Fehlerkorrekturstufe abhängt, und der mitgelieferte Encoder meldet, wenn eine Zeichenkette nicht hineinpasst. Kürzen Sie die URL oder senken Sie die Fehlerkorrektur von Hoch auf Mittel oder Niedrig, um mehr Zeichen in dasselbe Symbol zu packen."
+        ],
+        [
+          "Was ändert die Fehlerkorrektur tatsächlich?",
+          "Sie legt fest, wie viel des Musters bedeckt oder beschädigt sein darf, während es lesbar bleibt: Niedrig verträgt etwa 7 %, Mittel etwa 15 %, Quartil etwa 25 % und Hoch etwa 30 %. Höhere Stufen fügen auch Module hinzu und machen den Code dichter, weshalb Mittel der Standard für gewöhnliche Links ist."
+        ],
+        [
+          "Kann ich ein SVG oder einen anderen Dateityp bekommen?",
+          "Es wird nur PNG angeboten. Der Download-Button wandelt das Canvas in einen PNG-Blob namens qr-code.png in der gewählten Größe 256, 512 oder 1024 Pixel um. Für Druck liefert die 1024er-Option genug Pixel für ein kleines Poster; ein SVG bräuchte ein anderes Tool."
+        ]
+      ]
+    },
+    "uuid-generator": {
+      "title": "UUID-Generator",
+      "desc": "Eine oder viele UUIDs nach RFC 4122 Version 4 sofort generieren.",
+      "intro": "Der UUID-Generator ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Erzeugen Sie sofort eine oder viele UUIDs nach RFC 4122 Version 4. Gesucht wird er auch als uuid generator oder guid generator. Er läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Funktioniert offline.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird er auch als uuid generator oder guid generator – dieselbe Aufgabe unter anderen Namen.",
+        "Funktioniert offline."
+      ],
+      "steps": [
+        "Wählen Sie den Generator und stellen Sie seine Optionen ein (Länge, Typ, Anzahl).",
+        "Erzeugen – Werte erscheinen sofort und lassen sich mit einem Klick neu generieren.",
+        "Kopieren oder laden Sie herunter, was Sie brauchen."
+      ],
+      "tips": [
+        "Bewahren Sie Passwörter in einem Passwortmanager auf – der Generator lässt sich nicht zurücksetzen.",
+        "Länger schlägt komplex: Eine 20-stellige Passphrase ist stärker und leichter zu merken als eine kurze Symbolsuppe."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist der UUID-Generator wirklich kostenlos?",
+          "Ja. Der UUID-Generator ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt der UUID-Generator meine Daten hoch?",
+          "Nein. Der UUID-Generator läuft vollständig in Ihrem Browser, daher verlassen Ihre Eingaben nie Ihr Gerät."
+        ],
+        [
+          "Kann ich den UUID-Generator offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird der UUID-Generator verwendet?",
+          "Um sofort eine oder viele UUIDs nach RFC 4122 Version 4 zu generieren. Praktisch, um Zufallsdaten schnell zu erzeugen, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit beim UUID-Generator?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    }
+  }
+}

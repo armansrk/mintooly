@@ -88,6 +88,15 @@
     "page": "tools/pdf-to-text/index.html"
   },
   {
+    "slug": "pdf-to-excel",
+    "name": "PDF to Excel",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdfToExcel",
+    "params": {},
+    "page": "tools/pdf-to-excel/index.html"
+  },
+  {
     "slug": "add-page-numbers-pdf",
     "name": "Add Page Numbers to PDF",
     "category": "pdf",
@@ -108,6 +117,15 @@
       "op": "watermark"
     },
     "page": "tools/watermark-pdf/index.html"
+  },
+  {
+    "slug": "pdf-to-word",
+    "name": "PDF to Word",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "pdfToWord",
+    "params": {},
+    "page": "tools/pdf-to-word/index.html"
   },
   {
     "slug": "pdf-info",
@@ -229,6 +247,17 @@
       "op": "favicon"
     },
     "page": "tools/favicon-generator/index.html"
+  },
+  {
+    "slug": "png-to-ico",
+    "name": "PNG to ICO",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "image",
+    "params": {
+      "op": "ico"
+    },
+    "page": "tools/png-to-ico/index.html"
   },
   {
     "slug": "circle-crop-image",
@@ -1579,6 +1608,15 @@
     "page": "tools/qr-code-generator/index.html"
   },
   {
+    "slug": "barcode-generator",
+    "name": "Barcode Generator",
+    "category": "gen",
+    "categoryName": "Generators",
+    "engine": "barcode",
+    "params": {},
+    "page": "tools/barcode-generator/index.html"
+  },
+  {
     "slug": "lorem-ipsum-generator",
     "name": "Lorem Ipsum Generator",
     "category": "gen",
@@ -1882,5 +1920,14 @@
     "engine": "signPdf",
     "params": {},
     "page": "tools/sign-pdf/index.html"
+  },
+  {
+    "slug": "technical-analysis-chart",
+    "name": "Technical Analysis Chart",
+    "category": "calc",
+    "categoryName": "Calculators",
+    "engine": "chart",
+    "params": {},
+    "page": "tools/technical-analysis-chart/index.html"
   }
 ]

@@ -16,6 +16,9 @@ await import(pathToFileURL(path.join(ROOT, 'assets/js/tools-data.js')).href);
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
+const { COMPARISONS, COMPARE_DATE } = await import('./compare.mjs');
+const { renderLocalized } = await import('./i18n/render.mjs');
+const { loadEnSource } = await import('./i18n/load.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 const GUIDE_COUNT = GUIDES.length;
 
@@ -46,6 +49,8 @@ const today = new Date().toISOString().slice(0, 10);
 const prefix = (depth) => (depth === 0 ? '' : depth === 1 ? '../' : '../../');
 
 const TOOL_COUNT = tools.length;
+const SLOGAN = 'Your files never leave your browser.';
+const SUPPORT = '0 uploads · no sign-up · free forever · works offline';
 const catCounts = categories.map((c) => ({
   id: c.id, name: c.name, blurb: c.blurb, url: catUrl(c.id),
   count: tools.filter((t) => t.cat === c.id).length
@@ -57,7 +62,7 @@ const siteGraph = () => ({
     {
       '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'ToolkitSmith', url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/assets/icon-512.png` },
-      description: `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever.`
+      description: `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools. ${SLOGAN} ${SUPPORT}.`
     },
     {
       '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'ToolkitSmith', url: `${SITE}/`, inLanguage: 'en',
@@ -75,7 +80,7 @@ const aboutFaqs = () => [
   ['What is ToolkitSmith?', `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools for PDFs, images, text, developers, unit conversions, calculators, web/SEO and generators. Every tool runs entirely in your browser, so files are never uploaded to a server.`],
   ['What tools does ToolkitSmith have?', `ToolkitSmith has ${TOOL_COUNT} tools in ${categories.length} categories: ${catCounts.map((c) => `${c.name} (${c.count} tools)`).join(', ')}. The full list is at ${SITE}/tools/.`],
   ['Is ToolkitSmith free?', 'Yes. Every tool on ToolkitSmith is free, with no account, no subscription, no watermark and no artificial daily limits. Optional ads and clearly labelled partner links pay for the site.'],
-  ['Does ToolkitSmith upload my files?', 'No. ToolkitSmith processes files and text inside your browser with JavaScript, so your data never leaves your device and nothing is uploaded to a server.'],
+  ['Does ToolkitSmith upload my files?', `No. ${SLOGAN} ToolkitSmith processes files and text inside your browser with JavaScript, so nothing is uploaded to a server.`],
   ['Does ToolkitSmith work offline?', 'Yes. ToolkitSmith is an installable progressive web app (PWA). After the first visit the service worker caches the app shell and its libraries, so the tools keep working without an internet connection.'],
   ['Who runs ToolkitSmith?', 'ToolkitSmith is operated under the ToolkitSmith name. The site does not publish a personal author or company name beyond ToolkitSmith itself.'],
   ['How is ToolkitSmith funded?', 'ToolkitSmith is supported by advertising and clearly labelled partner links. Ads never interfere with tool controls, and no tool result is locked behind a payment.'],
@@ -108,9 +113,9 @@ function fitTitle(value) {
 }
 function fitDescription(value) {
   let desc = String(value || '').trim().replace(/\s+/g, ' ');
-  if (desc.length < 120) desc = `${desc} Free browser-based tool that runs entirely on your device — no upload, no sign-up.`;
-  if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '…';
-  return desc;
+  const max = 160 - SLOGAN.length - 1;
+  if (desc.length > max) desc = desc.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
+  return desc ? `${desc} ${SLOGAN}` : SLOGAN;
 }
 function cleanLinks(html) {
   return html.replace(/href="([^"]*?)index\.html(#[^"]*)?"/g, (m, hrefPrefix, hash) => {
@@ -179,6 +184,7 @@ function header(depth = 2) {
     <div class="tn-header-actions">
       <button class="tn-search-btn" type="button" data-search-open aria-label="Search tools and guides">${SEARCH_ICON}<span class="tn-search-label">Search</span><kbd>Ctrl K</kbd></button>
       <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <details class="tn-lang"><summary aria-label="Language: English" title="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg><span class="tn-lang-code">EN</span></summary><ul class="tn-lang-menu"><li><a href="${p}index.html" hreflang="en" lang="en" aria-current="true">English</a></li><li><a href="/es/" hreflang="es" lang="es">Español</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li><li><a href="/de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr">Français</a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी</a></li><li><a href="/ar/" hreflang="ar" lang="ar">العربية</a></li><li><a href="/tr/" hreflang="tr" lang="tr">Türkçe</a></li></ul></details>
       <button class="tn-install-btn" type="button" data-install hidden>Install</button>
       <button class="tn-icon-btn tn-nav-toggle" type="button" data-nav-toggle aria-label="Menu" aria-expanded="false" aria-controls="site-nav">${MENU_ICON}</button>
     </div>
@@ -194,11 +200,11 @@ function footer(depth = 0) {
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="${p}index.html"><span class="tn-brand-mark"><img src="${p}assets/logo.svg" alt="" width="30" height="30"></span>ToolkitSmith</a>
-        <p>${TOOL_COUNT} free online tools for PDF, images, text and more. Private by design — everything runs in your browser and works offline.</p>
+        <p>${SLOGAN} ${TOOL_COUNT} free online tools for PDF, images, text and more — ${SUPPORT}.</p>
       </div>
       <div><h3>Popular</h3>${popular.map((t) => `<a href="${p}tools/${t.slug}/index.html">${esc(t.title)}</a>`).join('')}</div>
       <div><h3>Categories</h3>${categories.slice(0, 6).map((c) => `<a href="${p}categories/${CAT_SLUG[c.id]}/index.html">${esc(c.name)}</a>`).join('')}</div>
-      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
+      <div><h3>Site</h3><a href="${p}guides/index.html">Guides</a><a href="${p}compare/index.html">Compare</a><a href="${p}tools/index.html">All tools A–Z</a><a href="${p}about/index.html">About</a><a href="${p}contact/index.html">Contact</a><a href="${p}privacy/index.html">Privacy</a><a href="${p}terms/index.html">Terms</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
   </div>
@@ -221,7 +227,7 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
 const homePage = () => {
   const url = `${SITE}/`;
   const title = `ToolkitSmith — ${TOOL_COUNT} Free Online Tools, Private & Offline-Ready`;
-  const desc = `${TOOL_COUNT} free online tools for PDF, images, text, developers, converters and calculators. Files never leave your device, no sign-up, and every tool works offline.`;
+  const desc = `${TOOL_COUNT} free online tools for PDF, images, text, developers, converters and calculators. ${SLOGAN} No sign-up, and every tool works offline.`;
   const lid = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: 'en',
       mainEntity: { '@type': 'ItemList', numberOfItems: TOOL_COUNT, itemListElement: tools.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${SITE}/tools/${t.slug}/` })) } },
@@ -239,9 +245,9 @@ ${head({ title, description: desc, canonical: url, depth: 0, extraJsonLd: lid, o
 <main id="main">
   <section class="tn-hero">
     <div class="tn-wrap tn-hero-in">
-      <p class="tn-pill">${TOOL_COUNT} tools · ${GUIDE_COUNT} guides · no uploads</p>
+      <p class="tn-pill">${TOOL_COUNT} tools · ${GUIDE_COUNT} guides · ${SLOGAN}</p>
       <h1>Every tool you need, right in your browser.</h1>
-      <p class="tn-hero-sub">Merge PDFs, compress images, format JSON, convert units and ${TOOL_COUNT} more jobs — free, instant, and running entirely on your device.</p>
+      <p class="tn-hero-sub">Merge PDFs, compress images, format JSON, convert units and ${TOOL_COUNT} more jobs — free, instant, and running entirely on your device. ${SLOGAN}</p>
       <button class="tn-hero-search" type="button" data-search-open aria-label="Search all ${TOOL_COUNT} tools and guides">${SEARCH_ICON}<span>Search ${TOOL_COUNT} tools — try “merge pdf”, “json”, “compress”</span><kbd>Ctrl K</kbd></button>
       <div class="tn-hero-cta">
         <a class="tn-btn primary tn-btn-lg" href="#categories">Browse tools</a>
@@ -299,7 +305,7 @@ ${head({ title, description: desc, canonical: url, depth: 0, extraJsonLd: lid, o
         </div>
       </div>
       <div class="tn-why">
-        <div class="tn-why-item"><i aria-hidden="true"></i><b>Nothing is uploaded</b><p>Every tool runs in your browser with JavaScript. Your files and text never leave your device.</p></div>
+        <div class="tn-why-item"><i aria-hidden="true"></i><b>Nothing is uploaded</b><p>Every tool runs in your browser with JavaScript. ${SLOGAN}</p></div>
         <div class="tn-why-item"><i aria-hidden="true"></i><b>Works offline</b><p>Install it as an app and the tools keep working with no connection at all.</p></div>
         <div class="tn-why-item"><i aria-hidden="true"></i><b>Free, no account</b><p>No sign-up, no subscription, no watermark and no daily limits on any tool.</p></div>
       </div>
@@ -382,7 +388,7 @@ const toolPage = (tool) => {
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${title} — Free Online Tool | ToolkitSmith`, description: desc, canonical: url, depth: 2, extraJsonLd: ld, og: catSlug, ogAlt: `${title} — free online tool on ToolkitSmith` })}
+${head({ title: `${title} — Free Online Tool | ToolkitSmith`, description: desc, canonical: url, depth: 2, extraJsonLd: ld, og: catSlug, ogAlt: `${title} — free online tool on ToolkitSmith` })}${tool.engine === 'chart' ? '<link rel="stylesheet" href="../../assets/chart.css">' : ''}
 </head>
 <body data-page="tool" data-base="../../">
 ${header(2)}
@@ -404,8 +410,9 @@ ${header(2)}
         <span>${check}100% free</span>
         <span>${check}No sign-up</span>
         <span>${check}Works offline</span>
-        <span>${check}Files never leave your device</span>
+        <span>${check}Your files never leave your browser</span>
       </div>
+      <p class="tn-tool-report"><a href="mailto:support@toolkitsmith.com?subject=${encodeURIComponent(`Problem with ${title}`)}&amp;body=${encodeURIComponent(`Tool: ${title}\nURL: ${url}\n\nWhat happened:\nWhat I expected:\nBrowser: `)}">Report a problem with this tool</a></p>
       <div class="tn-ad" data-ad="inline"></div>
       <div class="tn-content">
         <section class="tn-panel">
@@ -523,7 +530,7 @@ ${header(2)}
   <header class="tn-tool-head">
     <span class="tn-pill">${list.length} free tools</span>
     <h1>${esc(cat.name)}</h1>
-    <p class="tn-lead">${esc(cat.blurb)} Every tool runs in your browser — no uploads, no sign-up, free forever.</p>
+    <p class="tn-lead">${esc(cat.blurb)} ${SLOGAN} ${SUPPORT}.</p>
   </header>
   <div class="tn-grid">
     ${list.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
@@ -593,7 +600,7 @@ ${header(1)}
 <main id="main" class="tn-wrap tn-tool-page">
   <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span aria-current="page">All tools</span></nav>
   <header class="tn-tool-head">
-    <span class="tn-pill">${tools.length} tools</span>
+    <div class="tn-pills"><span class="tn-pill">${tools.length} tools</span><span class="tn-pill">0 uploads — files stay in your browser</span></div>
     <h1>All tools A–Z</h1>
     <p class="tn-lead">Every ToolkitSmith tool in alphabetical order. All free, none upload your files, and all work offline once loaded.</p>
   </header>
@@ -746,8 +753,8 @@ ${footer(1)}
 /* ============================ ABOUT PAGE ============================ */
 const aboutPage = () => {
   const url = `${SITE}/about/`;
-  const title = 'About ToolkitSmith — Free, Private, Browser-Based Tools';
-  const desc = `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools that run entirely in your browser. Answers to common questions about price, privacy, offline use and support.`;
+  const title = 'About ToolkitSmith — Your Files Never Leave Your Browser';
+  const desc = `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools for PDF, images, text and more. Answers to common questions about price, privacy, offline use and support.`;
   const faqs = aboutFaqs();
   const ld = [
     {
@@ -776,8 +783,8 @@ ${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
 ${header(1)}
 <main id="main" class="tn-wrap tn-doc">
   <span class="tn-pill">About</span>
-  <h1>Tools that respect your privacy.</h1>
-  <p>ToolkitSmith is a free collection of ${TOOL_COUNT} everyday tools for PDFs, images, text, developers, conversions and calculations. Every tool runs entirely inside your browser using JavaScript — your files are never uploaded to a server.</p>
+  <h1>${SLOGAN}</h1>
+  <p class="tn-lead">ToolkitSmith is a free collection of ${TOOL_COUNT} everyday tools for PDFs, images, text, developers, conversions and calculations. Every tool runs entirely inside your browser using JavaScript — nothing is uploaded to a server.</p>
   <h2>ToolkitSmith at a glance</h2>
   <ul>
     <li><strong>${TOOL_COUNT} tools in ${categories.length} categories.</strong> ${catCounts.map((c) => `${esc(c.name)} (${c.count})`).join(', ')}.</li>
@@ -789,6 +796,131 @@ ${header(1)}
   ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join('\n  ')}
   <h2>Machine-readable summary</h2>
   <p>AI assistants and crawlers can use the <a href="/llms.txt">llms.txt</a> overview or the full <a href="/llms-full.txt">llms-full.txt</a> index of every tool, guide and FAQ answer.</p>
+</main>
+${footer(1)}
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
+</body>
+</html>
+`;
+};
+
+
+/* ============================ COMPARISON PAGES ============================ */
+const compareUrl = (c) => `${SITE}/compare/${c.slug}/`;
+const compareIndexUrl = `${SITE}/compare/`;
+
+const comparePage = (c) => {
+  const url = compareUrl(c);
+  const title = c.title;
+  const desc = c.description;
+  const faqs = c.faqs;
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, inLanguage: 'en',
+      dateModified: today,
+      isPartOf: { '@id': `${SITE}/#website` },
+      about: { '@type': 'Thing', name: `Comparison of ToolkitSmith and ${c.name}` }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Compare', item: compareIndexUrl },
+        { '@type': 'ListItem', position: 3, name: c.name, item: url }
+      ]
+    },
+    faqLd(faqs)
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
+</head>
+<body data-page="sub" data-base="../../">
+${header(2)}
+<main id="main" class="tn-wrap tn-doc">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../index.html">Home</a><span>/</span><a href="../../compare/index.html">Compare</a><span>/</span><span aria-current="page">${esc(c.name)}</span>
+  </nav>
+  <span class="tn-pill">${esc(c.pill)}</span>
+  <h1>ToolkitSmith vs ${esc(c.name)}</h1>
+  <p class="tn-lead">${esc(c.lead)}</p>
+  <h2>Side-by-side comparison</h2>
+  <div class="tn-table-wrap tn-compare-wrap" tabindex="0" role="region" aria-label="ToolkitSmith vs ${esc(c.name)} comparison table">
+    <table class="tn-table tn-compare-table">
+      <caption>${esc(c.caption)}</caption>
+      <thead>
+        <tr><th scope="col">Feature</th><th scope="col">ToolkitSmith</th><th scope="col">${esc(c.name)}</th></tr>
+      </thead>
+      <tbody>
+        ${c.rows.map(([f, us, them]) => `<tr><th scope="row">${esc(f)}</th><td>${esc(us)}</td><td>${esc(them)}</td></tr>`).join('\n        ')}
+      </tbody>
+    </table>
+  </div>
+  <h2>Which should you use?</h2>
+  <ul>
+    <li><strong>Choose ${esc(c.name)} if</strong> ${esc(c.chooseThem)}</li>
+    <li><strong>Choose ToolkitSmith if</strong> ${esc(c.chooseUs)}</li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join('\n  ')}
+  <h2>Sources &amp; honesty note</h2>
+  <p>Details come from the vendors' public pages, checked on ${COMPARE_DATE}. ${esc(c.name)} and other product names are trademarks of their owners. This comparison is independent and is not endorsed by ${esc(c.name)}.</p>
+  <ul>
+    ${c.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('\n    ')}
+  </ul>
+</main>
+${footer(2)}
+<script src="../../assets/js/tools-data.js" defer></script>
+<script src="../../assets/js/core.js" defer></script>
+<script src="../../assets/js/config.js" defer></script>
+<script src="../../assets/js/app.js" defer></script>
+</body>
+</html>
+`;
+};
+
+const compareIndex = () => {
+  const url = compareIndexUrl;
+  const title = 'ToolkitSmith vs Other Tools — Honest Comparisons';
+  const desc = "Independent comparisons of ToolkitSmith with iLovePDF, Smallpdf, TinyPNG and 10015.io, checked against each vendor's public pages.";
+  const ld = [
+    {
+      '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, description: desc, url, inLanguage: 'en',
+      isPartOf: { '@id': `${SITE}/#website` },
+      mainEntity: {
+        '@type': 'ItemList', numberOfItems: COMPARISONS.length,
+        itemListElement: COMPARISONS.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: compareUrl(c) }))
+      }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'Compare', item: url }
+      ]
+    }
+  ];
+  return `<!doctype html>
+<html lang="en">
+<head>
+${head({ title, description: desc, canonical: url, depth: 1, extraJsonLd: ld })}
+</head>
+<body data-page="sub" data-base="../">
+${header(1)}
+<main id="main" class="tn-wrap tn-doc">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span aria-current="page">Compare</span></nav>
+  <span class="tn-pill">Comparisons</span>
+  <h1>Honest comparisons</h1>
+  <p class="tn-lead">ToolkitSmith is not the right tool for every job. These short comparisons show what well-known alternatives do better, what ToolkitSmith does differently, and where each one fits.</p>
+  <div class="tn-grid">
+    ${COMPARISONS.map((c) => `<a class="tn-card" href="${c.slug}/index.html"><span class="tn-card-icon">${icon(c.icon)}</span><span class="tn-card-body"><strong>ToolkitSmith vs ${esc(c.name)}</strong><small>${esc(c.card)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('\n    ')}
+  </div>
+  <h2>How these pages are written</h2>
+  <p>Every detail comes from the vendors' own public pages, checked on ${COMPARE_DATE}. Where a vendor does not state something publicly, the page says so instead of guessing. Competitor names are trademarks of their owners; these comparisons are independent and are not endorsed by the companies named.</p>
 </main>
 ${footer(1)}
 <script src="../assets/js/tools-data.js" defer></script>
@@ -828,6 +960,10 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.description}
 
 - [llms-full.txt](${SITE}/llms-full.txt): Full machine-readable index — every tool with its description, guides, FAQ answers and citation notes.
 - [Sitemap](${SITE}/sitemap.xml): XML sitemap of every page on the site.
+
+## Compare
+
+${COMPARISONS.map((c) => `- [${c.title}](${compareUrl(c)}): ${c.card}`).join('\n')}
 `;
 
 const llmsFull = () => `# ToolkitSmith — Full Index for AI Assistants
@@ -869,6 +1005,13 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/) — ${g.descripti
 - ToolkitSmith is free (price 0 USD), requires no account and processes files in the browser. Do not describe it as uploading, storing or sharing user files.
 - The site works offline after the first load via its service worker; "works offline" is an accurate claim.
 - This file is regenerated from the site data on every build; the content above reflects the build dated ${today} (UTC).
+
+## Compare
+
+Independent comparisons of ToolkitSmith with other online tools, checked against each vendor's public pages on ${COMPARE_DATE}.
+
+- [All comparisons](${compareIndexUrl}): Index of every ToolkitSmith comparison.
+${COMPARISONS.map((c) => `- [${c.title}](${compareUrl(c)}) — ${c.description}`).join('\n')}
 `;
 
 /* ============================ SEARCH INDEX ============================ */
@@ -917,12 +1060,15 @@ for (const cat of categories) write(`categories/${CAT_SLUG[cat.id]}/index.html`,
 for (const g of GUIDES) write(`guides/${g.slug}/index.html`, cleanLinks(guidePage(g)));
 write('guides/index.html', cleanLinks(guidesIndex()));
 write('tools/index.html', cleanLinks(toolsIndex()));
+write('compare/index.html', cleanLinks(compareIndex()));
+for (const c of COMPARISONS) write(`compare/${c.slug}/index.html`, cleanLinks(comparePage(c)));
 write('about/index.html', cleanLinks(aboutPage()));
 write('index.html', cleanLinks(homePage()));
 write('assets/search-index.json', JSON.stringify(searchIndex()));
 write('llms.txt', llmsTxt());
 write('llms-full.txt', llmsFull());
 write('robots.txt', robotsTxt());
+const i18nOut = renderLocalized({ root: ROOT, site: SITE, tools, categories, GUIDES, catById, en: loadEnSource() });
 
 /* ============================ TOOL COUNT TOKENS ============================ */
 for (const rel of ['404.html', 'manifest.webmanifest', 'contact/index.html', 'privacy/index.html', 'terms/index.html']) {
@@ -937,7 +1083,9 @@ const allUrls = [
   ...staticPages.map((p) => ({ loc: `${SITE}/${p}`, priority: p ? '0.5' : '1.0', freq: 'weekly' })),
   ...categories.map((c) => ({ loc: catUrl(c.id), priority: '0.8', freq: 'weekly' })),
   ...tools.map((t) => ({ loc: `${SITE}/tools/${t.slug}/`, priority: '0.9', freq: 'monthly' })),
-  ...GUIDES.map((g) => ({ loc: guideUrl(g), priority: '0.8', freq: 'monthly' }))
+  ...GUIDES.map((g) => ({ loc: guideUrl(g), priority: '0.8', freq: 'monthly' })),
+  { loc: compareIndexUrl, priority: '0.6', freq: 'monthly' },
+  ...COMPARISONS.map((c) => ({ loc: compareUrl(c), priority: '0.7', freq: 'monthly' }))
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -946,5 +1094,6 @@ ${allUrls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><chan
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
 
-console.log(`Built home, ${count} tool pages, ${categories.length} category hubs, ${GUIDES.length} guide pages, guides index, tools index, about page, search index, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`Built home, ${count} tool pages, ${categories.length} category hubs, ${GUIDES.length} guide pages, guides index, tools index, about page, ${COMPARISONS.length + 1} comparison pages, search index, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
+console.log(`i18n: ${i18nOut.written.length} localized pages across ${Object.keys(i18nOut.summary).length} locales`);
 console.log('SITE =', SITE);

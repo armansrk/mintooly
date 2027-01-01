@@ -1,0 +1,220 @@
+{
+  "categories": {
+    "pdf": {
+      "name": "PDF Araçları",
+      "blurb": "PDF dosyalarını tarayıcınızda birleştirin, bölün, döndürün ve dönüştürün.",
+      "intro": "PDF; sözleşmelerin, faturaların ve özgeçmişlerin geldiği biçimdir — ve ücretli yazılım olmadan değiştirmesi en zor olan biçimdir. ToolkitSmith'in PDF araçları dosyayı bir sunucu yerine tarayıcı sekmenizde açar, böylece diskteki yerinde düzenleyebilirsiniz.",
+      "faqs": [
+        [
+          "Bu PDF araçları gerçekten ücretsiz mi?",
+          "Evet — PDF Araçları'ndaki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "PDF araçları dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane PDF aracı var?",
+          "Bu kategoride 14 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi PDF aracıyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "image": {
+      "name": "Görsel Araçları",
+      "blurb": "Görselleri yüklemeden sıkıştırın, boyutlandırın, dönüştürün ve düzenleyin.",
+      "intro": "Görseller sayfaların çoğu zaman en ağır parçasıdır — ve gizlilik ya da performans kaybetmenin en kolay olduğu yer. Bu araçlar pikselleri Canvas API ile doğrudan tarayıcınızda okur; böylece fotoğraflarınız cihazınızdan hiç ayrılmaz.",
+      "faqs": [
+        [
+          "Bu görsel araçları gerçekten ücretsiz mi?",
+          "Evet — Görsel Araçları'ndaki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Görsel araçları dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane görsel aracı var?",
+          "Bu kategoride 18 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi görsel aracıyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "text": {
+      "name": "Metin Araçları",
+      "blurb": "Metni anında sayın, dönüştürün, temizleyin ve analiz edin.",
+      "intro": "Metin işleri tekrar eder: saymak, yinelenenleri ayıklamak, harf büyüklüğünü değiştirmek, sayıları çekmek. Bunu tek seferlik bir araçla yapmak, bir kenara atılacak bir betik yazmaktan iyidir — metin yerel olarak işlendiği için şifreler, taslaklar ve özel notlar gizli kalır.",
+      "faqs": [
+        [
+          "Bu metin araçları gerçekten ücretsiz mi?",
+          "Evet — Metin Araçları'ndaki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Metin araçları dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane metin aracı var?",
+          "Bu kategoride 36 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi metin aracıyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "dev": {
+      "name": "Geliştirici Araçları",
+      "blurb": "Sıfır kurulumla biçimlendirin, kodlayın, hash'leyin ve hata ayıklayın.",
+      "intro": "Küçük geliştirici işleri için CLI kurmak ya da bir veriyi yabancı bir sunucuya yüklemek gerekmez. Bu yardımcı araçlar bir kütüphanenin kullanacağı aynı algoritmaları — JSON ayrıştırma, hash'leme, kodlama, regex — doğrudan sekmede çalıştırır; böylece internete kapalı bir makinede de çalışırlar.",
+      "faqs": [
+        [
+          "Bu geliştirici araçları gerçekten ücretsiz mi?",
+          "Evet — Geliştirici Araçları'ndaki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Geliştirici araçları dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane geliştirici aracı var?",
+          "Bu kategoride 40 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi geliştirici aracıyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "convert": {
+      "name": "Birim Dönüştürücüler",
+      "blurb": "Uzunluk, ağırlık, sıcaklık, veri ve çok daha fazlasını dönüştürün.",
+      "intro": "Birim dönüşümleri, unutulmuş bir sabitle sarılı basit aritmetiktir. Tüm dönüşüm katsayılarının tek bir yerde olması — formül de gösterilerek — kara kutuya güvenmek yerine matematiği kontrol etmeyi kolaylaştırır.",
+      "faqs": [
+        [
+          "Bu birim dönüştürücüler gerçekten ücretsiz mi?",
+          "Evet — Birim Dönüştürücüler'deki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Birim dönüştürücüler dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane birim dönüştürücü var?",
+          "Bu kategoride 23 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi birim dönüştürücüyle başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "calc": {
+      "name": "Hesaplayıcılar",
+      "blurb": "Finans, sağlık, tarih ve günlük matematik hesaplayıcıları.",
+      "intro": "Günlük matematik — krediler, yüzdeler, bahşişler, tarihler, BMI — en pahalı hataların yapıldığı yerdir. Formülü ve her adımı açıkça gösteren bir hesaplayıcı, sonucu ummak yerine doğrulamanızı sağlar.",
+      "faqs": [
+        [
+          "Bu hesaplayıcılar gerçekten ücretsiz mi?",
+          "Evet — Hesaplayıcılar'daki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Hesaplayıcılar dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane hesaplayıcı var?",
+          "Bu kategoride 27 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi hesaplayıcıyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "web": {
+      "name": "Web ve SEO",
+      "blurb": "Meta etiketleri, robots.txt, slug'lar ve kampanya bağlantıları oluşturun.",
+      "intro": "SEO ve web meta verileri, sayfanızın arama sonuçlarında, sosyal medya kartlarında ve yapay zekâ yanıtlarında nasıl görüneceğini belirleyen küçük metin parçalarıdır. Bu oluşturucular, onları okuyan platformlar için doğru sırada geçerli, kopyala-yapıştıra hazır parçalar üretir.",
+      "faqs": [
+        [
+          "Bu web ve SEO araçları gerçekten ücretsiz mi?",
+          "Evet — Web ve SEO'daki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Web ve SEO araçları dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane web ve SEO aracı var?",
+          "Bu kategoride 12 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi web ve SEO aracıyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    },
+    "gen": {
+      "name": "Oluşturucular",
+      "blurb": "Şifreler, QR kodları, UUID'ler, lorem ipsum ve rastgele veriler.",
+      "intro": "Şifrelerin, UUID'lerin, QR kodlarının ve örnek verilerin öngörülemez ya da benzersiz olması gerekir — bir sunucudan alınmamalıdır. Bu oluşturucular tarayıcının kriptografik RNG'sini kullanır; böylece değerler cihazınızda üretilir ve başka kimse tarafından görülmez.",
+      "faqs": [
+        [
+          "Bu oluşturucular gerçekten ücretsiz mi?",
+          "Evet — Oluşturucular'daki tüm araçlar ücretsizdir; kayıt, filigran ve sınır yoktur."
+        ],
+        [
+          "Oluşturucular dosyalarımı yükler mi?",
+          "Hayır. Her araç tarayıcınızın içinde JavaScript ile çalışır; dosyalarınız ve metinleriniz cihazınızdan asla ayrılmaz."
+        ],
+        [
+          "Bu araçlar çevrimdışı çalışır mı?",
+          "Evet. ToolkitSmith'i PWA olarak yükleyin; önbelleğe alınan araçlar internetsiz de çalışmaya devam eder."
+        ],
+        [
+          "Kaç tane oluşturucu var?",
+          "Bu kategoride 10 araç var; ToolkitSmith koleksiyonunun tamamında 8 kategoride 180 araç bulunuyor."
+        ],
+        [
+          "Hangi oluşturucuyla başlamalıyım?",
+          "Listenin başındaki en popüler aracı seçin — ya da arama yaparak doğrudan ihtiyacınız olan göreve gidin."
+        ]
+      ]
+    }
+  }
+}

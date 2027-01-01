@@ -38,7 +38,7 @@
     if (!Number.isFinite(bytes)) return '—';
     if (bytes < 1024) return bytes + ' B';
     const units = ['KB', 'MB', 'GB', 'TB'];
-    let value = bytes / 1024, i = -1;
+    let value = bytes / 1024, i = 0;
     while (value >= 1024 && i < units.length - 1) { value /= 1024; i++; }
     return value.toFixed(value >= 10 ? 1 : 2) + ' ' + units[i];
   };
@@ -137,6 +137,36 @@
       const s = cell === null || cell === undefined ? '' : String(cell);
       return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     }).join(',')).join('\n');
+  };
+
+  /* ---------- ICO (PNG-in-ICO container) ---------- */
+  Nivra.packIco = function (entries) {
+    // entries: [{ size, data: Uint8Array }] — each payload is a PNG file
+    const count = entries.length;
+    const headerSize = 6 + count * 16;
+    let total = headerSize;
+    for (const e of entries) total += e.data.length;
+    const out = new Uint8Array(total);
+    const dv = new DataView(out.buffer);
+    dv.setUint16(0, 0, true);
+    dv.setUint16(2, 1, true);
+    dv.setUint16(4, count, true);
+    let offset = headerSize;
+    for (let i = 0; i < count; i++) {
+      const e = entries[i];
+      const p = 6 + i * 16;
+      out[p] = e.size >= 256 ? 0 : e.size;
+      out[p + 1] = e.size >= 256 ? 0 : e.size;
+      out[p + 2] = 0;
+      out[p + 3] = 0;
+      dv.setUint16(p + 4, 1, true);
+      dv.setUint16(p + 6, 32, true);
+      dv.setUint32(p + 8, e.data.length, true);
+      dv.setUint32(p + 12, offset, true);
+      out.set(e.data, offset);
+      offset += e.data.length;
+    }
+    return out;
   };
 
   /* ---------- ZIP (store, no compression) ---------- */

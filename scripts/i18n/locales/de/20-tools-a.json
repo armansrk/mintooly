@@ -1,0 +1,490 @@
+{
+  "tools": {
+    "merge-pdf": {
+      "title": "PDF zusammenführen",
+      "desc": "Mehrere PDF-Dateien zu einem übersichtlichen Dokument zusammenführen. Alles läuft in Ihrem Browser, es wird nichts hochgeladen.",
+      "intro": "PDF zusammenführen nimmt zwei oder mehr PDF-Dateien von Ihrem Computer und schreibt sie in ein einziges neues Dokument namens merged.pdf. Im Hintergrund lädt die Bibliothek pdf-lib jede Datei, die Sie auswählen, und kopiert ihre Seiten in der Reihenfolge, in der die Dateien in Ihrer Auswahlliste stehen, in ein neues PDF. Dazwischen ist kein Server im Spiel: Die Dateien werden als Byte-Arrays im Browser-Tab gelesen, sodass ein unterschriebener Vertrag, eine Patientenakte oder ein interner Bericht niemals Ihr Gerät verlassen. Weil das Tool die Seiten kopiert statt sie neu zu rendern, bleibt Text markierbar und Vektorgrafik sowie eingebettete Schriften überstehen das Zusammenführen. Das Zusammenführen ist allerdings rein strukturell: Seitengrößen können sich zwischen den Quelldateien unterscheiden und bleiben unverändert, und das neue Dokument startet ohne Titel, Autor oder Erstellungsdatum der Originale. Es ist das richtige Tool, wenn eine Ausschreibung eine Datei verlangt, wenn ein gescanntes Deckblatt vor eine Rechnung soll oder wenn sich Monatsabrechnungen zu einem Paket bündeln lassen. Ist eine Quell-PDF verschlüsselt, bricht das Zusammenführen mit einer Fehlermeldung ab, und Sie brauchen zuerst eine entsperrte Kopie.",
+      "bullets": [
+        "Führt beliebig viele PDFs zu einem Dokument zusammen; jede Seite wird unverändert kopiert, sodass markierbarer Text, Vektorlinien und eingebettete Schriften erhalten bleiben.",
+        "Die Seiten erscheinen in der Reihenfolge, in der die Dateien ausgewählt wurden – sortieren oder benennen Sie die Dateien vorher um, denn die Oberfläche hat keine Pfeile nach oben oder unten.",
+        "Das Ergebnis wird immer als merged.pdf angeboten, ohne dass das Tool selbst einen neuen Titel, Autor oder ein Erstellungsdatum hinzufügt.",
+        "Gemischte Seitengrößen sind erlaubt: Auf einen A4-Briefkopf kann ein Anhang im Format US Letter folgen, ohne dass irgendetwas skaliert wird.",
+        "Mindestens zwei Dateien sind erforderlich; wird „Datei verarbeiten“ mit nur einer PDF gedrückt, erscheint die Meldung „Mindestens zwei PDF-Dateien zum Zusammenführen hinzufügen“."
+      ],
+      "steps": [
+        "Klicken Sie auf das Feld „Dateien auswählen oder hierher ziehen“ und wählen Sie zwei oder mehr PDFs aus – Sie können auch mehrere Dateien hineinziehen.",
+        "Prüfen Sie die Reihenfolge der Namen, die jetzt im Feld aufgelistet sind: Diese Reihenfolge wird zur Seitenreihenfolge im fertigen Dokument.",
+        "Drücken Sie die Schaltfläche „Datei verarbeiten“; während die Seiten kopiert werden, zeigt die Statuszeile „Ihre Datei wird bearbeitet“.",
+        "Warten Sie auf die Bestätigung „N Dateien zu einer PDF zusammengeführt.“ über der Ergebniskarte.",
+        "Prüfen Sie die Karte merged.pdf: Sie zeigt die endgültige Dateigröße und eine Schaltfläche „Herunterladen“ für das neue Dokument.",
+        "Wird eine Datei abgelehnt, beginnt die Fehlerzeile mit „Diese Datei konnte nicht verarbeitet werden“ – entfernen Sie die betroffene PDF und wählen Sie das Set erneut aus."
+      ],
+      "tips": [
+        "Verschlüsselte PDFs werden beim Import nicht entsperrt: pdf-lib lehnt das Laden ab, öffnen Sie die Datei daher in einem Reader, der das Passwort kennt, und speichern Sie eine entsperrte Kopie, bevor Sie zusammenführen.",
+        "Dokumentweite Angaben wie Titel, Autor und Ersteller der ersten Datei werden nicht in merged.pdf übernommen; der Seiteninhalt wird kopiert, die Dokumentmetadaten nicht.",
+        "Das Zusammenführen fügt kaum Overhead hinzu, aber das Ergebnis enthält weiterhin jede Quellseite, sodass ein 40-MB-Scanpaket bei etwa 40 MB bleibt – verkleinern Sie einzelne Scans zuerst, falls der Empfänger eine Größenbeschränkung hat.",
+        "Die Reihenfolge wird bei der Auswahl festgelegt. Um ein Kapitel nach vorn zu holen, leeren Sie die Auswahl und wählen Sie die Dateien in der gewünschten Reihenfolge erneut aus, statt nach einem Steuerelement zum Umsortieren zu suchen."
+      ],
+      "example": "Eine Freiberuflerin muss für einen Förderantrag eine einzige Akte einreichen: ein einseitiges Anschreiben, einen zehnseitigen Antrag aus einer Textverarbeitung und zwei gescannte Bescheinigungen in unterschiedlichen Seitengrößen. Wenn sie die drei Dateien in dieser Reihenfolge auswählt und „Datei verarbeiten“ drückt, entsteht merged.pdf mit vierzehn Seiten, das Deckblatt zuerst und ohne Neuberechnung der Scans. Die Statuszeile bestätigt, dass drei Dateien zusammengeführt wurden, die Karte zeigt die resultierende Dateigröße, und „Herunterladen“ speichert sie neben dem ursprünglichen Ordner. Da die Seiten kopiert und nicht plattgedrückt werden, kann die Förderjury den Antragstext weiterhin durchsuchen.",
+      "privacy": [
+        "Lesen, Seitenkopieren und Schreiben finden alle im Browser-Tab statt; die PDFs werden nie hochgeladen, was bei Verträgen, Gehaltsabrechnungen und Ausweisdokumenten zählt.",
+        "Der Download ist ein lokal von pdf-lib erzeuter Blob, sodass die gespeicherte merged.pdf identisch mit den im Speicher erzeugten Bytes ist.",
+        "pdf-lib wird aus dem eigenen Vendor-Ordner der Website geladen und vom Service Worker zwischengespeichert, sodass ein Zusammenführen nach dem ersten Besuch auch ohne Netzwerk funktioniert."
+      ],
+      "faqs": [
+        [
+          "Wird meine PDF zum Zusammenführen auf einen Server hochgeladen?",
+          "Nein. Die Dateien werden mit der File API des Browsers gelesen und von pdf-lib im Tab verarbeitet; nichts wird übertragen. Sie können sich nach dem Laden der Seite vom Internet trennen und trotzdem Dokumente zusammenführen. Die einzige Netzwerknutzung ist das erste Laden der Tool-Seite und des mitgelieferten pdf-lib-Skripts."
+        ],
+        [
+          "Kann ich passwortgeschützte PDFs zusammenführen?",
+          "Nicht direkt. Das Tool lädt jede Datei mit dem Standard-Loader von pdf-lib, der bei verschlüsselten Dokumenten einen Fehler wirft, und die Statuszeile zeigt dann „Diese Datei konnte nicht verarbeitet werden“ samt Meldung der Bibliothek. Öffnen Sie die geschützte PDF in einem Reader, geben Sie das Passwort ein und speichern oder drucken Sie sie als unverschlüsselte Kopie, bevor Sie diese Kopie zusammenführen."
+        ],
+        [
+          "Warum erscheint „Mindestens zwei PDF-Dateien zum Zusammenführen hinzufügen“?",
+          "Weil ein Zusammenführen etwas zum Verbinden braucht. Wird nur eine Datei ausgewählt, erscheint dieser Fehler beim Drücken von „Datei verarbeiten“. Wenn Sie tatsächlich ein einzelnes Dokument ändern möchten, nutzen Sie stattdessen „PDF-Seiten extrahieren“, „PDF-Seiten löschen“ oder „PDF teilen“ – diese akzeptieren eine Datei und schreiben ein neues Dokument daraus."
+        ],
+        [
+          "Verringert das Zusammenführen die Qualität oder komprimiert es die PDF?",
+          "Nein. Die Seiten werden als Objekte kopiert und nicht neu gerendert, daher bleibt Text scharf und durchsuchbar, Bilder behalten ihre Originalauflösung, und nichts wird neu komprimiert. Der Preis dafür ist, dass die zusammengeführte Datei etwa so groß ist wie ihre Eingaben zusammen; verkleinern Sie Scans oder Bilder zuerst, wenn die Endgröße zählt."
+        ]
+      ]
+    },
+    "split-pdf": {
+      "title": "PDF teilen",
+      "desc": "Eine PDF anhand von Seitenbereichen in separate Dateien teilen oder jede Seite als eigenes Dokument extrahieren.",
+      "intro": "PDF teilen zerlegt eine PDF allein anhand von Seitenzahlen in mehrere kleinere Dokumente. Sie wählen die Datei aus, tippen optional eine Liste von Bereichen in das Feld „Bereiche“ und drücken „Datei verarbeiten“. Jede durch Semikolon getrennte Gruppe in diesem Feld wird zu einer eigenen PDF: 1-3; 4-6; 7 erzeugt drei Dateien, während eine einzelne Gruppe wie 2, 4-5 nur eine erzeugt. Lassen Sie das Feld leer, geht das Tool auf Nummer sicher und schreibt jede Seite als einzelne einseitige PDF heraus – praktisch, um einen Stapelscan in getrennte Formulare zu verwandeln. Seiten innerhalb einer Gruppe werden sortiert und dedupliziert, sodass aus 3, 1, 1 die Seiten 1 und 3 werden. Werden mehr als ein Teil erzeugt, werden sie in ein nach Ihrer Datei benanntes ZIP-Archiv gepackt (report-split.zip) mit den Elementen part-1.pdf, part-2.pdf und so weiter; ein einzelner Teil lädt direkt als part-1.pdf herunter. Das Kopieren mit pdf-lib bewahrt die ursprüngliche Textebene, Vektorgrafik und eingebettete Schriften.",
+      "bullets": [
+        "Das Feld „Bereiche“ akzeptiert kommagetrennte Seitenzahlen und Bindestrich-Bereiche innerhalb jeder Gruppe, wobei Semikolons eine Ausgabedatei von der nächsten trennen.",
+        "Bleibt „Bereiche“ leer, wird jede Seite des Dokuments als eigene einseitige PDF gespeichert.",
+        "Eine Gruppe ergibt einen direkten Download von part-1.pdf; zwei oder mehr Gruppen werden als yourfile-split.zip mit part-1.pdf, part-2.pdf und so weiter gezippt.",
+        "Seitenzahlen innerhalb einer Gruppe werden automatisch aufgeräumt: Duplikate fallen weg, die Reihenfolge wird aufsteigend sortiert, und Zahlen jenseits der Dokumentlänge werden ignoriert.",
+        "Beim Teilen werden Seiten ohne Neu-Rendering kopiert, sodass jede Ausgabe Seitengröße, Bildauflösung und Textebene der Quelle behält."
+      ],
+      "steps": [
+        "Klicken Sie auf „Datei auswählen oder hierher ziehen“ und wählen Sie die eine PDF, die Sie aufteilen möchten.",
+        "Geben Sie Ihre Gruppen in das Feld „Bereiche“ ein, etwa 1-3; 4-6; 7 für drei Dateien, oder lassen Sie es leer, um jede Seite in eine eigene PDF zu packen.",
+        "Drücken Sie „Datei verarbeiten“; die Statuszeile zeigt „Ihre Datei wird bearbeitet“, während die Quellseiten kopiert werden.",
+        "Bei einer Gruppe zeigt die Ergebniskarte part-1.pdf mit „Teilen abgeschlossen.“ darüber, bereit zum Herunterladen.",
+        "Laden Sie bei mehreren Gruppen yourfile-split.zip herunter und entpacken Sie es, um part-1.pdf bis part-N.pdf in Gruppenreihenfolge zu finden.",
+        "Wiederholen Sie den Vorgang mit einer anderen Bereichsliste, wenn Sie andere Schnitte brauchen – die Originaldatei auf der Festplatte wird nie verändert."
+      ],
+      "tips": [
+        "Semikolons, nicht Kommas, erzeugen neue Dateien: 1-3, 5 ist eine PDF mit den Seiten 1, 2, 3 und 5, während 1-3; 5 zwei getrennte Dateien ergibt.",
+        "Bereiche zählen physische Seiten ab 1 in Dateireihenfolge – gedruckte Seitenzahlen, römische Ziffern im Vorspann oder logische Bezeichnungen werden ignoriert.",
+        "Sie brauchen das ganze Dokument ohne ein paar Seiten? Nutzen Sie stattdessen „PDF-Seiten löschen“; „Teilen“ geht immer von einer Liste der zu behaltenden Bereiche aus.",
+        "Ein leeres Feld „Bereiche“ bei einem 300-seitigen Scan erzeugt 300 einseitige PDFs in einem ZIP; gut für Scannerstapel, unhandlich für einen normalen Bericht."
+      ],
+      "example": "Ein 40-seitiges Mitarbeiterhandbuch soll an drei Abteilungen mit unterschiedlichen Kapiteln gehen. Wer 1-8; 9-26; 27-40 in das Feld „Bereiche“ tippt und „Datei verarbeiten“ drückt, erhält eine einzelne handbook-split.zip, die sich in part-1.pdf, part-2.pdf und part-3.pdf entpacken lässt – genau passend zu den drei Abschnitten. Da Gruppen durch Semikolons getrennt werden, kann die Kommasyntax innerhalb einer Gruppe (etwa 9-14, 17-26) eine Trennseite überspringen, die nirgends hingehört. Das Archiv wird im Browser aus der lokalen Datei zusammengestellt, sodass das Handbuch nie einen Teilungsdienst erreicht.",
+      "privacy": [
+        "Die PDF wird mit dem Dateileser des Browsers geöffnet und von pdf-lib im Tab geteilt; keine Seite, kein Dateiname und kein in das Formular getippter Bereich wird an einen Server gesendet.",
+        "Das ZIP-Archiv wird im Speicher aus denselben lokalen Bytes zusammengestellt, sodass die kleineren PDFs genauso privat sind wie das Originaldokument.",
+        "Sobald die Seite und das pdf-lib-Skript zwischengespeichert sind, funktioniert das Teilen auch ohne Netzwerkverbindung weiter."
+      ],
+      "faqs": [
+        [
+          "Welche Syntax akzeptiert das Feld „Bereiche“?",
+          "Verwenden Sie einfache Seitenzahlen, Bindestrich-Bereiche und Kommas innerhalb einer Gruppe sowie Semikolons zwischen den Gruppen. Beispielsweise erzeugt 1-3, 5; 7; 10-12 drei Dateien: die Seiten 1, 2, 3 und 5 in der ersten, Seite 7 in der zweiten und die Seiten 10 bis 12 in der dritten. Leerzeichen werden ignoriert, und Zahlen außerhalb des Dokuments werden übersprungen."
+        ],
+        [
+          "Warum bekomme ich eine ZIP-Datei statt einer PDF?",
+          "Wenn Ihre Bereichsliste mehr als einen Teil erzeugt, werden die einzelnen PDFs in eine nach der Quelle benannte ZIP gepackt (report-split.zip) mit part-1.pdf, part-2.pdf und so weiter. Bei nur einer Gruppe gibt es nichts zu zippen, daher wird part-1.pdf direkt angeboten. Ein leeres Feld „Bereiche“ erzeugt immer viele Teile und damit eine ZIP."
+        ],
+        [
+          "Kann ich eine passwortgeschützte PDF teilen?",
+          "Nein. Der hier verwendete Loader kann verschlüsselte PDFs nicht öffnen und die Statuszeile meldet stattdessen einen Fehler. Entfernen Sie das Passwort zuerst in einem PDF-Reader, speichern Sie eine entsperrte Kopie und lassen Sie „PDF teilen“ auf dieser Datei laufen. Die Teile werden ohne erneute Verschlüsselung kopiert, bewahren Sie die entsperrte Kopie daher sorgfältig auf."
+        ],
+        [
+          "Ändert das Teilen die Reihenfolge oder meine Originaldatei?",
+          "Weder noch. „PDF teilen“ liest nur die Quelle und schreibt im Browser neue Dokumente; das Original bleibt genau wie es war. Innerhalb einer Gruppe werden die Zahlen aufsteigend sortiert und Duplikate entfernt, sodass 5, 2, 2 die Seiten 2 und 5 ergibt. Die Seiteninhalte selbst werden unverändert kopiert."
+        ]
+      ]
+    },
+    "compress-pdf": {
+      "title": "PDF komprimieren",
+      "desc": "Eine PDF in Richtung einer Zieldateigröße verkleinern, indem die Seiten in der von Ihnen gewählten Auflösung neu gerendert werden – alles in Ihrem Browser.",
+      "intro": "PDF komprimieren ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Verkleinern Sie eine PDF in Richtung einer Zieldateigröße, indem die Seiten in der von Ihnen gewählten Auflösung neu gerendert werden – alles in Ihrem Browser. Gesucht wird es auch als compress pdf, reduce pdf size oder pdf compressor. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Funktioniert offline, sobald es geladen ist: Der Flugmodus hält Sie nicht auf.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als compress pdf, reduce pdf size oder pdf compressor – dieselbe Aufgabe unter anderen Namen.",
+        "Funktioniert offline, sobald es geladen ist: Der Flugmodus hält Sie nicht auf."
+      ],
+      "steps": [
+        "Wählen Sie Ihre Datei von Ihrem Computer (oder ziehen Sie sie in das Feld).",
+        "Wählen Sie die gewünschten Optionen – Seitenbereiche, Reihenfolge, Drehung oder Qualität.",
+        "Laden Sie die fertige PDF herunter. Das Original bleibt auf Ihrem Gerät unangetastet."
+      ],
+      "tips": [
+        "Wenn eine PDF passwortgeschützt ist, entsperren Sie sie zuerst und lassen Sie dann die anderen PDF-Tools auf der entsperrten Kopie laufen.",
+        "Bewahren Sie eine Sicherung der Originaldatei auf, bevor Sie PDFs bearbeiten. Das Entfernen und Umsortieren von Seiten ist nicht umkehrbar."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist PDF komprimieren wirklich kostenlos?",
+          "Ja. PDF komprimieren ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt PDF komprimieren meine Datei hoch?",
+          "Nein. PDF komprimieren läuft vollständig in Ihrem Browser, daher verlassen Ihre Dateien nie Ihr Gerät."
+        ],
+        [
+          "Kann ich PDF komprimieren offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird PDF komprimieren verwendet?",
+          "Um eine PDF in Richtung einer Zieldateigröße zu verkleinern, indem Seiten in der gewählten Auflösung neu gerendert werden – alles in Ihrem Browser. Praktisch, um PDF-Dateien schnell zu bearbeiten, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit bei PDF komprimieren?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "pdf-to-jpg": {
+      "title": "PDF in JPG umwandeln",
+      "desc": "Jede Seite einer PDF in ein hochwertiges JPG- oder PNG-Bild umwandeln und als ZIP herunterladen.",
+      "intro": "PDF in JPG rendert jede Seite einer PDF mit der pdf.js-Engine als Bitmap-Bild – demselben Renderer, der den integrierten PDF-Viewer von Firefox antreibt. Wählen Sie eine Datei, wählen Sie eine Auflösung im Menü „Bildqualität (Skalierung)“ und drücken Sie „Datei verarbeiten“; für jede Seite wird ein Canvas auf die Seitenmaße multipliziert mit der gewählten Skalierung gesetzt, die Seite darauf gezeichnet und das Ergebnis als PNG kodiert. Der Name der Seite sagt JPG, aber die Dateien, die dieses Tool schreibt, sind PNG: page-001.png, page-002.png und so weiter. Eine einseitige PDF wird direkt als page-001.png angeboten, alles Längere kommt als yourfile-images.zip mit den PNGs darin, mit führenden Nullen aufgefüllt, damit sie im Dateibrowser richtig sortiert werden. „Standard (1×)“ ordnet einem PDF-Punkt ein Pixel zu, „Hoch (1.5×)“ und „Sehr hoch (2×)“ ergeben 108 bzw. 144 Pixel pro Zoll für Zoom oder Druck. Da pdf.js die Seite rastert, zeigt die Ausgabe genau, wie die Seite aussieht – inklusive Schriften, Stempel und Transparenz –, aber die Textebene ist weg.",
+      "bullets": [
+        "Jede Seite wird zu einem PNG-Bild namens page-001.png, page-002.png und so weiter, auf drei Stellen aufgefüllt, damit sie in der richtigen Reihenfolge sortieren.",
+        "Das Menü „Bildqualität (Skalierung)“ bietet drei Auflösungen: Standard (1×), Hoch (1.5×) und Sehr hoch (2×).",
+        "Eine einseitige PDF lädt direkt als page-001.png herunter; ein längeres Dokument wird in yourfile-images.zip gepackt.",
+        "Das Rendern erfolgt Seite für Seite durch die mitgelieferte pdf.js-Bibliothek, sodass Stempel, Anmerkungen und Transparenz erscheinen wie in einem PDF-Viewer.",
+        "Der Fortschritt wird in der Statuszeile als „Rendere Seite 3 von 12 …“ angezeigt, und die abschließende Meldung lautet „12 Seiten in PNG-Bilder umgewandelt.“"
+      ],
+      "steps": [
+        "Klicken Sie auf „Datei auswählen oder hierher ziehen“ und wählen Sie die PDF, die Sie als Bilder möchten.",
+        "Öffnen Sie das Menü „Bildqualität (Skalierung)“ und wählen Sie „Standard (1×)“ für Bildschirmnutzung oder „Hoch (1.5×)“ und „Sehr hoch (2×)“ für eine schärfere Ausgabe.",
+        "Drücken Sie „Datei verarbeiten“; die Statuszeile zählt jede Seite beim Rendern, etwa „Rendere Seite 4 von 20 …“",
+        "Warten Sie auf die Meldung „N Seiten in PNG-Bilder umgewandelt.“",
+        "Laden Sie page-001.png direkt herunter, wenn die PDF eine Seite hatte, oder yourfile-images.zip, wenn es mehrere waren.",
+        "Entpacken Sie das Archiv: Die Bilder sind in Seitenreihenfolge nummeriert, sodass page-001.png die erste Seite des Dokuments ist."
+      ],
+      "tips": [
+        "Das Ausgabeformat ist PNG, nicht JPEG – wenn ein Dienst unbedingt .jpg-Uploads verlangt, schicken Sie die PNGs durch den Bildkonverter, der sie auch mit wählbarer Qualität in WebP oder JPG umkodieren kann.",
+        "Die Skalierung multipliziert PDF-Punkte: 1× sind 72 Pixel pro Zoll, 2× sind 144, sodass eine US-Letter-Seite bei „Sehr hoch“ auf 1224 × 1584 Pixel kommt. Eine Verdopplung der Skalierung vervierfacht die Pixelzahl und die Dateigröße.",
+        "Dieses Tool hat keine Seitenbereichsauswahl. Um nur einen Teil eines langen Dokuments umzuwandeln, extrahieren Sie die gewünschten Seiten zuerst mit „PDF-Seiten extrahieren“ und wandeln die kleinere PDF um.",
+        "„Sehr hoch (2×)“ eignet sich für Kleingedrucktes oder Unterschriften, die Sie heranzoomen wollen; „Standard (1×)“ reicht für Vorschaubilder und Übersichten meist völlig aus."
+      ],
+      "example": "Eine Designerin möchte einen sechsseitigen Kundenentwurf als Bilder in einem Chat-Thread zeigen. Lässt sie die PDF bei „Hoch (1.5×)“ durch den Konverter laufen, erhält sie proposal-images.zip mit page-001.png bis page-006.png, jeweils 1,5-mal so breit wie die Punktbreite der Seite und hoch genug, um Fließtext ohne Zoomen zu lesen. Die ZIP wird auf dem Smartphone entpackt und die sechs PNGs nacheinander in den Chat gezogen. Wäre nur das Titelblatt nötig gewesen, hätte das vorherige Extrahieren dieser Seite oder „Standard (1×)“ jede Datei auf ein paar hundert Kilobyte beschränkt.",
+      "privacy": [
+        "Die PDF wird im Tab gelesen und von pdf.js auf ein lokales Canvas gerendert; keine Seite verlässt den Browser, sodass Ausweisscans oder Arztbriefe auf Ihrem Gerät bleiben.",
+        "Das ZIP-Archiv wird im Speicher mit dem eigenen ZIP-Builder der Website erstellt und direkt über eine Blob-URL heruntergeladen.",
+        "pdf.js und sein Worker werden aus dem Vendor-Ordner der Website geliefert; nach dem ersten Laden ist der Konverter zwischengespeichert und funktioniert offline weiter."
+      ],
+      "faqs": [
+        [
+          "Warum sind meine Bilder PNG, obwohl das Tool PDF in JPG heißt?",
+          "Weil der Renderer genau das erzeugt. Jede Seite wird auf ein Canvas gezeichnet und als image/png kodiert, daher heißen die Dateien page-001.png und das Archiv yourfile-images.zip. Wenn Sie speziell JPG, WebP oder kleinere Dateien brauchen, wandeln Sie die PNGs mit dem Tool Bildkonverter um, das diese Formate mit Qualitätseinstellung anbietet."
+        ],
+        [
+          "Was bedeuten die Auflösungsoptionen?",
+          "Es sind Skalierungsfaktoren, die auf die Seitengröße der PDF angewendet werden: „Standard (1×)“ rendert mit 72 Pixel pro Zoll, „Hoch (1.5×)“ mit 108 und „Sehr hoch (2×)“ mit 144. Eine höhere Skalierung ergibt schärferen Kleintext und größere Dateien, weil jedes zusätzliche Pixel gerendert und im PNG gespeichert wird."
+        ],
+        [
+          "Kann ich nur ausgewählte Seiten umwandeln?",
+          "Nicht hier. Das Tool rendert das ganze Dokument und schreibt ein Bild pro Seite. Um Arbeit oder Archiv zu verkleinern, lassen Sie zuerst „PDF-Seiten extrahieren“ oder „PDF-Seiten löschen“ laufen, um eine kleinere PDF mit nur den gewünschten Seiten zu erzeugen, und geben diese Datei dann an den Konverter."
+        ],
+        [
+          "Warum ist es bei meiner passwortgeschützten PDF fehlgeschlagen?",
+          "pdf.js erhält die rohen Bytes Ihrer Datei ohne Passwort, sodass ein verschlüsseltes Dokument nicht geöffnet werden kann und die Statuszeile statt Bildern einen Fehler zeigt. Entsperren Sie es in einem PDF-Reader und speichern Sie eine ungeschützte Kopie oder drucken Sie es in eine neue PDF, bevor Sie umwandeln."
+        ]
+      ]
+    },
+    "images-to-pdf": {
+      "title": "Bilder in PDF umwandeln",
+      "desc": "JPG-, PNG- und WebP-Bilder mit eigener Seitengröße und Rändern in eine einzige PDF verwandeln.",
+      "intro": "Bilder in PDF umwandeln ist ein kostenloses browserbasiertes Tool von ToolkitSmith. Verwandle JPG-, PNG- und WebP-Bilder mit eigener Seitengröße und Rändern in eine einzige PDF. Gesucht wird es auch als images to pdf, jpg to pdf oder png to pdf. Es läuft im aktuellen Tab, sodass nichts zu installieren und kein Konto nötig ist – Seite öffnen und loslegen. Bis zu Hunderte Seiten lassen sich auf einmal verarbeiten – die Grenze ist der Speicher Ihres Geräts, kein Serverkontingent.",
+      "bullets": [
+        "Funktioniert auf Desktop, Tablet und Smartphone – keine App, keine Installation, kein Konto erforderlich.",
+        "Gesucht wird es auch als images to pdf, jpg to pdf oder png to pdf – dieselbe Aufgabe unter anderen Namen.",
+        "Bis zu Hunderte Seiten lassen sich auf einmal verarbeiten – die Grenze ist der Speicher Ihres Geräts, kein Serverkontingent."
+      ],
+      "steps": [
+        "Wählen Sie Ihre Datei von Ihrem Computer (oder ziehen Sie sie in das Feld).",
+        "Wählen Sie die gewünschten Optionen – Seitenbereiche, Reihenfolge, Drehung oder Qualität.",
+        "Laden Sie die fertige PDF herunter. Das Original bleibt auf Ihrem Gerät unangetastet."
+      ],
+      "tips": [
+        "Sehr große PDFs (50 MB+) können auf älteren Smartphones ein paar Sekunden dauern – lassen Sie den Tab offen, bis der Fortschrittsbalken endet.",
+        "Wenn eine PDF passwortgeschützt ist, entsperren Sie sie zuerst und lassen Sie dann die anderen PDF-Tools auf der entsperrten Kopie laufen."
+      ],
+      "example": "",
+      "privacy": [],
+      "faqs": [
+        [
+          "Ist Bilder in PDF umwandeln wirklich kostenlos?",
+          "Ja. Bilder in PDF umwandeln ist kostenlos, ohne Anmeldung, ohne Wasserzeichen und ohne Tageslimit. Optionale Anzeigen halten ToolkitSmith am Laufen."
+        ],
+        [
+          "Lädt Bilder in PDF umwandeln meine Datei hoch?",
+          "Nein. Bilder in PDF umwandeln läuft vollständig in Ihrem Browser, daher verlassen Ihre Dateien nie Ihr Gerät."
+        ],
+        [
+          "Kann ich Bilder in PDF umwandeln offline nutzen?",
+          "Ja. Nach dem ersten Laden wird die Seite vom Service Worker zwischengespeichert und funktioniert ohne Internetverbindung weiter."
+        ],
+        [
+          "Wofür wird Bilder in PDF umwandeln verwendet?",
+          "Um JPG-, PNG- und WebP-Bilder mit eigener Seitengröße und Rändern in eine einzige PDF zu verwandeln. Praktisch, um PDF-Dateien schnell zu bearbeiten, ohne Software zu installieren."
+        ],
+        [
+          "Gibt es ein Limit bei Bilder in PDF umwandeln?",
+          "Kein künstliches Limit – die praktische Obergrenze ist der Speicher Ihres Geräts. Sehr große Eingaben können auf älteren Smartphones einen Moment dauern."
+        ]
+      ]
+    },
+    "compress-image": {
+      "title": "Bild komprimieren",
+      "desc": "JPG-, PNG- und WebP-Bilder auf die gewünschte Größe verkleinern, mit Live-Vorschau vor/nach.",
+      "intro": "Bild komprimieren kodiert ein einzelnes JPG-, PNG- oder WebP-Bild mit einer niedrigeren Qualitätseinstellung neu, ohne seine Pixelmaße zu verändern. Sobald die Datei geladen ist, zeichnet der Browser sie auf ein Canvas in ihrer vollen ursprünglichen Breite und Höhe und kodiert das Canvas zurück in einen Blob im Format aus dem Menü „Ausgabeformat“: JPG, WebP oder PNG (verlustfrei). Der Qualitätsregler reicht von 10 bis 95 und startet bei 80; bei JPG und WebP fließt er in den Qualitätsparameter des Browser-Encoders ein, bei PNG ist er irrelevant, weil PNG verlustfrei ist. Jede Änderung am Regler oder Format wiederholt die Komprimierung sofort, und die Ergebniskarte meldet Vorher- und Nachher-Größen samt gespartem Prozentsatz, etwa 2,4 MB → 310 KB (87 % kleiner). Wer Mietwohnungen dokumentiert, Core-Web-Vitals-Werte jagt oder einen Scan an ein Postfach mit Größenlimit schickt, kommt in Sekunden zum selben Ergebnis. Bei JPG wird hinter transparente Bereiche Weiß gemalt, während WebP und PNG den Alphakanal behalten.",
+      "bullets": [
+        "Qualitätsregler von 10 bis 95, Standard 80, sofort beim Ziehen angewendet; das Badge daneben zeigt den aktuellen Prozentsatz.",
+        "Drei Ausgabeformate: JPG, WebP oder PNG (verlustfrei). Breite und Höhe ändern sich nie, nur die Kodierung.",
+        "Transparente Pixel bleiben bei WebP und PNG erhalten und werden bei JPG auf Weiß flachgelegt.",
+        "Die Ergebniskarte zeigt alte Größe, neue Größe und die Ersparnis oder meldet „etwas größer“, wenn das Neukodieren Bytes hinzufügt.",
+        "Gespeicherte Dateien heißen originalname-compressed.jpg, -compressed.webp oder -compressed.png je nach gewähltem Format."
+      ],
+      "steps": [
+        "Ziehen Sie ein JPG, PNG oder WebP in „Datei auswählen oder hierher ziehen“; der erste Durchlauf mit 80 % JPG startet automatisch.",
+        "Beobachten Sie die Vorschau und die Ergebniskarte: Sie zeigen die Dateigrößen vorher und nachher und den gesparten Prozentsatz.",
+        "Ziehen Sie den Qualitätsregler irgendwo zwischen 10 und 95, bis die Ersparnis passt; jede Bewegung kodiert das Bild neu.",
+        "Wechseln Sie das Ausgabeformat zu WebP für Fotos, die richtig klein sein müssen, oder zu PNG (verlustfrei), wenn das Bild scharfen Text, Flächenfarben oder Transparenz zu schützen hat.",
+        "Prüfen Sie, dass der Wert positiv ist – steht in der Karte „etwas größer“, senken Sie die Qualität oder probieren Sie ein anderes Format.",
+        "Klicken Sie auf der Dateinamenkarte auf „Herunterladen“, um die komprimierte Kopie zu speichern; das Original auf der Festplatte bleibt unangetastet."
+      ],
+      "tips": [
+        "Die Pixelmaße werden nie reduziert; ist ein Foto auch bei niedrigster Qualität zu schwer, skalieren Sie es zuerst und komprimieren Sie das kleinere Bild – die Größenänderung wirkt sich weit stärker auf die Dateigröße aus als der Regler.",
+        "PNG (verlustfrei) ignoriert den Qualitätsregler: Das Canvas wird verlustfrei neu kodiert, was einen aufgeblähten Screenshot verkleinern oder ein Foto mit Millionen Farben viel schwerer machen kann als das JPEG, aus dem es kam.",
+        "JPG kennt keine Transparenz, daher werden transparente Pixel vor dem Kodieren mit Weiß gefüllt; für Logos und Freisteller sollten Sie PNG oder WebP behalten.",
+        "Speichern Sie unter dem erzeugten Namen -compressed, damit das scharfe Original für Druck oder spätere Durchläufe verfügbar bleibt."
+      ],
+      "example": "Ein kleiner Online-Shop lädt ein 3,8-MB-Smartphonefoto einer Keramiktasse für sein Produktraster hoch, wo das Theme Bilder auf 300 KB begrenzt. Zieht man das JPEG in das Tool, läuft es mit den Standardwerten bei 80 % durch den Encoder und ergibt ein JPG von etwa 420 KB. Zieht man die Qualität auf 62 %, kommt es auf 260 KB, gemeldet als 93 % kleiner, und die Vorschau zeigt am Henkel weiterhin scharfe Kanten. Der Wechsel zu WebP bei gleicher Qualität drückt es weiter auf etwa 140 KB. Das Bild bleibt durchgehend 4032 × 3024 Pixel groß, sodass der Zoom auf der Produktseite seine Details behält.",
+      "privacy": [
+        "Das Bild wird vollständig im Browser-Tab mit der Canvas-API dekodiert, neu gezeichnet und neu kodiert; nicht einmal der Dateiname verlässt Ihr Gerät.",
+        "Die Metadaten des Originals gehen dabei verloren: Kameramodell, GPS-Koordinaten und andere EXIF-Tags werden nicht in die komprimierte Kopie übernommen.",
+        "Da kein Upload stattfindet, bringt das Komprimieren von Fotos von Dokumenten, Ausweisen oder Kindern keine zusätzliche Exposition über das lokale Öffnen der Datei hinaus."
+      ],
+      "faqs": [
+        [
+          "Ändert die Komprimierung die Maße meines Bildes?",
+          "Nein. Das Canvas wird mit der ursprünglichen natürlichen Breite und Höhe des Bildes erstellt, daher behält die Ausgabe exakt dieselben Pixelmaße. Nur die Kodierung ändert sich: JPG und WebP verlieren je nach Qualitätswert etwas Detail, PNG ist verlustfrei. Um die Pixelmaße zu reduzieren, nutzen Sie zuerst „Bild skalieren“ und komprimieren das kleinere Ergebnis."
+        ],
+        [
+          "Welchen Qualitätswert sollte ich nehmen?",
+          "Der Regler startet bei 80, einem guten Kompromiss für Fotografien. Screenshots, Text und Strichzeichnungen brauchen meist 85 bis 95, um sauber zu bleiben, während große Fotos oft auf 60 oder 70 sinken können, bevor der Unterschied in normaler Größe sichtbar wird. Die Ergebniskarte berechnet den gesparten Prozentsatz bei jeder Bewegung neu, richten Sie sich also nach dieser Zahl und der Vorschau."
+        ],
+        [
+          "Warum hat PNG meine Datei größer gemacht?",
+          "PNG ist ein verlustfreies Format, der Regler bewirkt also nichts, und jede Farbe wird exakt gespeichert. Ein Foto mit Millionen zarter Töne komprimiert sich als PNG schlecht, während ein Screenshot mit Flächenfarben kleiner werden kann. Wenn die Größe bei einem fotografischen Bild zählt, wählen Sie JPG oder WebP; behalten Sie PNG, wenn Transparenz oder scharfer Text wichtiger sind."
+        ],
+        [
+          "Wird mein Bild beim Komprimieren hochgeladen?",
+          "Nein. Die Datei wird mit der File API des Browsers gelesen, auf ein Canvas gezeichnet und vom eigenen Encoder des Browsers neu kodiert; der entstehende Blob wird zu einem lokalen Download-Link. Nichts wird über das Netzwerk gesendet, und nach dem ersten Laden funktioniert die Seite offline."
+        ]
+      ]
+    },
+    "resize-image": {
+      "title": "Bild skalieren",
+      "desc": "Jedes Bild auf exakte Pixelmaße skalieren und dabei das Seitenverhältnis beibehalten.",
+      "intro": "Bild skalieren ändert die Pixelmaße eines Bildes auf eine exakte Breite und Höhe, die Sie eintippen. Beim Laden der Datei werden die Felder „Breite (px)“ und „Höhe (px)“ mit den echten Maßen des Bildes gefüllt und das Kästchen „Seitenverhältnis beibehalten“ ist aktiv. Bearbeiten Sie ein Feld und drücken „Bild skalieren“, vergleicht das Tool das entstehende Verhältnis mit dem Original und passt still die andere Seite an, sodass ein Foto mit 4000 × 3000 im Verhältnis 4:3 bleibt. Deaktivieren Sie das Kästchen, wenn Sie eine bestimmte Form brauchen, etwa ein 1200 × 1200 großes Marktplatz-Vorschaubild; das Bild wird dann ohne Zuschneiden in Ihre Zahlen gestreckt. Das neu abgetastete Ergebnis kommt immer als PNG heraus, benannt als photo-1200x800.png nach den verwendeten Maßen, sodass ein skaliertes JPEG seine kleine Dateigröße gegen die verlustfreien Bytes des Formats tauscht. Sowohl Hoch- als auch Herunterskalieren sind erlaubt, und die gesamte Canvas-Operation läuft im Tab ohne Upload.",
+      "bullets": [
+        "Die Felder „Breite (px)“ und „Höhe (px)“ starten mit der Originalgröße des Bildes und akzeptieren Werte ab 1.",
+        "„Seitenverhältnis beibehalten“, standardmäßig aktiviert, berechnet eine Seite neu, damit die Proportionen wie aufgenommen bleiben.",
+        "Deaktivieren Sie es für exakte Breite und Höhe; das Bild wird gestreckt, um das neue Rechteck zu füllen, statt zugeschnitten zu werden.",
+        "Jedes Ergebnis wird als PNG mit den Maßen im Dateinamen kodiert, etwa photo-1200x800.png.",
+        "Nichts passiert, bis Sie auf „Bild skalieren“ drücken, sodass Sie beide Felder vorher in Ruhe einstellen können."
+      ],
+      "steps": [
+        "Ziehen Sie Ihr Bild in „Datei auswählen oder hierher ziehen“; das Badge zeigt Name, Originalmaße und Dateigröße, und beide Felder füllen sich mit diesen Zahlen.",
+        "Tippen Sie die Zielbreite in „Breite (px)“; bei aktivem „Seitenverhältnis beibehalten“ wird die Höhe an die ursprünglichen Proportionen angepasst.",
+        "Wenn die genaue Form zählt, deaktivieren Sie „Seitenverhältnis beibehalten“ und geben Sie Breite und Höhe selbst ein.",
+        "Drücken Sie „Bild skalieren“ – die Schaltfläche ist der einzige Auslöser, während des Tippens ändert sich nichts.",
+        "Prüfen Sie die Ergebniskarte, die die neue Größe als 1200 × 800 px samt PNG-Dateigröße auflistet.",
+        "Klicken Sie auf „Herunterladen“, um die PNG unter ihrem erzeugten Namen zu speichern; das Quellbild bleibt unangetastet."
+      ],
+      "tips": [
+        "Die Ausgabe ist immer PNG, unabhängig von der Eingabe. Ein skaliertes JPG wird oft um ein Vielfaches größer, lassen Sie daher „Bild komprimieren“ folgen, wenn die Datei per E-Mail reisen muss.",
+        "Hochskalieren funktioniert, bringt aber keine echten Details – ein 400 × 300 großes Bild auf 1600 × 1200 zu vergrößern verteilt nur dieselben Pixel; etwa 1,5× ist die Grenze, bevor es weich wirkt.",
+        "Bei aktivem „Seitenverhältnis beibehalten“ behält das Tool die Seite, die bereits zur Originalproportion passt; das Vergrößern durch Ändern nur eines Feldes kann daher auf den alten Wert zurückspringen – ändern Sie dann auch die andere Dimension.",
+        "Die Eingabe von 0 oder ein leeres Feld fällt auf die Originaldimension dieser Seite zurück, lassen Sie ein Feld also nur dann leer, wenn Sie dort wirklich nichts ändern wollen."
+      ],
+      "example": "Ein Webentwickler braucht aus einem Kamerafoto mit 6000 × 4000 ein 1600 Pixel breites Hero-Banner. Beim Hineinziehen des JPEGs füllt sich „Breite (px)“ mit 6000 und „Höhe (px)“ mit 4000. Tippt er bei aktivem „Seitenverhältnis beibehalten“ 1600 in das Breitenfeld, errechnet das Tool die Höhe mit 1067 px und gibt photo-1600x1067.png aus. Da das Ergebnis PNG ist, ist es viel schwerer als das Original-JPEG, also schickt der Entwickler es vor dem Hochladen durch „Bild komprimieren“ in WebP mit 75 %. Ein zweiter Durchlauf mit deaktiviertem Kästchen erzeugt das 1200 × 1200 große Quadrat, das die Marktplatzliste verlangt.",
+      "privacy": [
+        "Das Foto wird von Ihrer eigenen Festplatte in ein Canvas geladen und im Tab als Blob exportiert; keine Kopie wird irgendwohin hochgeladen.",
+        "Das Skalieren verwirft die ursprünglichen Kamerametadaten – EXIF-Felder wie die GPS-Position werden nicht in die PNG geschrieben.",
+        "Der Download-Link zeigt auf eine temporäre Blob-URL, sodass das Ergebnis nur im Speicher des Browsers existiert, bis Sie es speichern."
+      ],
+      "faqs": [
+        [
+          "Verringert das Skalieren die Qualität?",
+          "Beim Verkleinern gehen einige Details verloren, weil weniger Pixel übrig bleiben, aber das Tool zeichnet in einem Schritt mit dem Canvas-Skalierer des Browsers in der neuen Größe neu und speichert verlustfrei als PNG, sodass die gespeicherte Datei keine Kompressionsartefakte hinzufügt. Hochskalieren kann keine Details erfinden: Über etwa 1,5× der Originalgröße hinaus wirkt das Bild weich oder blockig."
+        ],
+        [
+          "Warum ist die skalierte Datei größer als mein Original-JPG?",
+          "Weil das Ergebnis immer als PNG geschrieben wird, einem verlustfreien Format, das jedes Pixel exakt speichert. Ein stark komprimiertes JPEG eines Fotos kann leicht ein Zehntel der Größe desselben Bildes als PNG haben. Wenn die Größe zählt, schicken Sie die skalierte PNG durch „Bild komprimieren“ und wählen WebP oder JPG."
+        ],
+        [
+          "Kann ich beim Skalieren zuschneiden?",
+          "Nein. Bei deaktiviertem „Seitenverhältnis beibehalten“ wird das Originalbild auf die eingegebene Breite und Höhe gestreckt oder gestaucht; nichts wird abgeschnitten. Um zuerst Ränder rund um das Motiv zu entfernen, nutzen Sie „Bild zuschneiden“ und skalieren dann das zugeschnittene Ergebnis auf die gewünschten Maße."
+        ],
+        [
+          "Was passiert, wenn ich nur eine Breite eingebe?",
+          "Bei aktivem „Seitenverhältnis beibehalten“ wird die Höhe neu berechnet, um den Originalproportionen zu entsprechen; 1600 ergibt bei einem 3:2-Foto also 1067 Höhe. Deaktivieren Sie das Kästchen, bleibt die Höhe beim angezeigten Wert, was das Bild verzerrt, sofern die Proportionen nicht schon passen."
+        ]
+      ]
+    },
+    "convert-image": {
+      "title": "Bildformat umwandeln",
+      "desc": "Bilder mit einem Klick zwischen PNG, JPG und WebP umwandeln – direkt in Ihrem Browser.",
+      "intro": "Der Bildkonverter schreibt ein Bild in PNG, JPG oder WebP um, ohne seine Pixelmaße zu ändern. Wählen Sie das Ziel im Menü „Umwandeln in“, stellen Sie „Qualität (JPG / WebP)“ ein, und das Tool zeichnet das Bild sofort auf ein Canvas, kodiert es im gewählten Browserformat und zeigt eine Vorschau- und Downloadkarte. Der Regler reicht von 10 bis 100 und startet bei 90; er ändert die JPG- und WebP-Encoder, während PNG verlustfrei bleibt. Bei JPG wird zuerst ein weißer Hintergrund gefüllt, weil das Format keinen Transparenzkanal hat, wohingegen PNG und WebP Alpha behalten. Der Dateiname behält seinen ursprünglichen Stamm und bekommt die neue Endung, sodass aus hero-final.png hero-final.webp wird. Diese Seite ist die richtige Wahl, wenn ein Partnerportal WebP ablehnt, ein Upload-Formular auf JPG besteht oder ein Screenshot zu einer reinen PNG werden soll. Kein Upload-Server und keine Installation sind beteiligt, und eine Änderung von Format oder Qualität wiederholt die Umwandlung automatisch.",
+      "bullets": [
+        "Drei Ausgabeformate im Menü „Umwandeln in“: PNG, JPG und WebP, mit unveränderter Originalbreite und -höhe.",
+        "Ein Regler „Qualität (JPG / WebP)“ von 10 bis 100, startend bei 90, der das Bild beim Verschieben neu kodiert.",
+        "Transparenz bleibt in PNG und WebP erhalten; die JPG-Ausgabe wird vor dem Kodieren auf Weiß zusammengesetzt.",
+        "Das Wechseln des Formatmenüs wiederholt die Umwandlung automatisch, ohne separaten Bestätigungsschritt.",
+        "Die Ergebniskarte zeigt neuen Dateinamen, kodierte Größe und Format, mit „Herunterladen“ per Klick."
+      ],
+      "steps": [
+        "Ziehen Sie ein Bild in den Bereich „Datei auswählen oder hierher ziehen“ oder klicken Sie darauf, um eine PNG-, JPG- oder WebP-Datei zu suchen.",
+        "Prüfen Sie die Quellmaße und -größe im Badge über der Vorschau.",
+        "Wählen Sie das Ziel im Menü „Umwandeln in“: PNG, JPG oder WebP.",
+        "Passen Sie „Qualität (JPG / WebP)“ an, wenn Sie ein kleineres oder detailreicheres JPG oder WebP wollen; PNG ignoriert diese Einstellung.",
+        "Warten Sie, bis Vorschau und Ergebniskarte sich nach jeder Änderung automatisch aktualisieren.",
+        "Prüfen Sie die gemeldete Dateigröße und das Format und klicken Sie dann auf „Herunterladen“, um die umgewandelte Datei zu speichern."
+      ],
+      "tips": [
+        "Die Qualität betrifft nur JPG und WebP. Verschieben des Reglers bei ausgewähltem PNG kodiert das Bild neu, tauscht aber keine Qualität gegen Größe, weil PNG verlustfrei ist.",
+        "Beim Umwandeln eines Logos oder Icons mit transparentem Hintergrund meiden Sie JPG, sofern ein weißer Kasten akzeptabel ist. Nutzen Sie PNG für scharfe Flächengrafiken und WebP für ein kompaktes Web-Asset, das Alpha noch unterstützt.",
+        "Bei einem anspruchsvollen Foto vergleichen Sie die Größen bei 85 und 90, bevor Sie niedriger gehen. Text und dünne Linien zeigen bei JPG zuerst Blockbildung, während WebP eine niedrigere Einstellung meist mit weniger sichtbaren Artefakten verträgt.",
+        "Eine Umwandlung skaliert das Bild nicht. Soll das Ergebnis weniger Pixel haben, nutzen Sie „Bild skalieren“ oder „Bild zuschneiden“ als separaten Schritt vor oder nach dem Umwandeln."
+      ],
+      "example": "Eine Designerin exportiert eine 2400 Pixel breite Produktaufnahme aus einem Design-Programm als hero-final.png, weil die Szene transparente Overlays nutzt. Die Seite braucht ein WebP, also wird die Datei in das Tool gezogen, „Umwandeln in“ auf WebP gestellt und die Qualität für eine kleinere Auslieferungsdatei auf 82 zurückgenommen. Die Vorschau behält die transparente Kante, die Karte zeigt die kodierte Größe und das Label WEBP, und der Download heißt hero-final.webp. Wird dasselbe Bild auf JPG umgestellt, um ein Upload-Formular zu erfüllen, wird der transparente Bereich weiß und der Name lautet hero-final.jpg. Maßprüfungen beider Ergebnisse zeigen dieselbe Breite von 2400 Pixeln.",
+      "privacy": [
+        "Die Umwandlung geschieht vollständig im Browser: Das Bild wird von der Festplatte gelesen, auf ein Canvas gezeichnet und in einen Blob kodiert, ohne an einen Server gesendet zu werden.",
+        "Die heruntergeladene Datei wird lokal im neuen Format und mit neuer Endung erzeugt, und das Original bleibt in seinem Ordner unverändert.",
+        "Das Neukodieren über Canvas entfernt EXIF-Metadaten aus der umgewandelten Kopie, sodass GPS-Koordinaten und Kameranotizen des Originals nicht mit der Ausgabe mitreisen."
+      ],
+      "faqs": [
+        [
+          "Ändert das Umwandeln die Bildmaße?",
+          "Nein. Der Konverter zeichnet das Bild in seiner natürlichen Breite und Höhe und ändert nur Kodierungsformat und Kompression. Ein Bild mit 1200 mal 800 bleibt in der Ausgabe 1200 mal 800. Wenn Sie andere Pixelmaße brauchen, skalieren oder schneiden Sie das Bild separat; diese Seite ist ausschließlich eine Formatumwandlung."
+        ],
+        [
+          "Warum scheint der Qualitätsregler bei PNG nichts zu bewirken?",
+          "PNG ist ein verlustfreies Format, der Browser-Encoder nutzt also keinen Qualitätsprozentsatz. Der Regler betrifft nur die JPG- und WebP-Encoder. Bei ausgewähltem PNG ist das Ergebnis eine verlustfreie Datei in voller Qualität, die größer sein kann als das JPG oder WebP, aus dem sie entstand."
+        ],
+        [
+          "Warum ist mein transparenter Hintergrund weiß geworden?",
+          "JPG hat keinen Alphakanal, daher füllt das Tool das Canvas vor dem Zeichnen des Bildes mit Weiß. Um Transparenz zu erhalten, wählen Sie PNG oder WebP als Ziel. Wenn ein anderer Dienst JPG verlangt, behalten Sie die PNG-Originaldatei und akzeptieren den weißen Hintergrund nur bei der Kopie, die Sie verschicken."
+        ],
+        [
+          "Kann ich mehrere Bilder auf einmal umwandeln?",
+          "Nein, diese Seite verarbeitet eine Datei pro Drop. Nach dem Umwandeln eines Bildes ziehen Sie die nächste Datei in dasselbe Feld, und Vorschau und Ergebniskarte werden ersetzt. Der ganze Vorgang ist für einzelne Assets schnell, aber ganze Ordner müssen Datei für Datei verarbeitet werden."
+        ]
+      ]
+    },
+    "crop-image": {
+      "title": "Bild zuschneiden",
+      "desc": "Ein Bild zuschneiden, indem Sie Pixel an jeder Seite abschneiden oder Prozentwerte verwenden.",
+      "intro": "Bild zuschneiden entfernt einen Prozentsatz des Bildes an den Rändern oben, unten, links und rechts und zeichnet das verbleibende Rechteck auf ein neues Canvas. Sie wählen die vier Werte in den Feldern „Oben (%)“, „Unten (%)“, „Links (%)“ und „Rechts (%)“, drücken „Bild zuschneiden“, und das Tool zeigt eine Vorschau des beschnittenen Ergebnisses samt Downloadkarte. Prozentwerte beziehen sich auf die ursprüngliche Breite und Höhe, sodass dieselben Zahlen bei einem kleinen Avatar und einem großen Scan identisch funktionieren. Das Quellbild wird nie verändert: Jedes Drücken startet wieder vom vollständigen Bild, sodass Sie einen Beschnitt beliebig oft verfeinern können. Das Ergebnis wird immer als verlustfreie PNG gespeichert, mit -cropped an den ursprünglichen Dateinamen angehängt, und die Karte meldet die exakten Pixelmaße. Fotografen, die einen schiefen Rand korrigieren, Designer, die Browser-Leisten aus einem Screenshot schneiden, und alle, die ein Banner oder Profilbild vorbereiten, können es ohne installierten Editor nutzen.",
+      "bullets": [
+        "Unabhängige Randbeschnitte: Geben Sie Prozentwerte für Oben (%), Unten (%), Links (%) und Rechts (%) zwischen 0 und 95 ein.",
+        "Die Vorschau zeigt nach dem Drücken von „Bild zuschneiden“ das zugeschnittene Rechteck samt neuer Breite und Höhe in Pixeln.",
+        "Startet immer vom Originalbild, sodass Sie bei wiederholtem Zuschneiden die vier Prozentsätze anpassen können, ohne das Bild zu verschlechtern.",
+        "Die Ausgabe ist eine verlustfreie PNG mit oder ohne Transparenz, mit den exakt verbleibenden Pixeln und einem Dateinamen, der auf -cropped.png endet.",
+        "„Herunterladen“ per Klick auf der Ergebniskarte, während die Originaldatei auf Ihrer Festplatte unangetastet bleibt."
+      ],
+      "steps": [
+        "Ziehen Sie ein Bild in das Feld „Datei auswählen oder hierher ziehen“ oder klicken Sie hinein, um eines von Ihrem Computer zu wählen.",
+        "Prüfen Sie das Badge unter den Steuerelementen, um Originalname, Pixelmaße und Dateigröße zu bestätigen.",
+        "Geben Sie in „Oben (%)“ und „Unten (%)“ ein, wie viel oben und unten entfernt werden soll.",
+        "Geben Sie die horizontalen Beschnitte in „Links (%)“ und „Rechts (%)“ ein; lassen Sie einen Rand auf 0, um ihn unverändert zu lassen.",
+        "Drücken Sie „Bild zuschneiden“, um den verbleibenden Bereich neu zu rendern, und prüfen Sie die aktualisierte Vorschau.",
+        "Prüfen Sie Breite × Höhe auf der Ergebniskarte und klicken Sie dann auf „Herunterladen“, um die Datei als ihr-name-cropped.png zu speichern."
+      ],
+      "tips": [
+        "Rechnen Sie einen Pixelbeschnitt zuerst in Prozent um: Pixelanzahl geteilt durch die Originaldimension, multipliziert mit 100. Die Originalmaße stehen im Badge über der Vorschau.",
+        "Die vier Werte sind unabhängig und kein gesperrtes Seitenverhältnis. Um einen 16:9-Rahmen zu erreichen, passen Sie Oben und Unten in kleinen Schritten an und beobachten die Pixelmaße auf der Ergebniskarte.",
+        "Weil jeder Beschnitt als PNG kodiert wird, kann ein Foto viel schwerer werden als ein kleines JPG-Original. Schicken Sie die zugeschnittene PNG durch den Bildkonverter oder „Bild komprimieren“, wenn Sie eine leichtere Web-Datei brauchen.",
+        "Schieben Sie gegenüberliegende Ränder nicht nahe an 100 Prozent zusammen. Es gibt keine Prüfwarnung, und das Canvas begrenzt die verbleibende Breite oder Höhe auf mindestens ein Pixel."
+      ],
+      "example": "Eine Support-Mitarbeiterin erhält einen Screenshot mit 1600 mal 900, der oben eine 60 Pixel hohe Browserleiste und links eine 280 Pixel breite Seitenleiste enthält. Nur der saubere Inhaltsbereich wird für einen Hilfeeintrag gebraucht. 60 geteilt durch 900 ergibt 6,7 Prozent für „Oben (%)“, und 280 geteilt durch 1600 ergibt 17,5 Prozent für „Links (%)“. „Unten (%)“ und „Rechts (%)“ bleiben auf 0. Nach dem Drücken von „Bild zuschneiden“ meldet die Karte 1320 × 840 px und bietet die Datei als screenshot-cropped.png an. Soll der zweite Versuch weniger vom rechten Rand behalten, berechnet ein Wert für „Rechts (%)“ neu aus der ursprünglichen Breite von 1600 Pixeln, statt eine weitere verlustbehaftete Bearbeitung aneinanderzureihen.",
+      "privacy": [
+        "Das Bild wird auf einem lokalen Canvas in Ihrem Browser dekodiert und zugeschnitten; keine Pixeldaten werden an ToolkitSmith oder an Dritte hochgeladen.",
+        "Die heruntergeladene PNG wird aus einem lokalen Blob gebaut, sodass die gespeicherte Datei dasselbe Bild ist wie in der Vorschau und das Original auf Ihrem Gerät bleibt.",
+        "Das Neukodieren über ein Canvas entfernt die EXIF-Metadaten der Originaldatei, einschließlich Kameradetails und GPS-Koordinaten, die in einem Foto eingebettet sein könnten."
+      ],
+      "faqs": [
+        [
+          "Warum verwendet das Zuschneiden Prozentwerte statt Pixel?",
+          "Prozentsätze erlauben es, denselben vier Werten einen Beschnitt relativ zu jeder Bildgröße zu beschreiben, und vermeiden Unklarheiten darüber, welcher Rand gemessen wird. Um ein Pixelmaß umzurechnen, teilen Sie es durch die Originalbreite oder -höhe und multiplizieren mit 100. Das exakte Ergebnis in Pixeln erscheint auf der Karte, nachdem Sie „Bild zuschneiden“ gedrückt haben."
+        ],
+        [
+          "Welches Format hat die zugeschnittene Datei?",
+          "Jeder Beschnitt wird als PNG geschrieben, egal ob die Quelle JPG, PNG oder WebP war. PNG bewahrt Transparenz und vermeidet eine zweite verlustbehaftete Kompression, aber fotografische Ausschnitte können größer sein als das Original-JPG. Wenn Sie ein JPG- oder WebP-Ergebnis brauchen, wandeln Sie die PNG danach um."
+        ],
+        [
+          "Kann ich auf ein exaktes Seitenverhältnis wie 1:1 oder 16:9 zuschneiden?",
+          "Es gibt keine Seitenverhältnis-Voreinstellung und keinen Ziehgriff. Sie erreichen ein exaktes Verhältnis, indem Sie Prozentsätze wählen, deren verbleibende Pixelmaße dazu passen. Kürzen Sie für ein Quadrat zum Beispiel die längere Seite, bis die gemeldete Breite und Höhe gleich sind. Eine schnelle Skalierung oder ein Taschenrechner macht die Rechnung leicht."
+        ],
+        [
+          "Was passiert, wenn alle vier Felder null sind?",
+          "Bei „Oben“, „Unten“, „Links“ und „Rechts“ auf 0 kopiert das Tool das ganze Bild in eine neue PNG und bietet sie zum Download an. Das ist nützlich, um das Format zu ändern, ohne den Bildausschnitt zu ändern, obwohl die Ausgabe größer sein kann als die Quelle. Nähern sich gegenüberliegende Beschnitte 100 Prozent, begrenzt das Tool das Ergebnis auf mindestens ein Pixel, statt einen Fehler zu zeigen."
+        ]
+      ]
+    },
+    "word-counter": {
+      "title": "Wortzähler",
+      "desc": "Wörter, Zeichen, Sätze und Absätze zählen, während Sie tippen.",
+      "intro": "Der Wortzähler vermisst einen Text, während Sie ihn tippen oder einfügen, und aktualisiert acht Statistiken bei jeder Eingabe. Die Karten melden Wörter, Zeichen, Zeichen (ohne Leerzeichen), Sätze, Absätze, Zeilen, Lesezeit und eindeutige Wörter. Wörter werden an Leerzeichen getrennt, sodass ein Bindestrich-Kompositum ein Element bleibt und ein Gedankenstrich ohne Leerzeichen kein neues beginnt. Sätze werden an ihren . ! ? -Satzzeichen gezählt, Absätze an Leerzeilen, und die Lesezeit mit 200 Wörtern pro Minute. Eindeutige Wörter werden kleingeschrieben und von Satzzeichen bereinigt, mit Ausnahme von Apostrophen und Bindestrichen, sodass „The“ und „the“ einmal zählen. Es gibt keine Schaltfläche „Starten“, die man vergessen könnte: Die Ergebnisse aktualisieren live, und ein Button „Leeren“ macht das Feld für den nächsten Entwurf frei. Das passt zu Aufsatzentwürfen, Artikel-Briefings, Schüleraufgaben, Redemanuskripten und Produkttexten, bei denen die Redaktion vorab eine ungefähre Länge verlangt. Das Zählen läuft lokal in der Seite, und nichts wird hochgeladen.",
+      "bullets": [
+        "Acht Live-Karten: Wörter, Zeichen, Zeichen (ohne Leerzeichen), Sätze, Absätze, Zeilen, Lesezeit und eindeutige Wörter.",
+        "Die Wortzählung behandelt jede Folge aus Leerzeichen, Tabulatoren oder Zeilenumbrüchen als Trenner, einschließlich durch Bindestriche oder Schrägstriche verbundener Wörter.",
+        "Die Lesezeit wird mit 200 Wörtern pro Minute geschätzt und auf ganze Minuten gerundet, mit dem Label „weniger als 1 min“ für kurzen Text.",
+        "Die Absatzzählung nutzt Leerzeilen, während „Zeilen“ jedem einzelnen Zeilenumbruch im Feld folgt.",
+        "Ein Button „Leeren“ setzt das Textfeld und alle acht Zähler zurück, ohne die Seite neu zu laden."
+      ],
+      "steps": [
+        "Fügen Sie einen Entwurf in das Feld „Ihr Text“ ein oder beginnen Sie zu tippen; die Statistiken erscheinen sofort unter den acht Bezeichnungen.",
+        "Vergleichen Sie die Karten „Wörter“ und „Zeichen“, um die ungefähre Länge des Textes zu sehen.",
+        "Prüfen Sie „Sätze“ und „Absätze“, um die Struktur einzuschätzen, bevor Sie den Text an eine Redaktion schicken.",
+        "Schauen Sie auf „Eindeutige Wörter“, wenn Sie ein grobes Signal für Wiederholungen wollen, besonders bei kurzen Marketingtexten.",
+        "Nutzen Sie die Lesezeit als Richtwert für Länge beim Lesen oder Sprechen; sie geht von 200 Wörtern pro Minute aus.",
+        "Drücken Sie „Leeren“, wenn Sie eine neue Zählung starten wollen, und fügen Sie dann die nächste Version in das leere Feld ein."
+      ],
+      "tips": [
+        "Die Worttrennung beruht auf Leerzeichen, daher ist state-of-the-art ein Wort und New York zwei. Zählt ein Kunde anders, vergleichen Sie diese Zahl mit dem Zähler in seinem Publikationssystem, statt anzunehmen, dass beide übereinstimmen.",
+        "Eine leere Zeile erzeugt einen neuen Absatz, ein einzelner Zeilenumbruch nicht. Formatieren Sie Ihren Entwurf mit einer vollen Leerzeile zwischen Absätzen, wenn die Karte „Absätze“ zur sichtbaren Struktur passen soll.",
+        "Die Lesezeit rundet auf ganze Minuten. Ein Abschnitt mit 100 Wörtern landet bei 1 min, während 99 Wörter „weniger als 1 min“ anzeigen, weil 0,495 auf null rundet und das Label umschaltet.",
+        "Eindeutige Wörter ignorieren Groß- und Kleinschreibung und die meisten Satzzeichen, sodass Apple, apple und apple, alle zu einem Eintrag zusammenfallen. Das macht die Karte nützlich, um wiederholte Wörter zu erkennen, aber nicht für die Arbeit mit Groß- und Kleinschreibung im Wortschatz."
+      ],
+      "example": "Eine Texterin fügt eine 500 Wörter lange Blog-Einleitung in das Feld „Ihr Text“ ein. Die Karte „Wörter“ zeigt 500, „Zeichen“ etwa 3.000 inklusive Leerzeichen, und die Lesezeit meldet 3 min, weil 500 geteilt durch 200 2,5 ergibt und die Anzeige auf die nächste Minute rundet. Die Absatzkarte trennt die Einleitung, drei Textabsätze und einen Schluss nur dort, wo Leerzeilen gelassen wurden; einzelne Zeilenumbrüche innerhalb eines Absatzes erhöhen diese Zahl nicht. Entfernt die Autorin eine wiederholte Phrase und schreibt den Schluss neu, aktualisiert sich jede Karte beim nächsten Tastendruck. „Leeren“ startet einen neuen Abschnitt, ohne eine gespeicherte Datei auf dem Computer anzutasten.",
+      "privacy": [
+        "Alles, was Sie tippen, bleibt im Textfeld und in JavaScript-Variablen; der Text wird nicht an einen Server gesendet oder in einer Datenbank gespeichert.",
+        "Neu laden oder Schließen des Tabs entfernt den Entwurf aus dem Zähler, sodass nach der Sitzung nichts im Tool zurückbleibt.",
+        "Die Seite ist eine statische Website, die vom Service Worker zwischengespeichert wird, sodass das Zählen auch bei abgeschaltetem Netzwerk weiter funktioniert."
+      ],
+      "faqs": [
+        [
+          "Wie entscheidet der Wortzähler, was ein Wort ist?",
+          "Er trimmt den Text und trennt an jeder Folge von Leerzeichen. Ein Wort ist also alles zwischen Leerzeichen, Tabulatoren oder Zeilenumbrüchen; lange Gedankenstriche und Schrägstriche ohne umgebende Leerzeichen erzeugen keine neuen Wörter. Bindestrich-Komposita wie state-of-the-art zählen als eins, eine durch Leerzeichen getrennte Wendung als zwei."
+        ],
+        [
+          "Warum zeigt 500 Wörter eine Lesezeit von 3 Minuten?",
+          "Die Lesezeit teilt die Wortzahl durch 200 Wörter pro Minute und rundet auf die nächste ganze Minute. Fünfhundert geteilt durch 200 ist 2,5, was auf 3 rundet. Es ist nur eine Schätzung für stilles Lesen; langsames Lesen, laut vorgetragene Skripte oder eine Seite mit vielen Fachbegriffen dauern länger."
+        ],
+        [
+          "Zählen einzelne Zeilenumbrüche als neue Absätze?",
+          "Nein. Die Karte „Absätze“ teilt den getrimmten Text an einer Leerzeile, also einem Zeilenumbruch, optionalem Leerraum und einem weiteren Zeilenumbruch. Ein einzelnes Enter innerhalb eines Blocks erzeugt keinen Absatz, erhöht aber die Karte „Zeilen“. Nutzen Sie eine leere Zeile zwischen Absätzen für eine genaue Absatzzahl."
+        ],
+        [
+          "Wird mein Entwurf gespeichert oder irgendwohin gesendet?",
+          "Nein. Der Text wird nur vom Textfeld auf der Seite gehalten, und die Zähler werden bei jeder Eingabe in Ihrem Browser neu berechnet. Es gibt keinen Upload, kein Konto und keinen Speicherschritt. Das Neuladen der Seite löscht den Entwurf, kopieren Sie also alles Nötige, bevor Sie den Tab schließen."
+        ]
+      ]
+    }
+  }
+}
