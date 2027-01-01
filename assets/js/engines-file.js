@@ -923,8 +923,10 @@
       return c;
     };
 
+    let runSeq = 0;
     const run = async () => {
       if (!state.img) return;
+      const seq = ++runSeq;
       const kb = Math.max(5, Number(target.value) || 100);
       const limit = kb * 1024;
       const maxW = Number(maxWidth.value) || 0;
@@ -946,6 +948,7 @@
           result = { blob: bestBlob, canvas, q: bestQ, scale };
           break;
         }
+        if (seq !== runSeq) return;
         if (!result) { status.textContent = `Could not get under ${kb} KB even at the smallest size — lower the target or the max width.`; return; }
         const ext = mime === 'image/webp' ? 'webp' : 'jpg';
         const name = `${baseName(state.file.name)}-${kb}kb.${ext}`;

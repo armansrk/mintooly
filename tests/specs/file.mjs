@@ -714,6 +714,8 @@ export default {
     assert.ok(meta.includes('200×100'), meta);
 
     await page.locator('#tool-mount select.tn-select').selectOption('image/webp');
+    await waitCard(page, '-5kb.webp');
+    await page.waitForTimeout(700);
     const webp = await waitCard(page, '-5kb.webp');
     const { buf: wb } = await downloadCard(page, '-5kb.webp');
     assert.equal(wb.subarray(0, 4).toString('ascii'), 'RIFF');
