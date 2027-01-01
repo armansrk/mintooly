@@ -311,6 +311,64 @@
     "page": "tools/svg-optimizer/index.html"
   },
   {
+    "slug": "heic-to-jpg",
+    "name": "HEIC to JPG",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "heic",
+    "params": {},
+    "page": "tools/heic-to-jpg/index.html"
+  },
+  {
+    "slug": "webp-converter",
+    "name": "WebP Converter",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "imageNext",
+    "params": {
+      "op": "webp"
+    },
+    "page": "tools/webp-converter/index.html"
+  },
+  {
+    "slug": "avif-converter",
+    "name": "AVIF Converter",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "imageNext",
+    "params": {
+      "op": "avif"
+    },
+    "page": "tools/avif-converter/index.html"
+  },
+  {
+    "slug": "batch-image-converter",
+    "name": "Batch Image Converter",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "imageBatch",
+    "params": {},
+    "page": "tools/batch-image-converter/index.html"
+  },
+  {
+    "slug": "collage-maker",
+    "name": "Collage Maker",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "collage",
+    "params": {},
+    "page": "tools/collage-maker/index.html"
+  },
+  {
+    "slug": "compare-images",
+    "name": "Compare Images",
+    "category": "image",
+    "categoryName": "Image Tools",
+    "engine": "compare",
+    "params": {},
+    "page": "tools/compare-images/index.html"
+  },
+  {
     "slug": "uppercase-converter",
     "name": "Uppercase Converter",
     "category": "text",

@@ -824,6 +824,20 @@
     return out;
   };
 
+  const webpChunks = (bytes) => {
+    const out = [];
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    let i = 12;
+    while (i + 8 <= bytes.length) {
+      const id = String.fromCharCode(bytes[i], bytes[i + 1], bytes[i + 2], bytes[i + 3]);
+      const size = dv.getUint32(i + 4, true);
+      const end = Math.min(bytes.length, i + 8 + size + (size % 2));
+      out.push({ id, start: i, end, size });
+      i = end;
+    }
+    return out;
+  };
+
   registerEngine('exifClean', (mount) => {
     const esc = Nivra.escapeHtml;
     const info = h('div', { class: 'tn-table-wrap' });
@@ -838,8 +852,9 @@
       outArea.innerHTML = '';
       const bytes = new Uint8Array(await file.arrayBuffer());
       const isPng = bytes[0] === 0x89 && bytes[1] === 0x50;
-      const segs = isPng ? null : jpegSegments(bytes);
-      if (!isPng && !segs) { status.textContent = 'Please choose a JPEG or PNG image.'; return; }
+      const isWebp = bytes.length > 12 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 && bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50;
+      const segs = isPng || isWebp ? null : jpegSegments(bytes);
+      if (!isPng && !isWebp && !segs) { status.textContent = 'Please choose a JPEG, PNG or WebP image.'; return; }
 
       let meta = {};
       let found = [];
@@ -855,6 +870,33 @@
         const merged = new Uint8Array(kept.reduce((n, a) => n + a.length, 0));
         let off = 0; for (const a of kept) { merged.set(a, off); off += a.length; }
         cleanFile = { bytes: merged, name: baseName(file.name) + '-clean.png', mime: 'image/png', removed: found };
+      } else if (isWebp) {
+        const chunks = webpChunks(bytes);
+        const metaChunks = chunks.filter((c) => c.id === 'EXIF' || c.id === 'XMP ');
+        const vp8x = chunks.find((c) => c.id === 'VP8X');
+        const flags = vp8x ? bytes[vp8x.start + 8] : 0;
+        if (metaChunks.length || (flags & 0x0C)) {
+          meta['Metadata chunks'] = metaChunks.map((c) => c.id.trim()).join(', ') || 'VP8X flags';
+          const kept = [];
+          for (const c of chunks) {
+            if (c.id === 'EXIF' || c.id === 'XMP ') continue;
+            let part = bytes.slice(c.start, c.end);
+            if (c.id === 'VP8X' && (flags & 0x0C)) { part = part.slice(); part[8] = part[8] & ~0x0C; }
+            kept.push(part);
+          }
+          const total = 12 + kept.reduce((n, k) => n + k.length, 0);
+          const merged = new Uint8Array(total);
+          merged.set([0x52, 0x49, 0x46, 0x46], 0);
+          new DataView(merged.buffer).setUint32(4, total - 8, true);
+          merged.set([0x57, 0x45, 0x42, 0x50], 8);
+          let off = 12;
+          for (const k of kept) { merged.set(k, off); off += k.length; }
+          cleanFile = { bytes: merged, name: baseName(file.name) + '-clean.webp', mime: 'image/webp', removed: metaChunks.map((c) => c.id.trim()), saved: bytes.length - merged.length };
+          meta['Chunks removed'] = metaChunks.length ? metaChunks.map((c) => c.id.trim()).join(', ') : 'VP8X EXIF/XMP flags cleared';
+        } else {
+          meta['Metadata chunks'] = 'None found';
+          cleanFile = { bytes: bytes.slice(), name: baseName(file.name) + '-clean.webp', mime: 'image/webp', removed: [], saved: 0 };
+        }
       } else {
         const exifSeg = segs.find((s) => s.marker === 0xE1);
         if (exifSeg) {
@@ -885,7 +927,7 @@
       if (meta.GPS) info.innerHTML += '<p class="tn-notice err">⚠️ This photo contains GPS coordinates — anyone who downloads it can see where it was taken.</p>';
       stripBtn.removeAttribute('disabled');
       status.textContent = 'File loaded.';
-      cleanFile.mime === 'image/png' ? (cleanFile.ext = 'png') : (cleanFile.ext = 'jpg');
+      cleanFile.ext = ({ 'image/png': 'png', 'image/webp': 'webp' }[cleanFile.mime] || 'jpg');
       cleanFile.blob = new Blob([cleanFile.bytes], { type: cleanFile.mime });
       outArea.innerHTML = '';
       outArea.append(ui.fileCard(cleanFile.name, cleanFile.blob, `${Nivra.formatBytes(cleanFile.blob.size)} · metadata stripped`));
@@ -896,10 +938,10 @@
     });
 
     mount.append(
-      ui.fileDrop('image/jpeg,image/png', false, (files) => onFile(files[0])),
+      ui.fileDrop('image/jpeg,image/png,image/webp', false, (files) => onFile(files[0])),
       status, info, ui.actions(stripBtn), outArea
     );
-    status.textContent = 'Choose a JPEG or PNG to see its metadata.';
+    status.textContent = 'Choose a JPEG, PNG or WebP to see its metadata.';
   });
 
   /* ============================ RESIZE IMAGE TO A TARGET SIZE ============================ */
