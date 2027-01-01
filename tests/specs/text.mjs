@@ -312,4 +312,85 @@ export default {
     assert.equal(text, 'one million');
     assert.equal(download.suggestedFilename(), 'number-in-words.txt');
   },
+
+  /* ---------------- CSV to Markdown table ---------------- */
+  'csv-to-markdown-table': async (page) => {
+    await fillText(page, 'name,role,score\nAda,engineer,99\nLinus,maintainer,95');
+    assert.equal(await output(page), [
+      '| name | role | score |',
+      '| --- | --- | ---: |',
+      '| Ada | engineer | 99 |',
+      '| Linus | maintainer | 95 |',
+    ].join('\n'));
+
+    await fillText(page, 'a,b\n"hello, world","say ""hi"""');
+    assert.equal(await output(page), '| a | b |\n| --- | --- |\n| hello, world | say "hi" |');
+
+    await fillText(page, 'name,expr\na,1|2');
+    assert.equal(await output(page), '| name | expr |\n| --- | --- |\n| a | 1\\|2 |');
+
+    await fillText(page, 'a\tb\n1\t2');
+    assert.equal(await output(page), '| a | b |\n| ---: | ---: |\n| 1 | 2 |');
+
+    await fillText(page, 'a;b\nx;y');
+    await page.locator('#tool-mount select.tn-select').selectOption(';');
+    assert.equal(await output(page), '| a | b |\n| --- | --- |\n| x | y |');
+
+    await fillText(page, 'a,b\n"line1\nline2",x');
+    await page.locator('#tool-mount select.tn-select').selectOption('auto');
+    assert.equal(await output(page), '| a | b |\n| --- | --- |\n| line1<br>line2 | x |');
+
+    const { download, text } = await downloadOutput(page);
+    assert.equal(download.suggestedFilename(), 'table.md');
+    assert.equal(text, await output(page));
+
+    await fillText(page, '   ');
+    assert.equal(await output(page), 'Paste CSV, TSV or pipe-separated data to get a ready-to-paste Markdown table.');
+  },
+
+  /* ---------------- Subtitle converter (SRT / VTT) ---------------- */
+  'subtitle-converter': async (page) => {
+    const srt = '1\n00:00:01,000 --> 00:00:04,000\nHello, world!\n\n2\n00:00:05,500 --> 00:00:08,000\nSubtitles shift cleanly.';
+    const format = page.locator('#tool-mount select.tn-select').nth(0);
+    const rate = page.locator('#tool-mount select.tn-select').nth(1);
+    const shift = page.locator('#tool-mount input[type=number]');
+    const status = page.locator('#tool-mount > p.tn-hint');
+
+    await fillText(page, srt);
+    assert.equal(await output(page),
+      '1\n00:00:01,000 --> 00:00:04,000\nHello, world!\n\n2\n00:00:05,500 --> 00:00:08,000\nSubtitles shift cleanly.\n');
+    assert.equal(await status.textContent(), '2 cues converted to SubRip.');
+
+    await format.selectOption('vtt');
+    assert.equal(await output(page),
+      'WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nHello, world!\n\n00:00:05.500 --> 00:00:08.000\nSubtitles shift cleanly.\n');
+    assert.equal(await status.textContent(), '2 cues converted to WebVTT.');
+
+    await format.selectOption('srt');
+    await shift.fill('1.5');
+    assert.equal(await output(page),
+      '1\n00:00:02,500 --> 00:00:05,500\nHello, world!\n\n2\n00:00:07,000 --> 00:00:09,500\nSubtitles shift cleanly.\n');
+    assert.equal(await status.textContent(), '2 cues converted to SubRip, shifted by +1.5s.');
+
+    await shift.fill('0');
+    await rate.selectOption('24/25');
+    assert.equal(await output(page),
+      '1\n00:00:00,960 --> 00:00:03,840\nHello, world!\n\n2\n00:00:05,280 --> 00:00:07,680\nSubtitles shift cleanly.\n');
+    assert.equal(await status.textContent(), '2 cues converted to SubRip, frame rate ×0.9600.');
+
+    await rate.selectOption('25/23.976');
+    assert.equal(await output(page),
+      '1\n00:00:01,043 --> 00:00:04,171\nHello, world!\n\n2\n00:00:05,735 --> 00:00:08,342\nSubtitles shift cleanly.\n');
+    assert.equal(await status.textContent(), '2 cues converted to SubRip, frame rate ×1.0427.');
+
+    await rate.selectOption('1');
+    await fillText(page, 'WEBVTT\n\n00:01.000 --> 00:03.000\nHi there');
+    assert.equal(await output(page), '1\n00:00:01,000 --> 00:00:03,000\nHi there\n');
+
+    await fillText(page, 'just text');
+    assert.equal(await status.textContent(), 'No cues found — make sure the file has SRT or WebVTT timecodes (00:00:01,000 --> 00:00:04,000).');
+    await fillText(page, '');
+    assert.equal(await output(page), '');
+    assert.equal(await status.textContent(), 'Paste an SRT or WebVTT file to convert it.');
+  },
 };
