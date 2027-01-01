@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minifying HTML, CSS and JavaScript: What It Saves and…</title>
+<meta name="description" content="When shrinking source files is worth it, what safe whitespace removal does, and the mistakes that turn a working page… Your files never leave your browser.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-site-verification" content="google3e927c3ee128cf56">
+<link rel="canonical" href="https://toolkitsmith.com/guides/minify-html-css-js/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ToolkitSmith">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Minifying HTML, CSS and JavaScript: What It Saves and…">
+<meta property="og:description" content="When shrinking source files is worth it, what safe whitespace removal does, and the mistakes that turn a working page… Your files never leave your browser.">
+<meta property="og:url" content="https://toolkitsmith.com/guides/minify-html-css-js/">
+<meta property="og:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Minifying HTML, CSS and JavaScript: What It Saves and…">
+<meta name="twitter:description" content="When shrinking source files is worth it, what safe whitespace removal does, and the mistakes that turn a working page… Your files never leave your browser.">
+<meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
+<meta name="theme-color" content="#ECEFE8">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+<link rel="stylesheet" href="../../assets/styles.css">
+<link rel="stylesheet" href="../../assets/theme-v2.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith is a free collection of 186 browser-based tools. Your files never leave your browser. 0 uploads · no sign-up · free forever · works offline."},{"@type":"WebSite","@id":"https://toolkitsmith.com/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/","inLanguage":"en","publisher":{"@id":"https://toolkitsmith.com/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://toolkitsmith.com/?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Minifying HTML, CSS and JavaScript: What It Saves and Where It Breaks","description":"When shrinking source files is worth it, what safe whitespace removal does, and the mistakes that turn a working page into a blank screen.","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"en","mainEntityOfPage":{"@type":"WebPage","@id":"https://toolkitsmith.com/guides/minify-html-css-js/"},"author":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/og-image.png"}},"image":"https://toolkitsmith.com/assets/og-image.png","articleSection":"Developer Tools","wordCount":952}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does minifying break JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Conservative minification removes comments and whitespace only, which is safe in most code. The risk is code that relies on line breaks between statements; always test the minified file in a browser before deploying."}},{"@type":"Question","name":"Is a minified file smaller than a gzipped file?","acceptedAnswer":{"@type":"Answer","text":"They are complementary: minification removes comments and indentation before delivery, and gzip or Brotli compresses the result in transit. Serving a minified file with server compression gives the smallest transfer."}},{"@type":"Question","name":"Can I minify code from a framework bundle?","acceptedAnswer":{"@type":"Answer","text":"Frameworks already minify in their production build, so there is little left to remove. A second pass is usually pointless and adds risk."}},{"@type":"Question","name":"Are these tools safe for private code?","acceptedAnswer":{"@type":"Answer","text":"Yes — the minifiers run entirely in your browser. The source is not uploaded and nothing is stored."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolkitsmith.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://toolkitsmith.com/guides/"},{"@type":"ListItem","position":3,"name":"Minifying HTML, CSS and JavaScript: What It Saves and Where It Breaks","item":"https://toolkitsmith.com/guides/minify-html-css-js/"}]}</script>
+</head>
+<body data-page="sub">
+<a class="wb-skip" href="#main">Skip to content</a>
+<header class="tn-header">
+  <div class="tn-wrap tn-header-in">
+    <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+    <nav class="tn-nav" aria-label="Categories">
+      <a href="../../categories/pdf-tools/">PDF</a><a href="../../categories/image-tools/">Image</a><a href="../../categories/text-tools/">Text</a><a href="../../categories/developer-tools/">Developer</a><a href="../../categories/calculators/">Calculators</a><a href="../../guides/">Guides</a>
+    </nav>
+    <div class="tn-header-actions">
+      <a class="tn-icon-btn" href="../../#tools" aria-label="All tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+      <button class="tn-icon-btn" type="button" data-theme-toggle aria-label="Toggle theme"></button>
+      <button class="tn-install-btn" type="button" data-install hidden>Install app</button>
+    </div>
+  </div>
+</header>
+<main id="main" class="tn-wrap tn-tool-page">
+  <nav class="tn-breadcrumb" aria-label="Breadcrumb">
+    <a href="../../">Home</a><span>/</span><a href="../../guides/">Guides</a><span>/</span><span>Minifying HTML, CSS and JavaScript: What It Saves and Where It Breaks</span>
+  </nav>
+  <header class="tn-tool-head">
+    <span class="tn-pill">Developer Tools · 6 min read</span>
+    <h1>Minifying HTML, CSS and JavaScript: What It Saves and Where It Breaks</h1>
+    <p class="tn-lead">When shrinking source files is worth it, what safe whitespace removal does, and the mistakes that turn a working page into a blank screen.</p>
+  </header>
+  <div class="tn-content">
+    <div class="tn-main">
+      <article class="tn-panel tn-article">
+<p>“Minify your assets” is standard advice, and it is often applied by pasting code into an online minifier, copying the output back and shipping. That works most of the time — until it does not, and a broken site is debugged for an hour because a comment was removed or a space mattered. This guide explains what minification actually removes, what a conservative browser minifier will and will not do, and how to check the result before you deploy.</p>
+<h2>What minification is, in one paragraph</h2>
+<p>HTML, CSS and JavaScript are text meant for humans and can be shipped in a smaller form for machines. Minification removes comments, collapses runs of whitespace, and deletes whitespace where the language allows it. It does not change algorithms. It is different from <em>obfuscation</em> (renaming identifiers) and from <em>compression</em> over the wire (gzip or Brotli, which the server applies to whatever you serve). A minified file still needs to be compressed in transit; minification is the step before that.</p>
+<h2>What safe removal can achieve</h2>
+<ul>
+<li><strong>HTML</strong> — comments, indentation and line breaks between tags are the bulk of what goes. For a 40 KB template the saving is usually meaningful; for a small page it is a few hundred bytes.</li>
+<li><strong>CSS</strong> — comments, whitespace and trailing semicolons. This is where minification is safest and most useful: CSS syntax is regular, so removing space around selectors is unambiguous.</li>
+<li><strong>JavaScript</strong> — comments and indentation. Conservative minifiers deliberately do not rename variables or restructure code, because that is where bugs come from.</li>
+<li><strong>SVG</strong> — <a href="/tools/svg-optimizer/">SVG Optimizer</a> removes comments, metadata, editor attributes and unused <code>id</code> cruft. This is the biggest win of the four in practice: a logo exported from a design tool is often 80% metadata.</li>
+</ul>
+<h2>Where whitespace removal breaks things</h2>
+<p>If a minified file stops working, the cause is almost always one of these:</p>
+<ul>
+<li><strong>JavaScript automatic semicolon insertion.</strong> A line break can be the only thing separating two statements. Removing newlines joins them into one invalid statement. This is why a conservative JS minifier leaves line breaks alone where they matter — and why you should test the output.</li>
+<li><strong><code>&lt;pre&gt;</code> and <code>textarea</code> content.</strong> Whitespace inside these elements is visible. Remove it and your code sample renders as one line. A safe HTML minifier preserves the content of <code>pre</code>, <code>textarea</code> and <code>script</code>.</li>
+<li><strong>Inline-block spacing.</strong> Two inline elements separated by a newline render with a small gap. Collapsing the newline removes the gap and shifts your layout.</li>
+<li><strong>CSS values that need a space.</strong> <code>calc(100% - 20px)</code> requires spaces around the minus. Removing them makes the declaration invalid.</li>
+<li><strong>String concatenation across lines.</strong> Backslash line continuations and template literals are sensitive.</li>
+</ul>
+<h2>A workflow that does not break production</h2>
+<ol>
+<li>Keep the readable source. Minify at build or deploy time, not by editing the file you maintain.</li>
+<li>Run the file through the matching tool: <a href="/tools/html-minifier/">HTML Minifier</a>, <a href="/tools/css-minifier/">CSS Minifier</a>, <a href="/tools/js-minifier/">JS Minifier</a> or <a href="/tools/svg-optimizer/">SVG Optimizer</a>.</li>
+<li>Compare sizes. If the saving is under a few percent, the file is already compact and minifying adds risk for nothing.</li>
+<li>Test the minified output locally. For CSS, open the page and check that nothing shifted; for JS, use it and watch the console; for HTML, view source and confirm the title, meta tags and structured data are intact.</li>
+<li>Check JSON-LD and meta tags specifically after minifying HTML. They are invisible on the page, so a broken tag is discovered weeks later by a search crawler. Paste the output of <a href="/tools/json-formatter/">JSON Formatter</a> on any embedded JSON and check the structured-data you rely on.</li>
+<li>Deploy, then confirm from the network panel that the served size went down and the page still works.</li>
+</ol>
+<h2>How much can you expect to save?</h2>
+<p>It depends entirely on the file. A hand-written page with comments and clean indentation typically loses a meaningful slice; an already-minified bundle from a framework loses almost nothing. For text assets in general, minification and server compression are complementary: running gzip or Brotli over an unminified file captures most of the whitespace saving, while minifying first makes it slightly smaller again. If the whole difference is a few kilobytes, spend the time on images instead — a single unoptimised photo is worth a hundred minified HTML files.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Minifying a file you also edit.</strong> Six months later nobody can read the diff.</li>
+<li><strong>Running minified JavaScript through the minifier again.</strong> Line breaks that carried meaning are already gone; a second pass risks more.</li>
+<li><strong>Assuming minification hides your code.</strong> It does not. It is still readable after a formatter, and it offers no security.</li>
+<li><strong>Forgetting the source map question.</strong> If you ship production JavaScript and need to debug it, keep the unminified source or a source map.</li>
+<li><strong>Minifying SVG and pasting it into HTML with <code>currentColor</code> removed.</strong> Check that the optimiser preserved the attributes your CSS relies on — preview the SVG after the pass.</li>
+<li><strong>Ignoring a broken tag.</strong> After minifying HTML, check that the head still contains the title, canonical link and Meta tags described in our <a href="/guides/seo-meta-tags-checklist/">SEO checklist</a>.</li>
+</ul>
+<h2>Privacy</h2>
+<p>Developers paste far more snippets into online tools than they should — internal endpoints, keys in a config file, unpublished code. The ToolkitSmith minifiers and <a href="/tools/svg-optimizer/">SVG Optimizer</a> run in the browser: the text is processed in the tab and never sent to a server. Nothing is logged, so a file with an internal URL stays internal.</p>
+<h2>Quick checklist</h2>
+<ul>
+<li>Minify a copy, not your editable source.</li>
+<li>Use the matching tool for HTML, CSS, JS or SVG.</li>
+<li>Check <code>pre</code> content, <code>calc()</code> expressions and inline-block spacing.</li>
+<li>Test the output in a browser and check the page head.</li>
+<li>Measure the actual saving — if it is tiny, skip the step.</li>
+</ul></article>
+      <section class="tn-panel tn-faq">
+        <h2>Frequently asked questions</h2>
+        <details><summary>Does minifying break JavaScript?</summary><p>Conservative minification removes comments and whitespace only, which is safe in most code. The risk is code that relies on line breaks between statements; always test the minified file in a browser before deploying.</p></details>
+        <details><summary>Is a minified file smaller than a gzipped file?</summary><p>They are complementary: minification removes comments and indentation before delivery, and gzip or Brotli compresses the result in transit. Serving a minified file with server compression gives the smallest transfer.</p></details>
+        <details><summary>Can I minify code from a framework bundle?</summary><p>Frameworks already minify in their production build, so there is little left to remove. A second pass is usually pointless and adds risk.</p></details>
+        <details><summary>Are these tools safe for private code?</summary><p>Yes — the minifiers run entirely in your browser. The source is not uploaded and nothing is stored.</p></details>
+      </section>
+      <section class="tn-panel">
+        <h2>Tools mentioned in this guide</h2>
+        <div class="tn-grid"><a class="tn-card" href="../../tools/html-minifier/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>HTML Minifier</strong><small>Minify HTML by removing comments and unnecessary whitespace.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/css-minifier/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>CSS Minifier</strong><small>Compress CSS by stripping comments, whitespace and line breaks.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/js-minifier/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>JS Minifier</strong><small>Quickly shrink JavaScript with safe whitespace and comment removal.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a><a class="tn-card" href="../../tools/svg-optimizer/"><span class="tn-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="tn-card-body"><strong>SVG Optimizer</strong><small>Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a></div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/developer-tools/">Browse all Developer Tools →</a></p>
+      </section>
+    </div>
+    <aside class="tn-side">
+      <div class="tn-ad" data-ad="sidebar"></div>
+      <div class="tn-side-links">
+        <strong>More guides</strong>
+        <a href="../compress-images-without-losing-quality/">How to Compress Images Without Losing Quality (2026 Guide)</a><a href="../merge-pdf-files-free/">How to Merge PDF Files for Free — Without Uploading Them</a><a href="../word-count-and-readability-guide/">Word Count, Character Count and Readability: A Practical Guide</a><a href="../json-formatting-guide/">JSON Formatting, Validation and Minification: A Practical Guide</a><a href="../unit-conversion-guide/">Unit Conversion Guide: Length, Weight, Temperature and Data</a><a href="../loan-emi-and-interest-explained/">Loan EMI, Interest and Percentages Explained with Examples</a><a href="../seo-meta-tags-checklist/">Meta Tags, Open Graph and robots.txt: A Practical SEO Checklist</a><a href="../strong-passwords-and-qr-codes/">Strong Passwords and QR Codes: How to Generate Them Safely</a><a href="../convert-images-to-webp/">How to Convert Images to WebP (and When Not To)</a><a href="../resize-image-without-blurring/">How to Resize an Image Without Blurring It</a><a href="../split-pdf-into-pages/">How to Split a PDF into Separate Pages (Free, No Upload)</a><a href="../add-watermark-to-pdf-free/">How to Add a Watermark to a PDF for Free</a><a href="../character-limits-social-media/">Character Limits for Every Platform in 2026 (Cheat Sheet)</a><a href="../remove-duplicate-lines-from-list/">How to Remove Duplicate Lines from a List (Fast, No Upload)</a><a href="../base64-encoding-explained/">Base64 Encoding Explained (and When Not to Use It)</a><a href="../how-to-decode-jwt/">How to Decode a JWT Safely (and What to Check)</a><a href="../common-unit-conversions-guide/">Common Unit Conversions: kg to lbs, cm to inches and More</a><a href="../percentage-increase-discount-guide/">How to Calculate Percentage Increase, Discounts and Tips</a><a href="../how-to-calculate-bmi/">How to Calculate BMI (Formula, Limits and What It Misses)</a><a href="../open-graph-cards-that-get-clicks/">Open Graph Cards That Get Clicked: Sizes, Tags and Common Mistakes</a><a href="../qr-codes-that-get-scanned/">How to Make QR Codes People Actually Scan</a><a href="../blur-sensitive-information-images/">How to Blur Sensitive Information in Screenshots and Photos</a><a href="../circle-crop-image-guide/">Crop a Photo Into a Perfect Circle (and Keep It Sharp)</a><a href="../csv-to-json-and-back/">How to Convert CSV to JSON (and JSON Back to CSV)</a><a href="../days-between-two-dates/">How to Calculate the Days Between Two Dates (Including Business Days)</a><a href="../hex-vs-rgb-color-conversion/">HEX vs RGB: Convert Colours and Pick Them From Any Image</a><a href="../how-to-add-a-favicon/">How to Create a Favicon That Looks Right in Every Tab</a><a href="../how-to-extract-text-from-a-pdf/">How to Extract Text from a PDF (Without Copy-Paste Headaches)</a><a href="../images-to-pdf-guide/">How to Convert Images to PDF</a><a href="../markup-vs-margin/">Markup vs Margin: What&#39;s the Difference and How to Set Prices</a><a href="../pdf-to-jpg-every-page-as-image/">PDF to JPG: How to Save Every Page as an Image</a><a href="../how-password-strength-is-measured/">How Password Strength Is Measured: Entropy, Crack Time and Breach Checks</a><a href="../fair-random-picker-guide/">Random Picker Fairness: How to Pick Winners and Build Balanced Teams</a><a href="../celsius-to-fahrenheit-formula/">Celsius to Fahrenheit: The Formula, Mental Shortcuts and a Quick Reference</a><a href="../kg-to-lbs-conversion-guide/">kg to lbs and Back: Converting Weight Without a Calculator</a><a href="../kb-kib-mb-mib-data-units/">KB vs KiB, MB vs MiB: Which Data-Storage Unit Is Which</a><a href="../case-converters-explained/">camelCase vs snake_case vs kebab-case: Which Naming Style Goes Where</a><a href="../text-diff-guide/">Text Diff 101: How to Compare Two Drafts and Spot Every Change</a><a href="../extract-emails-urls-numbers/">How to Extract Emails, URLs and Numbers from Text — Cleanly</a><a href="../utm-parameters-campaign-tracking-guide/">UTM Parameters: How to Tag Campaign Links So Analytics Works</a><a href="../htaccess-301-redirects-guide/">301 Redirects with .htaccess: Rules That Work and How to Test Them</a><a href="../web-design-launch-checklist/">A Web Design Checklist Before You Launch a Site</a><a href="../shrink-a-pdf-to-a-target-size/">How to Shrink a PDF to a Target Size (and When Rasterising Is Safe)</a><a href="../redact-a-pdf-properly/">How to Redact a PDF Properly (Black Boxes Are Not Enough)</a><a href="../sign-a-pdf-without-printing/">How to Sign a PDF Without Printing It (and Return It Like a Pro)</a><a href="../pdf-tables-into-excel/">Getting PDF Tables Into Excel Without Retyping Them</a><a href="../resize-image-to-exact-kb/">How to Resize an Image to an Exact File Size (100 KB, 200 KB, 500 KB)</a><a href="../exif-metadata-privacy/">What Your Photos Tell Strangers: EXIF Metadata and How to Strip It</a><a href="../passport-photo-at-home/">How to Make a Passport or Visa Photo at Home</a><a href="../md5-vs-sha-hashes/">MD5 vs SHA-1 vs SHA-256 and SHA-512: Which Hash for Which Job</a><a href="../regex-for-everyday-tasks/">Regex for Everyday Tasks: Matching, Validating and Replacing Safely</a><a href="../cron-expressions-explained/">Cron Expressions Explained: Reading, Writing and Debugging Schedules</a><a href="../uuid-guide/">UUIDs Explained: When to Use Them, Which Version, and When a Serial Is Enough</a><a href="../url-encoding-vs-html-escaping/">URL Encoding, HTML Escaping and Base64: Choosing the Right One</a><a href="../spf-and-dmarc-email-guide/">SPF and DMARC: Why Your Email Lands in Spam (and How to Fix It)</a><a href="../two-factor-authentication-totp/">Two-Factor Authentication: How TOTP Codes Work and What to Do When You Lose Your Phone</a><a href="../clean-messy-contact-lists/">How to Clean a Messy Contact or Email List Before Importing It</a><a href="../subtitle-srt-vtt-guide/">SRT vs VTT: Convert, Shift and Check Subtitles Without Breaking Sync</a><a href="../freelance-invoice-guide/">How to Write a Freelance Invoice That Gets Paid on Time</a><a href="../salary-hourly-pay-guide/">Salary to Hourly and Back: Comparing Job Offers Honestly</a><a href="../gpa-calculation-guide/">How to Calculate Your GPA (and Plan a Semester Before You Spend It)</a>
+      </div>
+      <div class="tn-side-links tn-share">
+        <strong>Share this tool</strong>
+        <div class="tn-share-row">
+          <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fminify-html-css-js%2F&text=Minifying%20HTML%2C%20CSS%20and%20JavaScript%3A%20What%20It%20Saves%20and%20Where%20It%20Breaks" target="_blank" rel="noopener nofollow" aria-label="Share on X">X</a>
+          <a href="https://api.whatsapp.com/send?text=Minifying%20HTML%2C%20CSS%20and%20JavaScript%3A%20What%20It%20Saves%20and%20Where%20It%20Breaks%20https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fminify-html-css-js%2F" target="_blank" rel="noopener nofollow" aria-label="Share on WhatsApp">WhatsApp</a>
+          <a href="https://t.me/share/url?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fminify-html-css-js%2F&text=Minifying%20HTML%2C%20CSS%20and%20JavaScript%3A%20What%20It%20Saves%20and%20Where%20It%20Breaks" target="_blank" rel="noopener nofollow" aria-label="Share on Telegram">Telegram</a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fminify-html-css-js%2F" target="_blank" rel="noopener nofollow" aria-label="Share on LinkedIn">LinkedIn</a>
+          <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftoolkitsmith.com%2Fguides%2Fminify-html-css-js%2F" target="_blank" rel="noopener nofollow" aria-label="Share on Facebook">Facebook</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="tn-footer">
+  <div class="tn-wrap">
+    <div class="tn-footer-grid">
+      <div>
+        <a class="tn-brand" href="../../"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
+        <p>Your files never leave your browser. 186 free online tools for PDF, images, text and more — 0 uploads · no sign-up · free forever · works offline.</p>
+      </div>
+      <div><h3>Popular</h3><a href="../../tools/merge-pdf/">Merge PDF</a><a href="../../tools/compress-image/">Compress Image</a><a href="../../tools/word-counter/">Word Counter</a><a href="../../tools/qr-code-generator/">QR Code Generator</a></div>
+      <div><h3>Categories</h3><a href="../../categories/pdf-tools/">PDF Tools</a><a href="../../categories/image-tools/">Image Tools</a><a href="../../categories/text-tools/">Text Tools</a><a href="../../categories/developer-tools/">Developer Tools</a><a href="../../categories/unit-converters/">Unit Converters</a><a href="../../categories/calculators/">Calculators</a></div>
+      <div><h3>Site</h3><a href="../../guides/">Guides</a><a href="../../compare/">Compare</a><a href="../../tools/">All tools A–Z</a><a href="../../about/">About</a><a href="../../contact/">Contact</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a></div>
+    </div>
+    <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>No uploads · No sign-up · Free forever</span></div>
+  </div>
+</footer>
+<script src="../../assets/js/consent.js" defer></script>
+<script src="../../assets/js/tools-data.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/config.js"></script>
+<script src="../../assets/js/app.js"></script>
+</body>
+</html>

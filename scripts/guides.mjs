@@ -1,5 +1,7 @@
 /* Long-form guides for ToolkitSmith (each becomes /guides/<slug>/ with Article + FAQ schema). */
 
+import { GUIDE_WAVE_1 } from './guides-wave1.mjs';
+
 export const GUIDES = [
   {
     slug: 'compress-images-without-losing-quality',
@@ -2322,4 +2324,5 @@ export const GUIDES = [
       ['Is the checklist an automated scan of my page?', 'No. It is a guided manual audit you tick off against your site, with a live pass score. It covers issues automated tools often miss, such as hover-only features and tap target size.']
     ]
   }
+  ,...GUIDE_WAVE_1
 ];
