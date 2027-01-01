@@ -1,0 +1,42 @@
+{
+  "slug": "protect-pdf",
+  "title": "Protect PDF",
+  "description": "Lock a PDF with a password so it only opens after the password is entered. AES-256 encryption runs in your browser.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/protect-pdf/",
+  "howTo": [
+    "Click Choose a file or drop it here and pick the PDF you want to lock.",
+    "Type the password into the Password field.",
+    "Type the same password again into the Confirm password field.",
+    "Press Protect PDF; the status line reads Encrypting your PDF while the library encrypts the file.",
+    "When it finishes, the result card offers name-protected.pdf with a Download button.",
+    "Open the downloaded file in your PDF reader: it asks for the password before showing the first page."
+  ],
+  "faq": [
+    {
+      "question": "Is the PDF really encrypted, or just restricted in the viewer?",
+      "answer": "It is really encrypted. The tool uses the PDF standard security handler with AES-256 (revision 6), which encrypts the document content. A standard reader and pdf.js reject the file with a PasswordException until the correct password is supplied; without the password the text and images cannot be extracted."
+    },
+    {
+      "question": "Can I open the protected PDF in Acrobat, Preview, Chrome or Edge?",
+      "answer": "Yes. AES-256 is supported by all current PDF readers, including Adobe Acrobat, macOS Preview, Chrome and Edge’s built-in viewers, Firefox and pdf.js. The reader prompts for the password, and once entered the document displays normally."
+    },
+    {
+      "question": "What happens if I forget the password?",
+      "answer": "The file cannot be recovered. There is no back door or recovery key, because the content is genuinely encrypted with the password you chose. Keep an unencrypted copy or store the password in a password manager before you delete the original."
+    },
+    {
+      "question": "Can I protect a PDF that is already password-protected?",
+      "answer": "No. The tool cannot read an encrypted input, so it stops with a message asking for an unlocked copy. Open the file with its existing password in a reader, save or print an unlocked copy, and run Protect PDF on that file."
+    },
+    {
+      "question": "Why do I have to type the password twice?",
+      "answer": "Because a mistyped password would lock you out of your own file with no way to recover it. The Confirm password field is checked against the Password field before anything runs; if they differ, the tool shows a message and does not encrypt."
+    },
+    {
+      "question": "What does the status line show after encryption?",
+      "answer": "It reports the number of pages that were encrypted, for example Protected 3 pages with AES-256 encryption. The result card shows the protected file name, its size and the Download button."
+    }
+  ]
+}

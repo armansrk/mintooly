@@ -35,7 +35,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith は、すべてブラウザ上で動作する 185 種類の無料ツール集です。アップロードも登録も不要で、ずっと無料。"},{"@type":"WebSite","@id":"https://toolkitsmith.com/ja/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/ja/","inLanguage":"ja","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith は、すべてブラウザ上で動作する 187 種類の無料ツール集です。アップロードも登録も不要で、ずっと無料。"},{"@type":"WebSite","@id":"https://toolkitsmith.com/ja/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/ja/","inLanguage":"ja","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"QRコード生成ツール","description":"リンク、テキスト、電話番号、Wi-FiパスワードのQRコードを作成し、PNGでダウンロードできます。","url":"https://toolkitsmith.com/ja/tools/qr-code-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"QRコード生成ツールの使い方","inLanguage":"ja","step":[{"@type":"HowToStep","position":1,"text":"「テキストまたはURL」欄に変換先を入力または貼り付けます。初期値はサンプルの https://example.com です。"},{"@type":"HowToStep","position":2,"text":"「画像サイズ」メニューから256 × 256 px、512 × 512 px、1024 × 1024 pxのいずれかを選びます。"},{"@type":"HowToStep","position":3,"text":"「誤り訂正レベル」を選びます。ほとんどのリンクには中（15%）、印刷で傷む可能性がある場合は高（30%）が適しています。"},{"@type":"HowToStep","position":4,"text":"「PNGをダウンロード」の横のバッジを確認します。コードが描画されるとピクセルサイズとモジュール数が表示されます。"},{"@type":"HowToStep","position":5,"text":"ダウンロードする前に、画面のコードをスマートフォンでスキャンし、正しいテキストになることを確認します。"},{"@type":"HowToStep","position":6,"text":"「PNGをダウンロード」を押して qr-code.png を端末に保存します。"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"中央にロゴを入れられますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。生成ツールは白い余白付きのシンプルなモジュール格子と単色の暗いモジュールを描画します。画像の重ね合わせ、色選択、スタイル設定はありません。誤り訂正を高（30%）にすれば印刷したコードはある程度の損傷に耐えられますが、このページがロゴを追加することはありません。"}},{"@type":"Question","name":"テキストが長すぎると表示されるのはなぜですか？","acceptedAnswer":{"@type":"Answer","text":"QRコードの容量は誤り訂正レベルによって決まり、同梱のエンコーダーは文字列が収まらない場合にそれを知らせます。URLを短くするか、誤り訂正を高から中または低に下げれば、同じ記号により多くの文字を収められます。"}},{"@type":"Question","name":"誤り訂正は具体的に何を変えますか？","acceptedAnswer":{"@type":"Answer","text":"パターンのどれだけが隠れたり傷んだりしても読めるかを決めます。低は約7%、中は約15%、四分円は約25%、高は約30%に耐えます。レベルが高いほどモジュールも増えてコードが密になるため、通常のリンクには中が初期値になっています。"}},{"@type":"Question","name":"SVGや別のファイル形式にできますか？","acceptedAnswer":{"@type":"Answer","text":"提供されるのはPNGだけです。ダウンロードボタンはキャンバスを、選択した256、512、1024ピクセルのいずれかのサイズで qr-code.png というPNGブラウザーに変換します。印刷用には1024を選べば小さなポスターに十分なピクセル数があります。SVGが必要な場合は別のツールが必要です。"}}]}</script>
@@ -167,7 +167,7 @@
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="/ja/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>PDF、画像、テキストなどに使える 185 種類以上の無料オンラインツール。プライバシー重視の設計で、すべてブラウザ内で動作し、オフラインでも使えます。</p>
+        <p>PDF、画像、テキストなどに使える 187 種類以上の無料オンラインツール。プライバシー重視の設計で、すべてブラウザ内で動作し、オフラインでも使えます。</p>
       </div>
       <div><h3>人気のツール</h3><a href="/ja/tools/merge-pdf/">PDFを結合</a><a href="/ja/tools/compress-image/">画像を圧縮</a><a href="/ja/tools/word-counter/">単語数カウント</a><a href="/ja/tools/qr-code-generator/">QRコード生成ツール</a></div>
       <div><h3>カテゴリー</h3><a href="/ja/categories/pdf-tools/">PDFツール</a><a href="/ja/categories/image-tools/">画像ツール</a><a href="/ja/categories/text-tools/">テキストツール</a><a href="/ja/categories/developer-tools/">開発者ツール</a><a href="/ja/categories/unit-converters/">単位変換</a><a href="/ja/categories/calculators/">計算ツール</a></div>
@@ -178,11 +178,20 @@
 </footer>
 <script src="/assets/js/consent.js" defer></script>
 <script src="/assets/js/tools-data.js"></script>
+<script src="/assets/js/data-cooking.js"></script>
+<script src="/assets/js/data-finance.js"></script>
+<script src="/assets/js/data-health.js"></script>
+<script src="/assets/js/data-home.js"></script>
 <script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-calc.js"></script>
+<script src="/assets/js/engines-chart.js"></script>
+<script src="/assets/js/engines-cooking.js"></script>
+<script src="/assets/js/engines-dev.js"></script>
 <script src="/assets/js/engines-file.js"></script>
+<script src="/assets/js/engines-finance.js"></script>
+<script src="/assets/js/engines-health.js"></script>
+<script src="/assets/js/engines-home.js"></script>
+<script src="/assets/js/engines-text.js"></script>
 <script src="/assets/js/engines-webgen.js"></script>
 <script src="/assets/js/config.js"></script>
 <script src="/assets/js/app.js"></script>
