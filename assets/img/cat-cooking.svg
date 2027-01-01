@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Cooking &amp; Kitchen">
+  <defs>
+    <radialGradient id="g1-cooking" cx="16%" cy="8%" r="80%"><stop offset="0" stop-color="#E8590C" stop-opacity=".32"/><stop offset="1" stop-color="#E8590C" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2-cooking" cx="90%" cy="96%" r="74%"><stop offset="0" stop-color="#0E9F6E" stop-opacity=".26"/><stop offset="1" stop-color="#0E9F6E" stop-opacity="0"/></radialGradient>
+    <linearGradient id="glyph-cooking" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8590C"/><stop offset="1" stop-color="#0E9F6E"/></linearGradient>
+    <pattern id="dots-cooking" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.15" fill="#0C1410" fill-opacity=".1"/></pattern>
+    <filter id="blur-cooking" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="52"/></filter>
+  </defs>
+  <rect width="1200" height="420" rx="26" fill="#F7F8F4"/>
+  <rect width="1200" height="420" rx="26" fill="url(#dots-cooking)"/>
+  <g filter="url(#blur-cooking)">
+    <circle cx="170" cy="40" r="200" fill="#E8590C" fill-opacity=".28"/>
+    <circle cx="1040" cy="400" r="210" fill="#0E9F6E" fill-opacity=".22"/>
+  </g>
+  <rect width="1200" height="420" rx="26" fill="url(#g1-cooking)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#g2-cooking)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="25" fill="none" stroke="#0C1410" stroke-opacity=".12"/>
+  <g opacity=".55">
+    <path d="M-40 330 C 240 180 430 420 720 250 S 1080 140 1260 210" fill="none" stroke="url(#glyph-cooking)" stroke-width="2"/>
+  </g>
+  <circle cx="1032" cy="210" r="146" fill="none" stroke="#0C1410" stroke-opacity=".14" stroke-width="1.5"/>
+  <circle cx="1032" cy="210" r="192" fill="none" stroke="#0C1410" stroke-opacity=".1" stroke-width="1.5" stroke-dasharray="5 9"/>
+  <circle cx="1032" cy="210" r="104" fill="#ffffff" stroke="#0C1410" stroke-opacity=".18"/>
+  <g transform="translate(960 138) scale(6)" fill="none" stroke="url(#glyph-cooking)" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16a8 8 0 0 1-16 0Z"/><path d="M8 9c0-1.6 1-2.2 1-4M12 9c0-1.6 1-2.2 1-4M16 9c0-1.6 1-2.2 1-4"/></g>
+  <text x="64" y="92" fill="#0C1410" fill-opacity=".55" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="600" letter-spacing="4">TOOLKITSMITH</text>
+  <text x="64" y="176" fill="#0C1410" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6">Cooking &amp; Kitchen</text>
+  <text x="64" y="228" fill="#58655C" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="23">Recipe scaling, cups to grams, oven temperatures, pans and ratios</text>
+  <rect x="64" y="290" width="318" height="52" rx="26" fill="#0C1410"/>
+  <text x="94" y="323" fill="#ECEFE8" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="600">Free · No uploads · Offline</text>
+</svg>

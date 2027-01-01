@@ -1,13 +1,13 @@
 (function (global) {
   const CATEGORIES = [
-    { id: 'pdf', name: 'PDF Tools', icon: 'pdf', blurb: 'Merge, split, rotate and convert PDF files right in your browser.' },
-    { id: 'image', name: 'Image Tools', icon: 'image', blurb: 'Compress, resize, convert and edit images without uploading them.' },
-    { id: 'text', name: 'Text Tools', icon: 'text', blurb: 'Count, transform, clean and analyze text instantly.' },
-    { id: 'dev', name: 'Developer Tools', icon: 'dev', blurb: 'Format, encode, hash and debug with zero setup.' },
-    { id: 'convert', name: 'Unit Converters', icon: 'convert', blurb: 'Convert length, weight, temperature, data and much more.' },
-    { id: 'calc', name: 'Calculators', icon: 'calc', blurb: 'Finance, health, date and everyday math calculators.' },
-    { id: 'web', name: 'Web & SEO', icon: 'web', blurb: 'Generate meta tags, robots.txt, slugs and campaign links.' },
-    { id: 'gen', name: 'Generators', icon: 'gen', blurb: 'Passwords, QR codes, UUIDs, lorem ipsum and random data.' }
+    { id: 'pdf', slug: 'pdf-tools', name: 'PDF Tools', icon: 'pdf', blurb: 'Merge, split, rotate and convert PDF files right in your browser.' },
+    { id: 'image', slug: 'image-tools', name: 'Image Tools', icon: 'image', blurb: 'Compress, resize, convert and edit images without uploading them.' },
+    { id: 'text', slug: 'text-tools', name: 'Text Tools', icon: 'text', blurb: 'Count, transform, clean and analyze text instantly.' },
+    { id: 'dev', slug: 'developer-tools', name: 'Developer Tools', icon: 'dev', blurb: 'Format, encode, hash and debug with zero setup.' },
+    { id: 'convert', slug: 'unit-converters', name: 'Unit Converters', icon: 'convert', blurb: 'Convert length, weight, temperature, data and much more.' },
+    { id: 'calc', slug: 'calculators', name: 'Calculators', icon: 'calc', blurb: 'Finance, health, date and everyday math calculators.' },
+    { id: 'web', slug: 'web-seo-tools', name: 'Web & SEO', icon: 'web', blurb: 'Generate meta tags, robots.txt, slugs and campaign links.' },
+    { id: 'gen', slug: 'generators', name: 'Generators', icon: 'gen', blurb: 'Passwords, QR codes, UUIDs, lorem ipsum and random data.' }
   ];
 
   function T(slug, title, cat, engine, params, desc, keywords) {
@@ -102,6 +102,9 @@
     T('base64-to-image', 'Base64 to Image', 'image', 'base64Image', {},
       'Paste a Base64 string or data URI and preview or download the decoded image.',
       'base64 to image, decode base64 image'),
+    T('svg-optimizer', 'SVG Optimizer', 'image', 'svgOptimize', {},
+      'Clean up and minify SVG code by removing comments, metadata and editor cruft while keeping the artwork identical.',
+      'svg optimizer, svg minifier, clean svg, optimize svg, compress svg'),
 
     /* ------------------------------- TEXT ------------------------------ */
     T('uppercase-converter', 'Uppercase Converter', 'text', 'textTransform', { mode: 'upper' },

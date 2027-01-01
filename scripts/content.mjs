@@ -67,13 +67,45 @@ export const CAT_COPY = {
     steps: ['Choose the generator and set its options (length, type, quantity).', 'Generate — values appear instantly and can be regenerated with one click.', 'Copy or download what you need.'],
     tips: ['Longer beats complex: a 20-character passphrase is stronger and easier to remember than a short symbol soup.', 'Never reuse a generated password for two accounts.', 'Store passwords in a password manager — the generator cannot be reset.'],
     cap: ['Uses crypto.getRandomValues, not Math.random.', 'Nothing is logged or transmitted.', 'Works offline.']
+  },
+  finance: {
+    verb: 'work out',
+    unit: 'money decisions',
+    intro: 'Money maths goes wrong in small, compounding ways: a fee counted twice, an annual rate used as a monthly one, profit shown before fees. These finance and crypto calculators spell out the formula, show every intermediate number and run entirely in your tab — so you can check the maths yourself before committing real money.',
+    steps: ['Enter your amounts, rates and dates.', 'Adjust the options — fees, compounding frequency, entry and exit prices.', 'Read the headline figure and the breakdown below it, then test a second scenario.'],
+    tips: ['Rates are annual unless the field says otherwise — a 12% yearly rate is 1% a month, not 12% a month.', 'Always include fees and taxes: on short trades they can be the difference between profit and loss.', 'These calculators are arithmetic, not financial advice; check the rules your broker or bank applies.'],
+    cap: ['Every formula and intermediate value is printed so you can verify the result.', 'Nothing is stored or sent — your balances never leave the page.', 'Works offline once the page is loaded.']
+  },
+  health: {
+    verb: 'estimate',
+    unit: 'health numbers',
+    intro: 'Health calculators are estimates, not diagnoses — but a good estimate with a visible formula is far better than a guess. These tools use the published equations (US Navy body fat, Tanaka max heart rate, Epley and Brzycki one-rep max) and print the numbers they used, so you can see exactly why a result came out the way it did.',
+    steps: ['Enter your measurements in metric or imperial units.', 'Pick your age, sex and activity level where the formula needs them.', 'Read the main result and the breakdown, then check the note explaining what the range means.'],
+    tips: ['BMI ignores muscle mass and body composition — use it as a rough screening number, not a verdict.', 'Consistency matters more than precision: measure at the same time of day, under the same conditions.', 'For medical decisions or symptoms, talk to a qualified clinician; these are general-population estimates.'],
+    cap: ['Uses published, widely cited formulas with the inputs shown.', 'All data stays on your device — nothing is uploaded or logged.', 'Works offline.']
+  },
+  cooking: {
+    verb: 'scale',
+    unit: 'recipes and portions',
+    intro: 'Kitchen maths is scaling, converting and timing — and it is the sort of arithmetic that goes wrong at 7 pm with flour on your hands. These cooking calculators rescale ingredient lists, convert cups to grams for real ingredients, translate oven temperatures and gas marks, and sort out pan sizes and coffee ratios without sending anything to a server.',
+    steps: ['Enter your recipe amounts, tin size or oven temperature.', 'Choose the target servings, units or pan shape.', 'Read the converted value — and check the notes below for the assumptions used.'],
+    tips: ['Weigh dry ingredients when you can: a cup of flour varies by 20% depending on how it is scooped.', 'When scaling, multiply all ingredients by the same factor but keep salt, yeast and spices closer to the original amount.', 'Fan (convection) ovens run about 20°C hotter than conventional — drop the temperature or shorten the time.'],
+    cap: ['Ingredient densities (g per cup) come from standard reference tables and are listed on the page.', 'Nothing is uploaded; your recipes stay in the tab.', 'Works offline.']
+  },
+  home: {
+    verb: 'plan',
+    unit: 'home projects',
+    intro: 'Paint, tiles, concrete and wallpaper are sold in fixed packs, so estimating too low means a second trip to the shop and estimating too high means money sitting in a garage. These calculators work out the area or volume from room measurements, add a waste allowance you choose, and round up to whole tins, boxes or bags.',
+    steps: ['Measure your room, wall or slab and enter the dimensions.', 'Pick the product coverage or unit size from the options (or type your own).', 'Read the quantity needed, including the waste allowance and the rounded-up pack count.'],
+    tips: ['Add 10% for tiles and 10–15% for complex layouts with diagonals and lots of cuts.', 'Paint coverage on the tin is usually for one coat at ideal conditions — multiply by the number of coats and subtract doors and windows.', 'Round every estimate up to the next full pack; leftovers of the same batch are useful for touch-ups.'],
+    cap: ['Shows the area, the waste allowance and the pack count separately so you can check each step.', 'Works in metric and imperial units where relevant.', 'No uploads, no account, works offline.']
   }
 };
 
 const pick = (arr, i) => arr[i % arr.length];
 
 export function toolCopy(tool, cat) {
-  const c = CAT_COPY[cat.id];
+  const c = CAT_COPY[cat.id] || { verb: 'calculate', unit: 'numbers', intro: 'Everyday estimates are easier when the formula is visible. These tools run inside your browser and show the steps behind each answer.', steps: ['Enter your values.'], tips: ['Check your units before typing a number.'], cap: ['Shows the inputs and intermediate values behind each result.'] };
   const rich = RICH_TOOL_CONTENT[tool.slug];
   if (rich) {
     return {
