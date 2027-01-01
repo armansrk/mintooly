@@ -121,11 +121,13 @@ ${hreflangTags(site, 'home')}
 <meta name="twitter:title" content="${esc(ogTitle)}">
 <meta name="twitter:description" content="${esc(ogDescription)}">
 <meta name="twitter:image" content="${site}/assets/og-image.png">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="${a}assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="${a}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${a}assets/apple-touch-icon.png">
 <link rel="manifest" href="${a}manifest.webmanifest">
-${localized ? '' : '<link rel="alternate" type="text/markdown" href="/llms.txt">\n'}<link rel="stylesheet" href="${a}assets/styles.css">
-<link rel="stylesheet" href="${a}assets/theme-v2.css">
+${localized ? '' : '<link rel="alternate" type="text/markdown" href="/llms.txt">\n'}<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<link rel="stylesheet" href="${a}assets/styles.css">
 ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
 </head>
 <body data-page="home"${localized ? ` data-base="/" data-count-all="${esc(catalogCountAll)}" data-count-match="${esc(H.catalogCountMatch)}"` : ''}>
@@ -303,15 +305,13 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
   </div>
 </footer>
 
-<script src="${a}assets/vendor/gsap.min.js"></script>
-<script src="${a}assets/vendor/ScrollTrigger.min.js"></script>
-<script src="${a}assets/vendor/lenis.min.js"></script>
 <script src="${a}assets/js/tools-data.js"></script>
 <script src="${a}assets/js/core.js"></script>
 <script src="${a}assets/js/config.js"></script>
-<script src="${a}assets/js/app.js"></script>
+<script src="${a}assets/js/app.js" defer></script>
 <script src="${a}assets/js/consent.js" defer></script>
-<script src="${a}assets/js/home-motion.js"></script>
+<script src="${a}assets/js/shell.js" defer></script>
+<script src="${a}assets/js/shell.js" defer></script>
 </body>
 </html>
 `;

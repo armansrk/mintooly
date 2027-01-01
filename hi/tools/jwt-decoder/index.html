@@ -30,12 +30,14 @@
 <meta name="twitter:title" content="JWT डिकोडर — मुफ़्त ऑनलाइन टूल | ToolkitSmith">
 <meta name="twitter:description" content="JSON Web Token डिकोड करें और उसका हेडर, पेलोड और एक्सपायरी देखें — सब कुछ आपके ब्राउज़र में।">
 <meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith 182 ब्राउज़र-आधारित टूल्स का मुफ़्त संग्रह है जो पूरी तरह उपयोगकर्ता के ब्राउज़र में चलते हैं — कोई अपलोड नहीं, कोई साइन-अप नहीं, हमेशा मुफ़्त।"},{"@type":"WebSite","@id":"https://toolkitsmith.com/hi/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/hi/","inLanguage":"hi","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith 185 ब्राउज़र-आधारित टूल्स का मुफ़्त संग्रह है जो पूरी तरह उपयोगकर्ता के ब्राउज़र में चलते हैं — कोई अपलोड नहीं, कोई साइन-अप नहीं, हमेशा मुफ़्त।"},{"@type":"WebSite","@id":"https://toolkitsmith.com/hi/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/hi/","inLanguage":"hi","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"JWT डिकोडर","description":"JSON Web Token डिकोड करें और उसका हेडर, पेलोड और एक्सपायरी देखें — सब कुछ आपके ब्राउज़र में।","url":"https://toolkitsmith.com/hi/tools/jwt-decoder/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"hi","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"JWT डिकोडर का उपयोग कैसे करें","inLanguage":"hi","step":[{"@type":"HowToStep","position":1,"text":"पूरा टोकन, यानी डॉट से अलग तीनों हिस्से, कॉपी करके JWT टोकन बॉक्स में पेस्ट करें।"},{"@type":"HowToStep","position":2,"text":"हेडर और पेलोड ब्लॉक टाइप करते ही दिखने लगते हैं; एडिट के बाद जाँच दोबारा चलाने के लिए डिकोड दबाएँ।"},{"@type":"HowToStep","position":3,"text":"हेडर में alg वैल्यू पढ़ें ताकि पता चले कि जारी करने वाला किस एल्गोरिदम से टोकन साइन होने का दावा करता है।"},{"@type":"HowToStep","position":4,"text":"पेलोड में sub, iss, aud, roles या scopes जैसे क्लेम देखें — वे तथ्य जो टोकन दावा करता है।"},{"@type":"HowToStep","position":5,"text":"exp होने पर ब्लॉकों के नीचे देखें: सूचना आपके लोकल समय में समाप्ति देती है और कहती है कि एक्सपायर हो चुका है या अब भी मान्य है।"},{"@type":"HowToStep","position":6,"text":"किसी भी ब्लॉक को उसके कॉपी बटन से कॉपी करें, या बॉक्स खाली करके तुलना के लिए दूसरा टोकन पेस्ट करें।"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"hi","mainEntity":[{"@type":"Question","name":"क्या यह टूल JWT सिग्नेचर की पुष्टि करता है?","acceptedAnswer":{"@type":"Answer","text":"नहीं। डिकोडर सिर्फ़ हेडर और पेलोड को Base64Url-डिकोड करके दिखाता है; तीसरा हिस्सा, सिग्नेचर, कभी नहीं जाँचा या दिखाया जाता। यहाँ डिकोड होने वाला टोकन फिर भी जाली, एक्सपायर या ऐसी कुंजी से साइन हो सकता है जिस पर आपको भरोसा नहीं। आपके सर्वर को किसी भी टोकन पर काम करने से पहले सिग्नेचर और क्लेम की पुष्टि करनी चाहिए।"}},{"@type":"Question","name":"“यह टोकन डिकोड नहीं हो सका” क्यों आता है?","acceptedAnswer":{"@type":"Answer","text":"आम वजहें हैं अधूरा पेस्ट, टोकन के बीच में डाला गया लाइन ब्रेक, या ऐसी स्ट्रिंग जो JWT है ही नहीं। टूल को डॉट से अलग कम से कम दो Base64Url सेगमेंट चाहिए, और दोनों JSON में डिकोड होने चाहिए। टोकन के आगे Bearer प्रीफ़िक्स भी बँटवारा तोड़ देता है, इसलिए सिर्फ़ टोकन ही पेस्ट करें।"}},{"@type":"Question","name":"क्या एक्सपायरी की सूचना भरोसेमंद है?","acceptedAnswer":{"@type":"Answer","text":"यह पेलोड से सिर्फ़ exp क्लेम पढ़ती है, उसकी तुलना आपके डिवाइस की घड़ी से करती है और आपके लोकल टाइमज़ोन में दिखाती है; बिना exp वाले टोकन पर कोई सूचना नहीं आती। चूँकि कुछ भी सत्यापित नहीं होता, “एक्सपायर” लेबल सबूत नहीं बल्कि इशारा है। सर्वर टोकन को कई असंबंधित कारणों से अस्वीकार कर सकता है, जिनमें ऑडियंस या इश्यूअर की जाँच शामिल है।"}},{"@type":"Question","name":"यह Base64 Decoder से कैसे अलग है?","acceptedAnswer":{"@type":"Answer","text":"Base64 Decoder कच्चे अक्षर लौटाता है, जबकि JWT डॉट्स से जुड़े तीन Base64Url हिस्से होते हैं जिनके हेडर और पेलोड JSON हैं। यह टूल उन हिस्सों को बाँटता है, URL-safe वर्णमाला लगाता है, दोनों JSON ऑब्जेक्ट पार्स और फ़ॉर्मेट करता है, और एक्सपायरी की सूचना जोड़ता है। सिग्नेचर सेगमेंट या किसी और एनकोडिंग में लिपटे टोकन के लिए Base64 Decoder फिर भी उपयोगी है।"}}]}</script>
@@ -167,7 +169,7 @@
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="/hi/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>182+ मुफ़्त ऑनलाइन टूल्स — PDF, इमेज, टेक्स्ट और बहुत कुछ। निजता को ध्यान में रखकर बने — सब कुछ आपके ब्राउज़र में चलता है और ऑफ़लाइन भी काम करता है।</p>
+        <p>185+ मुफ़्त ऑनलाइन टूल्स — PDF, इमेज, टेक्स्ट और बहुत कुछ। निजता को ध्यान में रखकर बने — सब कुछ आपके ब्राउज़र में चलता है और ऑफ़लाइन भी काम करता है।</p>
       </div>
       <div><h3>लोकप्रिय</h3><a href="/hi/tools/merge-pdf/">PDF मर्ज करें</a><a href="/hi/tools/compress-image/">इमेज कंप्रेस करें</a><a href="/hi/tools/word-counter/">वर्ड काउंटर</a><a href="/hi/tools/qr-code-generator/">QR कोड जनरेटर</a></div>
       <div><h3>श्रेणियाँ</h3><a href="/hi/categories/pdf-tools/">PDF टूल्स</a><a href="/hi/categories/image-tools/">इमेज टूल्स</a><a href="/hi/categories/text-tools/">टेक्स्ट टूल्स</a><a href="/hi/categories/developer-tools/">डेवलपर टूल्स</a><a href="/hi/categories/unit-converters/">यूनिट कन्वर्टर</a><a href="/hi/categories/calculators/">कैलकुलेटर</a></div>
@@ -177,14 +179,16 @@
   </div>
 </footer>
 <script src="/assets/js/consent.js" defer></script>
-<script src="/assets/js/tools-data.js"></script>
-<script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
-<script src="/assets/js/engines-calc.js"></script>
-<script src="/assets/js/engines-file.js"></script>
-<script src="/assets/js/engines-webgen.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/shell.js" defer></script>
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/engines-text.js" defer></script>
+<script src="/assets/js/engines-dev.js" defer></script>
+<script src="/assets/js/engines-calc.js" defer></script>
+<script src="/assets/js/engines-file.js" defer></script>
+<script src="/assets/js/engines-webgen.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>

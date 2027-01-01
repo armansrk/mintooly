@@ -30,12 +30,14 @@
 <meta name="twitter:title" content="Gerador de senhas — Ferramenta Online Grátis | ToolkitSmith">
 <meta name="twitter:description" content="Crie senhas fortes e aleatórias com comprimento e conjuntos de caracteres ajustáveis.">
 <meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"O ToolkitSmith é uma coleção gratuita de 182 ferramentas que rodam no navegador — sem uploads, sem cadastro, grátis para sempre."},{"@type":"WebSite","@id":"https://toolkitsmith.com/pt-br/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/pt-br/","inLanguage":"pt-BR","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"O ToolkitSmith é uma coleção gratuita de 185 ferramentas que rodam no navegador — sem uploads, sem cadastro, grátis para sempre."},{"@type":"WebSite","@id":"https://toolkitsmith.com/pt-br/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/pt-br/","inLanguage":"pt-BR","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gerador de senhas","description":"Crie senhas fortes e aleatórias com comprimento e conjuntos de caracteres ajustáveis.","url":"https://toolkitsmith.com/pt-br/tools/password-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"pt-BR","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Como usar Gerador de senhas","inLanguage":"pt-BR","step":[{"@type":"HowToStep","position":1,"text":"Defina Password length; 16 é o padrão e o campo aceita de 4 a 128."},{"@type":"HowToStep","position":2,"text":"Marque ou desmarque Uppercase A–Z, Lowercase a–z, Numbers 0–9 e Symbols !@#$ — pelo menos um conjunto precisa ficar selecionado."},{"@type":"HowToStep","position":3,"text":"A caixa Generated password é preenchida na hora; aperte Generate new password para um novo sorteio com os mesmos ajustes."},{"@type":"HowToStep","position":4,"text":"Copie a senha para a área de transferência ou use Download para salvá-la como password.txt."},{"@type":"HowToStep","position":5,"text":"Leia o selo Strength ao lado do botão para confirmar que os ajustes atuais não estão em Weak ou Okay."},{"@type":"HowToStep","position":6,"text":"Cole a senha no seu gerenciador de senhas e confirme que chegou inteira antes de fechar a aba."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"pt-BR","mainEntity":[{"@type":"Question","name":"A senha é enviada para algum lugar?","acceptedAnswer":{"@type":"Answer","text":"Não. Os valores aleatórios vêm de crypto.getRandomValues no seu navegador, os caracteres são montados em JavaScript local e o resultado é escrito na caixa de texto da mesma página. Não há etapa de upload nem conta, então a senha só existe na sua tela até você copiá-la."}},{"@type":"Question","name":"Posso usar meus próprios conjuntos de caracteres?","acceptedAnswer":{"@type":"Answer","text":"Não nesta ferramenta. As quatro caixas são fixas: maiúsculas, minúsculas, números e símbolos. Desligar Symbols deixa só alfanuméricos, desligar Uppercase produz minúsculas mais dígitos, e assim por diante. Para uma lista exata de caracteres permitidos, gere aqui e substitua qualquer caractere que o site rejeitar."}},{"@type":"Question","name":"Por que faltam algumas letras no alfabeto?","acceptedAnswer":{"@type":"Answer","text":"As listas deixam de fora de propósito caracteres parecidos: I e O maiúsculos, l minúsculo e os dígitos 0 e 1. Isso deixa a senha mais fácil de ler na tela ou anotar sem ambiguidade, e custa quase nada em força porque a lista ainda é grande."}},{"@type":"Question","name":"O selo Strength é uma medida real de entropia?","acceptedAnswer":{"@type":"Answer","text":"Não. Ele multiplica o comprimento pelo número de conjuntos selecionados, então uma senha de 16 caracteres usando os quatro é rotulada Very strong. Ele não tem como saber se uma string gerada por acaso é adivinhável. Para uma estimativa baseada em entropia, use o Verificador de força de senha na mesma categoria."}}]}</script>
@@ -168,7 +170,7 @@
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="/pt-br/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>182+ ferramentas online grátis para PDF, imagens, texto e muito mais. Privacidade por padrão — tudo roda no seu navegador e funciona offline.</p>
+        <p>185+ ferramentas online grátis para PDF, imagens, texto e muito mais. Privacidade por padrão — tudo roda no seu navegador e funciona offline.</p>
       </div>
       <div><h3>Populares</h3><a href="/pt-br/tools/merge-pdf/">Juntar PDF</a><a href="/pt-br/tools/compress-image/">Comprimir imagem</a><a href="/pt-br/tools/word-counter/">Contador de palavras</a><a href="/pt-br/tools/qr-code-generator/">Gerador de QR Code</a></div>
       <div><h3>Categorias</h3><a href="/pt-br/categories/pdf-tools/">Ferramentas de PDF</a><a href="/pt-br/categories/image-tools/">Ferramentas de imagem</a><a href="/pt-br/categories/text-tools/">Ferramentas de texto</a><a href="/pt-br/categories/developer-tools/">Ferramentas de desenvolvedor</a><a href="/pt-br/categories/unit-converters/">Conversores de unidades</a><a href="/pt-br/categories/calculators/">Calculadoras</a></div>
@@ -178,14 +180,16 @@
   </div>
 </footer>
 <script src="/assets/js/consent.js" defer></script>
-<script src="/assets/js/tools-data.js"></script>
-<script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
-<script src="/assets/js/engines-calc.js"></script>
-<script src="/assets/js/engines-file.js"></script>
-<script src="/assets/js/engines-webgen.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/shell.js" defer></script>
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/engines-text.js" defer></script>
+<script src="/assets/js/engines-dev.js" defer></script>
+<script src="/assets/js/engines-calc.js" defer></script>
+<script src="/assets/js/engines-file.js" defer></script>
+<script src="/assets/js/engines-webgen.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>

@@ -30,12 +30,14 @@
 <meta name="twitter:title" content="Gabung PDF — Alat Online Gratis | ToolkitSmith">
 <meta name="twitter:description" content="Gabungkan beberapa file PDF menjadi satu dokumen rapi. Semuanya berjalan di browser Anda, jadi tidak ada yang diunggah.">
 <meta name="twitter:image" content="https://toolkitsmith.com/assets/og-image.png">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/theme-v2.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith adalah kumpulan gratis 182 alat berbasis browser yang berjalan sepenuhnya di browser pengguna — tanpa upload, tanpa daftar, gratis selamanya."},{"@type":"WebSite","@id":"https://toolkitsmith.com/id/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/id/","inLanguage":"id","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://toolkitsmith.com/#organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/","logo":{"@type":"ImageObject","url":"https://toolkitsmith.com/assets/icon.svg"},"description":"ToolkitSmith adalah kumpulan gratis 185 alat berbasis browser yang berjalan sepenuhnya di browser pengguna — tanpa upload, tanpa daftar, gratis selamanya."},{"@type":"WebSite","@id":"https://toolkitsmith.com/id/#website","name":"ToolkitSmith","url":"https://toolkitsmith.com/id/","inLanguage":"id","publisher":{"@id":"https://toolkitsmith.com/#organization"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gabung PDF","description":"Gabungkan beberapa file PDF menjadi satu dokumen rapi. Semuanya berjalan di browser Anda, jadi tidak ada yang diunggah.","url":"https://toolkitsmith.com/id/tools/merge-pdf/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"inLanguage":"id","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ToolkitSmith","url":"https://toolkitsmith.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"Cara memakai Gabung PDF","inLanguage":"id","step":[{"@type":"HowToStep","position":1,"text":"Klik kotak Choose files or drop them here lalu pilih dua PDF atau lebih — Anda juga bisa menyeret sekelompok file ke atasnya."},{"@type":"HowToStep","position":2,"text":"Periksa urutan nama file yang sekarang terdaftar di kotak itu: urutan tersebut menjadi urutan halaman di dokumen akhir."},{"@type":"HowToStep","position":3,"text":"Tekan tombol Process file; baris status menampilkan Working on your file selama halaman disalin."},{"@type":"HowToStep","position":4,"text":"Tunggu konfirmasi Merged N files into one PDF. di atas kartu hasil."},{"@type":"HowToStep","position":5,"text":"Periksa kartu merged.pdf: di situ terlihat ukuran file akhir dan tombol Download untuk dokumen baru tersebut."},{"@type":"HowToStep","position":6,"text":"Jika ada file ditolak, baris error diawali Could not process this file — hapus PDF yang bermasalah lalu pilih ulang kumpulan file."}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apakah PDF saya diunggah ke server untuk digabung?","acceptedAnswer":{"@type":"Answer","text":"Tidak. File dibaca dengan File API browser dan diproses oleh pdf-lib di dalam tab; tidak ada yang dikirim. Anda bisa memutus koneksi internet setelah halaman dimuat dan tetap menggabungkan dokumen. Satu-satunya pemakaian jaringan adalah unduhan awal halaman alat dan skrip pdf-lib yang dibundel."}},{"@type":"Question","name":"Bisakah saya menggabungkan PDF yang dilindungi kata sandi?","acceptedAnswer":{"@type":"Answer","text":"Tidak secara langsung. Alat ini memuat setiap file dengan pemuat standar pdf-lib, yang melempar error pada dokumen terenkripsi, lalu baris status menampilkan Could not process this file beserta pesan library-nya. Buka PDF yang dilindungi di pembaca PDF, masukkan kata sandi, lalu simpan atau cetak sebagai salinan tanpa enkripsi lebih dulu, kemudian gabungkan salinan itu."}},{"@type":"Question","name":"Kenapa muncul pesan Add at least two PDF files to merge?","acceptedAnswer":{"@type":"Answer","text":"Karena penggabungan butuh sesuatu untuk disatukan. Memilih satu file saja akan menampilkan error itu saat Anda menekan Process file. Jika yang Anda inginkan adalah mengubah satu dokumen, gunakan Extract PDF Pages, Delete PDF Pages, atau Split PDF — alat-alat itu menerima satu file dan menulis dokumen baru darinya."}},{"@type":"Question","name":"Apakah penggabungan menurunkan kualitas atau mengompres PDF?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Halaman disalin sebagai objek, bukan dirender ulang, jadi teks tetap tajam dan bisa dicari, gambar mempertahankan resolusi aslinya, dan tidak ada yang dikompres ulang. Konsekuensinya, file hasil gabungan kurang lebih berukuran total inputnya; perkecil pindaian atau gambar lebih dulu jika ukuran akhir penting."}}]}</script>
@@ -167,7 +169,7 @@
     <div class="tn-footer-grid">
       <div>
         <a class="tn-brand" href="/id/"><span class="tn-brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-2.4 2.3-2.3Z"/></svg></span>ToolkitSmith</a>
-        <p>182+ alat online gratis untuk PDF, gambar, teks, dan lainnya. Privat sejak awal — semuanya berjalan di browser Anda dan berfungsi offline.</p>
+        <p>185+ alat online gratis untuk PDF, gambar, teks, dan lainnya. Privat sejak awal — semuanya berjalan di browser Anda dan berfungsi offline.</p>
       </div>
       <div><h3>Populer</h3><a href="/id/tools/merge-pdf/">Gabung PDF</a><a href="/id/tools/compress-image/">Kompres Gambar</a><a href="/id/tools/word-counter/">Penghitung Kata</a><a href="/id/tools/qr-code-generator/">Generator Kode QR</a></div>
       <div><h3>Kategori</h3><a href="/id/categories/pdf-tools/">Alat PDF</a><a href="/id/categories/image-tools/">Alat Gambar</a><a href="/id/categories/text-tools/">Alat Teks</a><a href="/id/categories/developer-tools/">Alat Developer</a><a href="/id/categories/unit-converters/">Konverter Satuan</a><a href="/id/categories/calculators/">Kalkulator</a></div>
@@ -177,14 +179,16 @@
   </div>
 </footer>
 <script src="/assets/js/consent.js" defer></script>
-<script src="/assets/js/tools-data.js"></script>
-<script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
-<script src="/assets/js/engines-calc.js"></script>
-<script src="/assets/js/engines-file.js"></script>
-<script src="/assets/js/engines-webgen.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/shell.js" defer></script>
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/engines-text.js" defer></script>
+<script src="/assets/js/engines-dev.js" defer></script>
+<script src="/assets/js/engines-calc.js" defer></script>
+<script src="/assets/js/engines-file.js" defer></script>
+<script src="/assets/js/engines-webgen.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>

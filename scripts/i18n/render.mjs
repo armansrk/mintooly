@@ -53,11 +53,13 @@ ${hreflangTags(site, kind, slug)}
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${site}/assets/og-image.png">
-<meta name="theme-color" content="#ECEFE8">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FBFBF9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D0F12" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
+<script>(function(){try{var t=localStorage.getItem('tn-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <link rel="stylesheet" href="/assets/styles.css">
-<link rel="stylesheet" href="/assets/theme-v2.css">
 ${[locSiteGraph({ site, lang, strings, toolCount }), ...extraJsonLd].map(jsonLd).join('\n')}`;
 }
 
@@ -99,7 +101,8 @@ function locFooter({ lang, strings, categories }) {
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>${esc(ui.footerBottom)}</span></div>
   </div>
 </footer>
-<script src="/assets/js/consent.js" defer></script>`;
+<script src="/assets/js/consent.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>`;
 }
 
 /* Tool card: localized title/desc + localized URL for the 30 priority tools, English otherwise. */
@@ -259,15 +262,16 @@ ${locHeader({ lang, strings, kind: 'tool', slug: tool.slug })}
   </div>
 </main>
 ${locFooter({ lang, strings, categories: { list: ctx.categories, total: toolCount } })}
-<script src="/assets/js/tools-data.js"></script>
-<script src="/assets/js/core.js"></script>
-<script src="/assets/js/engines-text.js"></script>
-<script src="/assets/js/engines-dev.js"></script>
-<script src="/assets/js/engines-calc.js"></script>
-<script src="/assets/js/engines-file.js"></script>
-<script src="/assets/js/engines-webgen.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/engines-text.js" defer></script>
+<script src="/assets/js/engines-dev.js" defer></script>
+<script src="/assets/js/engines-calc.js" defer></script>
+<script src="/assets/js/engines-file.js" defer></script>
+<script src="/assets/js/engines-webgen.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>
 `;
@@ -352,10 +356,11 @@ ${locHeader({ lang, strings, kind: 'category', slug: cat.id })}
   </div>
 </main>
 ${locFooter({ lang, strings, categories: { list: categories, total: toolCount } })}
-<script src="/assets/js/tools-data.js"></script>
-<script src="/assets/js/core.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>
 `;
@@ -415,10 +420,11 @@ ${locHeader({ lang, strings, kind: 'tools', slug: '' })}
   }).join('')}</ul></section>`).join('\n  ')}
 </main>
 ${locFooter({ lang, strings, categories: { list: ctx.categories, total: toolCount } })}
-<script src="/assets/js/tools-data.js"></script>
-<script src="/assets/js/core.js"></script>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/app.js"></script>
+<script src="/assets/js/tools-data.js" defer></script>
+<script src="/assets/js/core.js" defer></script>
+<script src="/assets/js/config.js" defer></script>
+<script src="/assets/js/app.js" defer></script>
+<script src="/assets/js/shell.js" defer></script>
 </body>
 </html>
 `;
