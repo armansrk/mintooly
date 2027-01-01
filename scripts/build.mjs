@@ -20,6 +20,7 @@ const ENGINE_FILES = fs.readdirSync(JS_DIR).filter((f) => /^engines-.*\.js$/.tes
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
+const { toolHow, toolExample } = await import('./tool-page-data.mjs');
 const { COMPARISONS } = await import('./comparisons.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 const COMPARE_PUBLISHED = '2026-12-31';
@@ -130,6 +131,7 @@ ${hreflang ? hreflang + '\n' : ''}<meta property="og:type" content="${type}">
 <link rel="alternate" type="text/markdown" href="/llms.txt">
 <link rel="stylesheet" href="${p}assets/styles.css">
 <link rel="stylesheet" href="${p}assets/theme-v2.css">
+<link rel="stylesheet" href="${p}assets/tool-page.css">
 ${[siteGraph(), ...extraJsonLd].map(jsonLd).join('\n')}`;
 }
 
@@ -267,6 +269,23 @@ ${footer(1)}
 };
 
 /* ============================ TOOL PAGES ============================ */
+const FLOW_ICONS = {
+  input: '<path d="M12 3v10M8 9l4 4 4-4"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+  process: '<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v2M14 3v2M10 19v2M14 19v2M3 10h2M3 14h2M19 10h2M19 14h2"/>',
+  result: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'
+};
+const flowIcon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FLOW_ICONS[name]}</svg>`;
+const arrowSvg = '<svg viewBox="0 0 64 24" width="64" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="tn-arrow-dash" d="M3 12h50"/><path class="tn-arrow-head" d="m50 5 8 7-8 7"/></svg>';
+const heroArtSrc = (tool) => {
+  const candidates = [
+    `assets/img/tool-art/${tool.slug}.svg`,
+    `assets/img/tool-art/cat-${tool.cat}.svg`,
+    `assets/img/cat-${tool.cat}.svg`
+  ];
+  const rel = candidates.find((c) => fs.existsSync(path.join(ROOT, c)));
+  return rel ? `../../${rel}` : '';
+};
+
 const toolPage = (tool) => {
   const cat = catById[tool.cat];
   const priority = PRIORITY_TOOLS.includes(tool.slug);
@@ -280,6 +299,14 @@ const toolPage = (tool) => {
   const toolGuides = GUIDES.filter((g) => g.tools.includes(tool.slug));
   const guide = toolGuides[0];
   const related = tools.filter((t) => t.cat === tool.cat && t.slug !== tool.slug).slice(0, 6);
+  const how = toolHow(tool.cat);
+  const example = toolExample(tool.cat);
+  const artSrc = heroArtSrc(tool);
+  const flowSteps = [
+    { n: 1, ico: 'input', label: 'Input', text: how.input },
+    { n: 2, ico: 'process', label: 'Process in your browser', text: how.process, cls: ' is-process' },
+    { n: 3, ico: 'result', label: 'Result', text: how.result }
+  ];
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: title, description: desc, url,
@@ -318,12 +345,26 @@ ${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
   <nav class="tn-breadcrumb" aria-label="Breadcrumb">
     <a href="../../index.html">Home</a><span>/</span><a href="../../categories/${catSlug}/index.html">${esc(cat.name)}</a><span>/</span><span>${esc(title)}</span>
   </nav>
-  <header class="tn-tool-head">
-    <span class="tn-pill">${esc(cat.name)}</span>
-    <h1>${esc(title)}</h1>
-    <p class="tn-lead">${esc(desc)}</p>
+  <header class="tn-tool-hero" data-hero>
+    <div class="tn-hero-copy">
+      <div class="tn-hero-eyebrow">
+        <span class="tn-hero-icon" aria-hidden="true">${icon(cat.icon)}</span>
+        <span class="tn-pill">${esc(cat.name)}</span>
+      </div>
+      <h1>${esc(title)}</h1>
+      <p class="tn-hero-desc">${esc(desc)}</p>
+      <div class="tn-hero-actions">
+        <a class="tn-btn primary tn-hero-cta" href="#tool-use">Use the tool<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      </div>
+      <ul class="tn-hero-chips" aria-label="Free, no sign-up, runs in your browser">
+        <li>Free</li><li>No sign-up</li><li>Runs in your browser</li>
+      </ul>
+    </div>
+    <div class="tn-hero-art-wrap">
+      <img class="tn-hero-art" src="${artSrc}" alt="" width="480" height="360" decoding="async">
+    </div>
   </header>
-  <section class="tn-tool-card" aria-label="${esc(title)}">
+  <section class="tn-tool-card" id="tool-use" aria-label="${esc(title)}">
     <div id="tool-mount" data-tool="${tool.slug}"></div>
   </section>
   <div class="tn-trustrow">
@@ -343,23 +384,47 @@ ${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
           ${copy.bullets.map((b) => `<li>${esc(b)}</li>`).join('\n          ')}
         </ul>
       </section>
-      <section class="tn-panel">
+      <section class="tn-panel tn-how" id="how-it-works" data-how-it-works>
+        <h2>How ${esc(title)} works</h2>
+        <p class="tn-how-lead">Three simple steps — and none of them involve a server.</p>
+        <div class="tn-flow" role="list" aria-label="How ${esc(title)} works: input, process in your browser, result">
+          ${flowSteps.map((f, i) => `${i ? `<div class="tn-flow-link" role="presentation" aria-hidden="true">${arrowSvg}</div>` : ''}
+          <div class="tn-flow-step${f.cls || ''}" role="listitem">
+            <div class="tn-flow-top"><span class="tn-flow-num" aria-hidden="true">${f.n}</span><span class="tn-flow-ico" aria-hidden="true">${flowIcon(f.ico)}</span></div>
+            <strong>${f.label}</strong>
+            <span class="tn-flow-text">${esc(f.text)}</span>
+          </div>`).join('\n          ')}
+        </div>
+        <p class="tn-how-why"><strong>Safe and fast by design.</strong> ${esc(how.why)}</p>
+      </section>
+      <section class="tn-panel tn-example" id="example" data-example>
+        <h2>${esc(title)}: before and after</h2>
+        <div class="tn-ba">
+          <div class="tn-ba-card tn-ba-before">
+            <span class="tn-ba-tag">Before</span>
+            ${example.before}
+          </div>
+          <div class="tn-ba-arrow" aria-hidden="true">${arrowSvg}</div>
+          <div class="tn-ba-card tn-ba-after">
+            <span class="tn-ba-tag">After</span>
+            ${example.after}
+          </div>
+        </div>
+        <p class="tn-example-note">${esc(copy.example || example.caption)}</p>
+      </section>
+      <section class="tn-panel tn-steps" id="how-to-use" data-steps>
         <h2>How to use ${esc(title)}</h2>
-        <ol>
-          ${steps.map((s) => `<li>${esc(s)}</li>`).join('\n          ')}
+        <ol class="tn-steplist">
+          ${steps.map((s, i) => `<li class="tn-step" style="--i:${i}"><span class="tn-step-num" aria-hidden="true">${i + 1}</span><span class="tn-step-text">${esc(s)}</span></li>`).join('\n          ')}
         </ol>
-      </section>${copy.example ? `
-      <section class="tn-panel">
-        <h2>${esc(title)}: a real-world example</h2>
-        <p>${esc(copy.example)}</p>
-      </section>` : ''}
+      </section>
       <section class="tn-panel">
         <h2>Tips for ${esc(title)}</h2>
         <ul>
           ${copy.tips.map((t) => `<li>${esc(t)}</li>`).join('\n          ')}
         </ul>
         <p>${esc(copy.catIntro)}</p>
-        ${guide ? `<p><a class="tn-btn secondary" href="../../guides/${guide.slug}/index.html">Read the guide: ${esc(guide.title)} →</a></p>` : ''}
+        ${guide ? `<p class="tn-guide-row"><a class="tn-btn secondary tn-guide-cta" data-guide-link href="../../guides/${guide.slug}/index.html">Read the guide: ${esc(guide.title)} →</a></p>` : ''}
       </section>${copy.privacy ? `
       <section class="tn-panel">
         <h2>${esc(title)}: privacy and security</h2>
@@ -367,15 +432,15 @@ ${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
           ${copy.privacy.map((t) => `<li>${esc(t)}</li>`).join('\n          ')}
         </ul>
       </section>` : ''}
-      <section class="tn-panel tn-faq">
+      <section class="tn-panel tn-faq" id="faq" data-faq>
         <h2>${esc(title)} — frequently asked questions</h2>
         ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       ${guidesSection(toolGuides)}
-      <section class="tn-panel">
+      <section class="tn-panel tn-related" id="related" data-related>
         <h2>Related ${esc(cat.name.toLowerCase())}</h2>
         <div class="tn-grid" id="related-tools">${related.map((t) => `<a class="tn-card" href="../${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('')}</div>
-        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/${catSlug}/index.html">Browse all ${esc(cat.name)} →</a></p>
+        <p class="tn-related-more"><a class="tn-btn secondary" href="../../categories/${catSlug}/index.html">Browse all ${esc(cat.name)} →</a></p>
       </section>
     </div>
     <aside class="tn-side">
