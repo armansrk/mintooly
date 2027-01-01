@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Health &amp; Fitness">
+  <defs>
+    <radialGradient id="health-g1" cx="16%" cy="8%" r="80%"><stop offset="0" stop-color="#0E9F6E" stop-opacity=".32"/><stop offset="1" stop-color="#0E9F6E" stop-opacity="0"/></radialGradient>
+    <radialGradient id="health-g2" cx="90%" cy="96%" r="74%"><stop offset="0" stop-color="#22B8CF" stop-opacity=".26"/><stop offset="1" stop-color="#22B8CF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="health-glyph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E"/><stop offset="1" stop-color="#22B8CF"/></linearGradient>
+    <pattern id="health-dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.15" fill="#0C1410" fill-opacity=".1"/></pattern>
+    <filter id="health-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="52"/></filter>
+  </defs>
+  <rect width="1200" height="420" rx="26" fill="#F7F8F4"/>
+  <rect width="1200" height="420" rx="26" fill="url(#health-dots)"/>
+  <g filter="url(#health-blur)">
+    <circle cx="170" cy="40" r="200" fill="#0E9F6E" fill-opacity=".28"/>
+    <circle cx="1040" cy="400" r="210" fill="#22B8CF" fill-opacity=".22"/>
+  </g>
+  <rect width="1200" height="420" rx="26" fill="url(#health-g1)"/>
+  <rect width="1200" height="420" rx="26" fill="url(#health-g2)"/>
+  <rect x="1" y="1" width="1198" height="418" rx="25" fill="none" stroke="#0C1410" stroke-opacity=".08"/>
+  <g transform="translate(84 116)">
+    <rect width="84" height="84" rx="22" fill="url(#health-glyph)"/>
+    <path d="M42 62c-11-8-21-15-21-26a12 12 0 0 1 21-7 12 12 0 0 1 21 7c0 11-10 18-21 26z" fill="#fff"/>
+  </g>
+  <text x="196" y="166" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" letter-spacing=".14em" fill="#0E9F6E">HEALTH &amp; FITNESS</text>
+  <text x="196" y="250" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="64" font-weight="800" fill="#0C1410">Health &amp; Fitness</text>
+  <text x="196" y="296" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="22" fill="#3C4A42">Hydration, sleep, heart-rate zones, body fat, pace and 1RM — in your browser.</text>
+</svg>

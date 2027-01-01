@@ -2,7 +2,16 @@
    page, plus hreflang + language switcher + real counts) and the nine localized homepages. */
 import { EN, pagePath, PRIORITY_TOOLS } from './locales.mjs';
 import { esc, jsonLd, icon, BRAND_ICON, SEARCH_ICON, fill } from './shared.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { languageSwitcher, switcherTargets, hreflangTags } from './switcher.mjs';
+
+const HOME_JS_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../assets/js');
+const DATA_SCRIPTS = fs.readdirSync(HOME_JS_DIR).filter((f) => /^data-.*\.js$/.test(f)).sort();
+const EXTRA_NAV = { finance: 'Finance', health: 'Health', cooking: 'Cooking', home: 'Home' };
+const CORE_NAV_IDS = ['pdf', 'image', 'text', 'dev', 'calc'];
+const LOCALIZED_CAT_IDS = ['pdf', 'image', 'text', 'dev', 'convert', 'calc', 'web', 'gen'];
 
 /* The four guide cards on the homepage keep their editorial homepage wording (English only,
    guides are not localized); the link points at the English guide page. */
@@ -136,7 +145,7 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
   <div class="tn-wrap tn-header-in">
     <a class="tn-brand" href="${localized ? '/' : './'}"><span class="tn-brand-mark">${BRAND_ICON}</span>ToolkitSmith</a>
     <nav class="tn-nav" aria-label="${esc(ui.navAria)}">
-      <a href="${p}categories/pdf-tools/">${esc(ui.nav.pdf)}</a><a href="${p}categories/image-tools/">${esc(ui.nav.image)}</a><a href="${p}categories/text-tools/">${esc(ui.nav.text)}</a><a href="${p}categories/developer-tools/">${esc(ui.nav.dev)}</a><a href="${p}categories/calculators/">${esc(ui.nav.calc)}</a><a href="${r}guides/">${esc(ui.nav.guides)}</a>
+      ${categories.filter((cat) => CORE_NAV_IDS.includes(cat.id) || (!localized && EXTRA_NAV[cat.id])).map((cat) => { const label = ui.nav[cat.id] || EXTRA_NAV[cat.id] || cat.name; return `<a href="${p}categories/${cat.slug}/">${esc(label)}</a>`; }).join('')}<a href="${r}guides/">${esc(ui.nav.guides)}</a>
     </nav>
     <div class="tn-header-actions">
       <a class="tn-icon-btn" href="#tools" aria-label="${esc(ui.allTools)}">${SEARCH_ICON}</a>
@@ -296,7 +305,7 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
         <p>${esc(fill(H.footerTagline, { n }))}</p>
       </div>
       <div><h3>${esc(ui.footerPopular)}</h3><a href="${toolHref('merge-pdf')}">${esc(toolLabel('merge-pdf'))}</a><a href="${toolHref('compress-image')}">${esc(toolLabel('compress-image'))}</a><a href="${toolHref('word-counter')}">${esc(toolLabel('word-counter'))}</a><a href="${toolHref('qr-code-generator')}">${esc(toolLabel('qr-code-generator'))}</a></div>
-      <div><h3>${esc(ui.footerCategories)}</h3>${categories.slice(0, 5).map((cat) => `<a href="${p}categories/${{ pdf: 'pdf-tools', image: 'image-tools', text: 'text-tools', dev: 'developer-tools', convert: 'unit-converters', calc: 'calculators', web: 'web-seo-tools', gen: 'generators' }[cat.id]}/">${esc(strings.categories[cat.id].name)}</a>`).join('')}</div>
+      <div><h3>${esc(ui.footerCategories)}</h3>${(localized ? categories.filter((cat) => LOCALIZED_CAT_IDS.includes(cat.id)) : categories).map((cat) => `<a href="${p}categories/${cat.slug}/">${esc(strings.categories[cat.id].name)}</a>`).join('')}</div>
       <div><h3>${esc(ui.footerSite)}</h3><a href="${r}guides/">${esc(ui.footerGuides)}</a><a href="${p}tools/">${esc(ui.footerAllTools)}</a><a href="${r}about/">${esc(ui.footerAbout)}</a><a href="${r}contact/">${esc(ui.footerContact)}</a><a href="${r}privacy/">${esc(ui.footerPrivacy)}</a><a href="${r}terms/">${esc(ui.footerTerms)}</a><a href="#tools">${esc(ui.allTools)}</a></div>
     </div>
     <div class="tn-footer-bottom"><span>© <span id="year">2026</span> ToolkitSmith</span><span>${esc(ui.footerBottom)}</span></div>
@@ -306,7 +315,7 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
 <script src="${a}assets/vendor/gsap.min.js"></script>
 <script src="${a}assets/vendor/ScrollTrigger.min.js"></script>
 <script src="${a}assets/vendor/lenis.min.js"></script>
-<script src="${a}assets/js/tools-data.js"></script>
+<script src="${a}assets/js/tools-data.js"></script>\n${localized ? '' : DATA_SCRIPTS.map((f) => `<script src="${a}assets/js/${f}"></script>`).join('\n')}
 <script src="${a}assets/js/core.js"></script>
 <script src="${a}assets/js/config.js"></script>
 <script src="${a}assets/js/app.js"></script>
