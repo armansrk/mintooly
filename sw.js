@@ -1,5 +1,5 @@
 /* ToolkitSmith service worker — offline-ready app shell and tool pages */
-const VERSION = 'toolkitsmith-v11';
+const VERSION = 'toolkitsmith-v12';
 const CORE = [
   './',
   './offline',
@@ -19,6 +19,14 @@ const CORE = [
   './assets/js/engines-file.js',
   './assets/js/engines-webgen.js',
   './assets/js/engines-chart.js',
+  './assets/js/engines-cooking.js',
+  './assets/js/engines-finance.js',
+  './assets/js/engines-health.js',
+  './assets/js/engines-home.js',
+  './assets/js/data-cooking.js',
+  './assets/js/data-finance.js',
+  './assets/js/data-health.js',
+  './assets/js/data-home.js',
   './assets/chart.css',
   './assets/js/config.js',
   './assets/js/app.js',

@@ -1,0 +1,34 @@
+{
+  "slug": "kg-to-lbs",
+  "title": "kg to lbs",
+  "description": "Quickly convert kilograms to pounds.",
+  "category": "Unit Converters",
+  "categorySlug": "unit-converters",
+  "url": "https://toolkitsmith.com/tools/kg-to-lbs/",
+  "howTo": [
+    "Click the Kilogram → Pound field, which starts at 1.",
+    "Type the weight in kilograms, using a decimal point for fractions such as 72.5.",
+    "Read the large pound figure below the field.",
+    "Check the smaller line underneath, which repeats the input and the equal sign in pounds.",
+    "Clear the field with backspace to see the prompt, or overwrite it with the next weight.",
+    "For pounds to kilograms, switch to the lbs-to-kg tool; for other units open the Weight Converter."
+  ],
+  "faq": [
+    {
+      "question": "How many pounds is a kilogram?",
+      "answer": "This page multiplies by 1 divided by 0.453592, so one kilogram shows as 2.20462442 pounds. That is the site's stored pound value; the exact definition of the international pound is 0.45359237 kg, which gives 2.20462262. For everyday weights the gap is negligible, far smaller than the accuracy of a bathroom scale."
+    },
+    {
+      "question": "Can I convert pounds back to kilograms here?",
+      "answer": "No. This page is one-way: there is no swap control and the unit pair is fixed as Kilogram to Pound. Use the lbs to kg tool for the reverse direction, or the general Weight Converter, which has From and To menus plus a Swap units button for grams, ounces or stone."
+    },
+    {
+      "question": "Why does the result have so many decimals?",
+      "answer": "Results are shown to ten significant digits with up to eight decimals rather than rounded to a fixed number of places. That is useful for checking the arithmetic, but when you copy a figure into a document, round to the precision you actually need, such as one decimal for a body weight."
+    },
+    {
+      "question": "Does the field accept values with commas?",
+      "answer": "It is a number input, and browsers reject group separators like 1,000 in such fields; type 1000 or 1000.5 and the result adds comma grouping itself. Keyboards that produce a decimal comma may also be rejected, so use a dot for the fractional part."
+    }
+  ]
+}

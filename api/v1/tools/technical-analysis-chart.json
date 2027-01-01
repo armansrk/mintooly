@@ -1,0 +1,46 @@
+{
+  "slug": "technical-analysis-chart",
+  "title": "Technical Analysis Chart",
+  "description": "Plot candlestick charts with SMA, EMA, Bollinger Bands, RSI, MACD and volume, draw trend lines and Fibonacci levels, and read an automatic trend summary — with live crypto data, CSV import and a built-in offline demo.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/technical-analysis-chart/",
+  "howTo": [
+    "Pick a symbol from the watchlist or the Symbol menu, then choose a timeframe with the 1m, 5m, 15m, 1H, 4H or 1D buttons. The chart draws immediately with cached or simulated data while the live request runs.",
+    "Check the source badge at the top right: “Binance · live”, “KuCoin · live” or “CoinGecko · live” means real prices; “Simulated data” means every live API was unreachable.",
+    "Turn indicators on or off with the SMA, EMA, BB, Volume, RSI, MACD and S/R buttons. Values for the latest candle appear in the legend under the chart, and follow the crosshair as you move over candles.",
+    "Drag the chart to pan, scroll or pinch to zoom, and press Reset view (or double-click) to return to the latest candles. The crosshair shows the date, open, high, low, close, change and volume for the candle under the pointer.",
+    "To draw, choose Trend, Level or Fib and drag on the chart. Click a drawing to select it, drag its handles to adjust, and press Delete (or the Delete button) to remove it; Clear removes every drawing on the current symbol and timeframe.",
+    "Have your own data? Open “Import CSV / JSON data”, paste rows such as date,open,high,low,close,volume or upload a file, then press Load pasted data. Use Export CSV to download the candles currently on screen."
+  ],
+  "faq": [
+    {
+      "question": "Is this chart built with TradingView or another third-party widget?",
+      "answer": "No. The chart is drawn from scratch on an HTML canvas by ToolkitSmith’s own JavaScript — no iframe, no embedded widget and no third-party chart library or watermark. That keeps the page fast, private and free of external branding."
+    },
+    {
+      "question": "The live chart says “Simulated data” — why?",
+      "answer": "The tool tries Binance, then KuCoin, then CoinGecko directly from your browser. If all three are blocked by your network, rate-limited or offline, it shows a deterministic simulated series so every feature remains testable, and labels it clearly. You can still import a CSV or JSON file of real prices, or retry with the Refresh button."
+    },
+    {
+      "question": "Which symbols and timeframes are available live?",
+      "answer": "Live mode covers twelve popular crypto pairs against USDT — BTC, ETH, BNB, SOL, XRP, ADA, DOGE, LINK, AVAX, DOT, LTC and TON — on 1m, 5m, 15m, 1H, 4H and 1D timeframes. Any other market can be charted by importing CSV or JSON data."
+    },
+    {
+      "question": "What format should my CSV use?",
+      "answer": "One candle per row with a date/time column and open, high, low, close and (optionally) volume: for example date,open,high,low,close,volume. Comma, semicolon, tab and pipe separators are detected automatically, the header row is optional, and timestamps can be ISO dates or Unix seconds/milliseconds. JSON arrays of objects or arrays with the same fields work too."
+    },
+    {
+      "question": "Are the indicators calculated on the visible candles only?",
+      "answer": "No. Indicators are computed over the whole loaded series (up to 500 candles) so values stay accurate at the left edge of the view. Zooming or panning only changes which part you see, not the indicator values."
+    },
+    {
+      "question": "Is the automatic analysis investment advice?",
+      "answer": "No. It is a plain-English summary of simple technical readings — trend versus the 20-period SMA, RSI(14), the MACD histogram and the nearest support and resistance pivots — produced by fixed rules. It is for education only and does not account for news, fundamentals or your circumstances."
+    },
+    {
+      "question": "Does the tool work offline?",
+      "answer": "After the first visit the page shell and chart engine are cached by the service worker, so the chart opens offline with the simulated series, your saved drawings and imported data. Live prices naturally require an internet connection to the public APIs."
+    }
+  ]
+}

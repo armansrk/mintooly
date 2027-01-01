@@ -1,0 +1,35 @@
+{
+  "slug": "power-converter",
+  "title": "Power Converter",
+  "description": "Convert watts, kilowatts, horsepower and BTU per hour.",
+  "category": "Unit Converters",
+  "categorySlug": "unit-converters",
+  "url": "https://toolkitsmith.com/tools/power-converter/",
+  "howTo": [
+    "Enter the value you want to convert.",
+    "Choose the source unit and the target unit.",
+    "Read the converted value — the formula is shown underneath so you can verify it."
+  ],
+  "faq": [
+    {
+      "question": "Is Power Converter really free?",
+      "answer": "Yes. Power Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Power Converter upload my data?",
+      "answer": "No. Power Converter runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Power Converter offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Power Converter used for?",
+      "answer": "Convert watts, kilowatts, horsepower and BTU per hour. It is handy for convert units quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Power Converter?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

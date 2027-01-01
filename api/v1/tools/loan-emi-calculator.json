@@ -1,0 +1,34 @@
+{
+  "slug": "loan-emi-calculator",
+  "title": "Loan EMI Calculator",
+  "description": "Calculate monthly loan payments, total interest and repayment cost.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/loan-emi-calculator/",
+  "howTo": [
+    "Type the principal into Loan amount; the default is 200000.",
+    "Enter the yearly rate in Annual interest rate (%), for example 6 for six percent — do not divide by twelve yourself.",
+    "Set the length in Term (years); decimals are allowed and are converted to whole months.",
+    "Read the large figure above the table: that is the Monthly payment for every month of the term.",
+    "Check the rows below for Total paid, Total interest and Number of payments.",
+    "Adjust the rate or term to compare offers; the panel updates as soon as a digit changes, and nothing needs to be saved or copied."
+  ],
+  "faq": [
+    {
+      "question": "Does this include fees, taxes or insurance?",
+      "answer": "No. The calculator only knows principal, annual rate and term. Arrangement fees, mortgage insurance, property tax and payment protection sit outside the formula; add them to the amount you borrow or compute them separately to see their real effect on the monthly cost."
+    },
+    {
+      "question": "Why is my bank's quote a few cents different?",
+      "answer": "Lenders round the interest rate, the instalment or both at different stages and may use actual days in each month rather than a fixed monthly rate. The formula here divides the annual rate by twelve and rounds the term to whole months, so differences of a few cents are expected."
+    },
+    {
+      "question": "Can I enter a term in months?",
+      "answer": "Not directly. The field is labeled Term (years), and the code multiplies it by twelve and rounds to the nearest whole month. A 30-month loan is 2.5 years, which produces 30 payments; an 18-month loan is 1.5 years. Fractions are accepted, so there is no rounding by hand."
+    },
+    {
+      "question": "What happens with a 0% interest loan?",
+      "answer": "It still works. When the rate is zero the code skips the annuity formula and divides the loan amount by the number of payments, so 12000 over 2 years returns a monthly payment of 500, a total paid equal to the amount borrowed and zero interest."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "barcode-generator",
+  "title": "Barcode Generator",
+  "description": "Generate a Code 128 barcode from text or numbers and download it as SVG or PNG.",
+  "category": "Generators",
+  "categorySlug": "generators",
+  "url": "https://toolkitsmith.com/tools/barcode-generator/",
+  "howTo": [
+    "Choose the generator and set its options (length, type, quantity).",
+    "Generate — values appear instantly and can be regenerated with one click.",
+    "Copy or download what you need."
+  ],
+  "faq": [
+    {
+      "question": "Is Barcode Generator really free?",
+      "answer": "Yes. Barcode Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Barcode Generator upload my data?",
+      "answer": "No. Barcode Generator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Barcode Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Barcode Generator used for?",
+      "answer": "Generate a Code 128 barcode from text or numbers and download it as SVG or PNG. It is handy for create random data quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Barcode Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

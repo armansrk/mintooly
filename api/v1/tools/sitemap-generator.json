@@ -1,0 +1,35 @@
+{
+  "slug": "sitemap-generator",
+  "title": "XML Sitemap Generator",
+  "description": "Generate a valid XML sitemap from a list of URLs.",
+  "category": "Web & SEO",
+  "categorySlug": "web-seo-tools",
+  "url": "https://toolkitsmith.com/tools/sitemap-generator/",
+  "howTo": [
+    "Fill in the fields for your page or campaign.",
+    "Preview the generated snippet.",
+    "Copy it into your HTML head, robots.txt or campaign spreadsheet."
+  ],
+  "faq": [
+    {
+      "question": "Is XML Sitemap Generator really free?",
+      "answer": "Yes. XML Sitemap Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does XML Sitemap Generator upload my data?",
+      "answer": "No. XML Sitemap Generator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use XML Sitemap Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is XML Sitemap Generator used for?",
+      "answer": "Generate a valid XML sitemap from a list of URLs. It is handy for generate web assets quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on XML Sitemap Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

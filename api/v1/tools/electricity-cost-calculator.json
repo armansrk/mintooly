@@ -1,0 +1,34 @@
+{
+  "slug": "electricity-cost-calculator",
+  "title": "Electricity Cost Calculator",
+  "description": "Estimate the running cost of an appliance from its wattage and usage hours.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/electricity-cost-calculator/",
+  "howTo": [
+    "Open the Electricity Cost Calculator; the fields begin at 100 watts, 5 hours and 0.15 per kWh.",
+    "Find the wattage on the appliance label or in the manual and type it into Power (watts).",
+    "Estimate how long the device runs in a typical day and enter it in Hours used per day; decimals such as 1.5 are accepted.",
+    "Copy your tariff from the bill into Price per kWh, without a currency symbol or thousands separator.",
+    "Read Cost per day in the result box to see the headline daily expense.",
+    "Compare the Per month (30 days), Per year and Energy per day rows to size the appliance against others."
+  ],
+  "faq": [
+    {
+      "question": "How much does a 2000 W heater cost to run for 8 hours a day?",
+      "answer": "Enter 2000 in Power (watts), 8 in Hours used per day and your tariff, say 0.20, in Price per kWh. The result box reads 3.20 for Cost per day, with 96.00 for Per month (30 days), 1,168.00 for Per year and 16 kWh for Energy per day. Change the tariff and every amount follows immediately."
+    },
+    {
+      "question": "Why is there no currency symbol on the results?",
+      "answer": "The engine formats amounts with two decimals and thousands separators but does not know which currency your bill uses. Whatever unit you type into Price per kWh is the unit the answer comes back in, so 0.15 per kWh and 0.15 dollars per kWh produce identical numbers. Nothing is converted behind the scenes."
+    },
+    {
+      "question": "Should I enter a tariff that already includes taxes and fixed charges?",
+      "answer": "Yes — the single Price per kWh field is applied to every kilowatt-hour, so an all-in rate that folds in taxes and supply charges gives a closer match to what you actually pay. If your bill separates a fixed daily standing charge, that part cannot be modelled here and has to be added by hand to the monthly figure."
+    },
+    {
+      "question": "What does the Energy per day row actually measure?",
+      "answer": "It reports kilowatt-hours, calculated as watts ÷ 1000 × hours, with no tariff applied at all. The defaults return 0.5 kWh for a 100-watt device running five hours, and the heater example returns 7.2 kWh. Use it when you want to compare consumption before you know the price, or to cross-check a meter reading."
+    }
+  ]
+}

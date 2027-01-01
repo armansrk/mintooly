@@ -1,0 +1,35 @@
+{
+  "slug": "favicon-generator",
+  "title": "Favicon Generator",
+  "description": "Generate a complete favicon pack (16, 32, 180, 192 and 512 px PNGs) from one square image.",
+  "category": "Image Tools",
+  "categorySlug": "image-tools",
+  "url": "https://toolkitsmith.com/tools/favicon-generator/",
+  "howTo": [
+    "Drop an image (PNG, JPG, WebP or GIF) into the tool.",
+    "Adjust the settings — quality, dimensions, rotation or format.",
+    "Download the result and preview it side-by-side with the original."
+  ],
+  "faq": [
+    {
+      "question": "Is Favicon Generator really free?",
+      "answer": "Yes. Favicon Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Favicon Generator upload my file?",
+      "answer": "No. Favicon Generator runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Favicon Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Favicon Generator used for?",
+      "answer": "Generate a complete favicon pack (16, 32, 180, 192 and 512 px PNGs) from one square image. It is handy for prepare images quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Favicon Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

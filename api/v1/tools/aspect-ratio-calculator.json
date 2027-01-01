@@ -1,0 +1,34 @@
+{
+  "slug": "aspect-ratio-calculator",
+  "title": "Aspect Ratio Calculator",
+  "description": "Find the missing width or height that keeps the same aspect ratio.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/aspect-ratio-calculator/",
+  "howTo": [
+    "Open the tool: Original width is 1920, Original height is 1080 and New width is 1280, so the result already reads 720 px and 16 : 9.",
+    "Replace Original width and Original height with the dimensions of the image, video frame or canvas you have.",
+    "Read the Aspect ratio row to confirm the shape is the one you expect before resizing.",
+    "Type the target width in New width, keeping both width figures in the same unit.",
+    "Read the headline to get the New height (same aspect ratio) in px.",
+    "Change New width to test a few sizes; the ratio row stays fixed to the original dimensions while the height follows the new width."
+  ],
+  "faq": [
+    {
+      "question": "How do I scale 1920 × 1080 down to a 720p height?",
+      "answer": "Put 1920 and 1080 in the two original fields and 1280 in New width. The headline returns 720 px and the Aspect ratio row confirms 16 : 9. If you already know the height you want and need the width, transpose the original fields and enter the target height as New width instead."
+    },
+    {
+      "question": "Why does my 1366 × 768 screen show a ratio of 683 : 384?",
+      "answer": "The ratio is the exact original dimensions divided by their greatest common divisor, and 1366 and 768 only share a factor of two. That is mathematically correct for a screen that is close to, but not exactly, 16 : 9. Scaling with the resulting pixel figure still preserves the original proportions."
+    },
+    {
+      "question": "Can I enter a height and get the width directly?",
+      "answer": "The form has a fixed input role: New width is always the value you supply, and the result is a height. To go the other way, enter the target height as New width and place the original height in Original width and the original width in Original height; the headline then returns the width."
+    },
+    {
+      "question": "What happens with decimal sizes or a width of zero?",
+      "answer": "Decimals are accepted in every field and the new height is printed with a decimal when needed, because the calculation is a plain division rather than an integer operation. The fewest surprises come from whole numbers. An Original width of zero or any empty field blanks the result with the fill-in prompt instead of showing an error."
+    }
+  ]
+}

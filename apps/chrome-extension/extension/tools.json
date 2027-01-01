@@ -1,7 +1,7 @@
 {
   "generatedFrom": "assets/js/tools-data.js",
   "site": "https://toolkitsmith.com",
-  "count": 161,
+  "count": 181,
   "categories": [
     {
       "id": "pdf",
@@ -241,6 +241,15 @@
       "categoryName": "Image Tools",
       "engine": "image",
       "keywords": "favicon generator, favicon ico, site icon"
+    },
+    {
+      "slug": "png-to-ico",
+      "title": "PNG to ICO",
+      "description": "Convert a PNG or JPG image into a Windows .ico favicon with 16, 32, 48, 64 and 256 px frames, packed in your browser.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "image",
+      "keywords": "png to ico, jpg to ico, favicon.ico, convert to ico"
     },
     {
       "slug": "circle-crop-image",
@@ -583,6 +592,24 @@
       "categoryName": "Developer Tools",
       "engine": "csvToJson",
       "keywords": "csv to json, convert csv"
+    },
+    {
+      "slug": "json-to-yaml",
+      "title": "JSON to YAML",
+      "description": "Convert JSON into clean block-style YAML with readable nesting and safe quoting.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "jsonToYaml",
+      "keywords": "json to yaml, convert json to yaml, yaml converter"
+    },
+    {
+      "slug": "yaml-to-json",
+      "title": "YAML to JSON",
+      "description": "Convert YAML configuration into JSON with line-by-line error messages.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "yamlToJson",
+      "keywords": "yaml to json, convert yaml to json, yaml parser"
     },
     {
       "slug": "xml-formatter",
@@ -1501,6 +1528,159 @@
       "categoryName": "Image Tools",
       "engine": "imagePalette",
       "keywords": "image palette, extract colors from image, color palette generator"
+    },
+    {
+      "slug": "totp-generator",
+      "title": "TOTP Generator (2FA Code)",
+      "description": "Generate 6- or 8-digit two-factor codes from any Base32 secret, with a live countdown. The key never leaves your browser.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "totp",
+      "keywords": "totp generator, 2fa code generator, authenticator online, rfc 6238, hmac otp"
+    },
+    {
+      "slug": "cron-expression-explainer",
+      "title": "Cron Expression Explainer",
+      "description": "Decode any 5-field cron expression into plain English and see the next 10 run times in your timezone.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "cronExplain",
+      "keywords": "cron expression explainer, crontab explained, cron schedule, cron next run"
+    },
+    {
+      "slug": "iban-validator",
+      "title": "IBAN Validator",
+      "description": "Validate one or many IBANs against ISO 13616 country lengths and the mod-97 checksum, and format them in groups of four.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "iban",
+      "keywords": "iban validator, iban checker, iban format, mod 97 checksum"
+    },
+    {
+      "slug": "vin-validator",
+      "title": "VIN Validator & Decoder",
+      "description": "Check a 17-character VIN, recompute its ISO 3779 check digit and read the manufacturer region, model year and plant code.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "vin",
+      "keywords": "vin decoder, vin validator, vin check digit, free vin check"
+    },
+    {
+      "slug": "json-to-typescript",
+      "title": "JSON to TypeScript",
+      "description": "Turn a JSON payload into clean nested TypeScript interfaces, merging arrays of objects into a single type.",
+      "category": "dev",
+      "categoryName": "Developer Tools",
+      "engine": "jsonToTs",
+      "keywords": "json to typescript, json to interface, generate types from json, ts types"
+    },
+    {
+      "slug": "spf-validator",
+      "title": "SPF Record Validator",
+      "description": "Analyse an SPF record offline: check every mechanism, count DNS lookups against the limit of 10 and flag weak qualifiers.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "spfCheck",
+      "keywords": "spf validator, spf record checker, spf lookup count, sender policy framework"
+    },
+    {
+      "slug": "dmarc-record-generator",
+      "title": "DMARC Record Generator",
+      "description": "Build a valid DMARC record with policy, subdomain policy, reporting addresses and alignment tags — plus the exact DNS host for it.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "dmarc",
+      "keywords": "dmarc generator, dmarc record, dmarc policy, _dmarc txt record"
+    },
+    {
+      "slug": "jalali-date-converter",
+      "title": "Persian (Jalali) Date Converter",
+      "description": "Convert between the Persian Solar Hijri (Jalali) calendar and Gregorian dates, with month names, leap years and the next Nowruz.",
+      "category": "calc",
+      "categoryName": "Calculators",
+      "engine": "jalali",
+      "keywords": "jalali date converter, persian date converter, shamsi date, solar hijri calendar"
+    },
+    {
+      "slug": "csv-to-markdown-table",
+      "title": "CSV to Markdown Table",
+      "description": "Turn CSV, TSV or pipe-separated rows into a clean GitHub-flavoured Markdown table with automatic column alignment.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "csvToMd",
+      "keywords": "csv to markdown, markdown table generator, tsv to markdown, csv table converter"
+    },
+    {
+      "slug": "subtitle-converter",
+      "title": "Subtitle Converter (SRT ⇄ VTT)",
+      "description": "Convert SRT to WebVTT and back, shift every cue by a number of seconds and fix timing after a frame-rate change.",
+      "category": "text",
+      "categoryName": "Text Tools",
+      "engine": "subtitle",
+      "keywords": "srt to vtt, vtt to srt, subtitle converter, shift subtitles, subtitle time offset"
+    },
+    {
+      "slug": "invoice-generator",
+      "title": "Invoice Generator",
+      "description": "Build a clean invoice with line items, tax and totals, then print it or save it as a PDF — nothing is uploaded.",
+      "category": "web",
+      "categoryName": "Web & SEO",
+      "engine": "invoice",
+      "keywords": "invoice generator, free invoice template, invoice maker, printable invoice"
+    },
+    {
+      "slug": "remove-exif-metadata",
+      "title": "EXIF Viewer & Metadata Remover",
+      "description": "See the camera, date and GPS data hidden in a photo — then strip it without re-encoding, keeping the original pixels.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "exifClean",
+      "keywords": "remove exif, exif viewer, strip metadata from photo, remove gps from photo"
+    },
+    {
+      "slug": "resize-image-to-kb",
+      "title": "Resize Image to KB",
+      "description": "Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "imageToKb",
+      "keywords": "compress image to 100kb, resize image to kb, reduce photo size, image size reducer"
+    },
+    {
+      "slug": "passport-photo-maker",
+      "title": "Passport Photo Maker",
+      "description": "Crop a photo to official passport or visa sizes (US 2×2 in, EU 35×45 mm and more) and get a printable 6×4 sheet.",
+      "category": "image",
+      "categoryName": "Image Tools",
+      "engine": "passportPhoto",
+      "keywords": "passport photo maker, id photo size, 2x2 photo, 35x45 photo, visa photo"
+    },
+    {
+      "slug": "redact-pdf",
+      "title": "Redact PDF",
+      "description": "Black out private text in a PDF and flatten the page, so the hidden content is truly removed instead of covered up.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "redactPdf",
+      "keywords": "redact pdf, black out text in pdf, remove sensitive text pdf, pdf redaction"
+    },
+    {
+      "slug": "compress-pdf",
+      "title": "Compress PDF",
+      "description": "Shrink a PDF towards a target file size by re-rendering pages at the resolution you choose — all inside your browser.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "compressPdf",
+      "keywords": "compress pdf, reduce pdf size, pdf compressor, shrink pdf to 500kb"
+    },
+    {
+      "slug": "sign-pdf",
+      "title": "Sign PDF",
+      "description": "Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.",
+      "category": "pdf",
+      "categoryName": "PDF Tools",
+      "engine": "signPdf",
+      "keywords": "sign pdf, add signature to pdf, pdf signature generator, sign document online"
     }
   ]
 }

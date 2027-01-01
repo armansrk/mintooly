@@ -1,0 +1,34 @@
+{
+  "slug": "jwt-decoder",
+  "title": "JWT Decoder",
+  "description": "Decode a JSON Web Token and inspect its header, payload and expiration.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/jwt-decoder/",
+  "howTo": [
+    "Copy the whole token, the three dot-separated parts, and paste it into the JWT token box.",
+    "The Header and Payload blocks appear as you type; press Decode to re-run the inspection after an edit.",
+    "Read the alg value in the Header to see what algorithm the issuer claims the token was signed with.",
+    "Scan the Payload for claims such as sub, iss, aud, roles or scopes — the facts the token asserts.",
+    "Look under the blocks when exp is present: the notice gives the expiry in your local time and says expired or still valid.",
+    "Copy either block with its Copy button, or clear the box and paste a second token for comparison."
+  ],
+  "faq": [
+    {
+      "question": "Does this tool verify the JWT signature?",
+      "answer": "No. The decoder only Base64Url-decodes the header and payload and shows them; the third part, the signature, is never checked or displayed. A token that decodes here can still be forged, expired or signed with a key you do not trust. Your server should verify the signature and claims before acting on any token."
+    },
+    {
+      "question": "Why do I get Could not decode this token?",
+      "answer": "The usual reasons are a truncated paste, a line break inserted mid-token, or a string that is not a JWT at all. The tool needs at least two dot-separated Base64Url segments, and both must decode to JSON. A Bearer prefix in front of the token also breaks the split, so paste only the token itself."
+    },
+    {
+      "question": "Is the expiry notice reliable?",
+      "answer": "It reads only the exp claim from the payload, compares it with your device clock and shows it in your local timezone; tokens without exp get no notice. Because nothing is verified, an expired label is a hint rather than proof. A server can reject a token for many unrelated reasons, including audience or issuer checks."
+    },
+    {
+      "question": "How is this different from the Base64 Decoder?",
+      "answer": "The Base64 Decoder returns raw characters, while a JWT is three Base64Url parts joined by dots whose header and payload are JSON. This tool splits those parts, applies the URL-safe alphabet, parses and formats both JSON objects, and adds the expiry notice. The Base64 Decoder is still useful for the signature segment or for a token wrapped in another encoding."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "sign-pdf",
+  "title": "Sign PDF",
+  "description": "Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/sign-pdf/",
+  "howTo": [
+    "Choose your file from your computer (or drag it into the box).",
+    "Pick the options you need — page ranges, order, rotation or quality.",
+    "Download the finished PDF. The original stays untouched on your device."
+  ],
+  "faq": [
+    {
+      "question": "Is Sign PDF really free?",
+      "answer": "Yes. Sign PDF is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Sign PDF upload my file?",
+      "answer": "No. Sign PDF runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Sign PDF offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Sign PDF used for?",
+      "answer": "Draw your signature and stamp it on any PDF page — drag, resize and place it, then download the signed file. It is handy for edit PDF files quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Sign PDF?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

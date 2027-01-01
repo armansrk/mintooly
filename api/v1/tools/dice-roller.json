@@ -1,0 +1,35 @@
+{
+  "slug": "dice-roller",
+  "title": "Dice Roller",
+  "description": "Roll one or more virtual dice with any number of sides.",
+  "category": "Generators",
+  "categorySlug": "generators",
+  "url": "https://toolkitsmith.com/tools/dice-roller/",
+  "howTo": [
+    "Choose the generator and set its options (length, type, quantity).",
+    "Generate — values appear instantly and can be regenerated with one click.",
+    "Copy or download what you need."
+  ],
+  "faq": [
+    {
+      "question": "Is Dice Roller really free?",
+      "answer": "Yes. Dice Roller is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Dice Roller upload my data?",
+      "answer": "No. Dice Roller runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Dice Roller offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Dice Roller used for?",
+      "answer": "Roll one or more virtual dice with any number of sides. It is handy for create random data quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Dice Roller?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

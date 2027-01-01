@@ -1,0 +1,35 @@
+{
+  "slug": "flip-image",
+  "title": "Flip Image",
+  "description": "Mirror an image horizontally or vertically without losing quality.",
+  "category": "Image Tools",
+  "categorySlug": "image-tools",
+  "url": "https://toolkitsmith.com/tools/flip-image/",
+  "howTo": [
+    "Drop an image (PNG, JPG, WebP or GIF) into the tool.",
+    "Adjust the settings — quality, dimensions, rotation or format.",
+    "Download the result and preview it side-by-side with the original."
+  ],
+  "faq": [
+    {
+      "question": "Is Flip Image really free?",
+      "answer": "Yes. Flip Image is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Flip Image upload my file?",
+      "answer": "No. Flip Image runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Flip Image offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Flip Image used for?",
+      "answer": "Mirror an image horizontally or vertically without losing quality. It is handy for prepare images quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Flip Image?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "image-to-base64",
+  "title": "Image to Base64",
+  "description": "Convert an image into a Base64 data URI for CSS, HTML or JSON.",
+  "category": "Image Tools",
+  "categorySlug": "image-tools",
+  "url": "https://toolkitsmith.com/tools/image-to-base64/",
+  "howTo": [
+    "Drop an image (PNG, JPG, WebP or GIF) into the tool.",
+    "Adjust the settings — quality, dimensions, rotation or format.",
+    "Download the result and preview it side-by-side with the original."
+  ],
+  "faq": [
+    {
+      "question": "Is Image to Base64 really free?",
+      "answer": "Yes. Image to Base64 is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Image to Base64 upload my file?",
+      "answer": "No. Image to Base64 runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Image to Base64 offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Image to Base64 used for?",
+      "answer": "Convert an image into a Base64 data URI for CSS, HTML or JSON. It is handy for prepare images quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Image to Base64?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

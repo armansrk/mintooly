@@ -1,0 +1,34 @@
+{
+  "slug": "merge-pdf",
+  "title": "Merge PDF",
+  "description": "Combine several PDF files into one tidy document. Everything runs in your browser, so nothing is uploaded.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/merge-pdf/",
+  "howTo": [
+    "Click the Choose files or drop them here box and select two or more PDFs — you can also drag a group of files onto it.",
+    "Check the order of the file names now listed in the box: that order becomes the page order in the finished document.",
+    "Press the Process file button; the status line reads Working on your file while the pages are copied.",
+    "Wait for the confirmation Merged N files into one PDF. above the result card.",
+    "Inspect the merged.pdf card: it shows the final file size and a Download button for the new document.",
+    "If a file is rejected, the error line begins with Could not process this file — remove the offending PDF and select the set again."
+  ],
+  "faq": [
+    {
+      "question": "Is my PDF uploaded to a server to be merged?",
+      "answer": "No. The files are read with the browser File API and processed by pdf-lib inside the tab; nothing is transmitted. You can disconnect from the internet after the page loads and still merge documents. The only network use is the initial download of the tool page and the bundled pdf-lib script."
+    },
+    {
+      "question": "Can I merge password-protected PDFs?",
+      "answer": "Not directly. The tool loads each file with pdf-lib’s standard loader, which throws an error on encrypted documents, and the status line then shows Could not process this file with the library’s message. Open the protected PDF in a reader, enter the password and save or print it to an unencrypted copy first, then merge that copy."
+    },
+    {
+      "question": "Why does it say Add at least two PDF files to merge?",
+      "answer": "Because a merge needs something to join. Selecting only one file shows that error when you press Process file. If you actually want to change a single document, use Extract PDF Pages, Delete PDF Pages or Split PDF instead — those accept one file and write a new document from it."
+    },
+    {
+      "question": "Will merging reduce quality or compress the PDF?",
+      "answer": "No. Pages are copied as objects, not re-rendered, so text stays sharp and searchable, images keep their original resolution and nothing is recompressed. The trade-off is that the merged file is roughly the total size of its inputs; shrink the scans or images first if the final size matters."
+    }
+  ]
+}

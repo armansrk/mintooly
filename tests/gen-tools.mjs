@@ -1,16 +1,22 @@
 // Regenerates tests/tools.json from assets/js/tools-data.js.
 // Usage: node tests/gen-tools.mjs
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..');
-const src = await readFile(path.join(repoRoot, 'assets/js/tools-data.js'), 'utf8');
+const jsDir = path.join(repoRoot, 'assets/js');
+const src = await readFile(path.join(jsDir, 'tools-data.js'), 'utf8');
 const sandbox = { window: undefined };
 sandbox.globalThis = sandbox;
 vm.runInNewContext(src, sandbox, { filename: 'tools-data.js' });
+const addonFiles = (await readdir(jsDir)).filter((f) => /^data-.*\.js$/.test(f)).sort();
+for (const file of addonFiles) {
+  const addonSrc = await readFile(path.join(jsDir, file), 'utf8');
+  vm.runInNewContext(addonSrc, sandbox, { filename: file });
+}
 const data = sandbox.ToolkitSmithData;
 if (!data || !Array.isArray(data.tools)) {
   console.error('Could not read ToolkitSmithData.tools from assets/js/tools-data.js');
