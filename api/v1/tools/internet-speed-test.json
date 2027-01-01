@@ -1,0 +1,36 @@
+{
+  "slug": "internet-speed-test",
+  "title": "Internet Speed Test",
+  "description": "Measure download speed, upload speed and latency against Cloudflare speed endpoints, live in your browser.",
+  "category": "Web & SEO",
+  "categorySlug": "web-seo-tools",
+  "url": "https://toolkitsmith.com/tools/internet-speed-test/",
+  "howTo": [
+    "Close other tabs, downloads and streaming apps so they do not compete for bandwidth.",
+    "Press Start speed test; the status line changes to Running while latency, download and upload run in order.",
+    "Watch the Download card fill live as the stream is read, then wait for the Upload card to finish.",
+    "Read the three cards — Download, Upload in Mbps and Latency in ms — and press the button again for a second reading if the first looks unusual."
+  ],
+  "faq": [
+    {
+      "question": "Does this speed test work offline?",
+      "answer": "No. It needs an internet connection because it fetches a file from and uploads data to speed.cloudflare.com. The page itself loads from cache, but no measurement is possible without the network."
+    },
+    {
+      "question": "Is my data uploaded?",
+      "answer": "Only a 2 MB block of random bytes is posted to Cloudflare’s speed endpoint to measure upload speed. No files, filenames or account data are uploaded, and ToolkitSmith never sees the traffic."
+    },
+    {
+      "question": "Why is my result lower than my plan speed?",
+      "answer": "A single browser tab is limited by JavaScript, your device’s CPU, Wi-Fi, the CDN edge and other traffic. Very fast connections (above ~500 Mbps) are usually under-reported; close other tabs and try a wired connection for a cleaner reading."
+    },
+    {
+      "question": "Is the latency figure the same as ping?",
+      "answer": "No. It is an HTTP request round-trip time from your browser to Cloudflare, including DNS and TLS on the first request. A terminal ICMP ping measures a different protocol and may show a different number."
+    },
+    {
+      "question": "Is the test free and does it store results?",
+      "answer": "Yes, it is free with no account. Results are shown only in your browser and are not saved by ToolkitSmith."
+    }
+  ]
+}

@@ -1998,6 +1998,78 @@
     "page": "tools/technical-analysis-chart/index.html"
   },
   {
+    "slug": "internet-speed-test",
+    "name": "Internet Speed Test",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "speedTest",
+    "params": {},
+    "page": "tools/internet-speed-test/index.html"
+  },
+  {
+    "slug": "ping-test",
+    "name": "Ping Test & Jitter",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "pingTest",
+    "params": {},
+    "page": "tools/ping-test/index.html"
+  },
+  {
+    "slug": "what-is-my-ip",
+    "name": "What Is My IP?",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "whatIsMyIp",
+    "params": {},
+    "page": "tools/what-is-my-ip/index.html"
+  },
+  {
+    "slug": "webrtc-leak-test",
+    "name": "WebRTC Leak Test",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "webrtcLeak",
+    "params": {},
+    "page": "tools/webrtc-leak-test/index.html"
+  },
+  {
+    "slug": "dns-lookup",
+    "name": "DNS Lookup",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "dnsLookup",
+    "params": {},
+    "page": "tools/dns-lookup/index.html"
+  },
+  {
+    "slug": "whois-lookup",
+    "name": "WHOIS Lookup",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "whoisLookup",
+    "params": {},
+    "page": "tools/whois-lookup/index.html"
+  },
+  {
+    "slug": "http-header-checker",
+    "name": "HTTP Header Checker",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "httpHeaders",
+    "params": {},
+    "page": "tools/http-header-checker/index.html"
+  },
+  {
+    "slug": "port-checker",
+    "name": "Port Checker",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "portChecker",
+    "params": {},
+    "page": "tools/port-checker/index.html"
+  },
+  {
     "slug": "recipe-scaler",
     "name": "Recipe Scaler",
     "category": "cooking",
