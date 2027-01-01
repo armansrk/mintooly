@@ -102,6 +102,56 @@ await saveFixture('pdf-5.pdf', buildPdf(['P1', 'P2', 'P3', 'P4', 'P5']));
 await saveFixture('pdf-scanned.pdf', buildPdf(['', '']));
 await saveFixture('pdf-empty.pdf', buildPdf(['', '']));
 
+/* metadata fixtures */
+function withPngChunks(png, extra) {
+  const insertAt = 8 + 25; // signature + IHDR chunk
+  return Buffer.concat([png.subarray(0, insertAt), ...extra, png.subarray(insertAt)]);
+}
+function tiffWithMakeModel(make, model) {
+  const makeB = Buffer.concat([Buffer.from(make, 'latin1'), Buffer.from([0])]);
+  const modelB = Buffer.concat([Buffer.from(model, 'latin1'), Buffer.from([0])]);
+  const ifdOffset = 8;
+  const ifdSize = 2 + 2 * 12 + 4;
+  const makeOffset = ifdOffset + ifdSize;
+  const modelOffset = makeOffset + makeB.length;
+  const tiff = Buffer.alloc(modelOffset + modelB.length);
+  tiff.write('II', 0, 'latin1');
+  tiff.writeUInt16LE(0x2a, 2);
+  tiff.writeUInt32LE(ifdOffset, 4);
+  tiff.writeUInt16LE(2, ifdOffset);
+  let e = ifdOffset + 2;
+  tiff.writeUInt16LE(0x010f, e); tiff.writeUInt16LE(2, e + 2); tiff.writeUInt32LE(makeB.length, e + 4); tiff.writeUInt32LE(makeOffset, e + 8); e += 12;
+  tiff.writeUInt16LE(0x0110, e); tiff.writeUInt16LE(2, e + 2); tiff.writeUInt32LE(modelB.length, e + 4); tiff.writeUInt32LE(modelOffset, e + 8); e += 12;
+  tiff.writeUInt32LE(0, e);
+  makeB.copy(tiff, makeOffset);
+  modelB.copy(tiff, modelOffset);
+  return tiff;
+}
+function jpegSegment(marker, payload) {
+  const head = Buffer.alloc(4);
+  head[0] = 0xff; head[1] = marker;
+  head.writeUInt16BE(payload.length + 2, 2);
+  return Buffer.concat([head, payload]);
+}
+function makeExifJpeg() {
+  const exifPayload = Buffer.concat([Buffer.from('Exif\0\0', 'latin1'), tiffWithMakeModel('AcmeCam', 'Model X')]);
+  const app0 = jpegSegment(0xe0, Buffer.from('JFIF\0\x01\x01\0\0\x01\0\x01\0\0', 'latin1'));
+  const app1 = jpegSegment(0xe1, exifPayload);
+  const com = jpegSegment(0xfe, Buffer.from('Created by QA', 'latin1'));
+  const sos = jpegSegment(0xda, Buffer.from([0x01, 0x01, 0x00, 0x00, 0x3f, 0x00]));
+  const scan = Buffer.from([0x12, 0x34, 0x56, 0x78, 0xff, 0xd9]);
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), app0, app1, com, sos, scan]);
+}
+await saveFixture('meta-200x100.png', withPngChunks(makePng(200, 100, () => [0, 128, 255]), [
+  pngChunk('tEXt', Buffer.from('Comment\0QA payload', 'latin1')),
+  pngChunk('eXIf', Buffer.from([0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00])),
+]));
+await saveFixture('exif-100x80.jpg', makeExifJpeg());
+await saveFixture('noise-640x480.png', makePng(640, 480, (x, y) => {
+  const v = (x * 37 + y * 91 + ((x * y) % 251)) & 255;
+  return [v, (v * 5 + 17) & 255, (v * 11 + 43) & 255];
+}));
+
 /* ----------------------------- byte validators ----------------------------- */
 
 function assertPdf(buf) {
@@ -171,6 +221,19 @@ const downloadCard = async (page, nameSubstr) => {
   const [d] = await Promise.all([page.waitForEvent('download'), card.locator('a').click()]);
   return { name: d.suggestedFilename(), buf: await readFile(await d.path()) };
 };
+const cardMetaOf = async (page, nameSubstr) => {
+  const card = await waitCard(page, nameSubstr);
+  return card.locator('small').textContent();
+};
+// The site has a sticky header; scroll the element so its top sits 150px down the viewport before aiming the mouse.
+const revealBox = async (locator) => {
+  await locator.evaluate((el) => {
+    const r = el.getBoundingClientRect();
+    window.scrollTo({ top: window.scrollY + r.top - 150, left: 0, behavior: 'instant' });
+  });
+  await locator.page().waitForTimeout(50);
+  return locator.boundingBox();
+};
 const clickProcess = (page) => page.locator('#tool-mount button:has-text("Process file")').click();
 const statusHas = (page, text) => page.locator('#tool-mount .tn-status', { hasText: text }).waitFor({ timeout: 45000 });
 const outputText = (page) => page.locator('#tool-mount textarea.tn-output').first().inputValue();
@@ -208,6 +271,43 @@ const pdfInspect = (page, buf) => {
     return pages;
   }, buf.toString('base64'));
 };
+
+const pdfRenderPage = (page, buf, pageNum) => page.evaluate(async ({ b64, pageNum }) => {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  if (!window.pdfjsLib) {
+    await Nivra.loadScript(Nivra.asset('assets/vendor/pdf.min.js'));
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = Nivra.asset('assets/vendor/pdf.worker.min.js');
+  }
+  const doc = await window.pdfjsLib.getDocument({ data: bytes }).promise;
+  const pg = await doc.getPage(pageNum);
+  const vp = pg.getViewport({ scale: 1 });
+  const c = document.createElement('canvas');
+  c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, c.width, c.height);
+  await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+  window.__e2ePdfCanvas = c;
+  window.__e2ePdfCtx = ctx;
+  return [c.width, c.height];
+}, { b64: buf.toString('base64'), pageNum });
+
+const pdfPixelsAt = (page, pts) => page.evaluate((pts) => {
+  const c = window.__e2ePdfCanvas, ctx = window.__e2ePdfCtx;
+  return pts.map(([fx, fy]) => Array.from(ctx.getImageData(Math.round(fx * c.width), Math.round(fy * c.height), 1, 1).data));
+}, pts);
+
+const pdfDarkPixels = (page, rect = [0, 0, 1, 1]) => page.evaluate((rect) => {
+  const c = window.__e2ePdfCanvas, ctx = window.__e2ePdfCtx;
+  const x0 = Math.round(rect[0] * c.width), y0 = Math.round(rect[1] * c.height);
+  const w = Math.max(1, Math.round((rect[2] - rect[0]) * c.width)), h = Math.max(1, Math.round((rect[3] - rect[1]) * c.height));
+  const d = ctx.getImageData(x0, y0, w, h).data;
+  let n = 0;
+  for (let i = 0; i < d.length; i += 4) if (d[i] < 128 && d[i + 1] < 128 && d[i + 2] < 128) n++;
+  return n;
+}, rect);
 
 /* --------------------------------- PDF specs -------------------------------- */
 
@@ -734,5 +834,263 @@ export default {
     assert.deepEqual(hexes, ['#0000FF', '#FF0000']);
     assert.equal(await outputText(page), ':root {\n  --color-1: #ff0000;\n  --color-2: #0000ff;\n}\n');
     await statusHas(page, 'Extracted 2 dominant colours from split-200x100.png.');
+  },
+
+  /* -------------------------- metadata / resize / passport -------------------------- */
+
+  'remove-exif-metadata': async (page) => {
+    const infoRows = () => page.locator('#tool-mount .tn-table tbody tr').evaluateAll((trs) =>
+      Object.fromEntries(trs.map((tr) => [tr.querySelector('th').textContent, tr.querySelector('td').textContent])));
+    const chunkTypes = (b) => {
+      const out = [];
+      let i = 8;
+      while (i + 8 <= b.length) {
+        const len = b.readUInt32BE(i);
+        out.push(b.subarray(i + 4, i + 8).toString('ascii'));
+        i += 12 + len;
+      }
+      return out;
+    };
+    const idat = (b) => {
+      let i = 8;
+      while (i + 8 <= b.length) {
+        const len = b.readUInt32BE(i);
+        if (b.subarray(i + 4, i + 8).toString('ascii') === 'IDAT') return b.subarray(i + 8, i + 8 + len);
+        i += 12 + len;
+      }
+      return null;
+    };
+
+    await upload(page, 'meta-200x100.png');
+    await statusHas(page, 'File loaded.');
+    assert.deepEqual(await infoRows(), { 'EXIF chunk': 'Present', 'Text metadata': 'Present' });
+    const png = await downloadCard(page, 'meta-200x100-clean.png');
+    assert.equal(png.name, 'meta-200x100-clean.png');
+    assert.deepEqual(pngSize(png.buf), [200, 100]);
+    assert.deepEqual(chunkTypes(png.buf), ['IHDR', 'IDAT', 'IEND'], 'tEXt and eXIf chunks are stripped, pixel chunks kept');
+    assert.deepEqual(idat(png.buf), idat(await readFile(FILES['meta-200x100.png'])), 'IDAT data is byte-identical (no re-encoding)');
+    assert.ok((await page.locator('#tool-mount .tn-file-card small').first().textContent()).endsWith('· metadata stripped'));
+
+    await upload(page, 'exif-100x80.jpg');
+    await statusHas(page, 'File loaded.');
+    assert.deepEqual(await infoRows(), { Make: 'AcmeCam', Model: 'Model X', 'Segments removed': '0xE1, 0xFE' });
+    assert.ok((await page.locator('#tool-mount .tn-table-wrap .tn-hint').textContent()).includes('without re-encoding the image'));
+    const jpg = await downloadCard(page, 'exif-100x80-clean.jpg');
+    assert.equal(jpg.name, 'exif-100x80-clean.jpg');
+    assert.equal(jpg.buf.subarray(0, 2).toString('hex'), 'ffd8', 'JPEG SOI kept');
+    assert.equal(jpg.buf.subarray(-2).toString('hex'), 'ffd9', 'JPEG EOI kept');
+    assert.ok(jpg.buf.includes(Buffer.from([0xff, 0xe0])), 'JFIF APP0 segment kept');
+    assert.ok(!jpg.buf.includes(Buffer.from([0xff, 0xe1])), 'APP1 EXIF segment removed');
+    assert.ok(!jpg.buf.includes(Buffer.from([0xff, 0xfe])), 'COM comment segment removed');
+    assert.ok(jpg.buf.length < (await readFile(FILES['exif-100x80.jpg'])).length, 'clean JPEG is smaller than the original');
+  },
+
+  'resize-image-to-kb': async (page) => {
+    const target = page.locator('#tool-mount label.tn-field:has-text("Target size (KB)") input');
+    const maxWidth = page.locator('#tool-mount label.tn-field:has-text("Max width in px") input');
+    const format = page.locator('#tool-mount select.tn-select');
+    const status = () => page.locator('#tool-mount .tn-status').textContent();
+    // Fire only "change" so a single run is queued (selectOption also fires "input", doubling the run).
+    const changeFormat = (value) => format.evaluate((el, v) => { el.value = v; el.dispatchEvent(new Event('change', { bubbles: true })); }, value);
+
+    await upload(page, 'noise-640x480.png');
+    const card100 = await waitCard(page, '-100kb.jpg');
+    const meta100 = await card100.locator('small').textContent();
+    const m100 = meta100.match(/^(.+) · (\d+)×(\d+) · quality (\d+)%$/);
+    assert.ok(m100, `card reports size, dimensions and quality: ${meta100}`);
+    const jpg100 = await downloadCard(page, '-100kb.jpg');
+    assert.equal(jpg100.name, 'noise-640x480-100kb.jpg');
+    assert.deepEqual(jpegSize(jpg100.buf), [Number(m100[2]), Number(m100[3])], 'JPEG dimensions match the reported ones');
+    assert.ok(jpg100.buf.length <= 100 * 1024, `JPEG fits the 100 KB budget (${jpg100.buf.length} bytes)`);
+    assert.ok(Number(m100[2]) <= 640 && Number(m100[3]) <= 480);
+    assert.match(await status(), /^Fit under 100 KB at \d+×\d+ \(was /);
+
+    await changeFormat('image/webp');
+    await waitCard(page, '-100kb.webp');
+    await target.fill('25');
+    await waitCard(page, '-25kb.webp');
+    const webp25 = await downloadCard(page, '-25kb.webp');
+    assert.equal(webp25.name, 'noise-640x480-25kb.webp');
+    assertWebp(webp25.buf);
+    assert.ok(webp25.buf.length <= 25 * 1024, `WebP fits the 25 KB budget (${webp25.buf.length} bytes)`);
+
+    await changeFormat('image/jpeg');
+    await waitCard(page, '-25kb.jpg');
+    await maxWidth.fill('200');
+    await page.waitForFunction(() => {
+      const s = document.querySelector('#tool-mount .tn-status');
+      return s && /^Fit under 25 KB at 200×150/.test(s.textContent);
+    }, null, { timeout: 45000 });
+    await target.fill('50');
+    await page.waitForFunction(() => {
+      const s = document.querySelector('#tool-mount .tn-status');
+      return s && /^Fit under 50 KB at 200×150/.test(s.textContent);
+    }, null, { timeout: 45000 });
+    const jpg50 = await downloadCard(page, '-50kb.jpg');
+    assert.equal(jpg50.name, 'noise-640x480-50kb.jpg');
+    assert.deepEqual(jpegSize(jpg50.buf), [200, 150], 'max width 200 scales 640x480 down to 200x150');
+    assert.ok(jpg50.buf.length <= 50 * 1024, `JPEG fits the 50 KB budget (${jpg50.buf.length} bytes)`);
+  },
+
+  'passport-photo-maker': async (page) => {
+    const specSel = page.locator('#tool-mount select.tn-select');
+    const dims = page.locator('#tool-mount p.tn-hint');
+    const cardMeta = (substr) => page.locator('#tool-mount .tn-file-card').filter({ hasText: substr }).locator('small').textContent();
+
+    await upload(page, 'split-200x100.png');
+    await waitCard(page, '-51x51mm.jpg');
+    assert.equal(await dims.textContent(), '51 × 51 mm at 300 DPI = 602 × 602 px');
+    assert.deepEqual(await page.evaluate(() => { const c = document.querySelector('#tool-mount canvas'); return [c.width, c.height]; }), [602, 602]);
+    assert.ok((await cardMeta('-51x51mm.jpg')).startsWith('602×602 px · '));
+    const us = await downloadCard(page, '-51x51mm.jpg');
+    assert.equal(us.name, 'split-200x100-51x51mm.jpg');
+    assert.deepEqual(jpegSize(us.buf), [602, 602], 'US 2×2 in at 300 DPI is 602×602 px');
+    assert.equal(await cardMeta('-print-sheet-4x6.jpg'), '2 photos on a 6×4 inch sheet');
+    const usSheet = await downloadCard(page, '-print-sheet-4x6.jpg');
+    assert.equal(usSheet.name, 'split-200x100-print-sheet-4x6.jpg');
+    assert.deepEqual(jpegSize(usSheet.buf), [1800, 1200], 'print sheet is a 6×4 inch 300 DPI canvas');
+
+    await specSel.selectOption('eu');
+    const eu = await downloadCard(page, '-35x45mm.jpg');
+    assert.equal(eu.name, 'split-200x100-35x45mm.jpg');
+    assert.deepEqual(jpegSize(eu.buf), [413, 531], 'EU 35×45 mm at 300 DPI is 413×531 px');
+    assert.equal(await dims.textContent(), '35 × 45 mm at 300 DPI = 413 × 531 px');
+    assert.equal(await cardMeta('-print-sheet-4x6.jpg'), '8 photos on a 6×4 inch sheet');
+  },
+
+  /* ------------------------------- PDF additions ------------------------------- */
+
+  'redact-pdf': async (page) => {
+    const overlay = page.locator('#tool-mount canvas').nth(1);
+    const info = page.locator('#tool-mount span.tn-hint');
+    const apply = page.locator('#tool-mount button:has-text("Apply redaction & download")');
+
+    await upload(page, 'pdf-2.pdf');
+    await page.waitForFunction(() => {
+      const el = document.querySelector('#tool-mount span.tn-hint');
+      return el && el.textContent === 'Page 1 of 2 · 0 boxes across the document';
+    }, null, { timeout: 45000 });
+    assert.equal(await info.textContent(), 'Page 1 of 2 · 0 boxes across the document');
+
+    await apply.click();
+    await statusHas(page, 'Draw at least one black box first.');
+    assert.equal(await page.locator('#tool-mount .tn-file-card').count(), 0, 'no download without a redaction box');
+
+    const drag = async (x0, y0, x1, y1) => {
+      const box = await revealBox(overlay);
+      await page.mouse.move(box.x + box.width * x0, box.y + box.height * y0);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * x1, box.y + box.height * y1, { steps: 4 });
+      await page.mouse.up();
+    };
+    await drag(0.2, 0.2, 0.6, 0.4);
+    assert.equal(await info.textContent(), 'Page 1 of 2 · 1 box across the document');
+    await drag(0.1, 0.1, 0.3, 0.2);
+    assert.equal(await info.textContent(), 'Page 1 of 2 · 2 boxes across the document');
+    await page.locator('#tool-mount button:has-text("Undo box on this page")').click();
+    assert.equal(await info.textContent(), 'Page 1 of 2 · 1 box');
+    await page.locator('#tool-mount button:has-text("Next page")').click();
+    await page.waitForFunction(() => document.querySelector('#tool-mount span.tn-hint').textContent.startsWith('Page 2 of 2'));
+    await drag(0.1, 0.1, 0.3, 0.2);
+    assert.equal(await info.textContent(), 'Page 2 of 2 · 2 boxes across the document');
+
+    await apply.click();
+    await statusHas(page, 'Redaction applied');
+    const { name, buf } = await downloadCard(page, 'redacted.pdf');
+    assert.equal(name, 'redacted.pdf');
+    assert.ok((await cardMetaOf(page, 'redacted.pdf')).endsWith('· 2 areas permanently removed'));
+    const pages = await pdfInspect(page, buf);
+    assert.equal(pages.length, 2);
+    assert.deepEqual(pages.map((p) => p.text), ['', ''], 'pages are flattened, so the original text no longer exists');
+    assert.deepEqual(pages.map((p) => [p.width, p.height]), [[612, 792], [612, 792]]);
+
+    await pdfRenderPage(page, buf, 1);
+    const [inside, outside] = await pdfPixelsAt(page, [[0.4, 0.3], [0.85, 0.85]]);
+    assert.ok(inside[0] < 40 && inside[1] < 40 && inside[2] < 40, `area under the box is solid black, got ${inside}`);
+    assert.ok(outside[0] > 200 && outside[1] > 200 && outside[2] > 200, `area outside the box stays white, got ${outside}`);
+    await pdfRenderPage(page, buf, 2);
+    const [inside2] = await pdfPixelsAt(page, [[0.2, 0.15]]);
+    assert.ok(inside2[0] < 40 && inside2[1] < 40 && inside2[2] < 40, 'page 2 box is black as well');
+  },
+
+  'compress-pdf': async (page) => {
+    const status = () => page.locator('#tool-mount .tn-status').textContent();
+    await upload(page, 'pdf-2.pdf');
+    await page.waitForFunction(() => {
+      const s = document.querySelector('#tool-mount .tn-status');
+      const card = document.querySelector('#tool-mount .tn-file-card');
+      return card && s && (s.textContent.startsWith('Done —') || s.textContent.startsWith('This PDF was already well optimised'));
+    }, null, { timeout: 45000 });
+    const first = await downloadCard(page, '-compressed.pdf');
+    assert.equal(first.name, 'pdf-2-compressed.pdf');
+    let pages = await pdfInspect(page, first.buf);
+    assert.equal(pages.length, 2, 'both pages kept');
+    assert.deepEqual(pages.map((p) => p.text), ['', ''], 'pages were rasterised to images');
+    await pdfRenderPage(page, first.buf, 1);
+    const dark = await pdfDarkPixels(page);
+    assert.ok(dark > 500, `rasterised page still carries the original text pixels (${dark} dark pixels)`);
+
+    await page.locator('#tool-mount input[type=number]').fill('50');
+    await page.locator('#tool-mount select.tn-select').selectOption('1.2');
+    await page.locator('#tool-mount button:has-text("Apply settings")').click();
+    await page.waitForFunction(() => {
+      const s = document.querySelector('#tool-mount .tn-status');
+      return s && (s.textContent.startsWith('Done —') || s.textContent.startsWith('This PDF was already well optimised') || s.textContent.startsWith('Could not compress'));
+    }, null, { timeout: 45000 });
+    const second = await downloadCard(page, '-compressed.pdf');
+    assertPdf(second.buf);
+    pages = await pdfInspect(page, second.buf);
+    assert.equal(pages.length, 2, 'custom settings still produce a two-page PDF');
+    assert.deepEqual(pages.map((p) => [p.width, p.height]), [[612, 792], [612, 792]]);
+  },
+
+  'sign-pdf': async (page) => {
+    const sig = page.locator('#tool-mount canvas').first();
+    const status = () => page.locator('#tool-mount .tn-status').textContent();
+    const sign = page.locator('#tool-mount button:has-text("Sign PDF")');
+
+    await sign.click();
+    assert.equal(await status(), 'Choose a PDF first.');
+    await upload(page, 'pdf-2.pdf');
+    assert.equal(await status(), 'PDF loaded — press “Sign PDF”.');
+    await sign.click();
+    assert.equal(await status(), 'Draw your signature first.');
+
+    await sig.scrollIntoViewIfNeeded();
+    const box = await revealBox(sig);
+    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.4);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.35, box.y + box.height * 0.6, { steps: 4 });
+    await page.mouse.move(box.x + box.width * 0.55, box.y + box.height * 0.35, { steps: 4 });
+    await page.mouse.up();
+
+    await sign.click();
+    await statusHas(page, 'Signed page 2 of 2.');
+    assert.ok((await cardMetaOf(page, '-signed.pdf')).endsWith('· signed on page 2'));
+    const first = await downloadCard(page, '-signed.pdf');
+    assert.equal(first.name, 'pdf-2-signed.pdf');
+    const pages = await pdfInspect(page, first.buf);
+    assert.equal(pages.length, 2);
+    assert.deepEqual(pages.map((p) => p.text), ['Alpha page one', 'Beta page two'], 'original selectable text is preserved');
+    await pdfRenderPage(page, first.buf, 2);
+    const inkBr = await pdfDarkPixels(page, [0.5, 0.5, 1, 1]);
+    assert.ok(inkBr > 50, `signature ink rendered in the bottom-right of page 2 (${inkBr} dark pixels)`);
+    await pdfRenderPage(page, first.buf, 1);
+    assert.equal(await pdfDarkPixels(page, [0.5, 0.5, 1, 1]), 0, 'page 1 has no signature');
+
+    await page.locator('#tool-mount input[type=text]').fill('Ada Lovelace');
+    await page.locator('#tool-mount button:has-text("Use typed name")').click();
+    await page.locator('#tool-mount select.tn-select').nth(0).selectOption('first');
+    await page.locator('#tool-mount select.tn-select').nth(1).selectOption('tl');
+    await page.locator('#tool-mount input[type=number]').nth(1).fill('40');
+    await sign.click();
+    await statusHas(page, 'Signed page 1 of 2.');
+    const second = await downloadCard(page, '-signed.pdf');
+    const pages2 = await pdfInspect(page, second.buf);
+    assert.deepEqual(pages2.map((p) => p.text), ['Alpha page one', 'Beta page two']);
+    await pdfRenderPage(page, second.buf, 1);
+    assert.ok(await pdfDarkPixels(page, [0, 0, 0.5, 0.5]) > 50, 'typed signature lands in the top-left of page 1');
+    await pdfRenderPage(page, second.buf, 2);
+    assert.equal(await pdfDarkPixels(page, [0.5, 0.5, 1, 1]), 0, 'page 2 is left unsigned in this pass');
   },
 };

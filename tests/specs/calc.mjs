@@ -373,4 +373,56 @@ export default {
     await setInput(page, 'Hours worked per week', 40);
     await expectResult(page, { main: '25.00', rows: { 'Per week': '1,000.00', 'Per month': '4,333.33', 'Per year': '52,000.00' } });
   },
+
+  'jalali-date-converter': async (page) => {
+    const rows = () => page.locator('#tool-mount table.tn-table tbody tr').evaluateAll((trs) =>
+      Object.fromEntries(trs.map((tr) => [tr.querySelector('th').textContent, tr.querySelector('td').textContent]))
+    );
+    await setInput(page, 'Gregorian date', '2024-03-20');
+    assert.deepEqual(await rows(), {
+      Gregorian: 'Wednesday, 20 March 2024',
+      'Jalali (Solar Hijri)': 'Wednesday, 1 Farvardin 1403',
+      ISO: '2024-03-20',
+      'Jalali year length': 'Leap year (366 days) — Esfand has 30 days',
+      'Next Nowruz': '2025-03-21 — 366 days away',
+    });
+    assert.equal(await field(page, 'Jalali year').locator('input').inputValue(), '1403');
+    assert.equal(await field(page, 'Month').locator('select').inputValue(), '1');
+    assert.equal(await field(page, 'Day').locator('select').inputValue(), '1');
+
+    await setInput(page, 'Jalali year', '1402');
+    await setSelect(page, 'Month', '12');
+    await setSelect(page, 'Day', '29');
+    assert.equal(await field(page, 'Gregorian date').locator('input').inputValue(), '2024-03-19');
+    assert.deepEqual(await rows(), {
+      Gregorian: 'Tuesday, 19 March 2024',
+      'Jalali (Solar Hijri)': 'Tuesday, 29 Esfand 1402',
+      ISO: '2024-03-19',
+      'Jalali year length': 'Common year (365 days) — Esfand has 29 days',
+      'Next Nowruz': '2024-03-20 — 1 day away',
+    });
+
+    await setSelect(page, 'Day', '30');
+    assert.equal(await field(page, 'Day').locator('select').inputValue(), '29', 'day clamps to Esfand 29 in a common year');
+    assert.equal(await field(page, 'Gregorian date').locator('input').inputValue(), '2024-03-19');
+
+    await setInput(page, 'Jalali year', '1403');
+    await setSelect(page, 'Day', '30');
+    assert.equal(await field(page, 'Gregorian date').locator('input').inputValue(), '2025-03-20', 'Esfand 30 exists in leap year 1403');
+    assert.equal((await rows())['Jalali (Solar Hijri)'], 'Thursday, 30 Esfand 1403');
+
+    await setInput(page, 'Gregorian date', '2000-01-01');
+    let r = await rows();
+    assert.equal(r['Jalali (Solar Hijri)'], 'Saturday, 11 Dey 1378');
+    assert.equal(r['Gregorian'], 'Saturday, 1 January 2000');
+    assert.equal(r.ISO, '2000-01-01');
+
+    const T = new Date('2027-06-15T12:00:00Z');
+    await page.clock.install({ time: T });
+    await page.clock.setFixedTime(T);
+    await page.locator('#tool-mount button:has-text("Today")').click();
+    assert.equal(await field(page, 'Gregorian date').locator('input').inputValue(), '2027-06-15');
+    r = await rows();
+    assert.equal(r['Jalali (Solar Hijri)'], 'Tuesday, 25 Khordad 1406');
+  },
 };
