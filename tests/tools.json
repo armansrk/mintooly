@@ -1922,6 +1922,15 @@
     "page": "tools/sign-pdf/index.html"
   },
   {
+    "slug": "protect-pdf",
+    "name": "Protect PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "protectPdf",
+    "params": {},
+    "page": "tools/protect-pdf/index.html"
+  },
+  {
     "slug": "technical-analysis-chart",
     "name": "Technical Analysis Chart",
     "category": "calc",

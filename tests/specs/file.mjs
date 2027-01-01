@@ -208,6 +208,28 @@ const pdfInspect = (page, buf) => {
     return pages;
   }, buf.toString('base64'));
 };
+const pdfOpenAttempt = (page, buf, password) => page.evaluate(async ({ b64, password }) => {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  if (!window.pdfjsLib) {
+    await Nivra.loadScript(Nivra.asset('assets/vendor/pdf.min.js'));
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = Nivra.asset('assets/vendor/pdf.worker.min.js');
+  }
+  try {
+    const params = { data: bytes };
+    if (password !== null) params.password = password;
+    const doc = await window.pdfjsLib.getDocument(params).promise;
+    const pg = await doc.getPage(1);
+    const content = await pg.getTextContent();
+    const text = content.items.map((it) => it.str).join(' ').replace(/\s+/g, ' ').trim();
+    const numPages = doc.numPages;
+    await doc.destroy();
+    return { ok: true, numPages, text };
+  } catch (err) {
+    return { ok: false, name: err && err.name, message: String((err && err.message) || err) };
+  }
+}, { b64: buf.toString('base64'), password });
 
 /* --------------------------------- PDF specs -------------------------------- */
 
@@ -734,5 +756,40 @@ export default {
     assert.deepEqual(hexes, ['#0000FF', '#FF0000']);
     assert.equal(await outputText(page), ':root {\n  --color-1: #ff0000;\n  --color-2: #0000ff;\n}\n');
     await statusHas(page, 'Extracted 2 dominant colours from split-200x100.png.');
+  },
+
+  'protect-pdf': async (page) => {
+    await upload(page, 'pdf-3.pdf');
+    await page.locator('#tool-mount .tn-status', { hasText: 'PDF loaded' }).waitFor({ timeout: 20000 });
+    await page.locator('#tool-mount button:has-text("Protect PDF")').click();
+    await statusHas(page, 'Enter a password first');
+    assert.equal(await page.locator('#tool-mount .tn-file-card').count(), 0, 'no file produced without a password');
+
+    const pw = page.locator('#tool-mount input[type=password]');
+    assert.equal(await pw.count(), 2, 'password and confirm fields are present');
+    await pw.nth(0).fill('correct horse');
+    await pw.nth(1).fill('different');
+    await page.locator('#tool-mount button:has-text("Protect PDF")').click();
+    await statusHas(page, 'The two passwords do not match');
+
+    await pw.nth(1).fill('correct horse');
+    await page.locator('#tool-mount button:has-text("Protect PDF")').click();
+    const { name, buf } = await downloadCard(page, 'pdf-3-protected.pdf');
+    assert.equal(name, 'pdf-3-protected.pdf');
+    assertPdf(buf);
+    await statusHas(page, 'Protected 3 pages');
+
+    const noPw = await pdfOpenAttempt(page, buf, null);
+    assert.equal(noPw.ok, false, 'encrypted PDF must not open without a password');
+    assert.equal(noPw.name, 'PasswordException');
+
+    const wrong = await pdfOpenAttempt(page, buf, 'wrong password');
+    assert.equal(wrong.ok, false, 'wrong password must be rejected');
+    assert.equal(wrong.name, 'PasswordException');
+
+    const right = await pdfOpenAttempt(page, buf, 'correct horse');
+    assert.equal(right.ok, true, 'correct password opens the PDF: ' + right.message);
+    assert.equal(right.numPages, 3, 'page count matches the source');
+    assert.equal(right.text, 'First', 'first page text decrypts');
   },
 };
