@@ -15,8 +15,21 @@ const OG_IMAGE = `${SITE}/assets/og-image.png`;
 const JS_DIR = path.join(ROOT, 'assets/js');
 await import(pathToFileURL(path.join(JS_DIR, 'tools-data.js')).href);
 const EXTRA_DATA_FILES = fs.readdirSync(JS_DIR).filter((f) => /^data-.*\.js$/.test(f)).sort();
-for (const file of EXTRA_DATA_FILES) await import(pathToFileURL(path.join(JS_DIR, file)).href);
+const DATA_FILE_BY_CAT = {};
+for (const file of EXTRA_DATA_FILES) {
+  const before = globalThis.ToolkitSmithData.categories.length;
+  await import(pathToFileURL(path.join(JS_DIR, file)).href);
+  for (const c of globalThis.ToolkitSmithData.categories.slice(before)) DATA_FILE_BY_CAT[c.id] = file;
+}
 const ENGINE_FILES = fs.readdirSync(JS_DIR).filter((f) => /^engines-.*\.js$/.test(f)).sort();
+const ENGINE_BY_NAME = {};
+for (const file of ENGINE_FILES) {
+  const src = fs.readFileSync(path.join(JS_DIR, file), 'utf8');
+  for (const m of src.matchAll(/registerEngine\('([^']+)'/g)) {
+    if (ENGINE_BY_NAME[m[1]] && ENGINE_BY_NAME[m[1]] !== file) throw new Error(`Engine ${m[1]} registered in both ${ENGINE_BY_NAME[m[1]]} and ${file}`);
+    ENGINE_BY_NAME[m[1]] = file;
+  }
+}
 const { tools, categories } = globalThis.ToolkitSmithData;
 const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
@@ -185,9 +198,12 @@ const guidesSection = (list) => list.length ? `<section class="tn-panel">
 
 function engineScripts(depth = 2, tool = null) {
   const p = depth === 0 ? '' : depth === 1 ? '../' : '../../';
-  const chart = tool && tool.engine === 'chart' ? `\n<link rel="stylesheet" href="${p}assets/chart.css"><script src="${p}assets/js/engines-chart.js"></script>` : '';
-  return ['tools-data.js', ...EXTRA_DATA_FILES, 'core.js', ...ENGINE_FILES]
-    .map((f) => `<script src="${p}assets/js/${f}"></script>`).join('\n') + chart + `\n<script src="${p}assets/js/config.js"></script>\n<script src="${p}assets/js/app.js"></script>`;
+  const dataFiles = tool && DATA_FILE_BY_CAT[tool.cat] ? [DATA_FILE_BY_CAT[tool.cat]] : [];
+  const engineFiles = tool ? [ENGINE_BY_NAME[tool.engine]] : ENGINE_FILES;
+  if (tool && !engineFiles[0]) throw new Error(`Tool ${tool.slug} uses unknown engine ${tool.engine}`);
+  const chart = tool && tool.engine === 'chart' ? `\n<link rel="stylesheet" href="${p}assets/chart.css">` : '';
+  return ['tools-data.js', ...dataFiles, 'core.js', ...engineFiles]
+    .map((f) => `<script src="${p}assets/js/${f}" defer></script>`).join('\n') + chart + `\n<script src="${p}assets/js/config.js" defer></script>\n<script src="${p}assets/js/app.js" defer></script>`;
 }
 
 /* ============================ EMBED PAGES ============================ */
@@ -257,10 +273,10 @@ ${header(1)}
   </div>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -466,10 +482,10 @@ ${header(2, { kind: 'category', slug: cat.id, enPath: `/categories/${slug}/` })}
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/tools-data.js" defer></script>
+<script src="../../assets/js/core.js" defer></script>
+<script src="../../assets/js/config.js" defer></script>
+<script src="../../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -539,10 +555,10 @@ ${header(1, { kind: 'tools', enPath: '/tools/' })}
   ${letters.map((l) => `<section class="tn-panel" id="az-${l}"><h2>${l}</h2><ul class="tn-az-list">${groups[l].map((t) => `<li><a href="./${t.slug}/index.html">${esc(t.title)}</a><small>${esc(t.desc)}</small></li>`).join('')}</ul></section>`).join('\n  ')}
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -618,10 +634,10 @@ ${header(2, { kind: 'guide', enPath: `/guides/${g.slug}/` })}
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/tools-data.js" defer></script>
+<script src="../../assets/js/core.js" defer></script>
+<script src="../../assets/js/config.js" defer></script>
+<script src="../../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -653,10 +669,10 @@ ${header(1, { kind: 'guides', enPath: '/guides/' })}
   </div>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -772,10 +788,10 @@ ${header(2)}
   </div>
 </main>
 ${footer(2)}
-<script src="../../assets/js/tools-data.js"></script>
-<script src="../../assets/js/core.js"></script>
-<script src="../../assets/js/config.js"></script>
-<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/tools-data.js" defer></script>
+<script src="../../assets/js/core.js" defer></script>
+<script src="../../assets/js/config.js" defer></script>
+<script src="../../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -828,10 +844,10 @@ ${header(1)}
   </section>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -926,10 +942,10 @@ ${header(1)}
   ${faqs.map(([q, a]) => `<h3>${esc(q)}</h3>\n  <p>${esc(a)}</p>`).join('\n  ')}
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -983,10 +999,10 @@ ${header(1, { kind: 'about', enPath: '/about/' })}
   <p>AI assistants and crawlers can use the <a href="/llms.txt">llms.txt</a> overview or the full <a href="/llms-full.txt">llms-full.txt</a> index of every tool, guide and FAQ answer.</p>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -1159,10 +1175,10 @@ ${header(1)}
   <p>The data is free to use in apps, bots and research; please credit “ToolkitSmith” with a link to <a href="${SITE}/">${SITE.replace(/^https?:\/\//, '')}</a> when you republish it.</p>
 </main>
 ${footer(1)}
-<script src="../assets/js/tools-data.js"></script>
-<script src="../assets/js/core.js"></script>
-<script src="../assets/js/config.js"></script>
-<script src="../assets/js/app.js"></script>
+<script src="../assets/js/tools-data.js" defer></script>
+<script src="../assets/js/core.js" defer></script>
+<script src="../assets/js/config.js" defer></script>
+<script src="../assets/js/app.js" defer></script>
 </body>
 </html>
 `;
@@ -1184,6 +1200,10 @@ Allow: /
 ${AI_CRAWLERS.map((a) => `User-agent: ${a}\nAllow: /`).join('\n\n')}
 
 Sitemap: ${SITE}/sitemap.xml
+Sitemap: ${SITE}/sitemaps/tools.xml
+Sitemap: ${SITE}/sitemaps/guides.xml
+Sitemap: ${SITE}/sitemaps/pages.xml
+Sitemap: ${SITE}/sitemaps/locales.xml
 `;
 
 /* ============================ WRITE FILES ============================ */
@@ -1257,37 +1277,52 @@ for (const rel of ['manifest.webmanifest', '404.html', 'about/index.html']) {
   if (next !== src) fs.writeFileSync(file, next, 'utf8');
 }
 
-/* ============================ SITEMAP ============================ */
-const altLinks = (kind, slug = '') => alternates(kind, slug)
-  .map((a) => `\n    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${esc(SITE + a.href)}"/>`)
-  .join('');
-const urlEntry = (loc, priority, freq, kind, slug) =>
-  `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority>${kind ? altLinks(kind, slug) : ''}</url>`;
-
-const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'guides/', 'api/', 'chrome-extension/'];
-const allUrls = [
-  ...staticPages.map((p) => {
-    const kind = p === '' ? 'home' : p === 'tools/' ? 'tools' : null;
-    return urlEntry(`${SITE}/${p}`, p ? '0.5' : '1.0', 'weekly', kind);
-  }),
-  ...categories.map((c) => urlEntry(catUrl(c.id), '0.8', 'weekly', 'category', c.id)),
-  ...tools.map((t) => urlEntry(`${SITE}/tools/${t.slug}/`, '0.9', 'monthly', PRIORITY_TOOLS.includes(t.slug) ? 'tool' : null, t.slug)),
-  ...GUIDES.map((g) => urlEntry(guideUrl(g), '0.8', 'monthly')),
-  urlEntry(`${SITE}/compare/`, '0.7', 'monthly'),
-  ...COMPARISONS.map((c) => urlEntry(compareUrl(c), '0.7', 'monthly')),
-  ...LOCALES.flatMap((l) => [
-    urlEntry(`${SITE}${pagePath(l.code, 'home')}`, '0.9', 'weekly', 'home'),
-    urlEntry(`${SITE}${pagePath(l.code, 'tools')}`, '0.7', 'weekly', 'tools'),
-    ...categories.map((c) => urlEntry(`${SITE}${pagePath(l.code, 'category', c.id)}`, '0.7', 'weekly', 'category', c.id)),
-    ...PRIORITY_TOOLS.map((slug) => urlEntry(`${SITE}${pagePath(l.code, 'tool', slug)}`, '0.7', 'monthly', 'tool', slug))
-  ])
-];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${allUrls.join('\n')}
+/* ============================ SITEMAPS ============================ */
+const urlEntry = (loc, priority, freq) =>
+  `  <url><loc>${loc}</loc><lastmod>${today}</lastmod><changefreq>${freq}</changefreq><priority>${priority}</priority></url>`;
+const urlset = (entries) => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.join('\n')}
 </urlset>
 `;
-fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemap, 'utf8');
+
+const staticPages = ['', 'tools/', 'about/', 'privacy/', 'terms/', 'contact/', 'api/', 'chrome-extension/'];
+const toolUrls = tools.map((t) => urlEntry(`${SITE}/tools/${t.slug}/`, '0.9', 'monthly'));
+const guideUrls = [
+  urlEntry(`${SITE}/guides/`, '0.5', 'weekly'),
+  ...GUIDES.map((g) => urlEntry(guideUrl(g), '0.8', 'monthly'))
+];
+const pageUrls = [
+  ...staticPages.map((p) => urlEntry(`${SITE}/${p}`, p ? '0.5' : '1.0', 'weekly')),
+  ...categories.map((c) => urlEntry(catUrl(c.id), '0.8', 'weekly')),
+  urlEntry(`${SITE}/compare/`, '0.7', 'monthly'),
+  ...COMPARISONS.map((c) => urlEntry(compareUrl(c), '0.7', 'monthly'))
+];
+const localeUrls = LOCALES.flatMap((l) => [
+  urlEntry(`${SITE}${pagePath(l.code, 'home')}`, '0.9', 'weekly'),
+  urlEntry(`${SITE}${pagePath(l.code, 'tools')}`, '0.7', 'weekly'),
+  ...categories.map((c) => urlEntry(`${SITE}${pagePath(l.code, 'category', c.id)}`, '0.7', 'weekly')),
+  ...PRIORITY_TOOLS.map((slug) => urlEntry(`${SITE}${pagePath(l.code, 'tool', slug)}`, '0.7', 'monthly'))
+]);
+const sitemapChildren = [
+  ['tools', toolUrls],
+  ['guides', guideUrls],
+  ['pages', pageUrls],
+  ['locales', localeUrls]
+];
+const allUrls = sitemapChildren.flatMap(([, list]) => list);
+const SITEMAPS_DIR = path.join(ROOT, 'sitemaps');
+fs.rmSync(SITEMAPS_DIR, { recursive: true, force: true });
+fs.mkdirSync(SITEMAPS_DIR, { recursive: true });
+for (const [name, list] of sitemapChildren) {
+  fs.writeFileSync(path.join(SITEMAPS_DIR, `${name}.xml`), urlset(list), 'utf8');
+}
+const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapChildren.map(([name]) => `  <sitemap><loc>${SITE}/sitemaps/${name}.xml</loc><lastmod>${today}</lastmod></sitemap>`).join('\n')}
+</sitemapindex>
+`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapIndex, 'utf8');
 
 const localesSummary = Object.entries(localized.summary).map(([code, n]) => `${code}:${n}`).join(' ');
 console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
