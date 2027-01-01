@@ -1,7 +1,7 @@
 {
   "site": "https://toolkitsmith.com",
   "updated": "2027-01-01",
-  "count": 183,
+  "count": 185,
   "tools": [
     {
       "slug": "add-line-numbers",
@@ -884,6 +884,14 @@
       "url": "https://toolkitsmith.com/tools/pdf-info/"
     },
     {
+      "slug": "pdf-to-excel",
+      "title": "PDF to Excel",
+      "description": "Turn the selectable text of each PDF page into its own worksheet in an Excel-ready .xlsx file, right in your browser.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/pdf-to-excel/"
+    },
+    {
       "slug": "pdf-to-jpg",
       "title": "PDF to JPG",
       "description": "Convert every page of a PDF into a high-quality JPG or PNG image and download them in a ZIP.",
@@ -898,6 +906,14 @@
       "category": "PDF Tools",
       "categorySlug": "pdf-tools",
       "url": "https://toolkitsmith.com/tools/pdf-to-text/"
+    },
+    {
+      "slug": "pdf-to-word",
+      "title": "PDF to Word",
+      "description": "Turn a PDF into a real .docx Word document with its text in reading order — converted in your browser, nothing uploaded.",
+      "category": "PDF Tools",
+      "categorySlug": "pdf-tools",
+      "url": "https://toolkitsmith.com/tools/pdf-to-word/"
     },
     {
       "slug": "percentage-calculator",
