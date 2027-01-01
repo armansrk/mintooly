@@ -1,0 +1,42 @@
+{
+  "slug": "pdf-to-excel",
+  "title": "PDF to Excel",
+  "description": "Turn the selectable text of each PDF page into its own worksheet in an Excel-ready .xlsx file, right in your browser.",
+  "category": "PDF Tools",
+  "categorySlug": "pdf-tools",
+  "url": "https://toolkitsmith.com/tools/pdf-to-excel/",
+  "howTo": [
+    "Click Choose a file or drop it here and pick the PDF you want to convert.",
+    "Press the Convert to Excel button — the pdf.js library loads at that moment, not when the page opens.",
+    "Watch the status line count through the pages while the text is extracted.",
+    "When it finishes, the result card offers yourfile.xlsx with the line and sheet counts; click Download to save it.",
+    "Open the file in Excel or Google Sheets: each sheet holds one PDF page, with one line of text per row in column A.",
+    "If the PDF is scanned, the status line says it looks scanned and no file is offered — run OCR on the PDF first."
+  ],
+  "faq": [
+    {
+      "question": "Is my PDF uploaded anywhere?",
+      "answer": "No. The page loads pdf.js from this site, reads your file through the browser File API and writes the .xlsx in the tab. No page text, filename or result leaves your computer; the only network traffic is the initial download of the tool page and the pdf.js script."
+    },
+    {
+      "question": "Why is every line in column A instead of separate columns?",
+      "answer": "The converter preserves text lines, not table geometry. Each line the PDF draws becomes one row, which keeps the content complete and honest. To turn fields into columns afterwards, use Text to Columns in Excel or Split text to columns in Google Sheets on the delimiter your document uses."
+    },
+    {
+      "question": "Why does it say the PDF looks scanned?",
+      "answer": "A scanned PDF is a picture of text, not text, so there is nothing for pdf.js to extract. When every page yields zero characters the tool stops and reports that the PDF looks scanned rather than saving an empty workbook. Run OCR on the document (for example with a scanner app or OCR software) and convert the OCR’d PDF instead."
+    },
+    {
+      "question": "Which programs can open the .xlsx file?",
+      "answer": "Any spreadsheet program that supports Office Open XML: current Microsoft Excel, LibreOffice Calc, Google Sheets and Apple Numbers. The package contains the standard workbook, relationship and worksheet parts with inline strings, so no extra add-in or macro is needed."
+    },
+    {
+      "question": "Can I convert a password-protected PDF?",
+      "answer": "Not directly. pdf.js raises a password error, which the status line shows as Could not convert this PDF with the library’s message. Remove the password in a PDF reader, save an unlocked copy and convert that file."
+    },
+    {
+      "question": "What happens to an empty page or a very long line?",
+      "answer": "An empty PDF page still gets its own sheet, which is simply blank. A single line longer than Excel’s 32,767-character cell limit is cut at that length, and characters XML cannot carry (most control codes) are stripped so the file opens without repair prompts."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "character-counter",
+  "title": "Character Counter",
+  "description": "Count characters with and without spaces — perfect for social posts and meta descriptions.",
+  "category": "Text Tools",
+  "categorySlug": "text-tools",
+  "url": "https://toolkitsmith.com/tools/character-counter/",
+  "howTo": [
+    "Paste your headline, post or meta description into the Your text box.",
+    "Read the Characters card for the total including spaces and punctuation.",
+    "Check Characters (no spaces) when a field or client only cares about non-whitespace characters.",
+    "Trim wording or punctuation and watch the totals update while you edit.",
+    "Use Words and Sentences when the destination also mentions a word or sentence limit.",
+    "Copy the final text from your editor, then press Clear before checking the next item."
+  ],
+  "faq": [
+    {
+      "question": "Why does one emoji count as two characters?",
+      "answer": "JavaScript strings are measured in UTF-16 code units, and most emoji sit outside the Basic Multilingual Plane, so they take a surrogate pair of two units. Combined emoji and flags may use even more. The card follows that code-unit count, while a platform may count visible grapheme clusters instead."
+    },
+    {
+      "question": "Does Characters (no spaces) remove line breaks and tabs too?",
+      "answer": "Yes. The card removes every character matched by whitespace, which includes ordinary spaces, tabs and newline characters. That is why it can be noticeably lower on a multi-line bio. Use the plain Characters card when line breaks occupy space in the field you are filling."
+    },
+    {
+      "question": "Can I set a 280-character limit and see how much is left?",
+      "answer": "No. The tool reports the current length rather than a remaining budget, and it has no platform presets or progress bar. Write or paste the text, read the Characters card, and compare it with the target length yourself. This keeps the page useful for any limit instead of only one service."
+    },
+    {
+      "question": "Is pasted text kept anywhere after I close the page?",
+      "answer": "No. The textarea exists only in the open page, and counting happens locally without an upload or account. Refreshing or closing the tab discards the draft, and the Clear button empties it immediately. Copy the text you want to keep back to your own document before leaving."
+    }
+  ]
+}

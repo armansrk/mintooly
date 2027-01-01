@@ -1,0 +1,35 @@
+{
+  "slug": "resize-image-to-kb",
+  "title": "Resize Image to KB",
+  "description": "Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits.",
+  "category": "Image Tools",
+  "categorySlug": "image-tools",
+  "url": "https://toolkitsmith.com/tools/resize-image-to-kb/",
+  "howTo": [
+    "Drop an image (PNG, JPG, WebP or GIF) into the tool.",
+    "Adjust the settings — quality, dimensions, rotation or format.",
+    "Download the result and preview it side-by-side with the original."
+  ],
+  "faq": [
+    {
+      "question": "Is Resize Image to KB really free?",
+      "answer": "Yes. Resize Image to KB is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Resize Image to KB upload my file?",
+      "answer": "No. Resize Image to KB runs entirely in your browser, so your files never leaves your device."
+    },
+    {
+      "question": "Can I use Resize Image to KB offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Resize Image to KB used for?",
+      "answer": "Shrink a photo to an exact file-size limit such as 100 KB or 200 KB by searching for the best quality that still fits. It is handy for prepare images quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Resize Image to KB?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "bmi-calculator",
+  "title": "BMI Calculator",
+  "description": "Calculate your Body Mass Index in metric or imperial units.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/bmi-calculator/",
+  "howTo": [
+    "Type your weight in kilograms into Weight (kg).",
+    "Type your height in centimetres into Height (cm) — not metres and not feet.",
+    "Read the BMI number above the table; its one-decimal value and category appear in the rows underneath.",
+    "Use the category label as the quick interpretation: Underweight, Normal weight, Overweight or Obesity.",
+    "Check the units first: if your scale reads pounds or your tape reads feet, convert to kg and cm with the companion converters.",
+    "Change one field to see how a different weight moves the band; nothing is stored when you close the page."
+  ],
+  "faq": [
+    {
+      "question": "Can I use pounds and feet?",
+      "answer": "Not on this page. The fields only accept kilograms and centimetres, despite the general description mentioning imperial units. Convert your weight with the lbs to kg tool and your height with inches to cm — a five foot ten height becomes about 178 cm — then type both figures here."
+    },
+    {
+      "question": "Why does the BMI differ from my doctor's figure?",
+      "answer": "Clinicians may use the same formula but round to a different number of decimals, measure height with a stadiometer, or apply age-specific charts. The result here is weight divided by height in metres squared, so any difference should be less than a tenth of a point unless the measurements themselves differ."
+    },
+    {
+      "question": "Is obesity a single category here?",
+      "answer": "Yes. Once the BMI reaches 30 the label reads Obesity, with no split into class one, two or three. The tool is deliberately simple: four bands, one number and no advice attached — use the band as a rough signal to discuss specifics with a health professional."
+    },
+    {
+      "question": "Does it account for muscle mass?",
+      "answer": "No. BMI cannot distinguish muscle from fat, so a muscular person can read as overweight while someone carrying little muscle can look normal. The calculator applies the standard weight-over-height-squared formula only; treat it as a screening starting point, not a body composition analysis."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # ToolkitSmith — Chrome Extension (Manifest V3)
 
-A 360 px toolbar popup that searches the 161 free tools of [toolkitsmith.com](https://toolkitsmith.com) and opens any of them in a new tab. No host permissions, no remote code, no external fonts or CDNs.
+A 360 px toolbar popup that searches the 181 free tools of [toolkitsmith.com](https://toolkitsmith.com) and opens any of them in a new tab. No host permissions, no remote code, no external fonts or CDNs.
 
 ```
 apps/chrome-extension/
@@ -20,7 +20,7 @@ apps/chrome-extension/
 1. Open `chrome://extensions` in Chrome (or `edge://extensions` in Edge).
 2. Turn on **Developer mode** (top right).
 3. Click **Load unpacked** and select the `apps/chrome-extension/extension/` folder.
-4. Pin **ToolkitSmith — 161 Free Tools** from the extensions menu; click it to open the popup.
+4. Pin **ToolkitSmith — 181 Free Tools** from the extensions menu; click it to open the popup.
 5. Type to filter (title, slug, description, category), click a result or press `Enter` to open the first result. Use the category chips to narrow down; the chosen category is remembered via `chrome.storage.local`.
 
 Alternatively, drag `dist/toolkitsmith-chrome-extension-v1.0.0.zip` onto the `chrome://extensions` page — Chrome will unpack and install it.
@@ -35,7 +35,7 @@ npm install                 # jsdom + sharp (dev only; node_modules is never zip
 npm run build:data          # assets/js/tools-data.js → tools.json + extension/tools.json (fails on slug/count mismatch)
 npm run build:icons         # assets/icon.svg → extension/icons/icon{16,32,48,128}.png
 npm run verify              # JSON parse, manifest references, PNG headers, description length
-npm test                    # jsdom popup test (161 tools render, search, Enter, chips, footer)
+npm test                    # jsdom popup test (181 tools render, search, Enter, chips, footer)
 npm run package             # dist/toolkitsmith-chrome-extension-v1.0.0.zip + source zip
 ```
 

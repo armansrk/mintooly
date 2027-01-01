@@ -1947,5 +1947,239 @@
     "engine": "chart",
     "params": {},
     "page": "tools/technical-analysis-chart/index.html"
+  },
+  {
+    "slug": "recipe-scaler",
+    "name": "Recipe Scaler",
+    "category": "cooking",
+    "categoryName": "Cooking & Kitchen",
+    "engine": "recipeScaler",
+    "params": {},
+    "page": "tools/recipe-scaler/index.html"
+  },
+  {
+    "slug": "cooking-converter",
+    "name": "Cooking Unit Converter",
+    "category": "cooking",
+    "categoryName": "Cooking & Kitchen",
+    "engine": "cookingConverter",
+    "params": {},
+    "page": "tools/cooking-converter/index.html"
+  },
+  {
+    "slug": "oven-temperature-converter",
+    "name": "Oven Temperature Converter",
+    "category": "cooking",
+    "categoryName": "Cooking & Kitchen",
+    "engine": "ovenTemp",
+    "params": {},
+    "page": "tools/oven-temperature-converter/index.html"
+  },
+  {
+    "slug": "baking-pan-converter",
+    "name": "Baking Pan Converter",
+    "category": "cooking",
+    "categoryName": "Cooking & Kitchen",
+    "engine": "bakingPan",
+    "params": {},
+    "page": "tools/baking-pan-converter/index.html"
+  },
+  {
+    "slug": "coffee-ratio-calculator",
+    "name": "Coffee Ratio Calculator",
+    "category": "cooking",
+    "categoryName": "Cooking & Kitchen",
+    "engine": "coffeeRatio",
+    "params": {},
+    "page": "tools/coffee-ratio-calculator/index.html"
+  },
+  {
+    "slug": "dough-hydration-calculator",
+    "name": "Dough Hydration Calculator",
+    "category": "cooking",
+    "categoryName": "Cooking & Kitchen",
+    "engine": "doughHydration",
+    "params": {},
+    "page": "tools/dough-hydration-calculator/index.html"
+  },
+  {
+    "slug": "inflation-calculator",
+    "name": "Inflation Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "inflationCalculator",
+    "params": {},
+    "page": "tools/inflation-calculator/index.html"
+  },
+  {
+    "slug": "crypto-profit-calculator",
+    "name": "Crypto Profit Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "cryptoProfit",
+    "params": {},
+    "page": "tools/crypto-profit-calculator/index.html"
+  },
+  {
+    "slug": "position-size-calculator",
+    "name": "Position Size Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "positionSize",
+    "params": {},
+    "page": "tools/position-size-calculator/index.html"
+  },
+  {
+    "slug": "rsi-calculator",
+    "name": "RSI Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "rsiCalc",
+    "params": {},
+    "page": "tools/rsi-calculator/index.html"
+  },
+  {
+    "slug": "moving-average-calculator",
+    "name": "Moving Average Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "movingAverage",
+    "params": {},
+    "page": "tools/moving-average-calculator/index.html"
+  },
+  {
+    "slug": "liquidation-price-calculator",
+    "name": "Futures Liquidation Price Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "liquidationPrice",
+    "params": {},
+    "page": "tools/liquidation-price-calculator/index.html"
+  },
+  {
+    "slug": "dividend-yield-calculator",
+    "name": "Dividend Yield Calculator",
+    "category": "finance",
+    "categoryName": "Finance & Crypto",
+    "engine": "dividendYield",
+    "params": {},
+    "page": "tools/dividend-yield-calculator/index.html"
+  },
+  {
+    "slug": "water-intake-calculator",
+    "name": "Water Intake Calculator",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "waterIntake",
+    "params": {},
+    "page": "tools/water-intake-calculator/index.html"
+  },
+  {
+    "slug": "sleep-calculator",
+    "name": "Sleep Cycle Calculator",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "sleepCycle",
+    "params": {},
+    "page": "tools/sleep-calculator/index.html"
+  },
+  {
+    "slug": "heart-rate-zones-calculator",
+    "name": "Heart Rate Zones Calculator",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "heartRateZones",
+    "params": {},
+    "page": "tools/heart-rate-zones-calculator/index.html"
+  },
+  {
+    "slug": "body-fat-calculator",
+    "name": "Body Fat Calculator (US Navy)",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "bodyFat",
+    "params": {},
+    "page": "tools/body-fat-calculator/index.html"
+  },
+  {
+    "slug": "pace-calculator",
+    "name": "Running Pace Calculator",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "runPace",
+    "params": {},
+    "page": "tools/pace-calculator/index.html"
+  },
+  {
+    "slug": "ideal-weight-calculator",
+    "name": "Ideal Weight Calculator",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "idealWeight",
+    "params": {},
+    "page": "tools/ideal-weight-calculator/index.html"
+  },
+  {
+    "slug": "one-rep-max-calculator",
+    "name": "One Rep Max Calculator",
+    "category": "health",
+    "categoryName": "Health & Fitness",
+    "engine": "oneRepMax",
+    "params": {},
+    "page": "tools/one-rep-max-calculator/index.html"
+  },
+  {
+    "slug": "paint-calculator",
+    "name": "Paint Calculator",
+    "category": "home",
+    "categoryName": "Home & DIY",
+    "engine": "paintCalc",
+    "params": {},
+    "page": "tools/paint-calculator/index.html"
+  },
+  {
+    "slug": "tile-calculator",
+    "name": "Tile Calculator",
+    "category": "home",
+    "categoryName": "Home & DIY",
+    "engine": "tileCalc",
+    "params": {},
+    "page": "tools/tile-calculator/index.html"
+  },
+  {
+    "slug": "concrete-calculator",
+    "name": "Concrete Calculator",
+    "category": "home",
+    "categoryName": "Home & DIY",
+    "engine": "concreteCalc",
+    "params": {},
+    "page": "tools/concrete-calculator/index.html"
+  },
+  {
+    "slug": "wallpaper-calculator",
+    "name": "Wallpaper Calculator",
+    "category": "home",
+    "categoryName": "Home & DIY",
+    "engine": "wallpaperCalc",
+    "params": {},
+    "page": "tools/wallpaper-calculator/index.html"
+  },
+  {
+    "slug": "room-area-calculator",
+    "name": "Room Area Calculator",
+    "category": "home",
+    "categoryName": "Home & DIY",
+    "engine": "roomArea",
+    "params": {},
+    "page": "tools/room-area-calculator/index.html"
+  },
+  {
+    "slug": "flooring-calculator",
+    "name": "Flooring Calculator",
+    "category": "home",
+    "categoryName": "Home & DIY",
+    "engine": "flooringCalc",
+    "params": {},
+    "page": "tools/flooring-calculator/index.html"
   }
 ]

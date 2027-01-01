@@ -1,0 +1,35 @@
+{
+  "slug": "open-graph-generator",
+  "title": "Open Graph Generator",
+  "description": "Create Open Graph and Twitter Card tags so links look great when shared.",
+  "category": "Web & SEO",
+  "categorySlug": "web-seo-tools",
+  "url": "https://toolkitsmith.com/tools/open-graph-generator/",
+  "howTo": [
+    "Fill in the fields for your page or campaign.",
+    "Preview the generated snippet.",
+    "Copy it into your HTML head, robots.txt or campaign spreadsheet."
+  ],
+  "faq": [
+    {
+      "question": "Is Open Graph Generator really free?",
+      "answer": "Yes. Open Graph Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Open Graph Generator upload my data?",
+      "answer": "No. Open Graph Generator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Open Graph Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Open Graph Generator used for?",
+      "answer": "Create Open Graph and Twitter Card tags so links look great when shared. It is handy for generate web assets quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Open Graph Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

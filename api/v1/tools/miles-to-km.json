@@ -1,0 +1,35 @@
+{
+  "slug": "miles-to-km",
+  "title": "miles to km",
+  "description": "Convert miles to kilometers.",
+  "category": "Unit Converters",
+  "categorySlug": "unit-converters",
+  "url": "https://toolkitsmith.com/tools/miles-to-km/",
+  "howTo": [
+    "Enter the value you want to convert.",
+    "Choose the source unit and the target unit.",
+    "Read the converted value — the formula is shown underneath so you can verify it."
+  ],
+  "faq": [
+    {
+      "question": "Is miles to km really free?",
+      "answer": "Yes. miles to km is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does miles to km upload my data?",
+      "answer": "No. miles to km runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use miles to km offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is miles to km used for?",
+      "answer": "Convert miles to kilometers. It is handy for convert units quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on miles to km?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

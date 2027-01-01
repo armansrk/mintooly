@@ -1,0 +1,35 @@
+{
+  "slug": "number-base-converter",
+  "title": "Number Base Converter",
+  "description": "Convert numbers between binary, octal, decimal and hexadecimal.",
+  "category": "Unit Converters",
+  "categorySlug": "unit-converters",
+  "url": "https://toolkitsmith.com/tools/number-base-converter/",
+  "howTo": [
+    "Enter the value you want to convert.",
+    "Choose the source unit and the target unit.",
+    "Read the converted value — the formula is shown underneath so you can verify it."
+  ],
+  "faq": [
+    {
+      "question": "Is Number Base Converter really free?",
+      "answer": "Yes. Number Base Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Number Base Converter upload my data?",
+      "answer": "No. Number Base Converter runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Number Base Converter offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Number Base Converter used for?",
+      "answer": "Convert numbers between binary, octal, decimal and hexadecimal. It is handy for convert units quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Number Base Converter?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

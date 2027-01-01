@@ -1,0 +1,34 @@
+{
+  "slug": "date-add-calculator",
+  "title": "Date Add Calculator",
+  "description": "Add or subtract days, months or years from a date.",
+  "category": "Calculators",
+  "categorySlug": "calculators",
+  "url": "https://toolkitsmith.com/tools/date-add-calculator/",
+  "howTo": [
+    "Open the tool and set Start date to the day you are counting from; the picker accepts any calendar date.",
+    "Type the day offset into Add / subtract days, which already holds 30.",
+    "Set Add / subtract months and Add / subtract years to 0 when you only need a day offset.",
+    "Use minus signs to go back in time: −10 in Add / subtract days moves the date ten days earlier.",
+    "Read the large line beneath the fields, for example Wednesday, February 14, 2024, labelled Resulting date.",
+    "Copy the ISO date row (2024-02-14) when you need the value for a spreadsheet, form field or URL."
+  ],
+  "faq": [
+    {
+      "question": "How do I add 30 days to a date?",
+      "answer": "Put the date in Start date and leave the other fields at their defaults, where Add / subtract days is already 30 with months and years at 0. The box shows the new weekday and date, and the ISO date row gives the yyyy-mm-dd form. For any other span, replace 30 with your own number."
+    },
+    {
+      "question": "Why did 31 January plus one month become 2 March?",
+      "answer": "Months land in the calendar rather than on a fixed count of days, so adding one month to 31 January asks for 31 February, which does not exist. The browser rolls the overflow into the next month, producing 2 March in a leap year or 3 March in a common year. Add 28 or 29 days instead if you want the last day of February."
+    },
+    {
+      "question": "Can I subtract days, months or years instead of adding them?",
+      "answer": "Yes. Type a negative number in any of the three offset fields, such as −10 in Add / subtract days, and the date moves backwards by that amount. You can mix directions too, for example −1 in Add / subtract months with 15 in Add / subtract days, and the result still prints as a full date and an ISO date."
+    },
+    {
+      "question": "What format does the ISO date row use?",
+      "answer": "It prints the resulting day as yyyy-mm-dd with zero padding, such as 2024-02-14, the form date inputs, SQL databases and sortable spreadsheets expect. The larger line above it spells out the weekday and month name for a human reader, so both formats come from the same answer without you converting anything."
+    }
+  ]
+}

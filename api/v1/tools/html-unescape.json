@@ -1,0 +1,35 @@
+{
+  "slug": "html-unescape",
+  "title": "HTML Unescape",
+  "description": "Turn HTML entities like &amp;amp; back into normal characters.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/html-unescape/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is HTML Unescape really free?",
+      "answer": "Yes. HTML Unescape is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does HTML Unescape upload my data?",
+      "answer": "No. HTML Unescape runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use HTML Unescape offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is HTML Unescape used for?",
+      "answer": "Turn HTML entities like &amp;amp; back into normal characters. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on HTML Unescape?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

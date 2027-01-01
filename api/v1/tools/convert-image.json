@@ -1,0 +1,34 @@
+{
+  "slug": "convert-image",
+  "title": "Image Converter",
+  "description": "Convert images between PNG, JPG and WebP in one click, right in your browser.",
+  "category": "Image Tools",
+  "categorySlug": "image-tools",
+  "url": "https://toolkitsmith.com/tools/convert-image/",
+  "howTo": [
+    "Drop an image into the Choose a file or drop it here area, or click it to browse for a PNG, JPG or WebP file.",
+    "Confirm the source dimensions and size in the badge above the preview.",
+    "Choose the target from the Convert to menu: PNG, JPG or WebP.",
+    "Adjust Quality (JPG / WebP) if you want a smaller or higher-fidelity JPG or WebP; PNG ignores this setting.",
+    "Wait for the preview and result card to refresh automatically after each change.",
+    "Check the reported file size and format, then click Download to save the converted file."
+  ],
+  "faq": [
+    {
+      "question": "Does converting change the image dimensions?",
+      "answer": "No. The converter draws the picture at its natural width and height and only changes the encoding format and compression. A 1200 by 800 image remains 1200 by 800 in the output. If you need different pixel dimensions, resize or crop the image separately; this page is strictly a format conversion."
+    },
+    {
+      "question": "Why does the quality slider seem to do nothing for PNG?",
+      "answer": "PNG is a lossless format, so the browser encoder does not use a quality percentage. The slider only affects the JPG and WebP encoders. With PNG selected, the result is a full-quality lossless file, which may be larger than the source JPG or WebP it came from."
+    },
+    {
+      "question": "Why did my transparent background turn white?",
+      "answer": "JPG has no alpha channel, so the tool fills the canvas with white before drawing the image. To keep transparency, choose PNG or WebP as the target. If a JPG is required by another service, keep the PNG original and accept the white background only on the copy you send."
+    },
+    {
+      "question": "Can I convert several images at once?",
+      "answer": "No, this page handles one file per drop. After converting an image, drop the next file into the same box and the preview and result card are replaced. The whole operation is quick for individual assets, but bulk folders need to be processed one file at a time."
+    }
+  ]
+}

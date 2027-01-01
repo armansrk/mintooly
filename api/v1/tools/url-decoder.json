@@ -1,0 +1,35 @@
+{
+  "slug": "url-decoder",
+  "title": "URL Decoder",
+  "description": "Decode percent-encoded URLs and query strings back to plain text.",
+  "category": "Developer Tools",
+  "categorySlug": "developer-tools",
+  "url": "https://toolkitsmith.com/tools/url-decoder/",
+  "howTo": [
+    "Paste your input — JSON, text, a URL, a token or a hash target.",
+    "Pick the format or option you need (indent size, encoding, algorithm).",
+    "Copy the result or download it as a file."
+  ],
+  "faq": [
+    {
+      "question": "Is URL Decoder really free?",
+      "answer": "Yes. URL Decoder is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does URL Decoder upload my data?",
+      "answer": "No. URL Decoder runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use URL Decoder offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is URL Decoder used for?",
+      "answer": "Decode percent-encoded URLs and query strings back to plain text. It is handy for inspect developer tasks quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on URL Decoder?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

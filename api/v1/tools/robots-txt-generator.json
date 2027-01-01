@@ -1,0 +1,35 @@
+{
+  "slug": "robots-txt-generator",
+  "title": "Robots.txt Generator",
+  "description": "Build a clean robots.txt with sitemap and crawl rules in seconds.",
+  "category": "Web & SEO",
+  "categorySlug": "web-seo-tools",
+  "url": "https://toolkitsmith.com/tools/robots-txt-generator/",
+  "howTo": [
+    "Fill in the fields for your page or campaign.",
+    "Preview the generated snippet.",
+    "Copy it into your HTML head, robots.txt or campaign spreadsheet."
+  ],
+  "faq": [
+    {
+      "question": "Is Robots.txt Generator really free?",
+      "answer": "Yes. Robots.txt Generator is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Robots.txt Generator upload my data?",
+      "answer": "No. Robots.txt Generator runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Robots.txt Generator offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Robots.txt Generator used for?",
+      "answer": "Build a clean robots.txt with sitemap and crawl rules in seconds. It is handy for generate web assets quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Robots.txt Generator?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

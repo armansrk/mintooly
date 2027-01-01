@@ -1,0 +1,35 @@
+{
+  "slug": "area-converter",
+  "title": "Area Converter",
+  "description": "Convert square meters, square feet, hectares, acres and more.",
+  "category": "Unit Converters",
+  "categorySlug": "unit-converters",
+  "url": "https://toolkitsmith.com/tools/area-converter/",
+  "howTo": [
+    "Enter the value you want to convert.",
+    "Choose the source unit and the target unit.",
+    "Read the converted value — the formula is shown underneath so you can verify it."
+  ],
+  "faq": [
+    {
+      "question": "Is Area Converter really free?",
+      "answer": "Yes. Area Converter is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Area Converter upload my data?",
+      "answer": "No. Area Converter runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Area Converter offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Area Converter used for?",
+      "answer": "Convert square meters, square feet, hectares, acres and more. It is handy for convert units quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Area Converter?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "cm-to-inches",
+  "title": "cm to inches",
+  "description": "Convert centimeters to inches.",
+  "category": "Unit Converters",
+  "categorySlug": "unit-converters",
+  "url": "https://toolkitsmith.com/tools/cm-to-inches/",
+  "howTo": [
+    "Enter the value you want to convert.",
+    "Choose the source unit and the target unit.",
+    "Read the converted value — the formula is shown underneath so you can verify it."
+  ],
+  "faq": [
+    {
+      "question": "Is cm to inches really free?",
+      "answer": "Yes. cm to inches is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does cm to inches upload my data?",
+      "answer": "No. cm to inches runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use cm to inches offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is cm to inches used for?",
+      "answer": "Convert centimeters to inches. It is handy for convert units quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on cm to inches?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}

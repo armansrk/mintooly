@@ -1,0 +1,35 @@
+{
+  "slug": "web-design-checklist",
+  "title": "Web Design Checklist",
+  "description": "Audit a page against 30+ web design and accessibility guidelines and get a live pass score.",
+  "category": "Web & SEO",
+  "categorySlug": "web-seo-tools",
+  "url": "https://toolkitsmith.com/tools/web-design-checklist/",
+  "howTo": [
+    "Fill in the fields for your page or campaign.",
+    "Preview the generated snippet.",
+    "Copy it into your HTML head, robots.txt or campaign spreadsheet."
+  ],
+  "faq": [
+    {
+      "question": "Is Web Design Checklist really free?",
+      "answer": "Yes. Web Design Checklist is free with no sign-up, no watermark and no daily limit. Optional ads keep ToolkitSmith running."
+    },
+    {
+      "question": "Does Web Design Checklist upload my data?",
+      "answer": "No. Web Design Checklist runs entirely in your browser, so your input never leaves your device."
+    },
+    {
+      "question": "Can I use Web Design Checklist offline?",
+      "answer": "Yes. After the first load the page is cached by the service worker and keeps working without an internet connection."
+    },
+    {
+      "question": "What is Web Design Checklist used for?",
+      "answer": "Audit a page against 30+ web design and accessibility guidelines and get a live pass score. It is handy for generate web assets quickly without installing software."
+    },
+    {
+      "question": "Is there a limit on Web Design Checklist?",
+      "answer": "No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones."
+    }
+  ]
+}
