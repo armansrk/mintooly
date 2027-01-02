@@ -4,6 +4,7 @@
    Set SITE_URL env var to override https://toolkitsmith.com
 */
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -1388,6 +1389,34 @@ ${sitemapChildren.map(([name]) => `  <sitemap><loc>${SITE}/sitemaps/${name}.xml<
 </sitemapindex>
 `;
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), sitemapIndex, 'utf8');
+
+/* ============================ VERSIONED ASSET URLS ============================ */
+const assetVersions = new Map();
+function assetHash(rel) {
+  if (!assetVersions.has(rel)) {
+    const file = path.join(ROOT, rel);
+    assetVersions.set(rel, fs.existsSync(file) ? crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8) : '');
+  }
+  return assetVersions.get(rel);
+}
+function versionAssetRefs(text) {
+  return text.replace(/(["'])((?:\.\.\/)*|\.\/)?assets\/((?:js\/)?[A-Za-z0-9._-]+\.(?:js|css))(?:\?v=[0-9a-f]+)?\1/g, (match, quote, prefix = '', rel) => {
+    const hash = assetHash(`assets/${rel}`);
+    return hash ? `${quote}${prefix}assets/${rel}?v=${hash}${quote}` : match;
+  });
+}
+const versionedHtml = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+  const full = path.join(dir, entry.name);
+  if (entry.isDirectory()) return ['node_modules', '.git', 'dist', 'tests', 'scripts', 'assets'].includes(entry.name) ? [] : versionedHtml(full);
+  return entry.name.endsWith('.html') ? [full] : [];
+});
+let versionedCount = 0;
+for (const file of [...versionedHtml(ROOT), path.join(ROOT, 'sw.js')]) {
+  const src = fs.readFileSync(file, 'utf8');
+  const next = versionAssetRefs(src);
+  if (next !== src) { fs.writeFileSync(file, next, 'utf8'); versionedCount += 1; }
+}
+console.log(`Versioned asset URLs in ${versionedCount} files`);
 
 const localesSummary = Object.entries(localized.summary).map(([code, n]) => `${code}:${n}`).join(' ');
 console.log(`Built ${count} tool pages, ${categories.length} category hubs, about page, llms.txt, llms-full.txt, robots.txt, sitemap.xml (${allUrls.length} URLs)`);
