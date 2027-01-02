@@ -1,6 +1,9 @@
 /* Long-form guides for ToolkitSmith (each becomes /guides/<slug>/ with Article + FAQ schema). */
 
 import { GUIDE_WAVE_1 } from './guides-wave1.mjs';
+import { GUIDES_COMPLETE_A } from './guides-complete-a.mjs';
+import { GUIDES_COMPLETE_B } from './guides-complete-b.mjs';
+import { GUIDES_COMPLETE_C } from './guides-complete-c.mjs';
 
 export const GUIDES = [
   {
@@ -2325,4 +2328,7 @@ export const GUIDES = [
     ]
   }
   ,...GUIDE_WAVE_1
+  ,...GUIDES_COMPLETE_A
+  ,...GUIDES_COMPLETE_B
+  ,...GUIDES_COMPLETE_C
 ];
