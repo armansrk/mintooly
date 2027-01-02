@@ -68,6 +68,7 @@ const siteGraph = () => ({
     {
       '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'ToolkitSmith', url: `${SITE}/`,
       logo: { '@type': 'ImageObject', url: `${SITE}/assets/icon.svg` },
+      sameAs: ['https://github.com/armansrk/toolkitsmith'],
       description: `ToolkitSmith is a free collection of ${TOOL_COUNT} browser-based tools that run entirely in the user’s browser — no uploads, no sign-up, free forever.`
     },
     {
@@ -398,6 +399,7 @@ ${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
     <div class="tn-main">
       <section class="tn-panel">
         <h2>What is ${esc(title)}?</h2>
+        <p class="tn-answer" data-answer>${esc(copy.answer)}</p>
         <p>${esc(copy.intro)}</p>
         <ul>
           ${copy.bullets.map((b) => `<li>${esc(b)}</li>`).join('\n          ')}
@@ -453,7 +455,7 @@ ${header(2, { kind: 'tool', slug: tool.slug, enPath: `/tools/${tool.slug}/` })}
       </section>` : ''}
       <section class="tn-panel tn-faq" id="faq" data-faq>
         <h2>${esc(title)} — frequently asked questions</h2>
-        ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${faqs.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       ${guidesSection(toolGuides)}
       <section class="tn-panel tn-related" id="related" data-related>
@@ -537,7 +539,7 @@ ${header(2, { kind: 'category', slug: cat.id, enPath: `/categories/${slug}/` })}
     <div class="tn-main">
       <section class="tn-panel tn-faq">
         <h2>${esc(cat.name)} — frequently asked questions</h2>
-        ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${faqs.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       ${guidesSection(catGuides)}
       <section class="tn-panel">
@@ -643,6 +645,15 @@ const guidePage = (g) => {
   const others = c.tools.slice(1, 4);
   const hero = c.hero;
 
+  const wc = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+  const toolSentence = primary
+    ? `The tool it relies on is ${primary.title}, free and browser-based — no upload, no sign-up, no watermark.`
+    : `Every tool used here is free and browser-based — no upload, no sign-up, no watermark.`;
+  const metaSentence = `It takes about ${g.mins} minutes to read and was last updated on ${fmtDate(c.updated)}.`;
+  const answerParts = [String(g.description).trim(), toolSentence];
+  if (wc(answerParts.join(' ')) < 40) answerParts.push(metaSentence);
+  const answer = answerParts.join(' ');
+
   const byline = `<p class="tn-byline">By <a href="../../about/index.html">ToolkitSmith Editorial</a><span aria-hidden="true"> · </span>Published <time datetime="${c.published}">${fmtDate(c.published)}</time><span aria-hidden="true"> · </span>Updated <time datetime="${c.updated}">${fmtDate(c.updated)}</time><span aria-hidden="true"> · </span>${c.wordCount.toLocaleString('en-US')} words, ${g.mins} min read</p>`;
 
   const cta = primary ? `<section class="tn-cta">
@@ -655,7 +666,7 @@ const guidePage = (g) => {
 
   const faq = `<section class="tn-panel tn-faq" id="faq">
         <h2>Frequently asked questions</h2>
-        ${(g.faqs || []).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${(g.faqs || []).map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>`;
 
   const relatedTools = c.tools.length ? `<section class="tn-panel">
@@ -678,7 +689,7 @@ ${header(2, { kind: 'guide', enPath: `/guides/${g.slug}/` })}
   <header class="tn-tool-head">
     <span class="tn-pill">${esc(cat.name)} · ${g.mins} min read</span>
     <h1>${esc(g.title)}</h1>
-    <p class="tn-lead">${esc(g.description)}</p>
+    <p class="tn-lead" data-answer>${esc(answer)}</p>
     ${byline}
   </header>
   <figure class="tn-hero-fig">
@@ -843,7 +854,7 @@ ${header(2)}
       </section>
       <section class="tn-panel tn-faq">
         <h2>ToolkitSmith vs ${esc(c.competitor)} — frequently asked questions</h2>
-        ${c.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${c.faqs.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       <section class="tn-panel">
         <h2>Try the tools</h2>
@@ -1091,7 +1102,7 @@ ToolkitSmith lives at ${SITE}/. Each tool has its own page under ${SITE}/tools/<
 
 ${catCounts.map((c) => {
   const list = tools.filter((t) => t.cat === c.id);
-  return `## ${c.name}\n\n${c.blurb}\n\n${list.map((t) => `- [${t.title}](${SITE}/tools/${t.slug}/): ${t.desc}`).join('\n')}`;
+  return `## ${c.name}\n\n${c.blurb}\n\n${list.map((t) => `- [${t.title}](${SITE}/tools/${t.slug}/): What is ${t.title}? ${toolCopy(t, catById[t.cat]).answer}`).join('\n')}`;
 }).join('\n\n')}
 
 ## Guides
@@ -1112,6 +1123,14 @@ ${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}/): ${g.description}
 - [Sitemap](${SITE}/sitemap.xml): XML sitemap of every page on the site.
 `;
 
+const llmsToolEntry = (t) => {
+  const copy = toolCopy(t, catById[t.cat]);
+  const url = `${SITE}/tools/${t.slug}/`;
+  const lines = [`- [${t.title}](${url}) — ${copy.answer}`];
+  for (const [q, a] of copy.userFaqs.slice(0, 3)) lines.push(`  - Q: ${q}\n    A: ${a} (${url})`);
+  return lines.join('\n');
+};
+
 const llmsFull = () => `# ToolkitSmith — Full Index for AI Assistants
 
 > A free collection of ${TOOL_COUNT} browser-based tools for PDFs, images, text, developers, conversions, calculators, web/SEO and generators. Everything runs in your browser and works offline — nothing is uploaded.
@@ -1130,7 +1149,7 @@ ${aboutFaqs().map(([q, a]) => `**${q}**\n${a}`).join('\n\n')}
 
 ${catCounts.map((c) => {
   const list = tools.filter((t) => t.cat === c.id);
-  return `### ${c.name} (${c.count} tools)\n\n${c.blurb}\n\n${list.map((t) => `- [${t.title}](${SITE}/tools/${t.slug}/) — ${t.desc}`).join('\n')}`;
+  return `### ${c.name} (${c.count} tools)\n\n${c.blurb}\n\n${list.map(llmsToolEntry).join('\n')}`;
 }).join('\n\n')}
 
 ## Guides
@@ -1171,6 +1190,7 @@ const apiToolDetail = (tool) => {
   const copy = toolCopy(tool, cat);
   return {
     ...apiToolSummary(tool),
+    answer: copy.answer,
     howTo: copy.steps,
     faq: copy.faqs.map(([question, answer]) => ({ question, answer }))
   };
