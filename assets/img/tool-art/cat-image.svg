@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Image Tools artwork">
+<defs>
+<linearGradient id="ta-cat-image-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B886" stop-opacity=".32"/><stop offset="1" stop-color="#0E9F6E" stop-opacity="0"/></linearGradient>
+<radialGradient id="ta-cat-image-g2" cx="88%" cy="14%" r="70%"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".24"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+<linearGradient id="ta-cat-image-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B886"/><stop offset="1" stop-color="#0E9F6E"/></linearGradient>
+<pattern id="ta-cat-image-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" fill="#0C1410" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="400" rx="34" fill="#F7F8F4"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-image-dots)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-image-g1)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-image-g2)"/>
+<rect x="1.5" y="1.5" width="637" height="397" rx="32.5" fill="none" stroke="#0C1410" stroke-opacity=".1"/>
+<g transform="translate(112 76)"><rect x="0" y="0" width="248" height="180" rx="20" fill="#ffffff" stroke="#12B886" stroke-width="2.6"/><rect x="12" y="12" width="224" height="156" rx="13" fill="#EAF7F2"/><circle cx="182" cy="52" r="20" fill="#FF5A1F"/><path d="M14 164 84 78l46 50 24-24 68 60Z" fill="#0E9F6E" fill-opacity=".85"/><path d="M14 164 84 78l24 26-28 60Z" fill="#12B886"/></g><g><rect x="386" y="142" width="188" height="166" rx="24" fill="#ffffff" stroke="#0C1410" stroke-opacity=".08"/><rect x="406" y="166" width="72" height="14" rx="7" fill="#0C1410" fill-opacity=".2"/><text x="550" y="182" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="26" font-weight="800" fill="#12B886">82%</text><path d="M406 226h148" stroke="#0C1410" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/><path d="M406 226h98" stroke="#12B886" stroke-width="10" stroke-linecap="round"/><circle cx="504" cy="226" r="13" fill="#FF5A1F" stroke="#ffffff" stroke-width="4"/><rect x="406" y="268" width="118" height="10" rx="5" fill="#0C1410" fill-opacity=".18"/><rect x="406" y="286" width="76" height="10" rx="5" fill="#0C1410" fill-opacity=".12"/></g><circle cx="560" cy="88" r="26" fill="#12B886" fill-opacity=".14"/><circle cx="560" cy="88" r="10" fill="#12B886" fill-opacity=".4"/>
+</svg>

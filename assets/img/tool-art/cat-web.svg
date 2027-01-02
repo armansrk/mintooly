@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Web &amp; SEO Tools artwork">
+<defs>
+<linearGradient id="ta-cat-web-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A7A55" stop-opacity=".32"/><stop offset="1" stop-color="#12B886" stop-opacity="0"/></linearGradient>
+<radialGradient id="ta-cat-web-g2" cx="88%" cy="14%" r="70%"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".24"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+<linearGradient id="ta-cat-web-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A7A55"/><stop offset="1" stop-color="#12B886"/></linearGradient>
+<pattern id="ta-cat-web-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" fill="#0C1410" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="400" rx="34" fill="#F7F8F4"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-web-dots)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-web-g1)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-web-g2)"/>
+<rect x="1.5" y="1.5" width="637" height="397" rx="32.5" fill="none" stroke="#0C1410" stroke-opacity=".1"/>
+<circle cx="212" cy="200" r="118" fill="#0A7A55" fill-opacity=".07"/><g><circle cx="212" cy="200" r="94" fill="#ffffff" stroke="#0A7A55" stroke-width="2.8"/><ellipse cx="212" cy="200" rx="40" ry="94" fill="none" stroke="#0A7A55" stroke-opacity=".55" stroke-width="2.2"/><path d="M118 200h188M132 154h160M132 246h160" fill="none" stroke="#0A7A55" stroke-opacity=".55" stroke-width="2.2"/><circle cx="252" cy="156" r="10" fill="#FF5A1F"/><circle cx="252" cy="156" r="20" fill="#FF5A1F" fill-opacity=".2"/></g><g><rect x="360" y="88" width="212" height="72" rx="22" fill="#ffffff" stroke="#0A7A55" stroke-width="2.4"/><circle cx="392" cy="124" r="14" fill="#0A7A55"/><rect x="416" y="112" width="112" height="10" rx="5" fill="#0C1410" fill-opacity=".25"/><rect x="416" y="130" width="72" height="10" rx="5" fill="#0C1410" fill-opacity=".14"/><rect x="374" y="182" width="184" height="64" rx="20" fill="url(#ta-cat-web-tile)"/><rect x="394" y="200" width="104" height="10" rx="5" fill="#ffffff" fill-opacity=".9"/><rect x="394" y="218" width="68" height="10" rx="5" fill="#ffffff" fill-opacity=".55"/><path d="M510 214h28" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/><path d="m528 204 10 10-10 10" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g><circle cx="500" cy="300" r="34" fill="#FF5A1F" fill-opacity=".12"/><path d="M486 300h28M500 286v28" stroke="#FF5A1F" stroke-width="4" stroke-linecap="round"/>
+</svg>

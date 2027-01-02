@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Text Tools artwork">
+<defs>
+<linearGradient id="ta-cat-text-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E" stop-opacity=".32"/><stop offset="1" stop-color="#12B886" stop-opacity="0"/></linearGradient>
+<radialGradient id="ta-cat-text-g2" cx="88%" cy="14%" r="70%"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".24"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+<linearGradient id="ta-cat-text-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E"/><stop offset="1" stop-color="#12B886"/></linearGradient>
+<pattern id="ta-cat-text-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" fill="#0C1410" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="400" rx="34" fill="#F7F8F4"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-text-dots)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-text-g1)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-text-g2)"/>
+<rect x="1.5" y="1.5" width="637" height="397" rx="32.5" fill="none" stroke="#0C1410" stroke-opacity=".1"/>
+<rect x="78" y="84" width="484" height="232" rx="26" fill="#ffffff" fill-opacity=".78" stroke="#0C1410" stroke-opacity=".07"/><rect x="120" y="124" width="300" height="16" rx="3" fill="#0C1410" fill-opacity=".18"/><rect x="120" y="158" width="210" height="16" rx="3" fill="#0C1410" fill-opacity=".18"/><rect x="120" y="192" width="350" height="16" rx="3" fill="#0E9F6E" fill-opacity=".85"/><rect x="120" y="226" width="250" height="16" rx="3" fill="#0C1410" fill-opacity=".18"/><rect x="120" y="260" width="180" height="16" rx="3" fill="#0C1410" fill-opacity=".18"/><rect x="432" y="156" width="5" height="30" rx="2.5" fill="#FF5A1F"/><circle cx="500" cy="270" r="46" fill="#0E9F6E" fill-opacity=".14"/><rect x="410" y="248" width="146" height="44" rx="22" fill="#0E9F6E"/><text x="483" y="276" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" font-weight="800" fill="#ffffff">128 words</text><circle cx="118" cy="104" r="6" fill="#FF5A1F"/><circle cx="136" cy="104" r="6" fill="#0E9F6E" fill-opacity=".5"/><circle cx="154" cy="104" r="6" fill="#0C1410" fill-opacity=".2"/>
+</svg>

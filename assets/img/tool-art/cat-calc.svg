@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Calculators artwork">
+<defs>
+<linearGradient id="ta-cat-calc-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E" stop-opacity=".32"/><stop offset="1" stop-color="#12B886" stop-opacity="0"/></linearGradient>
+<radialGradient id="ta-cat-calc-g2" cx="88%" cy="14%" r="70%"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".24"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+<linearGradient id="ta-cat-calc-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E9F6E"/><stop offset="1" stop-color="#12B886"/></linearGradient>
+<pattern id="ta-cat-calc-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" fill="#0C1410" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="400" rx="34" fill="#F7F8F4"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-calc-dots)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-calc-g1)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-calc-g2)"/>
+<rect x="1.5" y="1.5" width="637" height="397" rx="32.5" fill="none" stroke="#0C1410" stroke-opacity=".1"/>
+<circle cx="140" cy="290" r="60" fill="#0E9F6E" fill-opacity=".12"/><circle cx="500" cy="110" r="54" fill="#FF5A1F" fill-opacity=".12"/><rect x="206" y="30" width="228" height="340" rx="30" fill="#ffffff" stroke="#0C1410" stroke-opacity=".1" stroke-width="2"/><rect x="228" y="54" width="184" height="76" rx="18" fill="#0C1410"/><text x="392" y="108" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="40" font-weight="800" fill="#2EE6A8">128</text><rect x="236" y="196" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="298" y="196" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="360" y="196" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="236" y="242" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="298" y="242" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="360" y="242" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="236" y="288" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="298" y="288" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="360" y="288" width="50" height="36" rx="11" fill="#EEF4F0"/><rect x="360" y="288" width="50" height="36" rx="11" fill="#FF5A1F"/><text x="385" y="313" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="22" font-weight="800" fill="#ffffff">=</text><rect x="96" y="140" width="86" height="14" rx="7" fill="#0E9F6E" fill-opacity=".45"/><rect x="96" y="168" width="58" height="14" rx="7" fill="#0E9F6E" fill-opacity=".3"/><rect x="474" y="236" width="82" height="14" rx="7" fill="#FF5A1F" fill-opacity=".45"/><rect x="498" y="264" width="58" height="14" rx="7" fill="#FF5A1F" fill-opacity=".3"/>
+</svg>
