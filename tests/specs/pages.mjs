@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 // Template-level checks for the upgraded tool page. Covers the four sample
 // tools called out in the brief; other tools simply have no handler here.
-const SAMPLES = new Set(['merge-pdf', 'word-counter', 'age-calculator', 'qr-code-generator']);
+const SAMPLES = new Set(['compress-pdf', 'passport-photo-maker', 'jalali-date-converter', 'csv-to-markdown-table']);
 
 const SECTIONS = [
   ['[data-hero]', 'hero'],
