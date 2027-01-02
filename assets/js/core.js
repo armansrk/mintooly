@@ -293,7 +293,8 @@
     fileDrop(accept, multiple, onFiles) {
       const input = h('input', { type: 'file', class: 'tn-file-input', accept: accept || '', multiple: multiple || false });
       const label = h('span', { class: 'tn-drop-text', text: multiple ? 'Choose files or drop them here' : 'Choose a file or drop it here' });
-      const drop = h('label', { class: 'tn-drop' }, input, h('span', { class: 'tn-drop-icon', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>' }), label);
+      const privacy = h('span', { class: 'tn-drop-privacy', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Your file never leaves this device' });
+      const drop = h('label', { class: 'tn-drop' }, input, h('span', { class: 'tn-drop-icon', html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>' }), label, privacy);
       const handle = (files) => {
         if (!files || !files.length) return;
         label.textContent = Array.from(files).map((f) => f.name).join(', ');

@@ -12,10 +12,16 @@ if (!keyFile) {
   process.exit(1);
 }
 const key = keyFile.replace(/\.txt$/, '');
-const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const sitemapDir = path.join(ROOT, 'sitemaps');
+const sitemapFiles = [
+  path.join(ROOT, 'sitemap.xml'),
+  ...(fs.existsSync(sitemapDir) ? fs.readdirSync(sitemapDir).filter((f) => f.endsWith('.xml')).map((f) => path.join(sitemapDir, f)) : [])
+];
+const urlList = [...new Set(sitemapFiles.flatMap((file) =>
+  [...fs.readFileSync(file, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+).filter((u) => !/\/sitemaps\/[^/]+\.xml$/.test(u)))];
 if (!urlList.length) {
-  console.error('No URLs found in sitemap.xml');
+  console.error('No URLs found in sitemap.xml / sitemaps/*.xml');
   process.exit(1);
 }
 const payload = {
