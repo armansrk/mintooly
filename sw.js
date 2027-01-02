@@ -7,7 +7,7 @@ const CORE = [
   './assets/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/styles.css?v=167be692',
+  './assets/styles.css?v=c1129820',
   './assets/theme-v2.css?v=2a44634e',
   './assets/js/tools-data.js?v=0c1965db',
   './assets/js/core.js?v=527201fd',

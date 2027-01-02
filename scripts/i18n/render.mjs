@@ -239,7 +239,7 @@ ${locHeader({ lang, strings, kind: 'tool', slug: tool.slug })}
       </section>` : ''}
       <section class="tn-panel tn-faq">
         <h2>${esc(fill(ui.faqHeading, { title }))}</h2>
-        ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${faqs.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       ${guidesSection(strings, toolGuides, catById)}
       <section class="tn-panel">
@@ -348,7 +348,7 @@ ${locHeader({ lang, strings, kind: 'category', slug: cat.id })}
     <div class="tn-main">
       <section class="tn-panel tn-faq">
         <h2>${esc(fill(ui.categoryFaqHeading, { name: catCopy.name }))}</h2>
-        ${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+        ${faqs.map(([q, a]) => `<details><summary><h3>${esc(q)}</h3></summary><p>${esc(a)}</p></details>`).join('\n        ')}
       </section>
       ${guidesSection(strings, catGuides, catById)}
       <section class="tn-panel">

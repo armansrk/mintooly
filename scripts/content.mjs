@@ -108,7 +108,36 @@ export const CAT_COPY = {
 
 const pick = (arr, i) => arr[i % arr.length];
 
+const wordCount = (s) => s.trim().split(/\s+/).filter(Boolean).length;
+
+/* Answer-first summary (40-60 words) used as the lead paragraph, the first FAQ pair
+   and the llms-full.txt entry — one source, no drift between visible text and schema. */
+export function quickAnswer(tool, cat) {
+  const c = CAT_COPY[cat.id] || {};
+  const desc = String(tool.desc || '').trim().replace(/\s+/g, ' ').replace(/[.\s]+$/, '') + '.';
+  const lead = `${tool.title} is a free browser-based tool from ToolkitSmith.`;
+  const mentionsRunsLocal = /browser|upload|device|locally|on-device/i.test(desc);
+  const privacy = mentionsRunsLocal ? 'No sign-up, no watermark and no daily limit.' : 'It runs entirely in your browser — no upload, no sign-up, no watermark.';
+  const offline = 'It also works offline after the first load.';
+  const category = `It belongs to the ${cat.name} collection${c.verb ? ` — built to ${c.verb} ${c.unit}` : ''}.`;
+  const build = (parts) => parts.join(' ');
+  const candidates = [
+    build([lead, desc, privacy, offline]),
+    build([lead, desc, privacy, offline, category]),
+    build([lead, desc, privacy]),
+    build([lead, desc, privacy, category])
+  ];
+  const inRange = candidates.find((s) => wordCount(s) >= 40 && wordCount(s) <= 60);
+  if (inRange) return inRange;
+  const shortest = candidates.map((s) => ({ s, w: wordCount(s) })).sort((a, b) => a.w - b.w)[0];
+  if (shortest.w > 60) return build([lead, desc, 'No sign-up, no watermark.']);
+  return candidates[candidates.length - 1];
+}
+
 export function toolCopy(tool, cat) {
+  const answer = quickAnswer(tool, cat);
+  const userFaqs = USER_FAQS[tool.slug] || [];
+  const withAnswer = (faqs) => [[`What is ${tool.title}?`, answer], ...faqs, ...userFaqs];
   const c = CAT_COPY[cat.id] || { verb: 'calculate', unit: 'numbers', intro: 'Everyday estimates are easier when the formula is visible. These tools run inside your browser and show the steps behind each answer.', steps: ['Enter your values.'], tips: ['Check your units before typing a number.'], cap: ['Shows the inputs and intermediate values behind each result.'] };
   const rich = RICH_TOOL_CONTENT[tool.slug];
   if (rich) {
@@ -117,7 +146,9 @@ export function toolCopy(tool, cat) {
       bullets: rich.bullets,
       steps: rich.steps,
       tips: rich.tips,
-      faqs: [...rich.faqs, ...(USER_FAQS[tool.slug] || [])],
+      answer,
+      userFaqs,
+      faqs: withAnswer(rich.faqs),
       example: rich.example,
       privacy: rich.privacy,
       catIntro: c.intro
@@ -129,8 +160,8 @@ export function toolCopy(tool, cat) {
   const index = (tool.slug || '').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
   const isFile = ['pdf', 'image'].includes(cat.id);
 
-  const kwNote = kwList.length > 1 ? ` It is also searched for as ${kwSentence}.` : '';
-  const intro = `${tool.title} is a free browser-based tool from ToolkitSmith. ${tool.desc}${kwNote} It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. ${pick(c.cap, index)}`;
+  const kwNote = kwList.length > 1 ? `It is also searched for as ${kwSentence}. ` : '';
+  const intro = `${kwNote}It runs inside the current tab, so there is nothing to install and no account to create — open the page and the tool is ready. ${pick(c.cap, index)}`;
 
   const bullets = [
     `Works on desktop, tablet and phone — no app, install or account required.`,
@@ -150,7 +181,7 @@ export function toolCopy(tool, cat) {
     [`Is there a limit on ${tool.title}?`, `No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.`]
   ];
 
-  return { intro, bullets, steps, tips, faqs: [...faqs, ...(USER_FAQS[tool.slug] || [])], catIntro: c.intro };
+  return { intro, answer, bullets, steps, tips, userFaqs, faqs: withAnswer(faqs), catIntro: c.intro };
 }
 
 export function categoryFaqs(cat, count, total, catCount) {
