@@ -455,6 +455,8 @@ img, svg, canvas { max-width: 100%; }
 .tn-drop:hover, .tn-drop.drag { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-2); }
 .tn-drop-icon svg { width: 28px; height: 28px; }
 .tn-drop-text { font-size: .86rem; font-weight: 600; word-break: break-word; }
+.tn-drop-privacy { display: inline-flex; align-items: center; gap: 5px; font-size: .74rem; font-weight: 600; color: var(--brand-2); line-height: 1.3; }
+.tn-drop-privacy svg { width: 13px; height: 13px; flex: none; }
 .tn-drop input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 
 .tn-file-input { display: none; }

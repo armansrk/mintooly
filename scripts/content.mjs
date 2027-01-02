@@ -4,6 +4,7 @@ import { loadToolContent } from './tool-content/index.mjs';
 const RICH_TOOL_CONTENT = await loadToolContent();
 
 export const CAT_COPY = {
+
   pdf: {
     verb: 'edit',
     unit: 'PDF files',

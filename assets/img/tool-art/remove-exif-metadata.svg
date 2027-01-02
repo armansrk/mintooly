@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="EXIF Viewer &amp; Metadata Remover">
+<defs>
+<linearGradient id="ta-remove-exif-metadata-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B886" stop-opacity=".3"/><stop offset="1" stop-color="#0E9F6E" stop-opacity="0"/></linearGradient>
+<radialGradient id="ta-remove-exif-metadata-g2" cx="86%" cy="16%" r="72%"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".22"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+<linearGradient id="ta-remove-exif-metadata-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12B886"/><stop offset="1" stop-color="#0E9F6E"/></linearGradient>
+<pattern id="ta-remove-exif-metadata-dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.4" cy="1.4" r="1" fill="#0C1410" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="400" rx="32" fill="#F7F8F4"/>
+<rect width="640" height="400" rx="32" fill="url(#ta-remove-exif-metadata-dots)"/>
+<rect width="640" height="400" rx="32" fill="url(#ta-remove-exif-metadata-g1)"/>
+<rect width="640" height="400" rx="32" fill="url(#ta-remove-exif-metadata-g2)"/>
+<rect x="1.5" y="1.5" width="637" height="397" rx="30.5" fill="none" stroke="#0C1410" stroke-opacity=".1"/>
+<rect x="58" y="58" width="524" height="284" rx="34" fill="#ffffff" fill-opacity=".72" stroke="#0C1410" stroke-opacity=".07"/>
+<circle cx="150" cy="206" r="70" fill="#0C1410" fill-opacity=".07"/>
+<circle cx="150" cy="200" r="70" fill="url(#ta-remove-exif-metadata-tile)"/>
+<circle cx="150" cy="200" r="70" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.5"/>
+<g transform="translate(116 166) scale(2.833)" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.2 2.9 7.6 7 9 4.1-1.4 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></g>
+<rect x="248" y="126" width="112" height="148" rx="22" fill="#F4F7F4" stroke="#0C1410" stroke-opacity=".08"/>
+<g transform="translate(248 126)"><rect x="14" y="28" width="84" height="68" rx="8" fill="#ffffff" stroke="#0E9F6E" stroke-width="2"/><circle cx="76.2" cy="47" r="6.8" fill="#FF5A1F" fill-opacity=".92"/><path d="M17 93L42.6 62L61 78.3L74.5 66.1L95 93Z" fill="#12B886" fill-opacity=".85"/><circle cx="36" cy="106" r="5" fill="#FF5A1F"/><circle cx="52" cy="106" r="5" fill="#FF5A1F"/><circle cx="68" cy="106" r="5" fill="#FF5A1F"/></g>
+<path d="M374 200h60" fill="none" stroke="#12B886" stroke-width="4" stroke-linecap="round"/><path d="m425 190 10 10-10 10" fill="none" stroke="#12B886" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="444" y="126" width="112" height="148" rx="22" fill="#E6F8F2" stroke="#12B886" stroke-opacity=".38" stroke-width="1.5"/>
+<g transform="translate(444 126)"><rect x="14" y="32" width="84" height="76" rx="8" fill="#ffffff" stroke="#0E9F6E" stroke-width="2"/><circle cx="76.2" cy="53.3" r="7.6" fill="#FF5A1F" fill-opacity=".92"/><path d="M17 105L42.6 70L61 88.2L74.5 74.6L95 105Z" fill="#12B886" fill-opacity=".85"/><g transform="translate(84 112) scale(0.9)"><circle r="13" fill="#0E9F6E"/><path d="m-5.5 1 3.8 3.8 7.4-8.4" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg>

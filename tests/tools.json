@@ -250,7 +250,7 @@
   },
   {
     "slug": "png-to-ico",
-    "name": "PNG to ICO",
+    "name": "PNG to ICO Converter",
     "category": "image",
     "categoryName": "Image Tools",
     "engine": "image",
@@ -312,7 +312,7 @@
   },
   {
     "slug": "heic-to-jpg",
-    "name": "HEIC to JPG",
+    "name": "HEIC to JPG Converter",
     "category": "image",
     "categoryName": "Image Tools",
     "engine": "heic",
@@ -321,7 +321,7 @@
   },
   {
     "slug": "webp-converter",
-    "name": "WebP Converter",
+    "name": "WebP to JPG Converter",
     "category": "image",
     "categoryName": "Image Tools",
     "engine": "imageNext",
@@ -436,7 +436,7 @@
   },
   {
     "slug": "snake-case-converter",
-    "name": "snake_case Converter",
+    "name": "CamelCase to snake_case Converter",
     "category": "text",
     "categoryName": "Text Tools",
     "engine": "textTransform",
@@ -632,7 +632,7 @@
   },
   {
     "slug": "extract-emails",
-    "name": "Extract Emails",
+    "name": "Extract Emails from Text",
     "category": "text",
     "categoryName": "Text Tools",
     "engine": "textExtract",
@@ -734,7 +734,7 @@
   },
   {
     "slug": "json-to-yaml",
-    "name": "JSON to YAML",
+    "name": "JSON to YAML Converter",
     "category": "dev",
     "categoryName": "Developer Tools",
     "engine": "jsonToYaml",
@@ -999,7 +999,7 @@
   },
   {
     "slug": "unix-timestamp-converter",
-    "name": "Unix Timestamp Converter",
+    "name": "Unix Timestamp to Date Converter",
     "category": "dev",
     "categoryName": "Developer Tools",
     "engine": "timestamp",
@@ -1008,7 +1008,7 @@
   },
   {
     "slug": "color-converter",
-    "name": "Color Converter",
+    "name": "HEX to RGB Color Converter",
     "category": "dev",
     "categoryName": "Developer Tools",
     "engine": "colorConvert",
@@ -1130,7 +1130,7 @@
   },
   {
     "slug": "data-storage-converter",
-    "name": "Data Storage Converter",
+    "name": "MB to GB Converter",
     "category": "convert",
     "categoryName": "Unit Converters",
     "engine": "unit",
@@ -1244,7 +1244,7 @@
   },
   {
     "slug": "cm-to-inches",
-    "name": "cm to inches",
+    "name": "CM to Inches Converter",
     "category": "convert",
     "categoryName": "Unit Converters",
     "engine": "unitPair",
@@ -1640,7 +1640,7 @@
   },
   {
     "slug": "htaccess-redirect-generator",
-    "name": "Htaccess Redirect Generator",
+    "name": "301 Redirect Generator for .htaccess",
     "category": "web",
     "categoryName": "Web & SEO",
     "engine": "htaccess",
@@ -1649,7 +1649,7 @@
   },
   {
     "slug": "password-generator",
-    "name": "Password Generator",
+    "name": "Strong Password Generator",
     "category": "gen",
     "categoryName": "Generators",
     "engine": "password",
@@ -1882,7 +1882,7 @@
   },
   {
     "slug": "spf-validator",
-    "name": "SPF Record Validator",
+    "name": "SPF Record Checker",
     "category": "web",
     "categoryName": "Web & SEO",
     "engine": "spfCheck",
@@ -1936,7 +1936,7 @@
   },
   {
     "slug": "remove-exif-metadata",
-    "name": "EXIF Viewer & Metadata Remover",
+    "name": "Remove EXIF Metadata from Photos",
     "category": "image",
     "categoryName": "Image Tools",
     "engine": "exifClean",
@@ -1989,6 +1989,15 @@
     "page": "tools/sign-pdf/index.html"
   },
   {
+    "slug": "protect-pdf",
+    "name": "Protect PDF",
+    "category": "pdf",
+    "categoryName": "PDF Tools",
+    "engine": "protectPdf",
+    "params": {},
+    "page": "tools/protect-pdf/index.html"
+  },
+  {
     "slug": "technical-analysis-chart",
     "name": "Technical Analysis Chart",
     "category": "calc",
@@ -1996,6 +2005,78 @@
     "engine": "chart",
     "params": {},
     "page": "tools/technical-analysis-chart/index.html"
+  },
+  {
+    "slug": "internet-speed-test",
+    "name": "Internet Speed Test",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "speedTest",
+    "params": {},
+    "page": "tools/internet-speed-test/index.html"
+  },
+  {
+    "slug": "ping-test",
+    "name": "Ping Test & Jitter",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "pingTest",
+    "params": {},
+    "page": "tools/ping-test/index.html"
+  },
+  {
+    "slug": "what-is-my-ip",
+    "name": "What Is My IP?",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "whatIsMyIp",
+    "params": {},
+    "page": "tools/what-is-my-ip/index.html"
+  },
+  {
+    "slug": "webrtc-leak-test",
+    "name": "WebRTC Leak Test",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "webrtcLeak",
+    "params": {},
+    "page": "tools/webrtc-leak-test/index.html"
+  },
+  {
+    "slug": "dns-lookup",
+    "name": "DNS Lookup",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "dnsLookup",
+    "params": {},
+    "page": "tools/dns-lookup/index.html"
+  },
+  {
+    "slug": "whois-lookup",
+    "name": "WHOIS Lookup",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "whoisLookup",
+    "params": {},
+    "page": "tools/whois-lookup/index.html"
+  },
+  {
+    "slug": "http-header-checker",
+    "name": "HTTP Header Checker",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "httpHeaders",
+    "params": {},
+    "page": "tools/http-header-checker/index.html"
+  },
+  {
+    "slug": "port-checker",
+    "name": "Port Checker",
+    "category": "web",
+    "categoryName": "Web & SEO",
+    "engine": "portChecker",
+    "params": {},
+    "page": "tools/port-checker/index.html"
   },
   {
     "slug": "recipe-scaler",
@@ -2152,7 +2233,7 @@
   },
   {
     "slug": "pace-calculator",
-    "name": "Running Pace Calculator",
+    "name": "Marathon Pace Calculator",
     "category": "health",
     "categoryName": "Health & Fitness",
     "engine": "runPace",

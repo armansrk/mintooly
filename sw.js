@@ -19,6 +19,7 @@ const CORE = [
   './assets/js/engines-file.js',
   './assets/js/engines-image-pack.js',
   './assets/js/engines-webgen.js',
+  './assets/js/engines-network.js',
   './assets/js/engines-chart.js',
   './assets/js/engines-biz.js',
   './assets/js/engines-cooking.js',

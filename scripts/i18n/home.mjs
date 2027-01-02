@@ -312,15 +312,15 @@ ${jsonLd(homeSiteGraph({ site, strings, lang, toolCount: n }))}
   </div>
 </footer>
 
-<script src="${a}assets/vendor/gsap.min.js"></script>
-<script src="${a}assets/vendor/ScrollTrigger.min.js"></script>
-<script src="${a}assets/vendor/lenis.min.js"></script>
-<script src="${a}assets/js/tools-data.js"></script>\n${localized ? '' : DATA_SCRIPTS.map((f) => `<script src="${a}assets/js/${f}"></script>`).join('\n')}
-<script src="${a}assets/js/core.js"></script>
-<script src="${a}assets/js/config.js"></script>
-<script src="${a}assets/js/app.js"></script>
+<script src="${a}assets/vendor/gsap.min.js" defer></script>
+<script src="${a}assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="${a}assets/vendor/lenis.min.js" defer></script>
+<script src="${a}assets/js/tools-data.js" defer></script>\n${localized ? '' : DATA_SCRIPTS.map((f) => `<script src="${a}assets/js/${f}" defer></script>`).join('\n')}
+<script src="${a}assets/js/core.js" defer></script>
+<script src="${a}assets/js/config.js" defer></script>
+<script src="${a}assets/js/app.js" defer></script>
 <script src="${a}assets/js/consent.js" defer></script>
-<script src="${a}assets/js/home-motion.js"></script>
+<script src="${a}assets/js/home-motion.js" defer></script>
 </body>
 </html>
 `;
