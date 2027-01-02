@@ -1,7 +1,10 @@
 /* ToolkitSmith editorial copy generator: per-tool and per-category unique-ish content. */
 import { loadToolContent } from './tool-content/index.mjs';
+import { USER_FAQS_A } from './tool-content/user-faqs-a.mjs';
+import { USER_FAQS_B } from './tool-content/user-faqs-b.mjs';
 
 const RICH_TOOL_CONTENT = await loadToolContent();
+const USER_FAQS = { ...USER_FAQS_A, ...USER_FAQS_B };
 
 export const CAT_COPY = {
 
@@ -138,7 +141,7 @@ export function toolCopy(tool, cat) {
       bullets: rich.bullets,
       steps: rich.steps,
       tips: rich.tips,
-      faqs: rich.faqs,
+      faqs: [...rich.faqs, ...(USER_FAQS[tool.slug] || [])],
       example: rich.example,
       privacy: rich.privacy,
       catIntro: c.intro
@@ -171,7 +174,7 @@ export function toolCopy(tool, cat) {
     [`Is there a limit on ${tool.title}?`, `No artificial limit — the practical ceiling is your device’s memory. Very large inputs may take a moment on older phones.`]
   ];
 
-  return { intro, bullets, steps, tips, faqs, catIntro: c.intro };
+  return { intro, bullets, steps, tips, faqs: [...faqs, ...(USER_FAQS[tool.slug] || [])], catIntro: c.intro };
 }
 
 export function categoryFaqs(cat, count, total, catCount) {
