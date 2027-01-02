@@ -36,6 +36,7 @@ const { toolCopy, categoryFaqs } = await import('./content.mjs');
 const { GUIDES } = await import('./guides.mjs');
 const { toolHow, toolExample } = await import('./tool-page-data.mjs');
 const { COMPARISONS } = await import('./comparisons.mjs');
+const { setGuideContext, guideContext, tocHtml, relatedGuidesHtml, sourcesHtml, fmtDate } = await import('./articles.mjs');
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 const COMPARE_PUBLISHED = '2026-12-31';
 const { EN, LOCALES, PRIORITY_TOOLS, alternates, pagePath } = await import('./i18n/locales.mjs');
@@ -53,6 +54,7 @@ const NAV_IDS = ['pdf', 'image', 'text', 'dev', 'calc', ...categories.map((c) =>
 const navLinks = (p) => NAV_IDS.filter((id) => CAT_SLUG[id]).map((id) => `<a href="${p}categories/${CAT_SLUG[id]}/index.html">${esc(NAV_LABELS[id] || catById[id].name)}</a>`).join('') + `<a href="${p}guides/index.html">Guides</a>`;
 
 const today = new Date().toISOString().slice(0, 10);
+setGuideContext({ site: SITE, root: ROOT, guides: GUIDES, tools, catById, catSlug: CAT_SLUG, comparisons: COMPARISONS, today, toolBySlug: Object.fromEntries(tools.map((t) => [t.slug, t])) });
 
 const TOOL_COUNT = tools.length;
 const catCounts = categories.map((c) => ({
@@ -635,35 +637,37 @@ const guideUrl = (g) => `${SITE}/guides/${g.slug}/`;
 
 const guidePage = (g) => {
   const url = guideUrl(g);
+  const c = guideContext(g);
   const cat = catById[g.cat];
-  const related = g.tools.map((s) => tools.find((t) => t.slug === s)).filter(Boolean);
-  const ld = [
-    {
-      '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.description,
-      datePublished: g.date, dateModified: g.date, inLanguage: 'en',
-      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-      author: { '@type': 'Organization', name: 'ToolkitSmith', url: SITE + '/' },
-      publisher: { '@type': 'Organization', name: 'ToolkitSmith', url: SITE + '/', logo: { '@type': 'ImageObject', url: `${SITE}/assets/og-image.png` } },
-      image: `${SITE}/assets/og-image.png`, articleSection: cat.name, wordCount: g.body.split(/\s+/).length
-    },
-    {
-      '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: g.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
-    },
-    {
-      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
-        { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE}/guides/` },
-        { '@type': 'ListItem', position: 3, name: g.title, item: url }
-      ]
-    }
-  ];
+  const primary = c.tools[0];
+  const others = c.tools.slice(1, 4);
+  const hero = c.hero;
+
+  const byline = `<p class="tn-byline">By <a href="../../about/index.html">ToolkitSmith Editorial</a><span aria-hidden="true"> · </span>Published <time datetime="${c.published}">${fmtDate(c.published)}</time><span aria-hidden="true"> · </span>Updated <time datetime="${c.updated}">${fmtDate(c.updated)}</time><span aria-hidden="true"> · </span>${c.wordCount.toLocaleString('en-US')} words, ${g.mins} min read</p>`;
+
+  const cta = primary ? `<section class="tn-cta">
+      <div>
+        <strong>Do it now — free, in your browser</strong>
+        <p>${esc(primary.title)} runs entirely on your device: no upload, no sign-up, no watermark.${others.length ? ` Also in this guide: ${others.map((t) => `<a href="../../tools/${t.slug}/index.html">${esc(t.title)}</a>`).join(', ')}.` : ''}</p>
+      </div>
+      <a class="tn-btn" href="../../tools/${primary.slug}/index.html">Open ${esc(primary.title)} →</a>
+    </section>` : '';
+
+  const faq = `<section class="tn-panel tn-faq" id="faq">
+        <h2>Frequently asked questions</h2>
+        ${(g.faqs || []).map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
+      </section>`;
+
+  const relatedTools = c.tools.length ? `<section class="tn-panel">
+        <h2>Tools mentioned in this guide</h2>
+        <div class="tn-grid">${c.tools.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('')}</div>
+        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/${CAT_SLUG[cat.id]}/index.html">Browse all ${esc(cat.name)} →</a>${c.compare ? ` <a class="tn-btn secondary" href="../../compare/${c.compare.slug}/index.html">${esc(c.compare.title)} →</a>` : ''}</p>
+      </section>` : '';
 
   return `<!doctype html>
 <html lang="en">
 <head>
-${head({ title: `${g.title} | ToolkitSmith`, description: g.description, canonical: url, depth: 2, extraJsonLd: ld, type: 'article' })}
+${head({ title: `${g.title} | ToolkitSmith`, description: g.description, canonical: url, depth: 2, extraJsonLd: c.ld, type: 'article' })}
 </head>
 <body data-page="sub">
 ${header(2, { kind: 'guide', enPath: `/guides/${g.slug}/` })}
@@ -675,25 +679,29 @@ ${header(2, { kind: 'guide', enPath: `/guides/${g.slug}/` })}
     <span class="tn-pill">${esc(cat.name)} · ${g.mins} min read</span>
     <h1>${esc(g.title)}</h1>
     <p class="tn-lead">${esc(g.description)}</p>
+    ${byline}
   </header>
+  <figure class="tn-hero-fig">
+    <img src="${hero.src}" width="${hero.width}" height="${hero.height}" alt="${esc(hero.alt)}" loading="eager" decoding="async" fetchpriority="high">
+  </figure>
   <div class="tn-content">
     <div class="tn-main">
-      <article class="tn-panel tn-article">${g.body}</article>
-      <section class="tn-panel tn-faq">
-        <h2>Frequently asked questions</h2>
-        ${g.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n        ')}
-      </section>
-      <section class="tn-panel">
-        <h2>Tools mentioned in this guide</h2>
-        <div class="tn-grid">${related.map((t) => `<a class="tn-card" href="../../tools/${t.slug}/index.html"><span class="tn-card-icon">${icon(cat.icon)}</span><span class="tn-card-body"><strong>${esc(t.title)}</strong><small>${esc(t.desc)}</small></span><span class="tn-card-arrow" aria-hidden="true">→</span></a>`).join('')}</div>
-        <p style="margin-top:16px"><a class="tn-btn secondary" href="../../categories/${CAT_SLUG[cat.id]}/index.html">Browse all ${esc(cat.name)} →</a></p>
-      </section>
+      ${tocHtml(c.toc)}
+      <article class="tn-panel tn-article">${c.body}</article>
+      ${cta}
+      ${faq}
+      ${relatedGuidesHtml(c.related)}
+      ${relatedTools}
+      ${sourcesHtml(g.sources)}
     </div>
     <aside class="tn-side">
       <div class="tn-ad" data-ad="sidebar"></div>
       <div class="tn-side-links">
         <strong>More guides</strong>
-        ${GUIDES.filter((x) => x.slug !== g.slug).map((x) => `<a href="../${x.slug}/index.html">${esc(x.title)}</a>`).join('')}
+        ${c.related.map((x) => `<a href="../${x.slug}/index.html">${esc(x.title)}</a>`).join('')}
+        <a href="../../guides/index.html">All ${GUIDES.length} guides →</a>
+        ${c.compare ? `<a href="../../compare/${c.compare.slug}/index.html">${esc(c.compare.title)}</a>` : ''}
+        <a href="../../categories/${CAT_SLUG[cat.id]}/index.html">${esc(cat.name)} →</a>
       </div>
       ${shareBox(url, g.title)}
     </aside>
