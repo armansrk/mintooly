@@ -704,13 +704,19 @@ export default {
 
   'color-picker-image': async (page) => {
     await upload(page, 'split-200x100.png');
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('#tool-mount .tn-preview-canvas');
+      if (!canvas || !canvas.width) return false;
+      const ctx = canvas.getContext('2d');
+      try { return ctx.getImageData(0, 0, 1, 1).data[3] > 0; } catch { return false; }
+    }, null, { timeout: 20000 });
     await page.locator('#tool-mount .tn-picker-value').waitFor();
     const canvas = page.locator('#tool-mount .tn-preview-canvas');
-    const box = await canvas.boundingBox();
+    const { width, height } = await canvas.evaluate((el) => ({ width: el.width, height: el.height }));
     const value = page.locator('#tool-mount .tn-picker-value');
-    await page.mouse.click(box.x + box.width * 0.75, box.y + box.height * 0.5);
+    await canvas.click({ position: { x: width * 0.75, y: height * 0.5 } });
     assert.equal(await value.textContent(), '#0000ff · rgb(0, 0, 255)');
-    await page.mouse.click(box.x + box.width * 0.25, box.y + box.height * 0.5);
+    await canvas.click({ position: { x: width * 0.25, y: height * 0.5 } });
     assert.equal(await value.textContent(), '#ff0000 · rgb(255, 0, 0)');
     const swatch = await page.locator('#tool-mount .tn-picker-swatch').evaluate((el) => getComputedStyle(el).backgroundColor);
     assert.equal(swatch, 'rgb(255, 0, 0)');
