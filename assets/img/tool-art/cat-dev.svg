@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-label="Developer Tools artwork">
+<defs>
+<linearGradient id="ta-cat-dev-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7A55" stop-opacity=".32"/><stop offset="1" stop-color="#12B886" stop-opacity="0"/></linearGradient>
+<radialGradient id="ta-cat-dev-g2" cx="88%" cy="14%" r="70%"><stop offset="0" stop-color="#FF5A1F" stop-opacity=".24"/><stop offset="1" stop-color="#FF5A1F" stop-opacity="0"/></radialGradient>
+<linearGradient id="ta-cat-dev-tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B7A55"/><stop offset="1" stop-color="#12B886"/></linearGradient>
+<pattern id="ta-cat-dev-dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.05" fill="#0C1410" fill-opacity=".08"/></pattern>
+</defs>
+<rect width="640" height="400" rx="34" fill="#F7F8F4"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-dev-dots)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-dev-g1)"/>
+<rect width="640" height="400" rx="34" fill="url(#ta-cat-dev-g2)"/>
+<rect x="1.5" y="1.5" width="637" height="397" rx="32.5" fill="none" stroke="#0C1410" stroke-opacity=".1"/>
+<rect x="176" y="70" width="288" height="260" rx="26" fill="#ffffff" fill-opacity=".8" stroke="#0C1410" stroke-opacity=".07"/><circle cx="206" cy="98" r="6" fill="#FF5A1F"/><circle cx="226" cy="98" r="6" fill="#0B7A55" fill-opacity=".5"/><circle cx="246" cy="98" r="6" fill="#0C1410" fill-opacity=".2"/><g><rect x="236" y="108" width="118" height="12" rx="6" fill="#FF5A1F"/><rect x="256" y="142" width="150" height="12" rx="6" fill="#0B7A55" fill-opacity=".7"/><rect x="256" y="176" width="96" height="12" rx="6" fill="#0C1410" fill-opacity=".22"/><rect x="268" y="210" width="130" height="12" rx="6" fill="#0B7A55" fill-opacity=".55"/><rect x="236" y="244" width="72" height="12" rx="6" fill="#FF5A1F" fill-opacity=".75"/><rect x="236" y="278" width="150" height="12" rx="6" fill="#0C1410" fill-opacity=".16"/></g><text x="120" y="292" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="210" font-weight="800" fill="url(#ta-cat-dev-tile)">{</text><text x="520" y="292" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="210" font-weight="800" fill="url(#ta-cat-dev-tile)">}</text>
+</svg>
